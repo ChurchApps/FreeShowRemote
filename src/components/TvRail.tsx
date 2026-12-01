@@ -1,9 +1,8 @@
 import { MonitorPlay, SlidersHorizontal } from 'phosphor-react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Image, Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 
-import { motion } from '../theme/motion';
 import { tokens } from '../theme/tokens';
 import TVFocusable from './TVFocusable';
 import WifiGlyph from './WifiGlyph';
@@ -20,16 +19,6 @@ interface TvRailProps {
 const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
   const { t } = useTranslation();
   const [expandedRoute, setExpandedRoute] = useState<string | null>(null);
-  const widthAnim = useRef(new Animated.Value(TV_RAIL_WIDTH)).current;
-
-  useEffect(() => {
-    Animated.timing(widthAnim, {
-      toValue: expandedRoute ? TV_RAIL_EXPANDED : TV_RAIL_WIDTH,
-      duration: motion.duration.fast,
-      easing: motion.easing.out,
-      useNativeDriver: false,
-    }).start();
-  }, [expandedRoute, widthAnim]);
 
   const items = [
     {
@@ -51,13 +40,13 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
 
   return (
     <View style={{ width: TV_RAIL_WIDTH }}>
-      <Animated.View
+      <View
         style={{
           position: 'absolute',
           left: 0,
           top: 0,
           bottom: 0,
-          width: widthAnim,
+          width: expandedRoute ? TV_RAIL_EXPANDED : TV_RAIL_WIDTH,
           backgroundColor: tokens.color.surface,
           borderRightWidth: 1,
           borderRightColor: tokens.color.line,
@@ -119,7 +108,7 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
             );
           })}
         </View>
-      </Animated.View>
+      </View>
     </View>
   );
 };

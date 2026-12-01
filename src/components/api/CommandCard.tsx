@@ -1,7 +1,6 @@
-import React, { useEffect, useRef } from 'react'
-import { Animated, View, Text } from 'react-native'
+import React from 'react'
+import { View, Text } from 'react-native'
 import { Check, Star } from 'phosphor-react-native'
-import { motion } from '../../theme/motion'
 import { tokens } from '../../theme/tokens'
 import { ApiCommandDef } from '../../services/api/apiSchema'
 import { getDeviceType } from '../../utils/navigationUtils'
@@ -19,10 +18,6 @@ interface Props {
 
 /** One command row. The screen draws the grouped surface card around the rows (TV rows carry their own surface). */
 const CommandCard: React.FC<Props> = ({ command, isFavorite, onToggleFavorite, onPress, done = false }) => {
-  const doneFade = useRef(new Animated.Value(0)).current
-  useEffect(() => {
-    Animated.timing(doneFade, { toValue: done ? 1 : 0, duration: motion.duration.fast, useNativeDriver: true }).start()
-  }, [done, doneFade])
   const hasParams = !!command.params && Object.keys(command.params).length > 0
   const isTV = getDeviceType().isTV
 
@@ -30,9 +25,9 @@ const CommandCard: React.FC<Props> = ({ command, isFavorite, onToggleFavorite, o
     <View style={{ flex: 1, paddingRight: 8 }}>
       <Text style={{ color: tokens.color.ink, fontSize: 16, fontWeight: 'bold' }}>{command.label}</Text>
       {hasParams && <Text style={{ color: tokens.color.inkDim, marginTop: 2, fontSize: 13 }}>Needs input</Text>}
-      <Animated.View style={{ opacity: doneFade }} pointerEvents="none">
+      <View style={{ opacity: done ? 1 : 0 }} pointerEvents="none">
         <Check size={20} weight="bold" color={tokens.color.ink} />
-      </Animated.View>
+      </View>
     </View>
   )
   const mainStyle = {

@@ -9,13 +9,15 @@ export const useAutoConnectExpected = () => {
   useEffect(() => {
     const checkAutoConnectConditions = async () => {
       try {
-        const appSettings = await settingsRepository.getAppSettings();
+        const [appSettings, lastConnection] = await Promise.all([
+          settingsRepository.getAppSettings(),
+          settingsRepository.getLastConnection(),
+        ]);
         if (!appSettings.autoReconnect) {
           setAutoConnectExpected(false);
           return;
         }
 
-        const lastConnection = await settingsRepository.getLastConnection();
         const shouldAutoConnect = !!(lastConnection && lastConnection.host);
         setAutoConnectExpected(shouldAutoConnect);
 

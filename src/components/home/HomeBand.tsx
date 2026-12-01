@@ -3,7 +3,6 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { tokens } from '../../theme/tokens';
-import FadeIn from '../FadeIn';
 
 export const BAND_BODY = 60;
 /** How far the computer card sits over the band's bottom edge. */
@@ -26,12 +25,12 @@ const HomeBand: React.FC<HomeBandProps> = ({ title }) => {
         accessibilityIgnoresInvertColors
       />
       <View style={styles.dim} />
-      <FadeIn style={[styles.row, { paddingTop: insets.top + 8 }]}>
+      <View style={[styles.row, { paddingTop: insets.top + 8 }]}>
         <Image source={require('../../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
         <Text style={styles.title} accessibilityRole="header">
           {title}
         </Text>
-      </FadeIn>
+      </View>
     </View>
   );
 };

@@ -29,6 +29,13 @@
   "connectScreen": {
     "manualConnection": "Manual Connection",
     "connectionDetails": "Connection Details",
+    "interfaces": "Interfaces",
+    "connection": "Connection",
+    "address": "Address",
+    "nameLabel": "Name",
+    "notSet": "Not set",
+    "on": "On",
+    "off": "Off",
     "serverAddress": "Server Address",
     "interfacePorts": "Interface Ports",
     "restoreDefaults": "Restore Defaults",
@@ -175,9 +182,8 @@
     "notConnected": "Not connected",
     "connecting": "Connecting…",
     "connectingTo": "Connecting to {{name}}…",
-    "unnamedComputer": "FreeShow computer",
-    "connectionLost": "Connection lost",
-    "renameComputer": "Rename computer"
+    "connected": "Connected",
+    "connectionLost": "Connection lost"
   },
   "scanCard": {
     "searchingTitle": "Searching your network",

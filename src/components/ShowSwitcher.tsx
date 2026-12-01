@@ -1,11 +1,11 @@
 import { CaretDown, Check } from 'phosphor-react-native';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Dimensions, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Dimensions, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { configService } from '../config/AppConfig';
 import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
-import { motion, useReducedMotion } from '../theme/motion';
 import { getDeviceType } from '../utils/navigationUtils';
+import InterfaceTile from './InterfaceTile';
 import PressScale from './PressScale';
 import TVFocusable from './TVFocusable';
 
@@ -28,33 +28,17 @@ interface ShowSwitcherProps {
   onShowSelect: (show: ShowOption) => void;
 }
 
-const gelFor = (id: string, fallback: string) =>
-  (tokens.color.gel as Record<string, string>)[id] || fallback;
-
 const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId, showPorts, onShowSelect }) => {
   const [sheetVisible, setSheetVisible] = useState(false);
+  const [anchor, setAnchor] = useState({ x: 12, y: 96, h: 36 });
+  const slotRef = useRef<View>(null);
+  const openMenu = () =>
+    slotRef.current?.measure((_x, _y, _w, h, pageX, pageY) => {
+      setAnchor({ x: pageX, y: pageY, h });
+      setSheetVisible(true);
+    });
   const [isTablet, setIsTablet] = useState(isTabletWidth);
-  const [mounted, setMounted] = useState(false);
-  const [trackWidth, setTrackWidth] = useState(0);
-  const reduced = useReducedMotion();
   const isTV = getDeviceType().isTV;
-  const sheetAnim = useRef(new Animated.Value(0)).current;
-  const indicator = useRef(new Animated.Value(0)).current;
-  const indicatorReady = useRef(false);
-
-  useEffect(() => {
-    if (sheetVisible) {
-      setMounted(true);
-      sheetAnim.setValue(0);
-      Animated.timing(sheetAnim, { toValue: 1, duration: reduced ? 0 : motion.duration.base, easing: motion.easing.out, useNativeDriver: true }).start();
-    } else if (mounted) {
-      Animated.timing(sheetAnim, { toValue: 0, duration: reduced ? 0 : motion.duration.fast, easing: motion.easing.in, useNativeDriver: true }).start(({ finished }) => {
-        if (finished) setMounted(false);
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sheetVisible]);
-
   useEffect(() => {
     const subscription = Dimensions.addEventListener('change', () => setIsTablet(isTabletWidth()));
     return () => subscription?.remove();
@@ -83,33 +67,14 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
     [onShowSelect, currentShowId]
   );
 
-  const activeIndex = Math.max(0, showOptions.findIndex(o => o.id === currentShowId));
-  const segmentWidth = showOptions.length ? (trackWidth - 8 - 6 * (showOptions.length - 1)) / showOptions.length : 0;
-
-  useEffect(() => {
-    const toValue = activeIndex * (segmentWidth + 6);
-    if (!indicatorReady.current || reduced) {
-      indicator.setValue(toValue);
-      indicatorReady.current = segmentWidth > 0;
-      return;
-    }
-    Animated.spring(indicator, { toValue, useNativeDriver: true, ...motion.spring.settle }).start();
-  }, [activeIndex, segmentWidth, reduced, indicator]);
-
   if (isTablet) {
     return (
-      <View style={styles.segmented} onLayout={e => setTrackWidth(e.nativeEvent.layout.width)}>
-        {segmentWidth > 0 && (
-          <Animated.View
-            pointerEvents="none"
-            style={[styles.indicator, { width: segmentWidth, transform: [{ translateX: indicator }] }]}
-          />
-        )}
+      <View style={styles.segmented}>
         {showOptions.map(show => {
           const active = show.id === currentShowId;
           const segmentContent = (
               <>
-                <View style={[styles.gelBar, { backgroundColor: gelFor(show.id, show.color), opacity: active ? 1 : 0.4 }]} />
+                <InterfaceTile id={show.id} size={24} />
                 <Text
                   style={[styles.segmentText, active && styles.segmentTextActive]}
                   numberOfLines={1}
@@ -122,12 +87,12 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
           );
           return isTV ? (
             <TVFocusable key={show.id} onPress={() => select(show)} focusRadius={tokens.radius.pill} style={styles.segmentWrap}>
-              <Pressable onPress={() => select(show)} style={styles.segment} accessibilityRole="button" accessibilityState={{ selected: active }}>
+              <Pressable onPress={() => select(show)} style={[styles.segment, active && styles.segmentActive]} accessibilityRole="button" accessibilityState={{ selected: active }}>
                 {segmentContent}
               </Pressable>
             </TVFocusable>
           ) : (
-            <PressScale key={show.id} onPress={() => select(show)} style={[styles.segment, styles.segmentWrap]} accessibilityRole="button" accessibilityState={{ selected: active }}>
+            <PressScale key={show.id} onPress={() => select(show)} style={[styles.segment, styles.segmentWrap, active && styles.segmentActive]} accessibilityRole="button" accessibilityState={{ selected: active }}>
               {segmentContent}
             </PressScale>
           );
@@ -146,35 +111,29 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
   );
 
   return (
-    <View style={styles.pillSlot}>
+    <View ref={slotRef} collapsable={false} style={styles.pillSlot}>
       {isTV ? (
-        <TVFocusable onPress={() => setSheetVisible(true)} focusRadius={tokens.radius.pill} style={styles.pillWrap}>
-          <Pressable onPress={() => setSheetVisible(true)} style={styles.pill} accessibilityRole="button">
+        <TVFocusable onPress={openMenu} focusRadius={tokens.radius.pill} style={styles.pillWrap}>
+          <Pressable onPress={openMenu} style={styles.pill} accessibilityRole="button">
             {pillContent}
           </Pressable>
         </TVFocusable>
       ) : (
-        <PressScale onPress={() => setSheetVisible(true)} style={[styles.pill, styles.pillWrap]} accessibilityRole="button">
+        <PressScale onPress={openMenu} style={[styles.pill, styles.pillWrap]} accessibilityRole="button">
           {pillContent}
         </PressScale>
       )}
 
-      <Modal transparent animationType="none" visible={mounted} onRequestClose={() => setSheetVisible(false)}>
-        <Animated.View style={[styles.backdrop, { opacity: sheetAnim }]}>
+      <Modal transparent statusBarTranslucent animationType="fade" visible={sheetVisible} onRequestClose={() => setSheetVisible(false)}>
+        <View style={styles.backdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setSheetVisible(false)} accessibilityLabel="Close" />
-          <Animated.View
-            style={[
-              styles.sheet,
-              { transform: [{ translateY: sheetAnim.interpolate({ inputRange: [0, 1], outputRange: [16, 0] }) }] },
-            ]}
-          >
-            <Text style={styles.sheetTitle}>Switch interface</Text>
+          <View style={[styles.menu, { top: anchor.y + anchor.h + 6, left: anchor.x }]}>
             <ScrollView>
               {showOptions.map(show => {
                 const active = show.id === currentShowId;
                 const rowContent = (
                   <>
-                    <View style={[styles.gelBarTall, { backgroundColor: gelFor(show.id, show.color) }]} />
+                    <InterfaceTile id={show.id} size={36} />
                     <View style={styles.rowText}>
                       <Text style={styles.rowTitle}>{show.title}</Text>
                       {!!show.description && <Text style={styles.rowDesc}>{show.description}</Text>}
@@ -183,7 +142,7 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
                   </>
                 );
                 return isTV ? (
-                  <TVFocusable key={show.id} onPress={() => select(show)} focusRadius={tokens.radius.card}>
+                  <TVFocusable key={show.id} onPress={() => select(show)} focusRadius={tokens.radius.card - 6}>
                     <Pressable onPress={() => select(show)} style={[styles.row, active && styles.rowActive]}>{rowContent}</Pressable>
                   </TVFocusable>
                 ) : (
@@ -193,8 +152,8 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
                 );
               })}
             </ScrollView>
-          </Animated.View>
-        </Animated.View>
+          </View>
+        </View>
       </Modal>
     </View>
   );
@@ -223,14 +182,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.color.surface,
   },
   segmentWrap: { flex: 1 },
-  indicator: {
-    position: 'absolute',
-    top: 4,
-    left: 4,
-    height: 36,
-    borderRadius: tokens.radius.pill,
-    backgroundColor: tokens.color.surface2,
-  },
+  segmentActive: { backgroundColor: tokens.color.surface2 },
   segment: {
     justifyContent: 'center',
     flexDirection: 'row',
@@ -242,20 +194,16 @@ const styles = StyleSheet.create({
   },
   segmentText: { flexShrink: 1, fontSize: 15, fontWeight: '700', color: tokens.color.inkDim },
   segmentTextActive: { color: tokens.color.ink, fontWeight: '800' },
-  gelBar: { width: 4, height: 16, borderRadius: 2 },
-  gelBarTall: { width: 4, height: 28, borderRadius: 2 },
-  backdrop: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', backgroundColor: 'rgba(5,2,13,0.7)' },
-  sheet: {
-    width: '100%',
-    maxWidth: 520,
-    maxHeight: '85%',
-    padding: 16,
-    paddingBottom: 24,
-    borderTopLeftRadius: tokens.radius.panel,
-    borderTopRightRadius: tokens.radius.panel,
-    backgroundColor: tokens.color.surface,
+  backdrop: { flex: 1, backgroundColor: 'rgba(5,2,13,0.5)' },
+  menu: {
+    position: 'absolute',
+    width: 300,
+    maxWidth: '90%',
+    maxHeight: '70%',
+    padding: 6,
+    borderRadius: tokens.radius.card,
+    backgroundColor: tokens.color.surface2,
   },
-  sheetTitle: { fontSize: 18, fontWeight: '800', color: tokens.color.ink, paddingHorizontal: 8, paddingBottom: 12 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -263,9 +211,9 @@ const styles = StyleSheet.create({
     minHeight: 60,
     paddingVertical: 10,
     paddingHorizontal: 16,
-    borderRadius: tokens.radius.card,
+    borderRadius: tokens.radius.card - 6,
   },
-  rowActive: { backgroundColor: tokens.color.surface2 },
+  rowActive: { backgroundColor: tokens.color.surface },
   rowText: { flex: 1 },
   rowTitle: { fontSize: 16, fontWeight: '800', color: tokens.color.ink },
   rowDesc: { fontSize: 13, color: tokens.color.inkDim, marginTop: 2 },

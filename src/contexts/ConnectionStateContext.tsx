@@ -6,6 +6,7 @@ import React, {
   useState,
   useEffect,
   useCallback,
+  useMemo,
   ReactNode,
   useRef,
 } from 'react';
@@ -35,6 +36,21 @@ const resolveConnectionName = async (hosts: string[], name?: string): Promise<st
     .find(d => d.name && (hosts.includes(d.ip) || d.ips.some(i => hosts.includes(i))));
   return found?.name || '';
 };
+
+/** Resolves with the connect promise, or rejects once the cancel flag is set; stops polling when the promise settles. */
+const raceCancel = <T,>(promise: Promise<T>, cancelRef: { current: boolean }): Promise<T> =>
+  new Promise<T>((resolve, reject) => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const poll = () => {
+      if (cancelRef.current) reject(new Error('Connection cancelled by user'));
+      else timer = setTimeout(poll, 100);
+    };
+    poll();
+    promise.then(
+      v => { if (timer) clearTimeout(timer); resolve(v); },
+      e => { if (timer) clearTimeout(timer); reject(e); }
+    );
+  });
 
 export interface ConnectionState {
   isConnected: boolean;
@@ -140,7 +156,10 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
   });
 
   const navigationRef = useRef<any>(null);
-  const service = injectedService || new FreeShowService();
+  // One service for the provider's lifetime (a fresh one per render would drop listeners and sockets).
+  const serviceRef = useRef<IFreeShowService | null>(null);
+  if (!serviceRef.current) serviceRef.current = injectedService || new FreeShowService();
+  const service = serviceRef.current;
   const logContext = 'ConnectionProvider';
   const cancelConnectionRef = useRef(false);
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -610,19 +629,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       try {
         const displayName = await resolveConnectionName([host], name);
         const connectPromise = service.connect(host, port, displayName);
-        await Promise.race([
-          connectPromise,
-          new Promise((_, reject) => {
-            const checkCancel = () => {
-              if (cancelConnectionRef.current) {
-                reject(new Error('Connection cancelled by user'));
-              } else {
-                setTimeout(checkCancel, 100);
-              }
-            };
-            checkCancel();
-          }),
-        ]);
+        await raceCancel(connectPromise, cancelConnectionRef);
         if (service.isConnected()) {
           setState(prev => ({
             ...prev,
@@ -704,19 +711,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
 
         try {
           const connectPromise = service.connect(ip, port, displayName);
-          await Promise.race([
-            connectPromise,
-            new Promise((_, reject) => {
-              const checkCancel = () => {
-                if (cancelConnectionRef.current) {
-                  reject(new Error('Connection cancelled by user'));
-                } else {
-                  setTimeout(checkCancel, 100);
-                }
-              };
-              checkCancel();
-            }),
-          ]);
+          await raceCancel(connectPromise, cancelConnectionRef);
 
           if (service.isConnected()) {
             ErrorLogger.info(
@@ -1095,28 +1090,43 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     return () => clearTimeout(timeout);
   }, [quickActionRef, connectWithValidation, logContext]);
 
-  const actions: ConnectionActions = {
-    connect,
-    connectWithMultipleIPs,
-    connectWithValidation,
-    disconnect,
-    reconnect,
-    checkConnection,
-    clearError,
-    updateShowPorts,
-    updateCapabilities,
-    updateConnectionName,
-    cancelConnection,
-    setAutoConnectAttempted,
-    triggerAutoLaunch,
-  };
+  const actions = useMemo<ConnectionActions>(
+    () => ({
+      connect,
+      connectWithMultipleIPs,
+      connectWithValidation,
+      disconnect,
+      reconnect,
+      checkConnection,
+      clearError,
+      updateShowPorts,
+      updateCapabilities,
+      updateConnectionName,
+      cancelConnection,
+      setAutoConnectAttempted,
+      triggerAutoLaunch,
+    }),
+    [
+      connect,
+      connectWithMultipleIPs,
+      connectWithValidation,
+      disconnect,
+      reconnect,
+      checkConnection,
+      clearError,
+      updateShowPorts,
+      updateCapabilities,
+      updateConnectionName,
+      cancelConnection,
+      setAutoConnectAttempted,
+      triggerAutoLaunch,
+    ]
+  );
 
-  const contextValue: ConnectionContextType = {
-    state,
-    actions,
-    service,
-    navigation: navigationRef.current,
-  };
+  const contextValue = useMemo<ConnectionContextType>(
+    () => ({ state, actions, service, navigation: navigationRef.current }),
+    [state, actions, service]
+  );
 
   // Cleanup timeout on unmount
   useEffect(() => {

@@ -6,7 +6,6 @@ import { deviceKind, DeviceMeta } from '../../utils/deviceKind';
 import { getDeviceType } from '../../utils/navigationUtils';
 import { tokens } from '../../theme/tokens';
 import { DeviceIcon } from '../DeviceIcon';
-import FadeIn from '../FadeIn';
 import PressScale from '../PressScale';
 import TVFocusable from '../TVFocusable';
 
@@ -82,10 +81,10 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
       </View>
 
       {connecting && (
-        <FadeIn style={{ flexDirection: 'row', alignItems: 'center', gap: px(6) }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(6) }}>
           <PlugsConnected size={px(18)} color={tokens.color.accent} weight="bold" />
           <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('scanCard.connecting')}</Text>
-        </FadeIn>
+        </View>
       )}
 
       {connected && !connecting && <Check size={px(22)} color={tokens.color.accent} weight="bold" />}

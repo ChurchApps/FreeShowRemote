@@ -1,6 +1,6 @@
 // Discovery Context - Handles auto-discovery of FreeShow instances
 
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 import { autoDiscoveryService, DiscoveredFreeShowInstance } from '../services/AutoDiscoveryService';
 import { ErrorLogger } from '../services/ErrorLogger';
@@ -262,18 +262,13 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     ErrorLogger.debug('Removed discovered service', logContext, { id });
   }, [logContext]);
 
-  const actions: DiscoveryActions = {
-    startDiscovery,
-    stopDiscovery,
-    refreshDiscovery,
-    clearDiscoveredServices,
-    removeDiscoveredService,
-  };
-
-  const contextValue: DiscoveryContextType = {
-    state,
-    actions,
-  };
+  const contextValue = useMemo<DiscoveryContextType>(
+    () => ({
+      state,
+      actions: { startDiscovery, stopDiscovery, refreshDiscovery, clearDiscoveredServices, removeDiscoveredService },
+    }),
+    [state, startDiscovery, stopDiscovery, refreshDiscovery, clearDiscoveredServices, removeDiscoveredService]
+  );
 
   return (
     <DiscoveryContext.Provider value={contextValue}>

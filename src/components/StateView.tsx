@@ -3,7 +3,6 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 import { tokens } from '../theme/tokens';
-import FadeIn from './FadeIn';
 import PillButton from './PillButton';
 
 /** Calm empty / error / offline state: icon, one title, one line of help, optional actions. */
@@ -16,7 +15,7 @@ const StateView: React.FC<{
   secondaryLabel?: string;
   onSecondary?: () => void;
 }> = ({ icon: IconComponent, title, body, actionLabel, onAction, secondaryLabel, onSecondary }) => (
-  <FadeIn style={{ alignItems: 'center', paddingHorizontal: 32, gap: 12 }}>
+  <View style={{ alignItems: 'center', paddingHorizontal: 32, gap: 12 }}>
     <View
       style={{
         width: 72,
@@ -37,7 +36,7 @@ const StateView: React.FC<{
         {!!actionLabel && !!onAction && <PillButton label={actionLabel} onPress={onAction} kind="primary" />}
       </View>
     )}
-  </FadeIn>
+  </View>
 );
 
 export default StateView;

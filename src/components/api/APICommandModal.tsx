@@ -26,7 +26,6 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
   const [copied, setCopied] = useState(false)
   const [runError, setRunError] = useState<string | null>(null)
   const [invalidKeys, setInvalidKeys] = useState<string[]>([])
-  const [shakeToken, setShakeToken] = useState(0)
 
   const handleRun = async (): Promise<boolean> => {
     const params = command.params || {}
@@ -35,7 +34,6 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
       .map(([key]) => key)
     if (missing.length) {
       setInvalidKeys(missing)
-      setShakeToken(n => n + 1)
       setRunError('Fill in the highlighted fields first.')
       return false
     }
@@ -81,7 +79,6 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
                 setInvalidKeys(prev => prev.filter(k => k !== key))
               }}
               invalidKeys={invalidKeys}
-              shakeToken={shakeToken}
             />
           )}
           <View style={{ borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, padding: 16 }}>

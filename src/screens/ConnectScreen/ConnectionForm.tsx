@@ -1,8 +1,7 @@
 import { Ionicons } from '@expo/vector-icons'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ActivityIndicator, Animated, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import FadeIn from '../../components/FadeIn'
+import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import FocusableTextInput from '../../components/FocusableTextInput'
 import PressScale from '../../components/PressScale'
 import TVFocusable from '../../components/TVFocusable'
@@ -10,7 +9,6 @@ import { configService } from '../../config/AppConfig'
 import { useConnection } from '../../contexts'
 import { ErrorLogger } from '../../services/ErrorLogger'
 import { ValidationService } from '../../services/InputValidationService'
-import { motion, useReducedMotion } from '../../theme/motion'
 import { tokens } from '../../theme/tokens'
 import { getDeviceType } from "../../utils/navigationUtils"
 
@@ -98,27 +96,11 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
     }
   }, [isConnected, remotePort, stagePort, controlPort, outputPort, apiPort, updateShowPorts, getShowPorts]);
 
-  const reduced = useReducedMotion();
-  const shake = useRef(new Animated.Value(0)).current;
   const [localError, setLocalError] = useState<string | null>(null);
   const message = localError ?? error ?? null;
 
-  const shakeField = useCallback(() => {
-    if (reduced) return;
-    Animated.sequence(
-      [3, -3, 3, -3, 0].map(toValue =>
-        Animated.timing(shake, { toValue, duration: 50, easing: motion.easing.inOut, useNativeDriver: true })
-      )
-    ).start();
-  }, [reduced, shake]);
-
-  useEffect(() => {
-    if (error) shakeField();
-  }, [error, shakeField]);
-
   const fail = (text: string) => {
     setLocalError(text);
-    shakeField();
   };
 
   const handleConnect = () => {
@@ -191,7 +173,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
 
       <View style={styles.inputContainer}>
         <Text style={[styles.inputLabel, { fontSize: px(13), marginBottom: px(8) }]}>{t('connectScreen.serverAddress')}</Text>
-        <Animated.View style={[styles.inputRow, { transform: [{ translateX: shake }] }]}>
+        <View style={styles.inputRow}>
           <FocusableTextInput
             style={[
               styles.textInput,
@@ -223,11 +205,9 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
               <Ionicons name="qr-code-outline" size={px(22)} color={tokens.color.accent} />
             </TouchableOpacity>
           )}
-        </Animated.View>
+        </View>
         {!!message && (
-          <FadeIn>
-            <Text style={{ fontSize: px(13), lineHeight: px(18), color: tokens.color.danger, marginTop: px(8) }}>{message}</Text>
-          </FadeIn>
+          <Text style={{ fontSize: px(13), lineHeight: px(18), color: tokens.color.danger, marginTop: px(8) }}>{message}</Text>
         )}
       </View>
 

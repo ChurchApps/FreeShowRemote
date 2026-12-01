@@ -33,7 +33,6 @@ import ShowSwitcher from '../components/ShowSwitcher'
 import TVFocusable from '../components/TVFocusable'
 import PressScale from '../components/PressScale'
 import StateView from '../components/StateView'
-import { motion, useReducedMotion } from '../theme/motion'
 import { configService } from '../config/AppConfig'
 import { useConnection } from '../contexts'
 import { ErrorLogger } from '../services/ErrorLogger'
@@ -148,29 +147,20 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
     return () => clearTimeout(timer);
   }, [url, showId, attempt]);
 
-  // Overlay: fades in only if loading takes a moment, fades out when the page is ready.
-  const reduced = useReducedMotion();
-  const overlay = useRef(new Animated.Value(0)).current;
+  // Loading overlay: shown immediately, fades out quickly when the page is ready.
+  const overlay = useRef(new Animated.Value(1)).current;
   const [overlayMounted, setOverlayMounted] = useState(true);
-  const screenFade = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    Animated.timing(screenFade, { toValue: 1, duration: reduced ? 0 : motion.duration.base, easing: motion.easing.out, useNativeDriver: true }).start();
-  }, [screenFade, reduced]);
 
   useEffect(() => {
     if (status === 'loading') {
-      overlay.setValue(0);
+      overlay.setValue(1);
       setOverlayMounted(true);
-      const timer = setTimeout(() => {
-        Animated.timing(overlay, { toValue: 1, duration: reduced ? 0 : motion.duration.fast, easing: motion.easing.out, useNativeDriver: true }).start();
-      }, 250);
-      return () => clearTimeout(timer);
+      return;
     }
-    Animated.timing(overlay, { toValue: 0, duration: reduced ? 0 : 200, easing: motion.easing.in, useNativeDriver: true }).start(({ finished }) => {
+    Animated.timing(overlay, { toValue: 0, duration: 120, useNativeDriver: true }).start(({ finished }) => {
       if (finished) setOverlayMounted(false);
     });
-  }, [status, overlay, reduced]);
+  }, [status, overlay]);
 
   const handleRetry = () => setAttempt(a => a + 1);
 
@@ -288,7 +278,6 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Animated.View style={{ flex: 1, opacity: screenFade }}>
       {!isFullScreen && (
         <View style={styles.header}>
           <IconButton onPress={handleClose} label="Close">
@@ -489,7 +478,6 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
           </TouchableWithoutFeedback>
         </>
       )}
-      </Animated.View>
     </SafeAreaView>
   );
 };

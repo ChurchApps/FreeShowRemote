@@ -1,40 +1,13 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Modal, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import React from 'react';
+import { Modal, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { motion, useReducedMotion } from '../theme/motion';
 import { tokens } from '../theme/tokens';
 import PillButton from './PillButton';
 
-/** Dialog surface shared by the modals: fades and scales 0.96 -> 1 on open. */
-export const DialogCard: React.FC<{ children: React.ReactNode; style?: StyleProp<ViewStyle> }> = ({ children, style }) => {
-  const reduced = useReducedMotion();
-  const value = useRef(new Animated.Value(reduced ? 1 : 0)).current;
-
-  useEffect(() => {
-    if (reduced) {
-      value.setValue(1);
-      return;
-    }
-    Animated.timing(value, {
-      toValue: 1,
-      duration: motion.duration.base,
-      easing: motion.easing.out,
-      useNativeDriver: true,
-    }).start();
-  }, [reduced, value]);
-
-  return (
-    <Animated.View
-      style={[
-        styles.dialog,
-        style,
-        { opacity: value, transform: [{ scale: value.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }] },
-      ]}
-    >
-      {children}
-    </Animated.View>
-  );
-};
+/** Dialog surface shared by the modals. */
+export const DialogCard: React.FC<{ children: React.ReactNode; style?: StyleProp<ViewStyle> }> = ({ children, style }) => (
+  <View style={[styles.dialog, style]}>{children}</View>
+);
 
 interface ConfirmationModalProps {
   visible: boolean;

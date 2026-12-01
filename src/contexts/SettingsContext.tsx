@@ -1,6 +1,6 @@
 // Settings Context - Handles app settings and connection history
 
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import {
   settingsRepository,
   AppSettings,
@@ -154,20 +154,23 @@ export const SettingsProvider: React.FC<SettingsProviderProps> = ({
   }, []);
 
 
-  const contextValue: SettingsContextType = {
-    settings,
-    history,
-    isLoading,
-    error,
-    actions: {
-      updateSettings,
-      reloadSettings,
-      refreshHistory,
-      removeFromHistory,
-      clearHistory,
-      clearError,
-    },
-  };
+  const contextValue = useMemo<SettingsContextType>(
+    () => ({
+      settings,
+      history,
+      isLoading,
+      error,
+      actions: {
+        updateSettings,
+        reloadSettings,
+        refreshHistory,
+        removeFromHistory,
+        clearHistory,
+        clearError,
+      },
+    }),
+    [settings, history, isLoading, error, updateSettings, reloadSettings, refreshHistory, removeFromHistory, clearHistory, clearError]
+  );
 
   return (
     <SettingsContext.Provider value={contextValue}>

@@ -1,11 +1,9 @@
 import { Icon, WarningCircle, WifiSlash } from 'phosphor-react-native';
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, LayoutAnimation, Text, View } from 'react-native';
-import { motion, useReducedMotion } from '../../theme/motion';
+import { Animated, Easing, Text, View } from 'react-native';
 import { tokens } from '../../theme/tokens';
 import { getDeviceType } from '../../utils/navigationUtils';
-import FadeIn from '../FadeIn';
 import PillButton from '../PillButton';
 import StateView from '../StateView';
 import TVFocusable from '../TVFocusable';
@@ -28,45 +26,17 @@ interface ScanCardProps {
   children?: React.ReactNode;
 }
 
-/** Title and subtitle that cross-fade when their text changes. */
+/** Title and subtitle. */
 const SwapText: React.FC<{ title: string; subtitle: string; px: (value: number) => number }> = ({
   title,
   subtitle,
   px,
-}) => {
-  const reduced = useReducedMotion();
-  const opacity = useRef(new Animated.Value(1)).current;
-  const [shown, setShown] = useState({ title, subtitle });
-
-  useEffect(() => {
-    if (shown.title === title && shown.subtitle === subtitle) return;
-    if (reduced) {
-      setShown({ title, subtitle });
-      return;
-    }
-    Animated.timing(opacity, {
-      toValue: 0,
-      duration: motion.duration.press,
-      easing: motion.easing.in,
-      useNativeDriver: true,
-    }).start(() => {
-      setShown({ title, subtitle });
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: motion.duration.base,
-        easing: motion.easing.out,
-        useNativeDriver: true,
-      }).start();
-    });
-  }, [title, subtitle, reduced, opacity, shown]);
-
-  return (
-    <Animated.View style={{ opacity }}>
-      <Text style={{ fontSize: px(18), fontWeight: 'bold', color: tokens.color.ink }}>{shown.title}</Text>
-      <Text style={{ fontSize: px(14), color: tokens.color.inkDim, marginTop: 3 }}>{shown.subtitle}</Text>
-    </Animated.View>
-  );
-};
+}) => (
+  <View>
+    <Text style={{ fontSize: px(18), fontWeight: 'bold', color: tokens.color.ink }}>{title}</Text>
+    <Text style={{ fontSize: px(14), color: tokens.color.inkDim, marginTop: 3 }}>{subtitle}</Text>
+  </View>
+);
 
 const ScanCard: React.FC<ScanCardProps> = ({
   state,
@@ -80,7 +50,6 @@ const ScanCard: React.FC<ScanCardProps> = ({
 }) => {
   const { t } = useTranslation();
   const isTV = getDeviceType().isTV;
-  const reduced = useReducedMotion();
   const px = (value: number) => Math.round(value * scale);
   const rings = useRef([new Animated.Value(0), new Animated.Value(0), new Animated.Value(0)]).current;
   const isScanning = state === 'scanning';
@@ -88,18 +57,8 @@ const ScanCard: React.FC<ScanCardProps> = ({
   const hasRows = rows.length > 0;
   const showState = state === 'empty' || state === 'unavailable';
 
-  // Ease the card height when rows or states appear instead of jumping.
-  useLayoutEffect(() => {
-    if (reduced) return;
-    LayoutAnimation.configureNext({
-      duration: motion.duration.base,
-      create: { type: LayoutAnimation.Types.easeInEaseOut, property: LayoutAnimation.Properties.opacity },
-      update: { type: LayoutAnimation.Types.easeInEaseOut },
-    });
-  }, [rows.length, state, !!errorText, reduced]);
-
   useEffect(() => {
-    if (!isScanning || reduced) {
+    if (!isScanning) {
       rings.forEach(ring => ring.setValue(0));
       return;
     }
@@ -113,7 +72,7 @@ const ScanCard: React.FC<ScanCardProps> = ({
         Animated.timing(ring, {
           toValue: 1,
           duration: 2400,
-          easing: motion.easing.out,
+          easing: Easing.out(Easing.cubic),
           useNativeDriver: true,
         })
       );
@@ -126,7 +85,7 @@ const ScanCard: React.FC<ScanCardProps> = ({
       loops.forEach(loop => loop.stop());
       rings.forEach(ring => ring.setValue(0));
     };
-  }, [isScanning, reduced, rings]);
+  }, [isScanning, rings]);
 
   const title = (() => {
     if (state === 'scanning') return t('scanCard.searchingTitle');
@@ -243,19 +202,15 @@ const ScanCard: React.FC<ScanCardProps> = ({
       {hasRows && (
         <View>
           {rows.map((child, index) => (
-            <FadeIn
-              key={(child as React.ReactElement).key ?? index}
-              index={Math.min(index, 2)}
-              style={{ borderTopWidth: 1, borderTopColor: tokens.color.line }}
-            >
+            <View key={(child as React.ReactElement).key ?? index} style={{ borderTopWidth: 1, borderTopColor: tokens.color.line }}>
               {child}
-            </FadeIn>
+            </View>
           ))}
         </View>
       )}
 
       {!!errorText && (
-        <FadeIn
+        <View
           style={{
             paddingHorizontal: px(20),
             paddingVertical: px(14),
@@ -273,7 +228,7 @@ const ScanCard: React.FC<ScanCardProps> = ({
               <PillButton label={t('scanCard.tryAgain')} onPress={onRetry} />
             </View>
           )}
-        </FadeIn>
+        </View>
       )}
 
       <View

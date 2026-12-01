@@ -37,21 +37,7 @@ const CompactPopup: React.FC<CompactPopupProps> = ({
   const isDisabled = show && (!show.port || show.port === 0);
 
   React.useEffect(() => {
-    if (visible) {
-      Animated.spring(slideAnim, {
-        toValue: 1,
-        useNativeDriver: true,
-        tension: 65,
-        friction: 8,
-      }).start();
-    } else {
-      Animated.spring(slideAnim, {
-        toValue: 0,
-        useNativeDriver: true,
-        tension: 65,
-        friction: 8,
-      }).start();
-    }
+    slideAnim.setValue(visible ? 1 : 0);
   }, [visible, slideAnim]);
 
   const panResponder = React.useRef(
@@ -72,21 +58,11 @@ const CompactPopup: React.FC<CompactPopupProps> = ({
         if (gestureState.dy > 80) {
           onClose();
         } else {
-          Animated.spring(slideAnim, {
-            toValue: 1,
-            useNativeDriver: true,
-            tension: 65,
-            friction: 8,
-          }).start();
+          slideAnim.setValue(1);
         }
       },
       onPanResponderTerminate: () => {
-        Animated.spring(slideAnim, {
-          toValue: 1,
-          useNativeDriver: true,
-          tension: 65,
-          friction: 8,
-        }).start();
+        slideAnim.setValue(1);
       },
     })
   );

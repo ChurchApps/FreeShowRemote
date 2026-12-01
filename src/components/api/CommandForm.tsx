@@ -1,25 +1,20 @@
 import React from 'react'
-import { Animated, View, Text, TextInput, Switch, Platform } from 'react-native'
+import { View, Text, TextInput, Switch, Platform } from 'react-native'
 import { tokens } from '../../theme/tokens'
 import { ApiCommandDef, CommandParam } from '../../services/api/apiSchema'
-import { useShake } from './useShake'
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 interface Props {
   command: ApiCommandDef
   values: Record<string, any>
   onChange: (key: string, value: any) => void
-  /** Keys that failed validation; increment `shakeToken` to shake them once. */
+  /** Keys that failed validation. */
   invalidKeys?: string[]
-  shakeToken?: number
 }
 
 const inputStyle = { backgroundColor: tokens.color.surface, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, fontSize: 16, color: tokens.color.ink }
 
-const Field: React.FC<{ name: string; schema: CommandParam; value: any; onChange: (v: any) => void; invalid?: boolean; shakeToken?: number }> = ({ name, schema, value, onChange, invalid = false, shakeToken = 0 }) => {
-  const shake = useShake(invalid ? shakeToken : 0)
-  const fieldStyle = [inputStyle, invalid && { borderWidth: 1, borderColor: tokens.color.danger }, shake]
+const Field: React.FC<{ name: string; schema: CommandParam; value: any; onChange: (v: any) => void; invalid?: boolean }> = ({ name, schema, value, onChange, invalid = false }) => {
+  const fieldStyle = [inputStyle, invalid && { borderWidth: 1, borderColor: tokens.color.danger }]
   const label = `${name}${schema.required ? ' *' : ''}`
   if (schema.type === 'boolean') {
     return (
@@ -34,7 +29,7 @@ const Field: React.FC<{ name: string; schema: CommandParam; value: any; onChange
     return (
       <View style={{ marginBottom: 16 }}>
         <Text style={{ color: tokens.color.ink, fontSize: 15, fontWeight: 'bold', marginBottom: 6 }}>{label} ({schema.enum.join(', ')})</Text>
-        <AnimatedTextInput
+        <TextInput
           value={value ?? ''}
           onChangeText={onChange}
           placeholder="Select value"
@@ -47,7 +42,7 @@ const Field: React.FC<{ name: string; schema: CommandParam; value: any; onChange
   return (
     <View style={{ marginBottom: 16 }}>
       <Text style={{ color: tokens.color.ink, fontSize: 15, fontWeight: 'bold', marginBottom: 6 }}>{label}</Text>
-      <AnimatedTextInput
+      <TextInput
         value={value != null ? String(value) : ''}
         onChangeText={(t) => {
           if (schema.type === 'number') {
@@ -67,12 +62,12 @@ const Field: React.FC<{ name: string; schema: CommandParam; value: any; onChange
   )
 }
 
-const CommandForm: React.FC<Props> = ({ command, values, onChange, invalidKeys = [], shakeToken = 0 }) => {
+const CommandForm: React.FC<Props> = ({ command, values, onChange, invalidKeys = [] }) => {
   const params = command.params || {}
   return (
     <View>
       {Object.entries(params).map(([key, schema]) => (
-        <Field key={key} name={key} schema={schema} value={values[key]} onChange={(v) => onChange(key, v)} invalid={invalidKeys.includes(key)} shakeToken={shakeToken} />
+        <Field key={key} name={key} schema={schema} value={values[key]} onChange={(v) => onChange(key, v)} invalid={invalidKeys.includes(key)} />
       ))}
     </View>
   )

@@ -1,6 +1,6 @@
 import { CaretLeft, ClockCounterClockwise, PencilSimple, Trash } from 'phosphor-react-native';
 import React, { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, LayoutAnimation, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import ConfirmationModal from '../components/ConfirmationModal';
 import EditNicknameModal from '../components/EditNicknameModal';
@@ -82,7 +82,6 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
     if (!connectionToRemove) return;
 
     try {
-      LayoutAnimation.configureNext(LayoutAnimation.create(220, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity));
       await actions.removeFromHistory(connectionToRemove);
       setShowRemoveConfirm(false);
       setConnectionToRemove(null);

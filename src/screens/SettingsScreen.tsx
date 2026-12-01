@@ -1,12 +1,11 @@
 import Constants from 'expo-constants';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { CaretRight, Check, Code, Desktop, Play, Prohibit, Sliders, Television } from 'phosphor-react-native';
+import { CaretRight, Check } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Platform, ScrollView, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import ConfirmationModal from '../components/ConfirmationModal';
-import FadeIn from '../components/FadeIn';
 import PillButton from '../components/PillButton';
 import PressScale from '../components/PressScale';
 import TVFocusable from '../components/TVFocusable';
@@ -15,16 +14,8 @@ import { useSettings } from '../contexts';
 import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
 import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
+import InterfaceTile from '../components/InterfaceTile';
 import ScreenTitle from '../components/ScreenTitle';
-
-const LAUNCH_ICONS: Record<string, React.ComponentType<any>> = {
-  none: Prohibit,
-  remote: Play,
-  stage: Desktop,
-  control: Sliders,
-  output: Television,
-  api: Code,
-};
 
 interface SettingsScreenProps {
   navigation: any;
@@ -114,8 +105,7 @@ const Row: React.FC<RowProps> = ({
   );
 };
 
-const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: number; tv?: boolean; index?: number }> = ({
-  index = 0,
+const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: number; tv?: boolean }> = ({
   label,
   children,
   scale = 1,
@@ -125,7 +115,7 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
   const radius = Math.round(tokens.radius.card * scale);
 
   return (
-    <FadeIn index={index} style={{ marginTop: Math.round(22 * scale) }}>
+    <View style={{ marginTop: Math.round(22 * scale) }}>
       <Text
         style={{
           fontSize: Math.round(15 * scale),
@@ -147,7 +137,7 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
           </React.Fragment>
         ))}
       </View>
-    </FadeIn>
+    </View>
   );
 };
 
@@ -302,7 +292,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
             {t('settingsScreen.subtitle')}
           </Text>
 
-          <Group index={0} tv={tv} label={t('settingsScreen.groupScreen')} scale={scale}>
+          <Group tv={tv} label={t('settingsScreen.groupScreen')} scale={scale}>
             <Row
               title={t('settingsScreen.keepScreenAwake')}
               description={t('settingsScreen.keepAwakeDescription')}
@@ -326,7 +316,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
           </Group>
 
           {autoReconnect && (
-            <Group index={1} tv={tv} label={t('settingsScreen.groupWhenYouConnect')} scale={scale}>
+            <Group tv={tv} label={t('settingsScreen.groupWhenYouConnect')} scale={scale}>
               <Row
                 title={t('settingsScreen.openScreenAutomatically')}
                 description={t('settingsScreen.autoLaunchInterfaceDescription')}
@@ -357,7 +347,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
             </Group>
           )}
 
-          <Group index={2} tv={tv} label={t('settingsScreen.groupComputers')} scale={scale}>
+          <Group tv={tv} label={t('settingsScreen.groupComputers')} scale={scale}>
             <Row
               title={t('settingsScreen.savedComputers')}
               description={t('settingsScreen.connectionHistoryDescription', { count: history.length })}
@@ -411,23 +401,12 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
               {showOptions.map((option, index) => {
                 const selected = autoLaunchInterface === option.id;
                 const tile = isTV ? 56 : 44;
-                const Icon = LAUNCH_ICONS[option.id] || Prohibit;
                 const rowRadius = isTV ? Math.round(tokens.radius.card * 1.25) : tokens.radius.card;
                 const rowStyle = [styles.modalOption, { borderRadius: rowRadius }, isTV && { padding: 18 }] as ViewStyle[];
                 const rowBody = (
                   <>
-                    <View
-                      style={{
-                        width: tile,
-                        height: tile,
-                        borderRadius: tile / 2,
-                        backgroundColor: option.id === 'none' ? tokens.color.surface2 : option.color,
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        marginRight: isTV ? 18 : 14,
-                      }}
-                    >
-                      <Icon size={isTV ? 30 : 24} color={option.id === 'none' ? tokens.color.inkDim : tokens.color.ground} weight="bold" />
+                    <View style={{ marginRight: isTV ? 18 : 14 }}>
+                      <InterfaceTile id={option.id} size={tile} />
                     </View>
                     <View style={{ flex: 1 }}>
                       <Text style={[styles.modalOptionTitle, isTV && { fontSize: 24 }]}>{option.title}</Text>

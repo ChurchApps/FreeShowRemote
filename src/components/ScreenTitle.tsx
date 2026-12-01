@@ -1,11 +1,26 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 
 import { tokens } from '../theme/tokens';
 
-/** Large screen heading. On TV it sits in an 80px band so it lines up with the rail logo. */
-const ScreenTitle: React.FC<{ title: string; scale: number; tv?: boolean }> = ({ title, scale, tv = false }) => (
-  <View style={{ height: tv ? 80 : undefined, justifyContent: 'center', marginBottom: tv ? 12 : Math.round(18 * scale) }}>
+/** Large screen heading, optionally led by the FreeShow logo. On TV it sits in an 80px band so it lines up with the rail logo. */
+const ScreenTitle: React.FC<{ title: string; scale: number; tv?: boolean; logo?: boolean }> = ({ title, scale, tv = false, logo = false }) => (
+  <View
+    style={{
+      height: tv ? 80 : undefined,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: Math.round(12 * scale),
+      marginBottom: tv ? 12 : Math.round(18 * scale),
+    }}
+  >
+    {logo && (
+      <Image
+        source={require('../../assets/logo.png')}
+        style={{ width: Math.round(48 * scale), height: Math.round(36 * scale), marginLeft: Math.round(4 * scale) }}
+        resizeMode="contain"
+      />
+    )}
     <Text
       accessibilityRole="header"
       style={{
@@ -13,7 +28,7 @@ const ScreenTitle: React.FC<{ title: string; scale: number; tv?: boolean }> = ({
         fontWeight: '700',
         letterSpacing: -1.02 * scale,
         color: tokens.color.ink,
-        marginHorizontal: Math.round(4 * scale),
+        marginHorizontal: logo ? 0 : Math.round(4 * scale),
       }}
     >
       {title}

@@ -23,9 +23,9 @@ import EnableInterfaceModal from '../components/EnableInterfaceModal';
 import ErrorModal from '../components/ErrorModal';
 import HomeBand, { BAND_BODY, BAND_OVERLAP } from '../components/home/HomeBand';
 import ServerHeader from '../components/home/ServerHeader';
+import Reveal from '../components/Reveal';
 import ShowCard from '../components/home/ShowCard';
 import { TV_RAIL_WIDTH } from '../components/TvRail';
-import FadeIn from '../components/FadeIn';
 
 interface InterfaceScreenProps {
   navigation: any;
@@ -81,9 +81,9 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
 
   // Phone: size everything from the window so four cards, the API row and the tab bar fit without scrolling.
   const PHONE_HEADER_H = 84;
-  const PHONE_API_H = 60;
+  const PHONE_API_H = 108;
   const phoneFixed = insets.top + BAND_BODY + 12 + PHONE_HEADER_H + 12 + 12 + 12 + PHONE_API_H + insets.bottom + 108;
-  const phoneCardHeight = Math.round(Math.min(228, Math.max(130, (windowHeight - phoneFixed) / 2)));
+  const phoneCardHeight = Math.round(Math.min(244, Math.max(130, (windowHeight - phoneFixed) / 2)));
 
   const handleShowSelect = (show: ShowOption) => {
     if (!isConnected) {
@@ -283,10 +283,10 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         <ShowCard
           show={apiOption}
           wide
+          index={3}
           width={width}
           height={height}
           scale={scale}
-          index={4}
           inactive={!isConnected}
           onPress={() => handleShowSelect(apiOption)}
           onLongPress={() => isConnected && openCompactPopup(apiOption)}
@@ -363,7 +363,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         >
           <HomeBand title={t('app.name')} />
 
-          <FadeIn index={1} style={styles.phoneHeaderWrap}>
+          <Reveal style={styles.phoneHeaderWrap}>
             <ServerHeader
               isConnected={isConnected}
               isConnecting={connectionStatus === 'connecting'}
@@ -377,13 +377,13 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
               onDisconnect={handleDisconnect}
               height={PHONE_HEADER_H}
             />
-          </FadeIn>
+          </Reveal>
 
           <View style={styles.phoneGrid}>
-            {phoneShows.map((show, i) => (
+            {phoneShows.map(show => (
               <ShowCard
                 key={show.id}
-                index={2 + Math.floor(i / 2)}
+                index={1 + Math.floor(phoneShows.indexOf(show) / 2)}
                 show={show}
                 width={phoneCardWidth}
                 height={phoneCardHeight}
@@ -415,11 +415,8 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         }}
         showsVerticalScrollIndicator={false}
       >
-        <FadeIn index={0}>
-          <ScreenTitle title={t('app.name')} scale={gridScale} tv={isTV} />
-        </FadeIn>
+        <ScreenTitle title={t('app.name')} scale={gridScale} tv={isTV} logo={!isTV} />
 
-        <FadeIn index={1}>
         <ServerHeader
           isConnected={isConnected}
           isConnecting={connectionStatus === 'connecting'}
@@ -434,7 +431,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
           scale={gridScale}
           hasTVPreferredFocus={isTV}
         />
-        </FadeIn>
 
         <View
           style={{
@@ -444,10 +440,10 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
             marginTop: px(22),
           }}
         >
-          {homeShows.map((show, i) => (
+          {homeShows.map(show => (
             <ShowCard
               key={show.id}
-              index={2 + Math.floor(i / (isTV ? 2 : 2))}
+              index={1 + homeShows.indexOf(show)}
               show={show}
               width={homeCardWidth}
               scale={gridScale}

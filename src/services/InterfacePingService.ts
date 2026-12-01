@@ -130,32 +130,34 @@ export class InterfacePingService {
       const defaultPort = configService.getNetworkConfig().defaultPort;
       const testPorts = [defaultPort, 80, 443];
       let lastReason: PingFailureReason = 'unreachable';
-      
-      // Try ports sequentially with short timeout
-      for (const port of testPorts) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), this.timeout);
 
-          const response = await fetch(`http://${host}:${port}`, {
-            method: 'HEAD',
-            signal: controller.signal,
-            headers: { 'Cache-Control': 'no-cache' }
-          });
-          
-          clearTimeout(timeoutId);
-          const responseTime = Date.now() - startTime;
-          
-          ErrorLogger.debug(`Host ${host} is reachable on port ${port}`, this.logContext, {
-            host, port, responseTime, status: response.status
-          });
-          
-          return { isReachable: true, responseTime };
+      // Probe the ports in parallel; the first one to answer wins.
+      const reachable = await new Promise<boolean>(resolve => {
+        let pending = testPorts.length;
+        testPorts.forEach(async port => {
+          try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+            const response = await fetch(`http://${host}:${port}`, {
+              method: 'HEAD',
+              signal: controller.signal,
+              headers: { 'Cache-Control': 'no-cache' }
+            });
+            clearTimeout(timeoutId);
 
-        } catch (e) {
-          lastReason = pingReason(e);
-          continue;
-        }
+            ErrorLogger.debug(`Host ${host} is reachable on port ${port}`, this.logContext, {
+              host, port, responseTime: Date.now() - startTime, status: response.status
+            });
+            resolve(true);
+          } catch (e) {
+            lastReason = pingReason(e);
+            if (--pending === 0) resolve(false);
+          }
+        });
+      });
+
+      if (reachable) {
+        return { isReachable: true, responseTime: Date.now() - startTime };
       }
 
       const responseTime = Date.now() - startTime;

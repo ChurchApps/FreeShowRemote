@@ -1,13 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { motion, useReducedMotion } from '../../theme/motion';
 import { tokens } from '../../theme/tokens';
 import { ShowOption } from '../../types';
 import { getDeviceType } from '../../utils/navigationUtils';
-import FadeIn from '../FadeIn';
 import PressScale from '../PressScale';
+import Reveal from '../Reveal';
 import TVFocusable from '../TVFocusable';
 import ShowCardArt from './ShowCardArt';
 
@@ -25,7 +24,7 @@ interface ShowCardProps {
   /** Layout scale; TV uses ~1.5 so text reads at ten feet. */
   scale?: number;
   hasTVPreferredFocus?: boolean;
-  /** Entrance stagger position. */
+  /** Position in the first-launch reveal. */
   index?: number;
 }
 
@@ -66,20 +65,11 @@ const ShowCard: React.FC<ShowCardProps> = ({
   const isTV = getDeviceType().isTV;
   const px = (value: number) => Math.round(value * scale);
 
-  const reduced = useReducedMotion();
-  const active = useRef(new Animated.Value(inactive ? 0 : 1)).current;
+  // Greyed <-> active switch fades briefly instead of flashing.
+  const tone = useRef(new Animated.Value(inactive ? 0 : 1)).current;
   useEffect(() => {
-    if (reduced) {
-      active.setValue(inactive ? 0 : 1);
-      return;
-    }
-    Animated.timing(active, {
-      toValue: inactive ? 0 : 1,
-      duration: motion.duration.base,
-      easing: motion.easing.inOut,
-      useNativeDriver: true,
-    }).start();
-  }, [inactive, reduced, active]);
+    Animated.timing(tone, { toValue: inactive ? 0 : 1, duration: 180, useNativeDriver: true }).start();
+  }, [inactive, tone]);
 
   const cardHeight = height ?? px(228);
   const labelSpace = px(34 + 28);
@@ -92,17 +82,14 @@ const ShowCard: React.FC<ShowCardProps> = ({
     <>
       <Animated.View
         pointerEvents="none"
-        style={[
-          StyleSheet.absoluteFill,
-          { borderRadius: radius, backgroundColor: cardBackground(show.id), opacity: active },
-        ]}
+        style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: cardBackground(show.id), opacity: tone }]}
       />
       <Animated.View
         style={{
           flex: wide ? 0 : 1,
           alignItems: 'center',
           justifyContent: 'center',
-          opacity: active.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }),
+          opacity: tone.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }),
         }}
         pointerEvents="none"
       >
@@ -115,7 +102,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
           color: tokens.color.ink,
           textAlign: 'center',
           ...(wide && { flex: 1, paddingRight: artWidth }),
-          opacity: active.interpolate({ inputRange: [0, 1], outputRange: [0.45, 1] }),
+          opacity: tone.interpolate({ inputRange: [0, 1], outputRange: [0.45, 1] }),
         }}
         numberOfLines={1}
         adjustsFontSizeToFit
@@ -138,7 +125,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
 
   if (isTV) {
     return (
-      <FadeIn index={index}>
+      <Reveal index={index}>
       <TVFocusable
         onPress={onPress}
         onLongPress={onLongPress}
@@ -149,23 +136,23 @@ const ShowCard: React.FC<ShowCardProps> = ({
       >
         {body}
       </TVFocusable>
-      </FadeIn>
+      </Reveal>
     );
   }
 
   return (
-    <FadeIn index={index}>
-      <PressScale
-        onPress={onPress}
-        onLongPress={onLongPress}
-        delayLongPress={300}
-        accessibilityRole="button"
-        accessibilityLabel={t(`interfaces.${show.id}.title`, { defaultValue: show.title })}
-        style={shellStyle}
-      >
-        {body}
-      </PressScale>
-    </FadeIn>
+    <Reveal index={index}>
+    <PressScale
+      onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={300}
+      accessibilityRole="button"
+      accessibilityLabel={t(`interfaces.${show.id}.title`, { defaultValue: show.title })}
+      style={shellStyle}
+    >
+      {body}
+    </PressScale>
+    </Reveal>
   );
 };
 

@@ -1,5 +1,5 @@
 import Constants from 'expo-constants';
-import { Info, Keyboard, PencilSimple, Power, QrCode, Trash } from 'phosphor-react-native';
+import { Info, Keyboard, PencilSimple, QrCode, Trash } from 'phosphor-react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -15,7 +15,10 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import ConfirmationModal from '../components/ConfirmationModal';
 import EditNicknameModal from '../components/EditNicknameModal';
 import ErrorModal from '../components/ErrorModal';
-import FadeIn from '../components/FadeIn';
+import InterfaceTile from '../components/InterfaceTile';
+import PillButton from '../components/PillButton';
+import TVFocusable from '../components/TVFocusable';
+import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
 import PressScale from '../components/PressScale';
 import QRScannerModal from '../components/QRScannerModal';
 import ShareQRModal from '../components/ShareQRModal';
@@ -33,7 +36,6 @@ import { ErrorLogger } from '../services/ErrorLogger';
 import { ValidationService } from '../services/InputValidationService';
 import { interfacePingService } from '../services/InterfacePingService';
 import { tokens } from '../theme/tokens';
-import TVFocusable from '../components/TVFocusable';
 import { createExpoGoMockServices } from '../utils/expoGoMocks';
 import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
 import ScreenTitle from '../components/ScreenTitle';
@@ -45,6 +47,71 @@ const autoConnectedThisSession = new Set<string>();
 interface ConnectScreenProps {
   navigation: any;
 }
+
+/** Grouped surface card; hairline separators on touch, separate cards on TV. */
+const InfoGroup: React.FC<{ children: React.ReactNode; scale: number; tv: boolean }> = ({ children, scale, tv }) => (
+  <View
+    style={
+      tv
+        ? { gap: Math.round(10 * scale) }
+        : { borderRadius: Math.round(tokens.radius.card * scale), backgroundColor: tokens.color.surface, overflow: 'hidden' }
+    }
+  >
+    {React.Children.toArray(children).map((child, index) => (
+      <React.Fragment key={index}>
+        {!tv && index > 0 && (
+          <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: tokens.color.line, marginHorizontal: 16 }} />
+        )}
+        {child}
+      </React.Fragment>
+    ))}
+  </View>
+);
+
+const InfoRow: React.FC<{
+  title: string;
+  detail?: string;
+  value?: string;
+  valueColor?: string;
+  left?: React.ReactNode;
+  onPress?: () => void;
+  scale: number;
+  tv: boolean;
+}> = ({ title, detail, value, valueColor = tokens.color.inkDim, left, onPress, scale, tv }) => {
+  const px = (n: number) => Math.round(n * scale);
+  const content = (
+    <>
+      {left}
+      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: px(8), flexWrap: 'wrap' }}>
+        <Text style={{ fontSize: px(16), fontWeight: 'bold', color: tokens.color.ink }}>{title}</Text>
+        {!!detail && <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{detail}</Text>}
+      </View>
+      {!!value && <Text style={{ fontSize: px(15), fontWeight: 'bold', color: valueColor, flexShrink: 1, textAlign: 'right' }}>{value}</Text>}
+    </>
+  );
+  const style = {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: px(12),
+    paddingHorizontal: px(16),
+    paddingVertical: px(12),
+    minHeight: px(60),
+    ...(tv && { borderRadius: px(tokens.radius.card), backgroundColor: tokens.color.surface }),
+  };
+  if (!onPress) return <View style={style}>{content}</View>;
+  if (tv) {
+    return (
+      <TVFocusable onPress={onPress} focusRadius={px(tokens.radius.card)} style={style}>
+        {content}
+      </TVFocusable>
+    );
+  }
+  return (
+    <PressScale style={style} onPress={onPress} accessibilityRole="button" accessibilityLabel={title}>
+      {content}
+    </PressScale>
+  );
+};
 
 const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const phoneTopInset = useSafeAreaInsets().top;
@@ -62,7 +129,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const [showShareQR, setShowShareQR] = useState(false);
   const [showEditNickname, setShowEditNickname] = useState(false);
   const [editingConnection, setEditingConnection] = useState<ConnectionHistory | null>(null);
-  const [connectionPulse] = useState(new Animated.Value(1));
   const [animatedScanProgress] = useState(new Animated.Value(0));
   const [showClearAllConfirm, setShowClearAllConfirm] = useState(false);
   const [errorModal, setErrorModal] = useState<{
@@ -108,6 +174,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const connection = useConnection();
   const { state, actions } = connection;
   const { isConnected, connectionStatus, connectionHost, connectionName, currentShowPorts } = state;
+  const navigationHandlers = useInterfaceNavigation(navigation, connectionHost, isConnected);
 
   const {
     connect,
@@ -496,7 +563,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         host: connectionHost,
         showPorts: currentShowPorts || configService.getDefaultShowPorts(),
         lastUsed: new Date().toISOString(),
-        nickname: connectionName || connectionHost,
+        nickname: connectionName && connectionName !== connectionHost ? connectionName : '',
         successfulConnections: 0,
       };
       setEditingConnection(placeholderItem);
@@ -867,6 +934,17 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     const { scale, tv, padH, padTop, padBottom } = options;
     const px = (value: number) => Math.round(value * scale);
 
+    const hasName = !!connectionName?.trim() && connectionName.trim() !== connectionHost;
+    const ports = (currentShowPorts ?? {}) as unknown as Record<string, number>;
+    const interfaces = configService.createShowOptions(ports).map(option => ({ ...option, port: ports[option.id] ?? 0 }));
+
+    const labelSize = px(15);
+    const groupLabel = (label: string) => (
+      <Text style={{ fontSize: labelSize, fontWeight: 'bold', color: tokens.color.inkDim, marginHorizontal: 4, marginTop: px(22), marginBottom: px(10) }}>
+        {label}
+      </Text>
+    );
+
     return (
       <View style={{ flex: 1 }}>
         <ScrollView
@@ -889,24 +967,51 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             hasTVPreferredFocus={tv}
           />
 
-          <View style={{ flexDirection: 'row', gap: px(12), marginTop: px(20) }}>
-            <ActionTile
-              label={t('common.share')}
-              icon={<QrCode size={px(24)} color={tokens.color.accent} weight="regular" />}
-              onPress={() => setShowShareQR(true)}
-              accessibilityHint="Show a QR code for this connection"
+          {groupLabel(t('connectScreen.interfaces'))}
+          <InfoGroup scale={scale} tv={tv}>
+            {interfaces.map(show => {
+              const on = show.port > 0;
+              const title = t(`interfaces.${show.id}.title`, { defaultValue: show.title });
+              return (
+                <InfoRow
+                  key={show.id}
+                  scale={scale}
+                  tv={tv}
+                  title={title}
+                  detail={on ? String(show.port) : undefined}
+                  left={<InterfaceTile id={show.id} size={px(36)} />}
+                  value={on ? t('connectScreen.on') : t('connectScreen.off')}
+                  valueColor={on ? tokens.color.ink : tokens.color.inkFaint}
+                  onPress={on ? () => navigationHandlers.handleShowSelect(show) : undefined}
+                />
+              );
+            })}
+          </InfoGroup>
+
+          {groupLabel(t('connectScreen.connection'))}
+          <InfoGroup scale={scale} tv={tv}>
+            <InfoRow scale={scale} tv={tv} title={t('connectScreen.address')} value={connectionHost ?? ''} />
+            <InfoRow
               scale={scale}
-              hasTVPreferredFocus={false}
+              tv={tv}
+              title={t('connectScreen.nameLabel')}
+              value={hasName ? connectionName!.trim() : t('connectScreen.notSet')}
+              valueColor={hasName ? tokens.color.ink : tokens.color.inkFaint}
+              onPress={handleEditConnectionName}
             />
-            <ActionTile
-              label={t('common.disconnect')}
-              icon={<Power size={px(24)} color={tokens.color.accent} weight="regular" />}
-              onPress={handleDisconnect}
-              accessibilityHint="End the current connection"
-              scale={scale}
-            />
+            <InfoRow scale={scale} tv={tv} title={t('common.share')} onPress={() => setShowShareQR(true)} />
+          </InfoGroup>
+
+          <View style={{ alignItems: 'center', marginTop: px(28) }}>
+            <PillButton kind="danger" label={t('common.disconnect')} onPress={handleDisconnect} />
           </View>
         </ScrollView>
+        <ErrorModal
+          visible={navigationHandlers.errorModal.visible}
+          title={navigationHandlers.errorModal.title}
+          message={navigationHandlers.errorModal.message}
+          onClose={navigationHandlers.hideError}
+        />
       </View>
     );
   };
@@ -966,18 +1071,19 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   // Scan automatically once when the app opens without a connection.
   useEffect(() => {
     if (autoStartedRef.current || autoConnectExpected === null || isConnected || isExpoGo) return;
-    autoStartedRef.current = true;
-    // When a saved connection is about to reconnect, give it a moment first.
+    // When a saved connection is about to reconnect, wait for that attempt to finish (4s at most).
+    const waitForReconnect = autoConnectExpected && !state.autoConnectAttempted;
     const timer = setTimeout(
       () => {
+        autoStartedRef.current = true;
         if (!isConnectedRef.current && !isConnectingRef.current && !scanningRef.current) {
           handlePhoneScanRef.current();
         }
       },
-      autoConnectExpected ? 4000 : 0
+      waitForReconnect ? 4000 : 0
     );
     return () => clearTimeout(timer);
-  }, [autoConnectExpected]);
+  }, [autoConnectExpected, state.autoConnectAttempted]);
 
   // When a scan ends with exactly one computer, connect to it (once per session).
   useEffect(() => {
@@ -1043,9 +1149,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <FadeIn index={0}>
-            <ScreenTitle title={t('navigation.connect')} scale={scale} tv={tv} />
-          </FadeIn>
+          <ScreenTitle title={t('navigation.connect')} scale={scale} tv={tv} />
 
           {isConnecting && (
             <Text style={{ fontSize: px(13), color: tokens.color.inkDim, marginHorizontal: px(4), marginTop: -px(10), marginBottom: px(12) }}>
@@ -1053,7 +1157,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             </Text>
           )}
 
-          <FadeIn index={1}>
           <ScanCard
             state={phoneScanState}
             count={phoneServices.length}
@@ -1095,7 +1198,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
               );
             })}
           </ScanCard>
-          </FadeIn>
 
           {isExpoGo && phoneMockNotice && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(6), marginTop: px(10), marginHorizontal: px(4) }}>
@@ -1106,7 +1208,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             </View>
           )}
 
-          <FadeIn index={2} style={{ flexDirection: 'row', gap: px(12), marginTop: px(20) }}>
+          <View style={{ flexDirection: 'row', gap: px(12), marginTop: px(20) }}>
             <ActionTile
               label={t('connectScreen.scanQrCode')}
               icon={<QrCode size={px(24)} color={tokens.color.accent} weight="regular" />}
@@ -1123,9 +1225,9 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
               accessibilityHint="Enter a server address and interface ports manually"
               scale={scale}
             />
-          </FadeIn>
+          </View>
 
-          {showManualForm && <FadeIn style={{ marginTop: px(16) }}>{connectionForm}</FadeIn>}
+          {showManualForm && <View style={{ marginTop: px(16) }}>{connectionForm}</View>}
 
           {history.length > 0 && (
             <View>

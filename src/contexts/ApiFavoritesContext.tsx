@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { ApiFavorite, apiFavoritesRepository } from '../repositories/ApiFavoritesRepository'
 import { ErrorLogger } from '../services/ErrorLogger'
 
@@ -64,8 +64,13 @@ export const ApiFavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ 
     setFavoritesState(list)
   }, [])
 
+  const value = useMemo(
+    () => ({ favorites, loading, error, addFavorite, removeFavorite, toggleActionId, setFavorites }),
+    [favorites, loading, error, addFavorite, removeFavorite, toggleActionId, setFavorites]
+  )
+
   return (
-    <ApiFavoritesContext.Provider value={{ favorites, loading, error, addFavorite, removeFavorite, toggleActionId, setFavorites }}>
+    <ApiFavoritesContext.Provider value={value}>
       {children}
     </ApiFavoritesContext.Provider>
   )

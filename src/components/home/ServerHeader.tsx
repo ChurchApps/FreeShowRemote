@@ -1,9 +1,8 @@
-import { CaretRight, PencilSimple, Plugs, WarningCircle } from 'phosphor-react-native';
+import { CaretRight, Plugs, WarningCircle } from 'phosphor-react-native';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Text, View } from 'react-native';
 
-import { motion, useReducedMotion } from '../../theme/motion';
 import { tokens } from '../../theme/tokens';
 import { deviceKind } from '../../utils/deviceKind';
 import { getDeviceType } from '../../utils/navigationUtils';
@@ -31,43 +30,23 @@ interface ServerHeaderProps {
   hasTVPreferredFocus?: boolean;
 }
 
-/** Fades its children in whenever it is (re)mounted; used with a `key` to cross-fade state changes. */
-const FadeSwap: React.FC<{ children: React.ReactNode; style?: object }> = ({ children, style }) => {
-  const reduced = useReducedMotion();
-  const value = useRef(new Animated.Value(reduced ? 1 : 0)).current;
-  useEffect(() => {
-    if (reduced) {
-      value.setValue(1);
-      return;
-    }
-    Animated.timing(value, {
-      toValue: 1,
-      duration: motion.duration.base,
-      easing: motion.easing.out,
-      useNativeDriver: true,
-    }).start();
-  }, [reduced, value]);
-  return <Animated.View style={[style, { opacity: value }]}>{children}</Animated.View>;
-};
-
 /** Soft opacity pulse, only while `active`. */
 const usePulse = (active: boolean) => {
-  const reduced = useReducedMotion();
   const value = useRef(new Animated.Value(1)).current;
   useEffect(() => {
-    if (!active || reduced) {
+    if (!active) {
       value.setValue(1);
       return;
     }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(value, { toValue: 0.5, duration: 900, easing: motion.easing.inOut, useNativeDriver: true }),
-        Animated.timing(value, { toValue: 1, duration: 900, easing: motion.easing.inOut, useNativeDriver: true }),
+        Animated.timing(value, { toValue: 0.5, duration: 900, useNativeDriver: true }),
+        Animated.timing(value, { toValue: 1, duration: 900, useNativeDriver: true }),
       ])
     );
     loop.start();
     return () => loop.stop();
-  }, [active, reduced, value]);
+  }, [active, value]);
   return value;
 };
 
@@ -88,31 +67,14 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
   hasTVPreferredFocus = false,
 }) => {
   const { t } = useTranslation();
-  const reduced = useReducedMotion();
   const isTV = getDeviceType().isTV;
   const px = (value: number) => Math.round(value * scale);
 
   const rawName = connectionName?.trim() ?? '';
   const hasName = !!rawName && rawName !== connectionHost;
-  const name = hasName ? rawName : t('home.unnamedComputer');
+  const name = hasName ? rawName : t('home.connected');
   const kind = deviceKind(hasName ? rawName : connectionHost);
   const showError = hasError && !isConnected && !isConnecting;
-  const mode = isConnected ? 'connected' : isConnecting ? 'connecting' : showError ? 'error' : 'idle';
-
-  // Blend between the idle and connected surfaces with an opacity layer (native driver).
-  const active = useRef(new Animated.Value(isConnected ? 1 : 0)).current;
-  useEffect(() => {
-    if (reduced) {
-      active.setValue(isConnected ? 1 : 0);
-      return;
-    }
-    Animated.timing(active, {
-      toValue: isConnected ? 1 : 0,
-      duration: motion.duration.base,
-      easing: motion.easing.inOut,
-      useNativeDriver: true,
-    }).start();
-  }, [isConnected, reduced, active]);
 
   const pulse = usePulse(isConnecting);
 
@@ -123,6 +85,8 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
     paddingHorizontal: px(18),
     gap: px(14),
   };
+  // Same size in every state; long text wraps instead of shrinking.
+  const subtitleStyle = { fontSize: px(14), lineHeight: px(18), color: tokens.color.inkDim };
   const tile = (children: React.ReactNode) => (
     <View
       style={{
@@ -139,7 +103,7 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
   );
 
   const connectedBody = (
-    <FadeSwap key="connected" style={rowStyle}>
+    <View style={rowStyle}>
       {tile(<DeviceIcon kind={kind} size={px(32)} />)}
 
       <View style={{ flex: 1, justifyContent: 'center', gap: 2 }}>
@@ -153,34 +117,15 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
         </Text>
         {!!connectionHost && (
           <Text
-            style={{ fontSize: px(14), color: tokens.color.inkDim }}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.75}
+            style={subtitleStyle}
+            numberOfLines={2}
           >
             {connectionHost}
           </Text>
         )}
       </View>
 
-      {!isTV && !!onEditName && (
-        <PressScale
-          onPress={onEditName}
-          hitSlop={8}
-          accessibilityRole="button"
-          accessibilityLabel={t('home.renameComputer', { defaultValue: 'Rename computer' })}
-          style={{
-            width: px(44),
-            height: px(44),
-            borderRadius: px(22),
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          <PencilSimple size={px(20)} color={tokens.color.inkDim} weight="bold" />
-        </PressScale>
-      )}
-    </FadeSwap>
+    </View>
   );
 
   const stateTitle = showError
@@ -200,7 +145,7 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
   const retryLabel = t('common.tryAgain', { defaultValue: 'Try again' });
 
   const stateBody = (
-    <FadeSwap key={mode} style={rowStyle}>
+    <View style={rowStyle}>
       {tile(
         showError ? (
           <WarningCircle size={px(28)} color={tokens.color.danger} weight="bold" />
@@ -219,12 +164,7 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
         >
           {stateTitle}
         </Text>
-        <Text
-          style={{ fontSize: px(14), color: tokens.color.inkDim }}
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
-        >
+        <Text style={subtitleStyle} numberOfLines={2}>
           {stateSubtitle}
         </Text>
       </View>
@@ -237,7 +177,7 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
       ) : (
         <CaretRight size={px(22)} color={tokens.color.inkFaint} weight="bold" />
       )}
-    </FadeSwap>
+    </View>
   );
 
   const radius = Math.round(tokens.radius.panel * scale);
@@ -246,16 +186,11 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
     borderRadius: radius,
     borderWidth: 1,
     borderColor: tokens.color.line,
-    backgroundColor: tokens.color.surface,
+    backgroundColor: isConnected ? '#1b1928' : tokens.color.surface,
+    ...(isConnected && { borderColor: '#2f2c42' }),
     overflow: 'hidden' as const,
   };
 
-  const connectedLayer = (
-    <Animated.View
-      pointerEvents="none"
-      style={[StyleSheet.absoluteFill, { opacity: active, backgroundColor: '#1b1928', borderColor: '#2f2c42', borderWidth: 1, borderRadius: radius }]}
-    />
-  );
   const body = isConnected ? connectedBody : stateBody;
 
   if (isTV) {
@@ -268,7 +203,6 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
         focusRadius={radius}
         style={shellStyle}
       >
-        {connectedLayer}
         {body}
       </TVFocusable>
     );
@@ -284,7 +218,6 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
       accessibilityLabel={isConnected ? name : stateTitle}
       accessibilityHint={isConnected ? t('common.disconnect') : undefined}
     >
-      {connectedLayer}
       {body}
     </PressScale>
   );
