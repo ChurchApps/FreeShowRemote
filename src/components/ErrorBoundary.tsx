@@ -68,9 +68,6 @@ export class ErrorBoundary extends Component<Props, State> {
       error,
       errorInfo,
     });
-
-    // Optional: Report to crash analytics service
-    // crashlytics().recordError(error);
   }
 
   componentDidUpdate(prevProps: Props) {

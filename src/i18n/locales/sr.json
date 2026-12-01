@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Otkaži",
-    "confirm": "Potvrdi",
-    "ok": "U redu",
-    "save": "Sačuvaj",
-    "delete": "Obriši",
-    "edit": "Izmeni",
-    "close": "Zatvori",
     "loading": "Učitavanje...",
     "error": "Greška",
-    "retry": "Pokušaj ponovo",
     "share": "Podeli",
     "disconnect": "Prekini vezu",
     "connect": "Poveži se",
@@ -32,8 +25,6 @@
     "disconnected": "Prekinuta veza"
   },
   "connectScreen": {
-    "title": "FreeShow Daljinski",
-    "subtitle": "Kontrolišite svoje prezentacije",
     "manualConnection": "Ručno povezivanje",
     "connectionDetails": "Detalji veze",
     "serverAddress": "Adresa servera",
@@ -122,29 +113,8 @@
     "none": "Nijedan",
     "noneDescription": "Ostani na ekranu za povezivanje"
   },
-  "apiScreen": {
-    "title": "FreeShow Daljinski",
-    "notConnected": "Nije povezan sa FreeShow",
-    "goToConnect": "Idi na povezivanje",
-    "apiNotAvailable": "API interfejs nije dostupan",
-    "apiNotAvailableDescription": "API interfejs je onemogućen u vašoj trenutnoj vezi. Da biste koristili API funkcije, omogućite API port u FreeShow i ponovo se povežite.",
-    "reconnectWithApi": "Ponovo se poveži sa API",
-    "favorites": "Omiljeno",
-    "noFavorites": "Još nema omiljenih. Dodirnite zvezdicu na bilo kojoj komandi da je dodate.",
-    "categories": "Kategorije",
-    "customCommand": "Prilagođena komanda",
-    "connectionFailed": "Povezivanje neuspešno",
-    "setupFailed": "Podešavanje neuspešno",
-    "commandFailed": "Komanda neuspešna",
-    "fullscreenHint": "Dvaput dodirnite bilo koji ugao da izađete iz režima preko celog ekrana"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Prekini vezu",
-      "message": "Da li ste sigurni da želite da prekinete vezu sa FreeShow?"
-    },
     "enableInterface": {
-      "title": "Omogući interfejs",
       "invalidPort": "Neispravan port",
       "invalidPortMessage": "Molimo unesite ispravan broj porta između 1 i 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Nije moguće onemogućiti interfejs",
       "cannotDisableMessage": "Najmanje jedan interfejs mora ostati omogućen. Molimo omogućite drugi interfejs pre nego što onemogućite ovaj."
     },
-    "runCommand": {
-      "title": "Pokreni komandu",
-      "message": "Da li ste sigurni da želite da pokrenete ovu komandu?"
-    },
     "clearHistory": {
       "title": "Obriši istoriju",
       "message": "Da li ste sigurni da želite da obrišete svu istoriju veza?"
-    },
-    "removeConnection": {
-      "title": "Ukloni vezu",
-      "message": "Da li ste sigurni da želite da uklonite ovu vezu iz istorije?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Nije moguće otvoriti URL u pregledaču",
     "failedToOpenUrl": "Neuspelo otvaranje URL-a u pregledaču",
     "failedToEnableInterface": "Neuspelo omogućavanje interfejsa. Molimo pokušajte ponovo.",
-    "failedToDisableInterface": "Neuspelo onemogućavanje interfejsa. Molimo pokušajte ponovo.",
-    "notConnectedToFreeShow": "Nije povezan sa FreeShow",
-    "connectionFailed": "Povezivanje neuspešno",
-    "invalidConfiguration": "Neispravna konfiguracija"
-  },
-  "validation": {
-    "invalidHost": "Molimo unesite ispravnu adresu hosta",
-    "invalidPortConfig": "Neispravna konfiguracija porta"
+    "failedToDisableInterface": "Neuspelo onemogućavanje interfejsa. Molimo pokušajte ponovo."
   },
   "ports": {
     "remote": "Daljinski",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Istorija veza",
-    "subtitle": "Pogledajte i upravljajte svojim prošlim vezama",
-    "noHistory": "Još nema istorije veza",
-    "noHistoryDescription": "Vaše prošle veze će se pojaviti ovde",
-    "lastUsed": "Poslednje korišćeno",
-    "remove": "Ukloni",
-    "clear": "Obriši",
-    "clearAll": "Obriši sve"
+    "clear": "Obriši"
   },
   "compactPopup": {
-    "copyUrl": "Kopiraj URL",
-    "openInBrowser": "Otvori u pregledaču",
-    "openInterface": "Otvori interfejs",
     "enableInterface": "Omogući interfejs",
     "disableInterface": "Onemogući interfejs",
     "interfaceDisabled": "Interfejs onemogućen",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Izmeni naziv veze",
-    "label": "Naziv veze",
-    "placeholder": "Unesite naziv za ovu vezu"
   }
 }

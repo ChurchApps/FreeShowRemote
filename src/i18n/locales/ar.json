@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "إلغاء",
-    "confirm": "تأكيد",
-    "ok": "موافق",
-    "save": "حفظ",
-    "delete": "حذف",
-    "edit": "تعديل",
-    "close": "إغلاق",
     "loading": "جاري التحميل...",
     "error": "خطأ",
-    "retry": "إعادة المحاولة",
     "share": "مشاركة",
     "disconnect": "قطع الاتصال",
     "connect": "اتصال",
@@ -32,8 +25,6 @@
     "disconnected": "غير متصل"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "تحكم في عروضك التقديمية",
     "manualConnection": "اتصال يدوي",
     "connectionDetails": "تفاصيل الاتصال",
     "serverAddress": "عنوان الخادم",
@@ -122,29 +113,8 @@
     "none": "لا شيء",
     "noneDescription": "البقاء على شاشة الاتصال"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "غير متصل بـ FreeShow",
-    "goToConnect": "الانتقال إلى الاتصال",
-    "apiNotAvailable": "واجهة API غير متاحة",
-    "apiNotAvailableDescription": "واجهة API معطلة في اتصالك الحالي. لاستخدام ميزات API، قم بتمكين منفذ API في FreeShow وأعد الاتصال.",
-    "reconnectWithApi": "إعادة الاتصال مع API",
-    "favorites": "المفضلة",
-    "noFavorites": "لا توجد مفضلات بعد. اضغط على النجمة على أي أمر لإضافته.",
-    "categories": "الفئات",
-    "customCommand": "أمر مخصص",
-    "connectionFailed": "فشل الاتصال",
-    "setupFailed": "فشل الإعداد",
-    "commandFailed": "فشل الأمر",
-    "fullscreenHint": "انقر نقراً مزدوجاً على أي زاوية للخروج من وضع ملء الشاشة"
-  },
   "modals": {
-    "disconnect": {
-      "title": "قطع الاتصال",
-      "message": "هل أنت متأكد أنك تريد قطع الاتصال عن FreeShow؟"
-    },
     "enableInterface": {
-      "title": "تمكين الواجهة",
       "invalidPort": "منفذ غير صالح",
       "invalidPortMessage": "يرجى إدخال رقم منفذ صالح بين 1 و 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "لا يمكن تعطيل الواجهة",
       "cannotDisableMessage": "يجب أن تبقى واجهة واحدة على الأقل مفعلة. يرجى تمكين واجهة أخرى قبل تعطيل هذه."
     },
-    "runCommand": {
-      "title": "تشغيل الأمر",
-      "message": "هل أنت متأكد أنك تريد تشغيل هذا الأمر؟"
-    },
     "clearHistory": {
       "title": "مسح السجل",
       "message": "هل أنت متأكد أنك تريد مسح جميع سجلات الاتصال؟"
-    },
-    "removeConnection": {
-      "title": "إزالة الاتصال",
-      "message": "هل أنت متأكد أنك تريد إزالة هذا الاتصال من السجل؟"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "لا يمكن فتح الرابط في المتصفح",
     "failedToOpenUrl": "فشل فتح الرابط في المتصفح",
     "failedToEnableInterface": "فشل تمكين الواجهة. يرجى المحاولة مرة أخرى.",
-    "failedToDisableInterface": "فشل تعطيل الواجهة. يرجى المحاولة مرة أخرى.",
-    "notConnectedToFreeShow": "غير متصل بـ FreeShow",
-    "connectionFailed": "فشل الاتصال",
-    "invalidConfiguration": "تكوين غير صالح"
-  },
-  "validation": {
-    "invalidHost": "يرجى إدخال عنوان مضيف صالح",
-    "invalidPortConfig": "تكوين منفذ غير صالح"
+    "failedToDisableInterface": "فشل تعطيل الواجهة. يرجى المحاولة مرة أخرى."
   },
   "ports": {
     "remote": "عن بُعد",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "سجل الاتصالات",
-    "subtitle": "عرض وإدارة اتصالاتك السابقة",
-    "noHistory": "لا يوجد سجل اتصالات بعد",
-    "noHistoryDescription": "ستظهر اتصالاتك السابقة هنا",
-    "lastUsed": "آخر استخدام",
-    "remove": "إزالة",
-    "clear": "مسح",
-    "clearAll": "مسح الكل"
+    "clear": "مسح"
   },
   "compactPopup": {
-    "copyUrl": "نسخ الرابط",
-    "openInBrowser": "فتح في المتصفح",
-    "openInterface": "فتح الواجهة",
     "enableInterface": "تمكين الواجهة",
     "disableInterface": "تعطيل الواجهة",
     "interfaceDisabled": "الواجهة معطلة",
     "port": "المنفذ"
-  },
-  "editNickname": {
-    "title": "تعديل اسم الاتصال",
-    "label": "اسم الاتصال",
-    "placeholder": "أدخل اسماً لهذا الاتصال"
   }
 }

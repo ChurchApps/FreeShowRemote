@@ -1,15 +1,16 @@
 import './src/i18n';
 
-import { Ionicons } from '@expo/vector-icons'
+import { MonitorPlay, SlidersHorizontal } from 'phosphor-react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNavigationContainerRef, DarkTheme, NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
 import { LinearGradient } from 'expo-linear-gradient'
 import { StatusBar } from 'expo-status-bar'
+import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Dimensions, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import APIScreen from './src/screens/APIScreen'
@@ -20,7 +21,9 @@ import WebViewScreen from './src/screens/WebViewScreen'
 
 import * as QuickActions from 'expo-quick-actions'
 import { ErrorBoundary } from './src/components/ErrorBoundary'
-import { Sidebar, SidebarTraditional } from './src/components/Sidebar'
+import FloatingTabBar from './src/components/FloatingTabBar'
+import TvRail from './src/components/TvRail'
+import WifiGlyph from './src/components/WifiGlyph'
 import { configService } from './src/config/AppConfig'
 import { AppContextProvider } from './src/contexts'
 import { useAutoConnectExpected } from './src/hooks/useAutoConnect'
@@ -28,7 +31,8 @@ import ConnectionHistoryScreen from './src/screens/ConnectionHistoryScreen'
 import SettingsScreen from './src/screens/SettingsScreen'
 import { ErrorLogger } from './src/services/ErrorLogger'
 import { FreeShowTheme } from './src/theme/FreeShowTheme'
-import { getDeviceType } from "./src/utils/navigationUtils"
+import { tokens } from './src/theme/tokens'
+import { getDeviceType, isPhoneLayout } from "./src/utils/navigationUtils"
 
 const Tab = createBottomTabNavigator();
 import * as Sentry from '@sentry/react-native';
@@ -69,7 +73,7 @@ const SettingsScreenWrapped = (props: any) => (
 const SIDEBAR_ROUTES = ['Interface', 'Connect', 'Settings'];
 const EXTERNAL_ROUTES = ['WebView', 'APIScreen', 'ConnectionHistory', 'Main'];
 
-function SidebarLayout() {
+function WideLayout() {
   const { t } = useTranslation();
   const autoConnectExpected = useAutoConnectExpected();
 
@@ -78,44 +82,20 @@ function SidebarLayout() {
   }, [autoConnectExpected]);
 
   const [currentRoute, setCurrentRoute] = useState(initialRoute);
-  const [sidebarVisible, setSidebarVisible] = useState(false);
-  const [screenWidth, setScreenWidth] = useState(Dimensions.get('window').width);
-
-  const isMobile = screenWidth < 768;
 
   React.useEffect(() => {
     if (autoConnectExpected !== null) {
       const newInitialRoute = autoConnectExpected ? "Interface" : "Connect";
       setCurrentRoute(newInitialRoute);
-      ErrorLogger.info(`[SidebarLayout] Initial route determined: ${newInitialRoute}`, 'App', {
+      ErrorLogger.info(`[WideLayout] Initial route determined: ${newInitialRoute}`, 'App', {
         autoConnectExpected,
         initialRoute: newInitialRoute
       });
     }
   }, [autoConnectExpected]);
 
-  React.useEffect(() => {
-    const subscription = Dimensions.addEventListener('change', ({ window }) => {
-      setScreenWidth(window.width);
-      // Close sidebar when switching from mobile to tablet layout
-      if (window.width >= 768 && sidebarVisible) {
-        setSidebarVisible(false);
-      }
-    });
-
-    return () => subscription?.remove();
-  }, [sidebarVisible]);
-
   const handleNavigate = React.useCallback((route: string) => {
     setCurrentRoute(route);
-  }, []);
-
-  const toggleSidebar = React.useCallback(() => {
-    setSidebarVisible(!sidebarVisible);
-  }, [sidebarVisible]);
-
-  const closeSidebar = React.useCallback(() => {
-    setSidebarVisible(false);
   }, []);
 
   const navigateSafely = (routeName: string, params?: Record<string, any>) => {
@@ -123,7 +103,7 @@ function SidebarLayout() {
       // Type assertion to bypass strict typing for dynamic navigation
       (navigationRef.current.navigate as (routeName: string, params?: Record<string, any>) => void)(routeName, params);
     } else {
-      console.warn(`[SidebarLayout] No valid main navigation available for: ${routeName}`);
+      console.warn(`[WideLayout] No valid main navigation available for: ${routeName}`);
     }
   };
 
@@ -134,7 +114,7 @@ function SidebarLayout() {
       } else if (SIDEBAR_ROUTES.includes(routeName)) {
         handleNavigate(routeName);
       } else {
-        console.warn(`[SidebarLayout] Unknown route: ${routeName}. Attempting to use main navigation.`);
+        console.warn(`[WideLayout] Unknown route: ${routeName}. Attempting to use main navigation.`);
         navigateSafely(routeName, params);
       }
     },
@@ -145,103 +125,136 @@ function SidebarLayout() {
     getParent: () => navigationRef.current || null,
   }), [handleNavigate]);
 
-  const renderContent = React.useCallback(() => {
-    switch (currentRoute) {
-      case 'Interface':
-        return <InterfaceScreenComponent navigation={sidebarNavigation} />;
-      case 'Connect':
-        return <ConnectScreenWrapped navigation={sidebarNavigation} />;
-      case 'Settings':
-        return <SettingsScreenWrapped navigation={sidebarNavigation} />;
-      default:
-        return <InterfaceScreenComponent navigation={sidebarNavigation} />;
-    }
-  }, [currentRoute, sidebarNavigation]);
-
-  // Show loading if not ready
+  // TV shell: dark wall gradient, slim left rail, no photo band and no floating bar.
   if (autoConnectExpected === null) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: FreeShowTheme.colors.primary }}>
-        <Text style={{ color: FreeShowTheme.colors.text }}>{t('common.loading')}</Text>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: tokens.color.ground }}>
+        <Text style={{ color: tokens.color.ink, fontSize: 24 }}>{t('common.loading')}</Text>
       </View>
-    );
-  }
-
-  // Mobile layout with overlay sidebar
-  if (isMobile) {
-    return (
-      <SafeAreaView style={{ flex: 1, backgroundColor: FreeShowTheme.colors.primaryDarker }} edges={['top', 'left', 'right']}>
-        <View style={{
-          backgroundColor: FreeShowTheme.colors.primaryDarker,
-          flexDirection: 'row',
-          alignItems: 'center',
-          paddingVertical: FreeShowTheme.spacing.md,
-          paddingHorizontal: FreeShowTheme.spacing.md,
-          borderBottomWidth: 1,
-          borderBottomColor: FreeShowTheme.colors.primaryLighter,
-          minHeight: 64, // Ensure minimum height for proper touch targets
-        }}>
-          <TouchableOpacity 
-            onPress={toggleSidebar}
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: FreeShowTheme.borderRadius.md,
-              backgroundColor: FreeShowTheme.colors.primaryDarkest,
-              borderWidth: 1,
-              borderColor: FreeShowTheme.colors.primaryLighter,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-            activeOpacity={0.7}
-          >
-            <Ionicons name="menu" size={24} color={FreeShowTheme.colors.text} />
-          </TouchableOpacity>
-
-          <View style={{ marginLeft: FreeShowTheme.spacing.md, flex: 1 }}>
-            <Text style={{
-              fontSize: FreeShowTheme.fontSize.lg,
-              fontWeight: '700',
-              color: FreeShowTheme.colors.text,
-            }}>
-              {t('app.name')}
-            </Text>
-          </View>
-        </View>
-
-        <View style={{ flex: 1, backgroundColor: FreeShowTheme.colors.primary }}>
-          {renderContent()}
-        </View>
-
-        <Sidebar 
-          navigation={null}
-          currentRoute={currentRoute} 
-          onNavigate={handleNavigate}
-          isVisible={sidebarVisible}
-          onClose={closeSidebar}
-        />
-      </SafeAreaView>
     );
   }
 
   return (
-    <View style={{ flex: 1, flexDirection: 'row', backgroundColor: FreeShowTheme.colors.primary }}>
-      <SidebarTraditional
-        navigation={null}
-        currentRoute={currentRoute}
-        onNavigate={handleNavigate}
+    <View style={{ flex: 1, backgroundColor: tokens.color.ground }}>
+      <LinearGradient
+        colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
+        locations={[0, 0.6, 1]}
+        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
-      <View style={{ flex: 1 }}>
-        <View style={{ flex: 1, display: currentRoute === 'Interface' ? 'flex' : 'none' }}>
-          <InterfaceScreenComponent navigation={sidebarNavigation} />
+
+      <View style={{ flex: 1, flexDirection: 'row' }}>
+          <TvRail currentRoute={currentRoute} onNavigate={handleNavigate} />
+
+          <View style={{ flex: 1, paddingHorizontal: 48 }}>
+            <View style={{ flex: 1, display: currentRoute === 'Interface' ? 'flex' : 'none' }}>
+              <InterfaceScreenComponent navigation={sidebarNavigation} />
+            </View>
+            <View style={{ flex: 1, display: currentRoute === 'Connect' ? 'flex' : 'none' }}>
+              <ConnectScreenWrapped navigation={sidebarNavigation} />
+            </View>
+            <View style={{ flex: 1, display: currentRoute === 'Settings' ? 'flex' : 'none' }}>
+              <SettingsScreenWrapped navigation={sidebarNavigation} />
+            </View>
+          </View>
         </View>
-        <View style={{ flex: 1, display: currentRoute === 'Connect' ? 'flex' : 'none' }}>
-          <ConnectScreenWrapped navigation={sidebarNavigation} />
-        </View>
-        <View style={{ flex: 1, display: currentRoute === 'Settings' ? 'flex' : 'none' }}>
-          <SettingsScreenWrapped navigation={sidebarNavigation} />
-        </View>
+    </View>
+  );
+}
+
+function PhoneLayout() {
+  const { t } = useTranslation();
+
+  // Paint the window behind the system navigation bar so no white strip shows below the tab bar.
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(tokens.color.wallDeep).catch(() => undefined);
+  }, []);
+  const autoConnectExpected = useAutoConnectExpected();
+
+  const initialRoute = React.useMemo(() => {
+    return "Interface";
+  }, [autoConnectExpected]);
+
+  const [currentRoute, setCurrentRoute] = useState(initialRoute);
+
+  React.useEffect(() => {
+    if (autoConnectExpected !== null) {
+      setCurrentRoute(autoConnectExpected ? "Interface" : "Connect");
+    }
+  }, [autoConnectExpected]);
+
+  const handleNavigate = React.useCallback((route: string) => {
+    setCurrentRoute(route);
+  }, []);
+
+  const navigateSafelyPhone = (routeName: string, params?: Record<string, any>) => {
+    if (navigationRef.current?.navigate) {
+      (navigationRef.current.navigate as (routeName: string, params?: Record<string, any>) => void)(routeName, params);
+    } else {
+      console.warn(`[PhoneLayout] No valid main navigation available for: ${routeName}`);
+    }
+  };
+
+  const phoneNavigation = React.useMemo(() => ({
+    navigate: (routeName: string, params?: Record<string, any>) => {
+      if (SIDEBAR_ROUTES.includes(routeName)) {
+        handleNavigate(routeName);
+      } else {
+        navigateSafelyPhone(routeName, params);
+      }
+    },
+    addListener: (_event: string, _callback: () => void) => {
+      // Screens remain mounted; listeners not used
+      return () => {};
+    },
+    getParent: () => navigationRef.current || null,
+  }), [handleNavigate]);
+
+  if (autoConnectExpected === null) {
+    return (
+      <View style={{ flex: 1, backgroundColor: tokens.color.ground, justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ color: tokens.color.ink }}>{t('common.loading')}</Text>
       </View>
+    );
+  }
+
+  return (
+    <View style={{ flex: 1, backgroundColor: tokens.color.ground }}>
+      <LinearGradient
+        colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
+        locations={[0, 0.62, 1]}
+        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+      />
+      {/* Faint colour washes in the top corners, kept very low opacity */}
+      <LinearGradient
+        colors={['rgba(21,11,43,0.55)', 'rgba(21,11,43,0)']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        pointerEvents="none"
+        style={{ position: 'absolute', top: -150, left: -130, width: 380, height: 380, borderRadius: 190 }}
+      />
+      <LinearGradient
+        colors={['rgba(42,10,46,0.50)', 'rgba(42,10,46,0)']}
+        start={{ x: 1, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        pointerEvents="none"
+        style={{ position: 'absolute', top: -150, right: -130, width: 380, height: 380, borderRadius: 190 }}
+      />
+
+      <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['left', 'right']}>
+        <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, display: currentRoute === 'Interface' ? 'flex' : 'none' }}>
+            <InterfaceScreenComponent navigation={phoneNavigation} />
+          </View>
+          <View style={{ flex: 1, display: currentRoute === 'Connect' ? 'flex' : 'none' }}>
+            <ConnectScreenWrapped navigation={phoneNavigation} />
+          </View>
+          <View style={{ flex: 1, display: currentRoute === 'Settings' ? 'flex' : 'none' }}>
+            <SettingsScreenWrapped navigation={phoneNavigation} />
+          </View>
+        </View>
+      </SafeAreaView>
+
+      <FloatingTabBar currentRoute={currentRoute} onNavigate={handleNavigate} />
     </View>
   );
 }
@@ -310,37 +323,27 @@ function FloatingNavLayout() {
     );
   };
 
-  const getTabIcon = (routeName: string, isFocused: boolean) => {
-    let iconName: keyof typeof Ionicons.glyphMap;
-    const iconColor = isFocused ? FreeShowTheme.colors.secondary : 'rgba(255,255,255,0.7)';
-
-    if (routeName === 'Interface') {
-      iconName = isFocused ? 'apps' : 'apps-outline';
-    } else if (routeName === 'Connect') {
-      iconName = isFocused ? 'wifi' : 'wifi-outline';
-    } else if (routeName === 'Settings') {
-      iconName = isFocused ? 'settings' : 'settings-outline';
-    } else {
-      iconName = 'help-circle-outline';
-    }
-
-    return { iconName, iconColor };
-  };
+  const tabItems = [
+    { route: 'Interface', label: t('navigation.screens') },
+    { route: 'Connect', label: t('navigation.connect') },
+    { route: 'Settings', label: t('navigation.settings') },
+  ];
 
   if (autoConnectExpected === null) {
     return (
       <LinearGradient
-        colors={['#0a0a0f', '#0d0d15', '#0f0f18']}
+        colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
         style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
       >
-        <Text style={{ color: FreeShowTheme.colors.text }}>{t('common.loading')}</Text>
+        <Text style={{ color: tokens.color.ink, fontSize: 18 }}>{t('common.loading')}</Text>
       </LinearGradient>
     );
   }
 
   return (
     <LinearGradient
-      colors={['#0a0a0f', '#0d0d15', '#0f0f18']}
+      colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
+      locations={[0, 0.6, 1]}
       style={{ flex: 1 }}
     >
       <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['top', 'left', 'right']}>
@@ -350,71 +353,56 @@ function FloatingNavLayout() {
 
         <View style={{
           position: 'absolute',
-          left: 24,
-          right: 24,
+          left: 32,
+          right: 32,
           bottom: insets.bottom + 24,
-          height: 64,
-          borderRadius: 32,
+          height: 76,
+          borderRadius: tokens.radius.pill,
           overflow: 'hidden',
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: 8 },
-          shadowOpacity: 0.3,
-          shadowRadius: 16,
-          elevation: 12,
+          backgroundColor: tokens.color.surface,
+          borderWidth: 1,
+          borderColor: tokens.color.line,
+          flexDirection: 'row',
+          alignItems: 'center',
+          paddingHorizontal: 8,
         }}>
-          {/* Background with blur effect */}
-          <LinearGradient
-            colors={['rgba(25,25,35,0.95)', 'rgba(18,18,28,0.98)']}
-            style={{
-              flex: 1,
-              flexDirection: 'row',
-              alignItems: 'center',
-              paddingHorizontal: 6,
-              borderRadius: 32,
-              borderWidth: 1,
-              borderColor: 'rgba(255, 255, 255, 0.08)',
-              shadowColor: FreeShowTheme.colors.secondary,
-              shadowOffset: { width: 0, height: 0 },
-              shadowOpacity: 0.1,
-              shadowRadius: 8,
-            }}
-          >
-            {['Interface', 'Connect', 'Settings'].map((route) => {
-              const isFocused = currentRoute === route;
-              const { iconName, iconColor } = getTabIcon(route, isFocused);
+          {tabItems.map(({ route, label }) => {
+            const isActive = currentRoute === route;
+            const color = isActive ? tokens.color.accent : tokens.color.inkDim;
 
-              return (
-                <TouchableOpacity
-                  key={route}
-                  style={{
-                    flex: 1,
-                    height: 52,
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginHorizontal: 2,
-                    borderRadius: 26,
-                    backgroundColor: isFocused
-                      ? FreeShowTheme.colors.secondarySurface
-                      : 'transparent',
-                    ...(isFocused && {
-                      shadowColor: FreeShowTheme.colors.secondary,
-                      shadowOffset: { width: 0, height: 0 },
-                      shadowOpacity: 0.3,
-                      shadowRadius: 6,
-                    }),
-                  }}
-                  onPress={() => handleNavigate(route)}
-                  activeOpacity={0.8}
-                >
-                  <Ionicons
-                    name={iconName}
-                    size={28}
-                    color={iconColor}
-                  />
-                </TouchableOpacity>
-              );
-            })}
-          </LinearGradient>
+            return (
+              <TouchableOpacity
+                key={route}
+                style={{
+                  flex: 1,
+                  height: 62,
+                  borderRadius: tokens.radius.pill,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 3,
+                  backgroundColor: isActive ? tokens.color.surface2 : 'transparent',
+                }}
+                onPress={() => handleNavigate(route)}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityState={{ selected: isActive }}
+                accessibilityLabel={label}
+              >
+                {route === 'Interface' && (
+                  <MonitorPlay size={24} color={color} weight={isActive ? 'bold' : 'regular'} />
+                )}
+                {route === 'Connect' && (
+                  <WifiGlyph size={24} color={color} strokeWidth={isActive ? 2.6 : 2} />
+                )}
+                {route === 'Settings' && (
+                  <SlidersHorizontal size={24} color={color} weight={isActive ? 'bold' : 'regular'} />
+                )}
+                <Text style={{ fontSize: 12, fontWeight: '500', color }} numberOfLines={1}>
+                  {label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </SafeAreaView>
     </LinearGradient>
@@ -425,10 +413,15 @@ function MainLayout() {
   const isTV = getDeviceType().isTV;
 
   if (isTV) {
-    return <SidebarLayout />
-  } else {
-    return <FloatingNavLayout />
+    return <WideLayout />
   }
+
+  // Phone gets the floating capsule bar, tablets get the flat bottom bar, TV gets the rail.
+  if (isPhoneLayout()) {
+    return <PhoneLayout />
+  }
+
+  return <FloatingNavLayout />
 }
 
 const FreeShowNavigationTheme = {

@@ -43,7 +43,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
   React.useEffect(() => {
     if (!highlightCommandId) return
     setBlinkOn(false)
-    let endTimeout: NodeJS.Timeout | null = null
+    let endTimeout: ReturnType<typeof setTimeout> | null = null
     const startTimeout = setTimeout(() => {
       setBlinkOn(true)
       endTimeout = setTimeout(() => setBlinkOn(false), 320)

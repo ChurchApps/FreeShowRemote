@@ -1,9 +1,7 @@
 import * as Clipboard from 'expo-clipboard';
-import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Linking, StatusBar, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Animated, Linking, StatusBar, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import { configService } from '../config/AppConfig';
 import { useConnection, useSettings } from '../contexts';
@@ -13,19 +11,22 @@ import { useModalState } from '../hooks/useModalState';
 import { settingsRepository } from '../repositories';
 import { ErrorLogger } from '../services/ErrorLogger';
 import { FreeShowTheme } from '../theme/FreeShowTheme';
+import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
-import { getDeviceType } from '../utils/navigationUtils';
+import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
+import ScreenTitle from '../components/ScreenTitle';
 
 import CompactPopup from '../components/CompactPopup';
 import ConfirmationModal from '../components/ConfirmationModal';
-import ConnectingScreen from '../components/ConnectingScreen';
 import DisabledInterfaceModal from '../components/DisabledInterfaceModal';
 import EditNicknameModal from '../components/EditNicknameModal';
 import EnableInterfaceModal from '../components/EnableInterfaceModal';
 import ErrorModal from '../components/ErrorModal';
-import InterfaceCard from '../components/InterfaceCard';
-import InterfaceHeader from '../components/InterfaceHeader';
-import NotConnectedScreen from '../components/NotConnectedScreen';
+import HomeBand, { BAND_OVERLAP } from '../components/home/HomeBand';
+import ServerHeader from '../components/home/ServerHeader';
+import ShowCard from '../components/home/ShowCard';
+import { TV_RAIL_WIDTH } from '../components/TvRail';
+import TVFocusable from '../components/TVFocusable';
 
 interface InterfaceScreenProps {
   navigation: any;
@@ -33,16 +34,16 @@ interface InterfaceScreenProps {
 
 const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const { width: windowWidth } = useWindowDimensions();
   const { state, actions } = useConnection();
-  const { isTablet, isTV } = getDeviceType();
+  const { isTV } = getDeviceType();
+  const isPhone = isPhoneLayout();
 
   const {
     isConnected,
     connectionHost,
     connectionName,
     currentShowPorts,
-    autoConnectAttempted,
     connectionStatus,
   } = state;
   const { disconnect, updateShowPorts, cancelConnection } = actions;
@@ -105,6 +106,18 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     );
     return configService.separateInterfaceOptions(options).allOptions;
   }, [currentShowPorts]);
+
+  // Phone home shows the four show interfaces; the API stays reachable elsewhere.
+  const phoneShows = React.useMemo(() => {
+    const order = ['remote', 'stage', 'control', 'output'];
+    return order
+      .map(id => showOptions.find(option => option.id === id))
+      .filter((option): option is ShowOption => !!option);
+  }, [showOptions]);
+
+  const apiOption = React.useMemo(() => showOptions.find(option => option.id === 'api'), [showOptions]);
+
+  const phoneCardWidth = (windowWidth - 32 - 14) / 2;
 
   const handleShowSelect = (show: ShowOption) => {
     // Check if interface is disabled
@@ -281,163 +294,21 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     }
   };
 
-  if (
-    !isConnected &&
-    !autoConnectAttempted &&
-    (connectionStatus === 'connecting' ||
-      connectionStatus === 'disconnected' ||
-      connectionStatus === 'error')
-  ) {
-    return <ConnectingScreen onCancel={cancelConnection} connectionStatus={connectionStatus} />;
-  }
+  // Tablet and TV show the same redesigned home: title, computer card, interface cards.
+  const wide = getWideLayout();
+  const gridScale = wide.scale;
+  const tvCardWidth = Math.floor((windowWidth - TV_RAIL_WIDTH - 96 - 2 * wide.padH - 60) / 4);
+  const tabletCardWidth = (windowWidth - 64 - 14) / 2;
+  const homeCardWidth = isTV ? tvCardWidth : tabletCardWidth;
+  const homeShows = phoneShows;
+  const px = (value: number) => Math.round(value * gridScale);
 
-  if (!isConnected) {
-    return <NotConnectedScreen onNavigateToConnect={navigationHandlers.navigateToConnect} />;
-  }
+  const handleHomeDisconnect = () => {
+    modalState.showDisconnectConfirmModal();
+  };
 
-  return (
-    <LinearGradient
-      colors={FreeShowTheme.gradients.appBackground}
-      style={[styles.container, isTV && { paddingTop: insets.top }]}
-    >
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-
-      <Animated.ScrollView
-        style={[
-          isTV ? styles.content : styles.contentWithFloatingNav,
-          {
-            opacity: contentFade,
-            transform: [{ translateY: contentSlide }],
-          },
-        ]}
-      >
-        <InterfaceHeader
-          connectionName={connectionName}
-          connectionHost={connectionHost}
-          onDisconnect={handleDisconnect}
-          onEditConnectionName={handleEditConnectionName}
-        />
-
-        <View style={styles.interfacesSection}>
-          <Text
-            style={[styles.sectionTitleLarge, isTablet && styles.sectionTitleLargeTablet]}
-            accessibilityRole="header"
-          >
-            {t('interfaceScreen.availableInterfaces')}
-          </Text>
-
-          <Animated.View
-            style={[
-              styles.interfacesContainer,
-              { opacity: contentFade, transform: [{ translateY: contentSlide }] },
-            ]}
-          >
-            <View style={[styles.interfacesRow, (isTablet || isTV) && { marginBottom: 12 }]}>
-              {showOptions.slice(0, 2).map((show, index) => (
-                <Animated.View
-                  key={show.id}
-                  style={[
-                    styles.interfaceCardWrapper,
-                    styles.halfWidth,
-                    (isTablet || isTV) && styles.halfWidthTablet,
-                    {
-                      transform: [
-                        {
-                          translateY: contentSlide.interpolate({
-                            inputRange: [0, 50],
-                            outputRange: [0, 50 + index * 5],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  <InterfaceCard
-                    show={show}
-                    onPress={() => handleShowSelect(show)}
-                    onLongPress={() => openCompactPopup(show)}
-                    size={isTablet ? 'large' : 'default'}
-                  />
-                </Animated.View>
-              ))}
-            </View>
-
-            <View
-              style={[
-                styles.interfacesRow,
-                (isTablet || isTV) && { marginBottom: 12 },
-                showOptions.length <= 4 && { marginBottom: 0 },
-              ]}
-            >
-              {showOptions.slice(2, 4).map((show, index) => (
-                <Animated.View
-                  key={show.id}
-                  style={[
-                    styles.interfaceCardWrapper,
-                    styles.halfWidth,
-                    (isTablet || isTV) && styles.halfWidthTablet,
-                    {
-                      transform: [
-                        {
-                          translateY: contentSlide.interpolate({
-                            inputRange: [0, 50],
-                            outputRange: [0, 50 + (index + 2) * 5],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  <InterfaceCard
-                    show={show}
-                    onPress={() => handleShowSelect(show)}
-                    onLongPress={() => openCompactPopup(show)}
-                    size={isTablet || isTV ? 'large' : 'default'}
-                  />
-                </Animated.View>
-              ))}
-            </View>
-
-            {/* Third Row - 1 full width card */}
-            {showOptions.length > 4 && (
-              <View
-                style={[
-                  styles.interfacesRow,
-                  isTablet && { marginBottom: 0 },
-                  isTV && { marginBottom: 50 },
-                ]}
-              >
-                <Animated.View
-                  key={showOptions[4].id}
-                  style={[
-                    styles.interfaceCardWrapper,
-                    styles.fullWidth,
-                    { marginBottom: 0 },
-                    {
-                      transform: [
-                        {
-                          translateY: contentSlide.interpolate({
-                            inputRange: [0, 50],
-                            outputRange: [0, 50 + 4 * 5],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  <InterfaceCard
-                    show={showOptions[4]}
-                    onPress={() => handleShowSelect(showOptions[4])}
-                    onLongPress={() => openCompactPopup(showOptions[4])}
-                    size={isTablet ? 'large' : 'default'}
-                  />
-                </Animated.View>
-              </View>
-            )}
-          </Animated.View>
-        </View>
-      </Animated.ScrollView>
-
+  const modals = (
+    <>
       <CompactPopup
         visible={modalState.compactPopup.visible}
         show={modalState.compactPopup.show}
@@ -491,13 +362,192 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         onSaved={handleNicknameSaved}
         onError={handleEditError}
       />
-    </LinearGradient>
+    </>
   );
+
+  if (isPhone) {
+    return (
+      <View style={styles.phoneContainer}>
+        <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+
+        <Animated.ScrollView
+          style={{
+            opacity: contentFade,
+            transform: [{ translateY: contentSlide }],
+          }}
+          contentContainerStyle={styles.phoneContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <HomeBand title={t('app.name')} />
+
+          <View style={styles.phoneHeaderWrap}>
+          <ServerHeader
+            isConnected={isConnected}
+            isConnecting={connectionStatus === 'connecting'}
+            connectionName={connectionName}
+            connectionHost={connectionHost}
+            onPressConnect={navigationHandlers.navigateToConnect}
+            onCancelConnect={cancelConnection}
+            onEditName={handleEditConnectionName}
+            onDisconnect={handleDisconnect}
+          />
+          </View>
+
+          <View style={styles.phoneGrid}>
+            {phoneShows.map(show => (
+              <ShowCard
+                key={show.id}
+                show={show}
+                width={phoneCardWidth}
+                onPress={() => handleShowSelect(show)}
+                onLongPress={() => openCompactPopup(show)}
+              />
+            ))}
+          </View>
+
+          {apiOption && (
+            <TouchableOpacity
+              style={styles.phoneApiLink}
+              onPress={() => handleShowSelect(apiOption)}
+              accessibilityRole="button"
+            >
+              <Text style={styles.phoneApiText}>{t('interfaces.api.title')}</Text>
+            </TouchableOpacity>
+          )}
+        </Animated.ScrollView>
+
+        {modals}
+      </View>
+    );
+  }
+
+  const redesignedHome = (
+    <View style={styles.redesignedContainer}>
+      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+
+      <Animated.ScrollView
+        style={{
+          flex: 1,
+          opacity: contentFade,
+          transform: [{ translateY: contentSlide }],
+        }}
+        contentContainerStyle={{
+          paddingHorizontal: wide.padH,
+          paddingTop: wide.padTop,
+          paddingBottom: wide.padBottom,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        <ScreenTitle title={t('app.name')} scale={gridScale} tv={isTV} />
+
+        <ServerHeader
+          isConnected={isConnected}
+          isConnecting={connectionStatus === 'connecting'}
+          connectionName={connectionName}
+          connectionHost={connectionHost}
+          onPressConnect={navigationHandlers.navigateToConnect}
+          onCancelConnect={cancelConnection}
+          onEditName={handleEditConnectionName}
+          onDisconnect={handleHomeDisconnect}
+          scale={gridScale}
+          hasTVPreferredFocus={isTV}
+        />
+
+        <View
+          style={{
+            flexDirection: 'row',
+            flexWrap: isTV ? 'nowrap' : 'wrap',
+            gap: isTV ? 20 : 14,
+            marginTop: px(22),
+          }}
+        >
+          {homeShows.map(show => (
+            <ShowCard
+              key={show.id}
+              show={show}
+              width={homeCardWidth}
+              scale={gridScale}
+              onPress={() => handleShowSelect(show)}
+              onLongPress={() => openCompactPopup(show)}
+            />
+          ))}
+        </View>
+
+        {apiOption && (
+          isTV ? (
+            <TVFocusable
+              onPress={() => handleShowSelect(apiOption)}
+              focusRadius={px(14)}
+              containerStyle={{ alignSelf: 'flex-start' }}
+              style={{ alignSelf: 'flex-start', marginTop: px(18), paddingVertical: px(10), paddingHorizontal: px(16) }}
+            >
+              <Text style={{ fontSize: px(15), fontWeight: '600', color: tokens.color.inkDim }}>
+                {t('interfaces.api.title')}
+              </Text>
+            </TVFocusable>
+          ) : (
+            <TouchableOpacity
+              style={{ alignSelf: 'flex-start', marginTop: px(18), paddingVertical: px(10), paddingHorizontal: px(16) }}
+              onPress={() => handleShowSelect(apiOption)}
+              accessibilityRole="button"
+            >
+              <Text style={{ fontSize: px(15), fontWeight: '600', color: tokens.color.inkDim }}>
+                {t('interfaces.api.title')}
+              </Text>
+            </TouchableOpacity>
+          )
+        )}
+      </Animated.ScrollView>
+
+      {modals}
+    </View>
+  );
+
+  return redesignedHome;
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  redesignedContainer: {
+    flex: 1,
+  },
+  phoneContainer: {
+    flex: 1,
+  },
+  phoneContent: {
+    paddingHorizontal: 16,
+    paddingTop: 0,
+    paddingBottom: 132,
+  },
+  phoneTitle: {
+    fontSize: 34,
+    fontWeight: '700',
+    letterSpacing: -1.02,
+    color: tokens.color.ink,
+    paddingHorizontal: 4,
+    marginBottom: 18,
+  },
+  phoneApiLink: {
+    alignSelf: 'center',
+    marginTop: 18,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+  },
+  phoneApiText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: tokens.color.inkDim,
+  },
+  phoneHeaderWrap: {
+    marginTop: -BAND_OVERLAP,
+  },
+  phoneGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 14,
+    marginTop: 22,
   },
   content: {
     flex: 1,

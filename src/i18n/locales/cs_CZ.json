@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Zrušit",
-    "confirm": "Potvrdit",
-    "ok": "OK",
-    "save": "Uložit",
-    "delete": "Smazat",
-    "edit": "Upravit",
-    "close": "Zavřít",
     "loading": "Načítání...",
     "error": "Chyba",
-    "retry": "Zkusit znovu",
     "share": "Sdílet",
     "disconnect": "Odpojit",
     "connect": "Připojit",
@@ -32,8 +25,6 @@
     "disconnected": "Odpojeno"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Ovládejte své prezentace",
     "manualConnection": "Ruční připojení",
     "connectionDetails": "Detaily připojení",
     "serverAddress": "Adresa serveru",
@@ -122,29 +113,8 @@
     "none": "Žádné",
     "noneDescription": "Zůstat na obrazovce Připojit"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Nepřipojeno k FreeShow",
-    "goToConnect": "Přejít na Připojit",
-    "apiNotAvailable": "API rozhraní není k dispozici",
-    "apiNotAvailableDescription": "API rozhraní je zakázáno ve vašem aktuálním připojení. Pro použití funkcí API povolte API port ve FreeShow a znovu se připojte.",
-    "reconnectWithApi": "Znovu připojit s API",
-    "favorites": "Oblíbené",
-    "noFavorites": "Zatím žádné oblíbené. Klepněte na hvězdičku u libovolného příkazu pro přidání.",
-    "categories": "Kategorie",
-    "customCommand": "Vlastní příkaz",
-    "connectionFailed": "Připojení selhalo",
-    "setupFailed": "Nastavení selhalo",
-    "commandFailed": "Příkaz selhal",
-    "fullscreenHint": "Dvojitým klepnutím na libovolný roh ukončíte celou obrazovku"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Odpojit",
-      "message": "Opravdu se chcete odpojit od FreeShow?"
-    },
     "enableInterface": {
-      "title": "Povolit rozhraní",
       "invalidPort": "Neplatný port",
       "invalidPortMessage": "Zadejte prosím platné číslo portu mezi 1 a 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Nelze zakázat rozhraní",
       "cannotDisableMessage": "Alespoň jedno rozhraní musí zůstat povoleno. Před zakázáním tohoto rozhraní povolte jiné."
     },
-    "runCommand": {
-      "title": "Spustit příkaz",
-      "message": "Opravdu chcete spustit tento příkaz?"
-    },
     "clearHistory": {
       "title": "Vymazat historii",
       "message": "Opravdu chcete vymazat celou historii připojení?"
-    },
-    "removeConnection": {
-      "title": "Odebrat připojení",
-      "message": "Opravdu chcete odebrat toto připojení z historie?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Nelze otevřít URL v prohlížeči",
     "failedToOpenUrl": "Nepodařilo se otevřít URL v prohlížeči",
     "failedToEnableInterface": "Nepodařilo se povolit rozhraní. Zkuste to prosím znovu.",
-    "failedToDisableInterface": "Nepodařilo se zakázat rozhraní. Zkuste to prosím znovu.",
-    "notConnectedToFreeShow": "Nepřipojeno k FreeShow",
-    "connectionFailed": "Připojení selhalo",
-    "invalidConfiguration": "Neplatná konfigurace"
-  },
-  "validation": {
-    "invalidHost": "Zadejte prosím platnou adresu hostitele",
-    "invalidPortConfig": "Neplatná konfigurace portu"
+    "failedToDisableInterface": "Nepodařilo se zakázat rozhraní. Zkuste to prosím znovu."
   },
   "ports": {
     "remote": "Dálkové ovládání",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Historie připojení",
-    "subtitle": "Zobrazit a spravovat vaše minulá připojení",
-    "noHistory": "Zatím žádná historie připojení",
-    "noHistoryDescription": "Vaše minulá připojení se zde zobrazí",
-    "lastUsed": "Naposledy použito",
-    "remove": "Odebrat",
-    "clear": "Vymazat",
-    "clearAll": "Vymazat vše"
+    "clear": "Vymazat"
   },
   "compactPopup": {
-    "copyUrl": "Zkopírovat URL",
-    "openInBrowser": "Otevřít v prohlížeči",
-    "openInterface": "Otevřít rozhraní",
     "enableInterface": "Povolit rozhraní",
     "disableInterface": "Zakázat rozhraní",
     "interfaceDisabled": "Rozhraní zakázáno",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Upravit název připojení",
-    "label": "Název připojení",
-    "placeholder": "Zadejte název pro toto připojení"
   }
 }

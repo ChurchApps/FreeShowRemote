@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons'
-import { LinearGradient } from 'expo-linear-gradient'
 import React, { useCallback, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Animated, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
@@ -9,7 +8,7 @@ import { configService } from '../../config/AppConfig'
 import { useConnection } from '../../contexts'
 import { ErrorLogger } from '../../services/ErrorLogger'
 import { ValidationService } from '../../services/InputValidationService'
-import { FreeShowTheme } from '../../theme/FreeShowTheme'
+import { tokens } from '../../theme/tokens'
 import { getDeviceType } from "../../utils/navigationUtils"
 
 interface ConnectionFormProps {
@@ -35,6 +34,7 @@ interface ConnectionFormProps {
   onShowQRScanner: () => void;
   onShowShareQR: () => void;
   navigation: any;
+  scale?: number;
 }
 
 const ConnectionForm: React.FC<ConnectionFormProps> = ({
@@ -60,12 +60,14 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
   onShowQRScanner,
   onShowShareQR,
   navigation: _navigation,
+  scale = 1,
 }) => {
   const { t } = useTranslation();
   const connection = useConnection();
   const { updateShowPorts } = connection.actions;
   const defaultPorts = configService.getDefaultShowPorts();
   const isTV = getDeviceType().isTV
+  const px = (value: number) => Math.round(value * scale)
 
   const getShowPorts = useCallback(() => ({
     remote: remotePort.trim() === '' ? 0 : (parseInt(remotePort) || 0),
@@ -199,20 +201,20 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
   };
 
   return (
-    <View style={styles.mainCard}>
-      <Text style={styles.cardTitle}>
+    <View style={[styles.mainCard, { padding: px(20), borderRadius: Math.round(tokens.radius.card * scale), marginBottom: px(16) }]}>
+      <Text style={[styles.cardTitle, { fontSize: px(18), marginBottom: px(16) }]}>
         {isConnected ? t('connectScreen.connectionDetails') : t('connectScreen.manualConnection')}
       </Text>
 
       <View style={styles.inputContainer}>
-        <Text style={styles.inputLabel}>{t('connectScreen.serverAddress')}</Text>
+        <Text style={[styles.inputLabel, { fontSize: px(13), marginBottom: px(8) }]}>{t('connectScreen.serverAddress')}</Text>
         <View style={styles.inputRow}>
           <FocusableTextInput
-            style={styles.textInput}
+            style={[styles.textInput, { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) }]}
             value={host}
             onChangeText={setHost}
             placeholder={configService.getNetworkConfig().hostPlaceholder}
-            placeholderTextColor={FreeShowTheme.colors.textSecondary}
+            placeholderTextColor={tokens.color.inkFaint}
             autoCapitalize="none"
             autoCorrect={false}
             editable={!isConnected}
@@ -228,7 +230,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
               accessibilityLabel="Scan QR code"
               accessibilityHint="Open camera to scan a QR code for connection details"
             >
-              <Ionicons name="qr-code-outline" size={22} color={FreeShowTheme.colors.secondary} />
+              <Ionicons name="qr-code-outline" size={px(22)} color={tokens.color.accent} />
             </TouchableOpacity>
           )}
         </View>
@@ -242,11 +244,11 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
           accessibilityLabel={showAdvanced ? "Hide interface ports" : "Show interface ports"}
           accessibilityHint="Toggle display of advanced port configuration options"
         >
-          <Text style={styles.advancedText}>{t('connectScreen.interfacePorts')}</Text>
+          <Text style={[styles.advancedText, { fontSize: px(15) }]}>{t('connectScreen.interfacePorts')}</Text>
           <Ionicons
             name={showAdvanced ? "chevron-up" : "chevron-down"}
-            size={20}
-            color={FreeShowTheme.colors.textSecondary}
+            size={px(20)}
+            color={tokens.color.inkFaint}
           />
         </TouchableOpacity>
       </TVFocusable>
@@ -255,14 +257,14 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
         <View style={styles.advancedSection}>
           <View style={styles.portGrid}>
             <View style={styles.portItem}>
-              <Text style={styles.portLabel}>{t('ports.remote')}</Text>
+              <Text style={[styles.portLabel, { fontSize: px(12), marginBottom: px(6) }]}>{t('ports.remote')}</Text>
               <View style={styles.portInputContainer}>
                 <FocusableTextInput
-                  style={styles.portInput}
+                  style={[styles.portInput, { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) }]}
                   value={remotePort}
                   onChangeText={setRemotePort}
                   placeholder=""
-                  placeholderTextColor={FreeShowTheme.colors.textSecondary}
+                  placeholderTextColor={tokens.color.inkFaint}
                   keyboardType="numeric"
                   maxLength={5}
                   editable={!isConnected}
@@ -273,7 +275,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                       style={styles.clearPortButton}
                       onPress={() => handleClearPort('remote')}
                     >
-                      <Ionicons name="close" size={16} color={FreeShowTheme.colors.textSecondary} />
+                      <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
                     </TouchableOpacity>
                   </TVFocusable>
                 )}
@@ -281,14 +283,14 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
             </View>
 
             <View style={styles.portItem}>
-              <Text style={styles.portLabel}>{t('ports.stage')}</Text>
+              <Text style={[styles.portLabel, { fontSize: px(12), marginBottom: px(6) }]}>{t('ports.stage')}</Text>
               <View style={styles.portInputContainer}>
                 <FocusableTextInput
-                  style={styles.portInput}
+                  style={[styles.portInput, { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) }]}
                   value={stagePort}
                   onChangeText={setStagePort}
                   placeholder=""
-                  placeholderTextColor={FreeShowTheme.colors.textSecondary}
+                  placeholderTextColor={tokens.color.inkFaint}
                   keyboardType="numeric"
                   maxLength={5}
                   editable={!isConnected}
@@ -298,21 +300,21 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('stage')}
                   >
-                    <Ionicons name="close" size={16} color={FreeShowTheme.colors.textSecondary} />
+                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
             </View>
 
             <View style={styles.portItem}>
-              <Text style={styles.portLabel}>{t('ports.control')}</Text>
+              <Text style={[styles.portLabel, { fontSize: px(12), marginBottom: px(6) }]}>{t('ports.control')}</Text>
               <View style={styles.portInputContainer}>
                 <TextInput
-                  style={styles.portInput}
+                  style={[styles.portInput, { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) }]}
                   value={controlPort}
                   onChangeText={setControlPort}
                   placeholder=""
-                  placeholderTextColor={FreeShowTheme.colors.textSecondary}
+                  placeholderTextColor={tokens.color.inkFaint}
                   keyboardType="numeric"
                   maxLength={5}
                   editable={!isConnected}
@@ -322,21 +324,21 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('control')}
                   >
-                    <Ionicons name="close" size={16} color={FreeShowTheme.colors.textSecondary} />
+                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
             </View>
 
             <View style={styles.portItem}>
-              <Text style={styles.portLabel}>{t('ports.output')}</Text>
+              <Text style={[styles.portLabel, { fontSize: px(12), marginBottom: px(6) }]}>{t('ports.output')}</Text>
               <View style={styles.portInputContainer}>
                 <TextInput
-                  style={styles.portInput}
+                  style={[styles.portInput, { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) }]}
                   value={outputPort}
                   onChangeText={setOutputPort}
                   placeholder=""
-                  placeholderTextColor={FreeShowTheme.colors.textSecondary}
+                  placeholderTextColor={tokens.color.inkFaint}
                   keyboardType="numeric"
                   maxLength={5}
                   editable={!isConnected}
@@ -346,21 +348,21 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('output')}
                   >
-                    <Ionicons name="close" size={16} color={FreeShowTheme.colors.textSecondary} />
+                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
             </View>
 
             <View style={styles.portItem}>
-              <Text style={styles.portLabel}>{t('ports.api')}</Text>
+              <Text style={[styles.portLabel, { fontSize: px(12), marginBottom: px(6) }]}>{t('ports.api')}</Text>
               <View style={styles.portInputContainer}>
                 <TextInput
-                  style={styles.portInput}
+                  style={[styles.portInput, { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) }]}
                   value={apiPort}
                   onChangeText={setApiPort}
                   placeholder=""
-                  placeholderTextColor={FreeShowTheme.colors.textSecondary}
+                  placeholderTextColor={tokens.color.inkFaint}
                   keyboardType="numeric"
                   maxLength={5}
                   editable={!isConnected}
@@ -370,7 +372,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('api')}
                   >
-                    <Ionicons name="close" size={16} color={FreeShowTheme.colors.textSecondary} />
+                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -378,8 +380,8 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
           </View>
 
           <View style={styles.portHelpContainer}>
-            <Text style={styles.portHelpText}>
-              <Ionicons name="information-circle-outline" size={14} color={FreeShowTheme.colors.textSecondary} />
+            <Text style={[styles.portHelpText, { fontSize: px(13), lineHeight: px(18) }]}>
+              <Ionicons name="information-circle-outline" size={px(14)} color={tokens.color.inkFaint} />
               {' '}{t('connectScreen.portHelpText')}
             </Text>
           </View>
@@ -390,8 +392,8 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                 style={styles.restoreDefaultsButton}
                 onPress={handleRestoreDefaults}
               >
-                <Ionicons name="refresh" size={16} color={FreeShowTheme.colors.textSecondary} />
-                <Text style={styles.restoreDefaultsText}>{t('connectScreen.restoreDefaults')}</Text>
+                <Ionicons name="refresh" size={px(16)} color={tokens.color.inkFaint} />
+                <Text style={[styles.restoreDefaultsText, { fontSize: px(13) }]}>{t('connectScreen.restoreDefaults')}</Text>
               </TouchableOpacity>
             </TVFocusable>
           )}
@@ -408,15 +410,9 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
               accessibilityLabel="Share connection QR code"
               accessibilityHint="Generate and display a QR code for sharing this connection"
             >
-              <LinearGradient
-                colors={['#4CAF50', '#388E3C']}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={StyleSheet.absoluteFill}
-              />
               <View style={styles.secondaryButtonContent}>
-                <Ionicons name="share-outline" size={20} color="white" />
-                <Text style={styles.secondaryButtonText}>{t('common.share')}</Text>
+                <Ionicons name="share-outline" size={px(20)} color={tokens.color.accent} />
+                <Text style={[styles.secondaryButtonText, { fontSize: px(15) }]}>{t('common.share')}</Text>
               </View>
             </TouchableOpacity>
 
@@ -428,15 +424,11 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                 accessibilityLabel="Disconnect from server"
                 accessibilityHint="End the current connection to the FreeShow server"
               >
-                <LinearGradient
-                  colors={['#F44336', '#D32F2F']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={StyleSheet.absoluteFill}
-                />
                 <View style={styles.secondaryButtonContent}>
-                  <Ionicons name="log-out-outline" size={20} color="white" />
-                  <Text style={styles.secondaryButtonText}>{t('common.disconnect')}</Text>
+                  <Ionicons name="log-out-outline" size={px(20)} color={tokens.color.danger} />
+                  <Text style={[styles.secondaryButtonText, styles.dangerText, { fontSize: px(15) }]}>
+                    {t('common.disconnect')}
+                  </Text>
                 </View>
               </TouchableOpacity>
             </TVFocusable>
@@ -445,42 +437,30 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
           isConnecting ? (
             <TVFocusable onPress={onCancelConnection}>
               <TouchableOpacity
-                style={[styles.actionButton, styles.connectingButton]}
+                style={styles.actionButton}
                 onPress={onCancelConnection}
                 accessibilityRole="button"
                 accessibilityLabel="Cancel connection attempt"
                 accessibilityHint="Stop the current connection attempt"
               >
-                <LinearGradient
-                  colors={['#F0008C', '#E0007A']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={StyleSheet.absoluteFill}
-                />
                 <View style={styles.buttonContent}>
-                  <Animated.View style={[styles.spinner, { transform: [{ rotate: spinInterpolation }] }]} />
-                  <Text style={styles.buttonText}>{t('connectScreen.connectingToInterface')}</Text>
+                  <Animated.View style={[styles.spinner, { width: px(18), height: px(18), borderRadius: px(9) }, { transform: [{ rotate: spinInterpolation }] }]} />
+                  <Text style={[styles.buttonText, { fontSize: px(15) }]}>{t('connectScreen.connectingToInterface')}</Text>
                 </View>
               </TouchableOpacity>
             </TVFocusable>
           ) : (
             <TVFocusable onPress={handleConnect}>
               <TouchableOpacity
-                style={[styles.actionButton, styles.connectButton]}
+                style={styles.actionButton}
                 onPress={handleConnect}
                 accessibilityRole="button"
                 accessibilityLabel="Connect to FreeShow server"
                 accessibilityHint="Attempt to connect to the FreeShow server with the entered details"
               >
-                <LinearGradient
-                  colors={['#F0008C', '#E0007A']}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={StyleSheet.absoluteFill}
-                />
                 <View style={styles.buttonContent}>
-                  <Ionicons name="wifi" size={24} color="white" />
-                  <Text style={styles.buttonText}>{t('common.connect')}</Text>
+                  <Ionicons name="wifi" size={px(20)} color="#ffffff" />
+                  <Text style={[styles.buttonText, { fontSize: px(15) }]}>{t('common.connect')}</Text>
                 </View>
               </TouchableOpacity>
             </TVFocusable>
@@ -493,34 +473,24 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
 
 const styles = StyleSheet.create({
   mainCard: {
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    padding: FreeShowTheme.spacing.xl,
-    marginTop: 0, // Remove default margin since spacing is handled by parent
-    marginBottom: FreeShowTheme.spacing.lg,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
+    backgroundColor: tokens.color.surface,
+    borderRadius: tokens.radius.card,
+    padding: 20,
+    marginBottom: 16,
   },
   cardTitle: {
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '700',
-    color: FreeShowTheme.colors.text,
-    marginBottom: FreeShowTheme.spacing.lg,
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: tokens.color.ink,
+    marginBottom: 16,
   },
-
   inputContainer: {
-    marginBottom: FreeShowTheme.spacing.lg,
+    marginBottom: 14,
   },
   inputLabel: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.textSecondary,
-    marginBottom: FreeShowTheme.spacing.sm,
+    fontSize: 13,
+    color: tokens.color.inkDim,
+    marginBottom: 8,
   },
   inputRow: {
     flexDirection: 'row',
@@ -528,220 +498,155 @@ const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    height: 48,
-    backgroundColor: FreeShowTheme.colors.primary,
-    borderRadius: FreeShowTheme.borderRadius.md,
-    borderWidth: 2,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-    paddingHorizontal: FreeShowTheme.spacing.md,
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text,
+    height: 46,
+    backgroundColor: tokens.color.surface2,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: tokens.color.line,
+    paddingHorizontal: 14,
+    fontSize: 15,
+    color: tokens.color.ink,
   },
   inputAction: {
-    padding: FreeShowTheme.spacing.sm,
-    marginLeft: FreeShowTheme.spacing.sm,
+    padding: 10,
+    marginLeft: 8,
   },
-
   advancedToggle: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: FreeShowTheme.spacing.md,
-    marginBottom: FreeShowTheme.spacing.md,
+    paddingVertical: 10,
+    marginBottom: 6,
   },
   advancedText: {
-    fontSize: FreeShowTheme.fontSize.md,
+    fontSize: 15,
     fontWeight: '600',
-    color: FreeShowTheme.colors.textSecondary,
+    color: tokens.color.inkDim,
   },
   advancedSection: {
-    marginTop: FreeShowTheme.spacing.md,
+    marginTop: 6,
   },
   portGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: FreeShowTheme.spacing.md,
+    gap: 12,
   },
   portItem: {
     flex: 1,
     minWidth: '45%',
   },
   portLabel: {
-    fontSize: FreeShowTheme.fontSize.xs,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.textSecondary,
-    marginBottom: FreeShowTheme.spacing.xs,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    fontSize: 12,
+    color: tokens.color.inkDim,
+    marginBottom: 6,
   },
   portInputContainer: {
     position: 'relative',
   },
   portInput: {
-    height: 40,
-    backgroundColor: FreeShowTheme.colors.primary,
-    borderRadius: FreeShowTheme.borderRadius.sm,
+    height: 46,
+    backgroundColor: tokens.color.surface2,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-    paddingHorizontal: FreeShowTheme.spacing.sm,
-    fontSize: FreeShowTheme.fontSize.sm,
-    color: FreeShowTheme.colors.text,
+    borderColor: tokens.color.line,
+    paddingHorizontal: 14,
+    fontSize: 15,
+    color: tokens.color.ink,
     textAlign: 'center',
   },
   clearPortButton: {
     position: 'absolute',
     right: 8,
-    top: 10,
-    padding: 4,
-    borderRadius: 10,
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
+    top: 12,
+    padding: 2,
   },
-
   restoreDefaultsButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: FreeShowTheme.spacing.md,
-    paddingVertical: FreeShowTheme.spacing.sm,
-    paddingHorizontal: FreeShowTheme.spacing.md,
-    borderRadius: FreeShowTheme.borderRadius.sm,
-    backgroundColor: FreeShowTheme.colors.primary,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
+    marginTop: 12,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: 14,
+    backgroundColor: tokens.color.surface2,
   },
   restoreDefaultsText: {
-    fontSize: FreeShowTheme.fontSize.sm,
+    fontSize: 13,
     fontWeight: '600',
-    color: FreeShowTheme.colors.textSecondary,
-    marginLeft: FreeShowTheme.spacing.xs,
+    color: tokens.color.inkDim,
+    marginLeft: 6,
   },
-
+  portHelpContainer: {
+    marginTop: 12,
+    marginBottom: 4,
+    paddingHorizontal: 2,
+  },
+  portHelpText: {
+    fontSize: 13,
+    color: tokens.color.inkFaint,
+    lineHeight: 18,
+    textAlign: 'left',
+  },
   actionContainer: {
-    marginTop: FreeShowTheme.spacing.xl,
+    marginTop: 18,
   },
   connectedActions: {
     flexDirection: 'row',
-    gap: FreeShowTheme.spacing.sm,
-    flex: 1,
+    gap: 10,
   },
   secondaryActionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: FreeShowTheme.spacing.md,
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    borderRadius: FreeShowTheme.borderRadius.md,
-    gap: FreeShowTheme.spacing.sm,
-    minHeight: 44,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    minHeight: 46,
     flex: 1,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    overflow: 'hidden',
+    backgroundColor: tokens.color.surface2,
   },
   actionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: FreeShowTheme.spacing.md,
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    borderRadius: FreeShowTheme.borderRadius.md,
-    gap: FreeShowTheme.spacing.sm,
-    minHeight: 44,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    overflow: 'hidden',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 16,
+    minHeight: 48,
+    backgroundColor: tokens.color.accent,
   },
   buttonContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: FreeShowTheme.spacing.md,
-    zIndex: 1,
+    gap: 10,
   },
   secondaryButtonContent: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: FreeShowTheme.spacing.sm,
-    zIndex: 1,
-  },
-  connectButton: {
-    shadowColor: '#F0008C',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  connectingButton: {
-    // Uses the same shadows as actionButton
-  },
-  shareButton: {
-    shadowColor: '#F0008C',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  disconnectButton: {
-    shadowColor: '#F0008C',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
+    gap: 8,
   },
   buttonText: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '700',
-  },
-  secondaryButtonText: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.md,
+    color: '#ffffff',
+    fontSize: 15,
     fontWeight: '600',
   },
+  secondaryButtonText: {
+    color: tokens.color.ink,
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  dangerText: {
+    color: tokens.color.danger,
+  },
   spinner: {
-    width: 20,
-    height: 20,
+    width: 18,
+    height: 18,
     borderWidth: 2,
-    borderColor: 'white',
+    borderColor: '#ffffff',
     borderTopColor: 'transparent',
-    borderRadius: 10,
-  },
-  cancelButton: {
-    backgroundColor: '#2f3542',
-    marginLeft: FreeShowTheme.spacing.md,
-  },
-  portHelpContainer: {
-    marginTop: FreeShowTheme.spacing.md,
-    marginBottom: FreeShowTheme.spacing.sm,
-    paddingHorizontal: FreeShowTheme.spacing.sm,
-  },
-  portHelpText: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    color: FreeShowTheme.colors.textSecondary,
-    lineHeight: 18,
-    textAlign: 'left',
+    borderRadius: 9,
   },
 });
 

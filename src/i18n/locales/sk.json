@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Zrušiť",
-    "confirm": "Potvrdiť",
-    "ok": "OK",
-    "save": "Uložiť",
-    "delete": "Odstrániť",
-    "edit": "Upraviť",
-    "close": "Zavrieť",
     "loading": "Načítava sa...",
     "error": "Chyba",
-    "retry": "Skúsiť znova",
     "share": "Zdieľať",
     "disconnect": "Odpojiť",
     "connect": "Pripojiť",
@@ -32,8 +25,6 @@
     "disconnected": "Odpojené"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Ovládajte vaše prezentácie",
     "manualConnection": "Manuálne pripojenie",
     "connectionDetails": "Podrobnosti pripojenia",
     "serverAddress": "Adresa servera",
@@ -122,29 +113,8 @@
     "none": "Žiadne",
     "noneDescription": "Zostať na obrazovke Pripojiť"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Nepripojené k FreeShow",
-    "goToConnect": "Prejsť na Pripojiť",
-    "apiNotAvailable": "API rozhranie nie je dostupné",
-    "apiNotAvailableDescription": "API rozhranie je vypnuté vo vašom aktuálnom pripojení. Pre použitie API funkcií povoľte API port vo FreeShow a znova sa pripojte.",
-    "reconnectWithApi": "Pripojiť znova s API",
-    "favorites": "Obľúbené",
-    "noFavorites": "Zatiaľ žiadne obľúbené. Ťuknite na hviezdičku pri akomkoľvek príkaze pre pridanie.",
-    "categories": "Kategórie",
-    "customCommand": "Vlastný príkaz",
-    "connectionFailed": "Pripojenie zlyhalo",
-    "setupFailed": "Nastavenie zlyhalo",
-    "commandFailed": "Príkaz zlyhal",
-    "fullscreenHint": "Dvakrát ťuknite na ktorýkoľvek roh pre opustenie celoobrazovkového režimu"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Odpojiť",
-      "message": "Ste si istí, že sa chcete odpojiť od FreeShow?"
-    },
     "enableInterface": {
-      "title": "Povoliť rozhranie",
       "invalidPort": "Neplatný port",
       "invalidPortMessage": "Prosím zadajte platné číslo portu medzi 1 a 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Nie je možné vypnúť rozhranie",
       "cannotDisableMessage": "Aspoň jedno rozhranie musí zostať povolené. Prosím povoľte iné rozhranie pred vypnutím tohto."
     },
-    "runCommand": {
-      "title": "Spustiť príkaz",
-      "message": "Ste si istí, že chcete spustiť tento príkaz?"
-    },
     "clearHistory": {
       "title": "Vymazať históriu",
       "message": "Ste si istí, že chcete vymazať celú históriu pripojení?"
-    },
-    "removeConnection": {
-      "title": "Odstrániť pripojenie",
-      "message": "Ste si istí, že chcete odstrániť toto pripojenie z histórie?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Nie je možné otvoriť URL v prehliadači",
     "failedToOpenUrl": "Nepodarilo sa otvoriť URL v prehliadači",
     "failedToEnableInterface": "Nepodarilo sa povoliť rozhranie. Prosím skúste znova.",
-    "failedToDisableInterface": "Nepodarilo sa vypnúť rozhranie. Prosím skúste znova.",
-    "notConnectedToFreeShow": "Nepripojené k FreeShow",
-    "connectionFailed": "Pripojenie zlyhalo",
-    "invalidConfiguration": "Neplatná konfigurácia"
-  },
-  "validation": {
-    "invalidHost": "Prosím zadajte platnú adresu hostiteľa",
-    "invalidPortConfig": "Neplatná konfigurácia portu"
+    "failedToDisableInterface": "Nepodarilo sa vypnúť rozhranie. Prosím skúste znova."
   },
   "ports": {
     "remote": "Diaľkové",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "História pripojení",
-    "subtitle": "Zobraziť a spravovať vaše minulé pripojenia",
-    "noHistory": "Zatiaľ žiadna história pripojení",
-    "noHistoryDescription": "Vaše minulé pripojenia sa zobrazia tu",
-    "lastUsed": "Naposledy použité",
-    "remove": "Odstrániť",
-    "clear": "Vymazať",
-    "clearAll": "Vymazať všetko"
+    "clear": "Vymazať"
   },
   "compactPopup": {
-    "copyUrl": "Kopírovať URL",
-    "openInBrowser": "Otvoriť v prehliadači",
-    "openInterface": "Otvoriť rozhranie",
     "enableInterface": "Povoliť rozhranie",
     "disableInterface": "Vypnúť rozhranie",
     "interfaceDisabled": "Rozhranie vypnuté",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Upraviť názov pripojenia",
-    "label": "Názov pripojenia",
-    "placeholder": "Zadajte názov pre toto pripojenie"
   }
 }

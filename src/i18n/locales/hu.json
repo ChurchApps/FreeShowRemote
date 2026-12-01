@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Mégse",
-    "confirm": "Megerősítés",
-    "ok": "OK",
-    "save": "Mentés",
-    "delete": "Törlés",
-    "edit": "Szerkesztés",
-    "close": "Bezárás",
     "loading": "Betöltés...",
     "error": "Hiba",
-    "retry": "Újra",
     "share": "Megosztás",
     "disconnect": "Kapcsolat bontása",
     "connect": "Csatlakozás",
@@ -32,8 +25,6 @@
     "disconnected": "Kapcsolat bontva"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Irányítsa a prezentációkat",
     "manualConnection": "Kézi csatlakozás",
     "connectionDetails": "Kapcsolat részletei",
     "serverAddress": "Kiszolgáló címe",
@@ -122,29 +113,8 @@
     "none": "Nincs",
     "noneDescription": "Maradjon a Csatlakozás képernyőn"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Nincs csatlakozva a FreeShow-hoz",
-    "goToConnect": "Ugrás a csatlakozáshoz",
-    "apiNotAvailable": "API felület nem elérhető",
-    "apiNotAvailableDescription": "Az API felület le van tiltva a jelenlegi kapcsolatban. Az API funkciók használatához engedélyezze az API portot a FreeShow-ban és csatlakozzon újra.",
-    "reconnectWithApi": "Újracsatlakozás API-val",
-    "favorites": "Kedvencek",
-    "noFavorites": "Még nincsenek kedvencek. Kappintson a csillagra bármely parancsnál a hozzáadásához.",
-    "categories": "Kategóriák",
-    "customCommand": "Egyéni parancs",
-    "connectionFailed": "Kapcsolódás sikertelen",
-    "setupFailed": "Beállítás sikertelen",
-    "commandFailed": "Parancs sikertelen",
-    "fullscreenHint": "Koppintson kétszer bármelyik sarokra a teljes képernyős módból való kilépéshez"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Kapcsolat bontása",
-      "message": "Biztosan megszakítja a kapcsolatot a FreeShow-val?"
-    },
     "enableInterface": {
-      "title": "Felület engedélyezése",
       "invalidPort": "Érvénytelen port",
       "invalidPortMessage": "Kérjük, adjon meg egy érvényes portszámot 1 és 65535 között"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Felület nem tiltható le",
       "cannotDisableMessage": "Legalább egy felületnek engedélyezve kell maradnia. Kérjük, engedélyezzen egy másik felületet, mielőtt letiltja ezt."
     },
-    "runCommand": {
-      "title": "Parancs futtatása",
-      "message": "Biztosan futtatni szeretné ezt a parancsot?"
-    },
     "clearHistory": {
       "title": "Előzmények törlése",
       "message": "Biztosan törli az összes kapcsolatelőzményt?"
-    },
-    "removeConnection": {
-      "title": "Kapcsolat eltávolítása",
-      "message": "Biztosan eltávolítja ezt a kapcsolatot az előzményekből?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Nem lehet megnyitni az URL-t böngészőben",
     "failedToOpenUrl": "Nem sikerült megnyitni az URL-t böngészőben",
     "failedToEnableInterface": "Nem sikerült engedélyezni a felületet. Kérjük, próbálja újra.",
-    "failedToDisableInterface": "Nem sikerült letiltani a felületet. Kérjük, próbálja újra.",
-    "notConnectedToFreeShow": "Nincs csatlakozva a FreeShow-hoz",
-    "connectionFailed": "Kapcsolódás sikertelen",
-    "invalidConfiguration": "Érvénytelen konfiguráció"
-  },
-  "validation": {
-    "invalidHost": "Kérjük, adjon meg egy érvényes gazdagép címet",
-    "invalidPortConfig": "Érvénytelen port konfiguráció"
+    "failedToDisableInterface": "Nem sikerült letiltani a felületet. Kérjük, próbálja újra."
   },
   "ports": {
     "remote": "Remote",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Kapcsolatelőzmények",
-    "subtitle": "Megtekintheti és kezelheti korábbi kapcsolatait",
-    "noHistory": "Még nincs kapcsolatelőzmény",
-    "noHistoryDescription": "A korábbi kapcsolatok itt jelennek meg",
-    "lastUsed": "Utoljára használva",
-    "remove": "Eltávolítás",
-    "clear": "Törlés",
-    "clearAll": "Összes törlése"
+    "clear": "Törlés"
   },
   "compactPopup": {
-    "copyUrl": "URL másolása",
-    "openInBrowser": "Megnyitás böngészőben",
-    "openInterface": "Felület megnyitása",
     "enableInterface": "Felület engedélyezése",
     "disableInterface": "Felület letiltása",
     "interfaceDisabled": "Felület letiltva",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Kapcsolat nevének szerkesztése",
-    "label": "Kapcsolat neve",
-    "placeholder": "Adja meg a kapcsolat nevét"
   }
 }

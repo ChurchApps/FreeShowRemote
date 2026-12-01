@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Atšaukti",
-    "confirm": "Patvirtinti",
-    "ok": "Gerai",
-    "save": "Išsaugoti",
-    "delete": "Ištrinti",
-    "edit": "Redaguoti",
-    "close": "Uždaryti",
     "loading": "Kraunama...",
     "error": "Klaida",
-    "retry": "Bandyti dar kartą",
     "share": "Dalintis",
     "disconnect": "Atsijungti",
     "connect": "Prisijungti",
@@ -32,8 +25,6 @@
     "disconnected": "Atsijungta"
   },
   "connectScreen": {
-    "title": "FreeShow nuotolinis valdymas",
-    "subtitle": "Valdykite savo pristatymus",
     "manualConnection": "Rankinis prisijungimas",
     "connectionDetails": "Prisijungimo informacija",
     "serverAddress": "Serverio adresas",
@@ -122,29 +113,8 @@
     "none": "Nėra",
     "noneDescription": "Likti prisijungimo ekrane"
   },
-  "apiScreen": {
-    "title": "FreeShow nuotolinis valdymas",
-    "notConnected": "Neprisijungta prie FreeShow",
-    "goToConnect": "Eiti į prisijungimą",
-    "apiNotAvailable": "API sąsaja neprieinama",
-    "apiNotAvailableDescription": "API sąsaja išjungta jūsų dabartiniame prisijungime. Norėdami naudoti API funkcijas, įjunkite API prievadą FreeShow ir prisijunkite iš naujo.",
-    "reconnectWithApi": "Prisijungti iš naujo su API",
-    "favorites": "Mėgstamiausi",
-    "noFavorites": "Kol kas mėgstamiausių nėra. Bakstelėkite žvaigždutę ant bet kurios komandos, kad ją pridėtumėte.",
-    "categories": "Kategorijos",
-    "customCommand": "Pasirinktinė komanda",
-    "connectionFailed": "Prisijungimas nepavyko",
-    "setupFailed": "Nustatymas nepavyko",
-    "commandFailed": "Komanda nepavyko",
-    "fullscreenHint": "Dukart bakstelėkite bet kurį kampą, kad išeitumėte iš viso ekrano režimo"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Atsijungti",
-      "message": "Ar tikrai norite atsijungti nuo FreeShow?"
-    },
     "enableInterface": {
-      "title": "Įjungti sąsają",
       "invalidPort": "Netinkamas prievadas",
       "invalidPortMessage": "Įveskite tinkamą prievado numerį nuo 1 iki 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Negalima išjungti sąsajos",
       "cannotDisableMessage": "Bent viena sąsaja turi likti įjungta. Prieš išjungdami šią sąsają, įjunkite kitą."
     },
-    "runCommand": {
-      "title": "Vykdyti komandą",
-      "message": "Ar tikrai norite vykdyti šią komandą?"
-    },
     "clearHistory": {
       "title": "Išvalyti istoriją",
       "message": "Ar tikrai norite išvalyti visą prisijungimų istoriją?"
-    },
-    "removeConnection": {
-      "title": "Pašalinti prisijungimą",
-      "message": "Ar tikrai norite pašalinti šį prisijungimą iš istorijos?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Negalima atidaryti URL naršyklėje",
     "failedToOpenUrl": "Nepavyko atidaryti URL naršyklėje",
     "failedToEnableInterface": "Nepavyko įjungti sąsajos. Bandykite dar kartą.",
-    "failedToDisableInterface": "Nepavyko išjungti sąsajos. Bandykite dar kartą.",
-    "notConnectedToFreeShow": "Neprisijungta prie FreeShow",
-    "connectionFailed": "Prisijungimas nepavyko",
-    "invalidConfiguration": "Netinkama konfigūracija"
-  },
-  "validation": {
-    "invalidHost": "Įveskite tinkamą serverio adresą",
-    "invalidPortConfig": "Netinkama prievado konfigūracija"
+    "failedToDisableInterface": "Nepavyko išjungti sąsajos. Bandykite dar kartą."
   },
   "ports": {
     "remote": "Nuotolinis",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Prisijungimų istorija",
-    "subtitle": "Peržiūrėkite ir valdykite savo ankstesnius prisijungimus",
-    "noHistory": "Prisijungimų istorijos dar nėra",
-    "noHistoryDescription": "Jūsų ankstesni prisijungimai bus rodomi čia",
-    "lastUsed": "Paskutinį kartą naudota",
-    "remove": "Pašalinti",
-    "clear": "Išvalyti",
-    "clearAll": "Išvalyti viską"
+    "clear": "Išvalyti"
   },
   "compactPopup": {
-    "copyUrl": "Kopijuoti URL",
-    "openInBrowser": "Atidaryti naršyklėje",
-    "openInterface": "Atidaryti sąsają",
     "enableInterface": "Įjungti sąsają",
     "disableInterface": "Išjungti sąsają",
     "interfaceDisabled": "Sąsaja išjungta",
     "port": "Prievadas"
-  },
-  "editNickname": {
-    "title": "Redaguoti prisijungimo pavadinimą",
-    "label": "Prisijungimo pavadinimas",
-    "placeholder": "Įveskite šio prisijungimo pavadinimą"
   }
 }

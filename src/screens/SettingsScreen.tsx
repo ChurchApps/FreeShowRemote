@@ -1,22 +1,147 @@
 import { Ionicons } from '@expo/vector-icons';
+import Constants from 'expo-constants';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { LinearGradient } from 'expo-linear-gradient';
+import { CaretRight } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Dimensions, Image, Modal, Platform, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Modal, Platform, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import ConfirmationModal from '../components/ConfirmationModal';
 import TVFocusable from '../components/TVFocusable';
 import { configService } from '../config/AppConfig';
 import { useSettings } from '../contexts';
 import { FreeShowTheme } from '../theme/FreeShowTheme';
+import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
-import { getDeviceType } from '../utils/navigationUtils';
+import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
+import ScreenTitle from '../components/ScreenTitle';
 
 interface SettingsScreenProps {
   navigation: any;
 }
 
+interface RowProps {
+  title: string;
+  description?: string;
+  onPress?: () => void;
+  danger?: boolean;
+  children?: React.ReactNode;
+  accessibilityHint?: string;
+  scale?: number;
+  tv?: boolean;
+  hasTVPreferredFocus?: boolean;
+}
+
+const Row: React.FC<RowProps> = ({
+  title,
+  description,
+  onPress,
+  danger,
+  children,
+  accessibilityHint,
+  scale = 1,
+  tv = false,
+  hasTVPreferredFocus = false,
+}) => {
+  const px = (value: number) => Math.round(value * scale);
+
+  const content = (
+    <>
+      <View style={{ flex: 1, paddingRight: px(12) }}>
+        <Text
+          style={{
+            fontSize: px(16),
+            fontWeight: 'bold',
+            color: danger ? tokens.color.danger : tokens.color.ink,
+          }}
+        >
+          {title}
+        </Text>
+        {!!description && (
+          <Text style={{ fontSize: px(13), lineHeight: px(18), color: tokens.color.inkDim, marginTop: 2 }}>
+            {description}
+          </Text>
+        )}
+      </View>
+      {!!children && <View style={{ alignItems: 'flex-end', justifyContent: 'center' }}>{children}</View>}
+    </>
+  );
+
+  const rowStyle = {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    paddingHorizontal: px(16),
+    paddingVertical: px(14),
+    minHeight: px(64),
+    ...(tv && { borderRadius: px(tokens.radius.card), backgroundColor: tokens.color.surface }),
+  };
+
+  if (tv && onPress) {
+    return (
+      <TVFocusable
+        onPress={onPress}
+        hasTVPreferredFocus={hasTVPreferredFocus}
+        focusRadius={Math.round(tokens.radius.card * scale)}
+        style={rowStyle}
+      >
+        {content}
+      </TVFocusable>
+    );
+  }
+
+  return (
+    <TouchableOpacity
+      style={rowStyle}
+      onPress={onPress}
+      disabled={!onPress}
+      activeOpacity={onPress ? 0.7 : 1}
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={title}
+      accessibilityHint={accessibilityHint}
+    >
+      {content}
+    </TouchableOpacity>
+  );
+};
+
+const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: number; tv?: boolean }> = ({
+  label,
+  children,
+  scale = 1,
+  tv = false,
+}) => {
+  const items = React.Children.toArray(children);
+  const radius = Math.round(tokens.radius.card * scale);
+
+  return (
+    <View style={{ marginTop: Math.round(22 * scale) }}>
+      <Text
+        style={{
+          fontSize: Math.round(15 * scale),
+          fontWeight: 'bold',
+          color: tokens.color.inkDim,
+          marginHorizontal: 4,
+          marginBottom: Math.round(10 * scale),
+        }}
+      >
+        {label}
+      </Text>
+      <View style={tv ? { gap: Math.round(10 * scale) } : { borderRadius: radius, backgroundColor: tokens.color.surface, overflow: 'hidden' }}>
+        {items.map((child, index) => (
+          <React.Fragment key={index}>
+            {!tv && index > 0 && (
+              <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: tokens.color.line, marginLeft: 16, marginRight: 16 }} />
+            )}
+            {child}
+          </React.Fragment>
+        ))}
+      </View>
+    </View>
+  );
+};
+
 const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
+  const phoneTopInset = useSafeAreaInsets().top;
   const { t } = useTranslation();
   const { settings, history, actions } = useSettings();
   const [autoReconnect, setAutoReconnect] = useState(settings?.autoReconnect || false);
@@ -24,6 +149,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
   const [autoLaunchFullscreen, setAutoLaunchFullscreen] = useState(settings?.autoLaunchFullscreen || false);
   const [keepAwake, setKeepAwake] = useState(settings?.keepAwake || false);
   const [showLaunchPicker, setShowLaunchPicker] = useState(false);
+  const [showClearHistoryConfirm, setShowClearHistoryConfirm] = useState(false);
 
   const showOptions: ShowOption[] = [
     {
@@ -105,234 +231,275 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
     await actions.updateSettings({ autoLaunchFullscreen: value });
   };
 
+  const handleClearHistory = () => {
+    setShowClearHistoryConfirm(true);
+  };
+
+  const confirmClearHistory = async () => {
+    await actions.clearHistory();
+    setShowClearHistoryConfirm(false);
+  };
+
   const getSelectedShow = () => {
     return showOptions.find(option => option.id === autoLaunchInterface) || showOptions[0];
   };
 
   const selectedShow = getSelectedShow();
 
-  const isTV = getDeviceType().isTV;
-  const SafeAreaWrapper = isTV ? SafeAreaView : View;
+  const { isTV } = getDeviceType();
+  const isPhone = isPhoneLayout();
+  const appVersion = Constants.expoConfig?.version ?? '';
+
+  const switchTrack = { false: tokens.color.line, true: tokens.color.accent };
+
+  const renderContent = (options: {
+    scale: number;
+    tv: boolean;
+    padH: number;
+    padTop: number;
+    padBottom: number;
+  }) => {
+    const { scale, tv, padH, padTop, padBottom } = options;
+    const px = (value: number) => Math.round(value * scale);
+
+    const switchControl = (value: boolean, onChange: (next: boolean) => void) => (
+      <View pointerEvents={tv ? 'none' : 'auto'}>
+        <Switch
+          style={[styles.settingSwitch, tv && { transform: [{ scale: 1.4 }] }]}
+          value={value}
+          onValueChange={onChange}
+          trackColor={switchTrack}
+          thumbColor="#ffffff"
+          ios_backgroundColor={tokens.color.line}
+        />
+      </View>
+    );
+
+    return (
+      <SafeAreaView style={styles.phoneContainer} edges={['left', 'right']}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={{
+            paddingHorizontal: padH,
+            paddingTop: padTop,
+            paddingBottom: padBottom,
+          }}
+          showsVerticalScrollIndicator={false}
+        >
+          <ScreenTitle title={t('settingsScreen.title')} scale={scale} tv={tv} />
+          <Text style={{ fontSize: px(14), color: tokens.color.inkDim, marginHorizontal: px(4), marginTop: px(4), marginBottom: px(6) }}>
+            {t('settingsScreen.subtitle')}
+          </Text>
+
+          <Group tv={tv} label={t('settingsScreen.groupScreen')} scale={scale}>
+            <Row
+              title={t('settingsScreen.keepScreenAwake')}
+              description={t('settingsScreen.keepAwakeDescription')}
+              scale={scale}
+              tv={tv}
+              onPress={tv ? () => handleKeepAwakeToggle(!keepAwake) : undefined}
+              hasTVPreferredFocus={tv}
+            >
+              {switchControl(keepAwake, handleKeepAwakeToggle)}
+            </Row>
+
+            <Row
+              title={t('settingsScreen.autoReconnect')}
+              description={t('settingsScreen.autoReconnectDescription')}
+              onPress={() => handleAutoReconnectToggle(!autoReconnect)}
+              scale={scale}
+              tv={tv}
+            >
+              {switchControl(autoReconnect, handleAutoReconnectToggle)}
+            </Row>
+          </Group>
+
+          {autoReconnect && (
+            <Group tv={tv} label={t('settingsScreen.groupWhenYouConnect')} scale={scale}>
+              <Row
+                title={t('settingsScreen.openScreenAutomatically')}
+                description={t('settingsScreen.autoLaunchInterfaceDescription')}
+                onPress={() => setShowLaunchPicker(true)}
+                accessibilityHint="Choose which interface opens after connecting"
+                scale={scale}
+                tv={tv}
+              >
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(6), maxWidth: px(180) }}>
+                  <Text style={{ fontSize: px(15), color: tokens.color.inkDim }} numberOfLines={1}>
+                    {selectedShow.title}
+                  </Text>
+                  <CaretRight size={px(16)} color={tokens.color.inkFaint} weight="bold" />
+                </View>
+              </Row>
+
+              {autoLaunchInterface !== 'none' && autoLaunchInterface !== 'api' && (
+                <Row
+                  title={t('settingsScreen.startInFullscreen')}
+                  description={t('settingsScreen.autoLaunchFullscreenDescription')}
+                  scale={scale}
+                  tv={tv}
+                  onPress={tv ? () => handleAutoLaunchFullscreenToggle(!autoLaunchFullscreen) : undefined}
+                >
+                  {switchControl(autoLaunchFullscreen, handleAutoLaunchFullscreenToggle)}
+                </Row>
+              )}
+            </Group>
+          )}
+
+          <Group tv={tv} label={t('settingsScreen.groupComputers')} scale={scale}>
+            <Row
+              title={t('settingsScreen.savedComputers')}
+              description={t('settingsScreen.connectionHistoryDescription', { count: history.length })}
+              onPress={() => navigation.navigate('ConnectionHistory')}
+              accessibilityHint="Open the list of saved computers"
+              scale={scale}
+              tv={tv}
+            >
+              <CaretRight size={px(16)} color={tokens.color.inkFaint} weight="bold" />
+            </Row>
+
+            <Row
+              title={t('settingsScreen.clearHistory')}
+              onPress={handleClearHistory}
+              danger
+              accessibilityHint="Remove every saved computer from history"
+              scale={scale}
+              tv={tv}
+            />
+          </Group>
+
+          {!!appVersion && (
+            <Text style={{ marginTop: px(28), textAlign: 'center', fontSize: px(13), color: tokens.color.inkFaint }}>
+              {`v${appVersion}`}
+            </Text>
+          )}
+        </ScrollView>
+      </SafeAreaView>
+    );
+  };
 
   return (
     <>
-      <LinearGradient colors={FreeShowTheme.gradients.appBackground} style={styles.container}>
-        <SafeAreaWrapper style={[styles.safeAreaContainer, { backgroundColor: 'transparent' }]}>
-          <View style={styles.animatedContainer}>
-            <ScrollView style={styles.scrollView} contentContainerStyle={isTV ? styles.scrollContent : styles.scrollContentWithFloatingNav} showsVerticalScrollIndicator={false} bounces={false}>
-              <View style={styles.header}>
-                <View style={styles.brandCard}>
-                  <LinearGradient colors={['rgba(240, 0, 140, 0.12)', 'rgba(240, 0, 140, 0.04)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.brandGradient}>
-                    <View style={styles.titleSection}>
-                      <Text style={[styles.title, Dimensions.get('window').width >= 768 && styles.titleTablet]}>{t('settingsScreen.title')}</Text>
-                      <Text style={[styles.subtitle, Dimensions.get('window').width >= 768 && styles.subtitleTablet]}>{t('settingsScreen.subtitle')}</Text>
-                    </View>
-
-                    <View style={styles.logoContainer}>
-                      <Image source={require('../../assets/app-icon.png')} style={styles.logo} resizeMode="contain" />
-                    </View>
-                  </LinearGradient>
-                </View>
-              </View>
-
-              {!isTV && (
-                <View style={styles.settingsCard}>
-                  <TouchableOpacity style={styles.settingItem} activeOpacity={0.7}>
-                    <View style={styles.settingInfo}>
-                      <View style={styles.settingTitleRow}>
-                        <View style={styles.iconContainer}>
-                          <Ionicons name="moon" size={20} color={FreeShowTheme.colors.secondary} />
-                        </View>
-                        <Text style={styles.settingTitle}>{t('settingsScreen.keepAwake')}</Text>
-                      </View>
-                      <Text style={styles.settingDescription}>{t('settingsScreen.keepAwakeDescription')}</Text>
-                    </View>
-                    <Switch
-                      style={styles.settingSwitch}
-                      value={keepAwake}
-                      onValueChange={handleKeepAwakeToggle}
-                      trackColor={{
-                        false: FreeShowTheme.colors.primaryLighter,
-                        true: FreeShowTheme.colors.secondary + '60',
-                      }}
-                      thumbColor={keepAwake ? FreeShowTheme.colors.secondary : FreeShowTheme.colors.text}
-                      ios_backgroundColor={FreeShowTheme.colors.primaryLighter}
-                    />
-                  </TouchableOpacity>
-
-                  {/* <View style={styles.settingDivider} /> */}
-                </View>
-              )}
-
-              <View style={styles.sectionSeparator}>
-                <View style={styles.separatorLine} />
-                <Text style={styles.separatorText}>{t('settingsScreen.autoConnection')}</Text>
-                <View style={styles.separatorLine} />
-              </View>
-
-              <TVFocusable onPress={() => handleAutoReconnectToggle(!autoReconnect)}>
-                <View style={styles.settingsCard}>
-                  <TouchableOpacity style={styles.settingItem} activeOpacity={0.7}>
-                    <View style={styles.settingInfo}>
-                      <View style={styles.settingTitleRow}>
-                        <View style={styles.iconContainer}>
-                          <Ionicons name="refresh" size={20} color={FreeShowTheme.colors.secondary} />
-                        </View>
-                        <Text style={styles.settingTitle}>{t('settingsScreen.autoReconnect')}</Text>
-                      </View>
-                      <Text style={styles.settingDescription}>{t('settingsScreen.autoReconnectDescription')}</Text>
-                    </View>
-                    <Switch
-                      style={styles.settingSwitch}
-                      value={autoReconnect}
-                      onValueChange={handleAutoReconnectToggle}
-                      trackColor={{
-                        false: FreeShowTheme.colors.primaryLighter,
-                        true: FreeShowTheme.colors.secondary + '60',
-                      }}
-                      thumbColor={autoReconnect ? FreeShowTheme.colors.secondary : FreeShowTheme.colors.text}
-                      ios_backgroundColor={FreeShowTheme.colors.primaryLighter}
-                    />
-                  </TouchableOpacity>
-                </View>
-              </TVFocusable>
-
-              {/* Auto-Launch Interface - only show if auto-reconnect is enabled */}
-              {autoReconnect && (
-                <>
-                  <View style={styles.spacer} />
-                  <TVFocusable onPress={() => setShowLaunchPicker(true)}>
-                    <View style={styles.settingsCard}>
-                      <TouchableOpacity style={styles.settingItem} activeOpacity={0.7}>
-                        <View style={styles.settingInfo}>
-                          <View style={styles.settingTitleRow}>
-                            <View style={styles.iconContainer}>
-                              <Ionicons name="play-circle" size={20} color={FreeShowTheme.colors.secondary} />
-                            </View>
-                            <Text style={styles.settingTitle}>{t('settingsScreen.autoLaunchInterface')}</Text>
-                          </View>
-                          <Text style={styles.settingDescription}>{t('settingsScreen.autoLaunchInterfaceDescription')}</Text>
-                        </View>
-                        <TouchableOpacity style={styles.pickerButton} onPress={() => setShowLaunchPicker(true)} activeOpacity={0.8}>
-                          <View style={styles.pickerButtonContent}>
-                            <View style={styles.pickerIcon}>
-                              <Ionicons name={selectedShow.icon as any} size={16} color={selectedShow.color} />
-                            </View>
-                            <Text style={styles.pickerButtonText}>{selectedShow.title}</Text>
-                            <Ionicons name="chevron-down" size={16} color={FreeShowTheme.colors.textSecondary} />
-                          </View>
-                        </TouchableOpacity>
-                      </TouchableOpacity>
-                    </View>
-                  </TVFocusable>
-                </>
-              )}
-
-              {/* Auto-Launch Fullscreen - only show if auto-launch is enabled and not 'none' or 'api' */}
-              {autoLaunchInterface !== 'none' && autoLaunchInterface !== 'api' && (
-                <>
-                  <View style={styles.spacer} />
-
-                  <TVFocusable onPress={() => handleAutoLaunchFullscreenToggle(!autoLaunchFullscreen)}>
-                    <View style={styles.settingsCard}>
-                      <TouchableOpacity style={styles.settingItem} activeOpacity={0.7}>
-                        <View style={styles.settingInfo}>
-                          <View style={styles.settingTitleRow}>
-                            <View style={styles.iconContainer}>
-                              <Ionicons name="expand" size={20} color={FreeShowTheme.colors.secondary} />
-                            </View>
-                            <Text style={styles.settingTitle}>{t('settingsScreen.autoLaunchFullscreen')}</Text>
-                          </View>
-                          <Text style={styles.settingDescription}>{t('settingsScreen.autoLaunchFullscreenDescription')}</Text>
-                        </View>
-                        <Switch
-                          style={styles.settingSwitch}
-                          value={autoLaunchFullscreen}
-                          onValueChange={handleAutoLaunchFullscreenToggle}
-                          trackColor={{
-                            false: FreeShowTheme.colors.primaryLighter,
-                            true: FreeShowTheme.colors.secondary + '60',
-                          }}
-                          thumbColor={autoLaunchFullscreen ? FreeShowTheme.colors.secondary : FreeShowTheme.colors.text}
-                          ios_backgroundColor={FreeShowTheme.colors.primaryLighter}
-                        />
-                      </TouchableOpacity>
-                    </View>
-                  </TVFocusable>
-                </>
-              )}
-
-              <View style={styles.sectionSeparator}>
-                <View style={styles.separatorLine} />
-                <Text style={styles.separatorText}>{t('settingsScreen.history')}</Text>
-                <View style={styles.separatorLine} />
-              </View>
-
-              <TVFocusable onPress={() => navigation.navigate('ConnectionHistory')}>
-                <View style={styles.settingsCard}>
-                  <TouchableOpacity style={styles.settingItem} onPress={() => navigation.navigate('ConnectionHistory')} activeOpacity={0.7}>
-                    <View style={styles.settingInfo}>
-                      <View style={styles.settingTitleRow}>
-                        <View style={styles.iconContainer}>
-                          <Ionicons name="time" size={20} color={FreeShowTheme.colors.secondary} />
-                        </View>
-                        <Text style={styles.settingTitle}>{t('settingsScreen.connectionHistory')}</Text>
-                      </View>
-                      <Text style={styles.settingDescription}>
-                        {t('settingsScreen.connectionHistoryDescription', {
-                          count: history.length,
-                        })}
-                      </Text>
-                    </View>
-                    <View style={styles.actionIcon}>
-                      <Ionicons name="chevron-forward" size={20} color={FreeShowTheme.colors.secondary} />
-                    </View>
-                  </TouchableOpacity>
-                </View>
-              </TVFocusable>
-            </ScrollView>
-          </View>
-        </SafeAreaWrapper>
-      </LinearGradient>
+      {isPhone
+        ? renderContent({ scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 12, padBottom: 120 })
+        : renderContent(getWideLayout())}
 
       <Modal visible={showLaunchPicker} transparent={true} animationType="fade" onRequestClose={() => setShowLaunchPicker(false)}>
         <View style={styles.modalOverlay}>
-          <View style={styles.modalContent}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>{t('settingsScreen.autoLaunchInterface')}</Text>
+          <View
+            style={[
+              styles.modalContent,
+              isTV && { maxWidth: 820, borderRadius: Math.round(tokens.radius.panel * 1.5) },
+            ]}
+          >
+            <View style={[styles.modalHeader, isTV && { padding: 26, paddingBottom: 18 }]}>
+              <Text style={[styles.modalTitle, isTV && { fontSize: 27 }]} numberOfLines={1}>
+                {t('settingsScreen.autoLaunchInterface')}
+              </Text>
 
-              <TVFocusable onPress={() => setShowLaunchPicker(false)}>
+              {isTV ? (
+                <TVFocusable
+                  onPress={() => setShowLaunchPicker(false)}
+                  focusRadius={27}
+                  style={[styles.modalCloseButton, { width: 54, height: 54, borderRadius: 27 }]}
+                >
+                  <Ionicons name="close" size={28} color={tokens.color.inkDim} />
+                </TVFocusable>
+              ) : (
                 <TouchableOpacity style={styles.modalCloseButton} onPress={() => setShowLaunchPicker(false)} activeOpacity={0.8}>
-                  <Ionicons name="close" size={24} color={FreeShowTheme.colors.textSecondary} />
+                  <Ionicons name="close" size={20} color={tokens.color.inkDim} />
                 </TouchableOpacity>
-              </TVFocusable>
+              )}
             </View>
 
-            <ScrollView style={styles.modalList} showsVerticalScrollIndicator={false}>
-              {showOptions.map(option => (
-                <TVFocusable onPress={() => handleAutoLaunchSelect(option.id)}>
-                  <TouchableOpacity key={option.id} style={[styles.modalOption, autoLaunchInterface === option.id && styles.modalOptionSelected]} onPress={() => handleAutoLaunchSelect(option.id)} activeOpacity={0.7}>
-                    <View style={styles.modalOptionIcon}>
-                      <View style={[styles.optionIconBg, { backgroundColor: option.color + '20' }]}>
-                        <Ionicons name={option.icon as any} size={22} color={option.color} />
+            <ScrollView style={[styles.modalList, isTV && { maxHeight: 560 }]} showsVerticalScrollIndicator={false}>
+              {showOptions.map((option, index) => {
+                const selected = autoLaunchInterface === option.id;
+                const optionBody = (
+                  <>
+                    <View style={{ marginRight: isTV ? 18 : 12 }}>
+                      <View
+                        style={[
+                          styles.optionIconBg,
+                          isTV && { width: 54, height: 54, borderRadius: 16 },
+                        ]}
+                      >
+                        <Ionicons name={option.icon as any} size={isTV ? 30 : 20} color={option.color} />
                       </View>
                     </View>
-                    <View style={styles.modalOptionInfo}>
-                      <Text style={styles.modalOptionTitle}>{option.title}</Text>
-                      <Text style={styles.modalOptionDescription}>{option.description}</Text>
+                    <View style={{ flex: 1 }}>
+                      <Text
+                        style={[
+                          styles.modalOptionTitle,
+                          isTV && { fontSize: 24, marginBottom: 3 },
+                        ]}
+                      >
+                        {option.title}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.modalOptionDescription,
+                          isTV && { fontSize: 20, lineHeight: 26 },
+                        ]}
+                      >
+                        {option.description}
+                      </Text>
                     </View>
-                    {autoLaunchInterface === option.id && (
+                    {selected && (
                       <View style={styles.checkmarkContainer}>
-                        <Ionicons name="checkmark-circle" size={24} color={FreeShowTheme.colors.secondary} />
+                        <Ionicons name="checkmark" size={isTV ? 28 : 20} color={tokens.color.accent} />
                       </View>
                     )}
+                  </>
+                );
+
+                const optionStyle = [
+                  styles.modalOption,
+                  isTV && { padding: 16, marginVertical: 6, borderRadius: 20 },
+                  selected && styles.modalOptionSelected,
+                ].filter(Boolean) as ViewStyle[];
+
+                if (isTV) {
+                  return (
+                    <TVFocusable
+                      key={option.id}
+                      onPress={() => handleAutoLaunchSelect(option.id)}
+                      hasTVPreferredFocus={index === 0}
+                      focusRadius={20}
+                      style={optionStyle}
+                    >
+                      {optionBody}
+                    </TVFocusable>
+                  );
+                }
+
+                return (
+                  <TouchableOpacity
+                    key={option.id}
+                    style={optionStyle}
+                    onPress={() => handleAutoLaunchSelect(option.id)}
+                    activeOpacity={0.7}
+                  >
+                    {optionBody}
                   </TouchableOpacity>
-                </TVFocusable>
-              ))}
+                );
+              })}
             </ScrollView>
           </View>
         </View>
       </Modal>
+
+      <ConfirmationModal
+        visible={showClearHistoryConfirm}
+        title={t('modals.clearHistory.title')}
+        message={t('modals.clearHistory.message')}
+        confirmText={t('connectionHistory.clear')}
+        cancelText={t('common.cancel')}
+        confirmStyle="destructive"
+        icon="trash-outline"
+        onConfirm={confirmClearHistory}
+        onCancel={() => setShowClearHistoryConfirm(false)}
+      />
     </>
   );
 };
@@ -510,60 +677,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     opacity: 0.8,
   },
-  pillContainer: {
-    flexDirection: 'row',
-    marginTop: FreeShowTheme.spacing.md,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-    backgroundColor: FreeShowTheme.colors.primary,
-    overflow: 'hidden',
-    minHeight: 48,
-    width: '100%',
-  },
-  pillHalf: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: FreeShowTheme.spacing.sm,
-    paddingHorizontal: FreeShowTheme.spacing.sm,
-    gap: FreeShowTheme.spacing.xs,
-  },
-  pillThird: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: FreeShowTheme.spacing.sm,
-    paddingHorizontal: FreeShowTheme.spacing.xs,
-    gap: 4,
-  },
-  pillLeft: {
-    borderRightWidth: 1,
-    borderRightColor: FreeShowTheme.colors.primaryLighter,
-  },
-  pillMiddle: {
-    borderRightWidth: 1,
-    borderRightColor: FreeShowTheme.colors.primaryLighter,
-  },
-  pillRight: {},
-  pillActive: {
-    backgroundColor: FreeShowTheme.colors.secondary,
-  },
-  pillText: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.secondary,
-  },
-  pillTextActive: {
-    color: 'white',
-  },
-  settingDivider: {
-    height: 1,
-    backgroundColor: FreeShowTheme.colors.primaryLighter + '30',
-    marginVertical: FreeShowTheme.spacing.md,
-  },
   pickerButton: {
     backgroundColor: FreeShowTheme.colors.primaryLighter + '20',
     borderRadius: 12,
@@ -606,75 +719,64 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: FreeShowTheme.spacing.lg,
+    paddingHorizontal: 16,
   },
   modalContent: {
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderRadius: 20,
+    backgroundColor: tokens.color.surface,
+    borderRadius: tokens.radius.card,
     width: '100%',
     maxHeight: '65%',
     borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter + '30',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 20 },
-        shadowOpacity: 0.3,
-        shadowRadius: 20,
-      },
-      android: {
-        elevation: 12,
-      },
-    }),
+    borderColor: tokens.color.line,
   },
   modalHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: FreeShowTheme.spacing.lg,
-    paddingBottom: FreeShowTheme.spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: FreeShowTheme.colors.primaryLighter + '20',
+    padding: 18,
+    paddingBottom: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: tokens.color.line,
   },
   modalTitle: {
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '700',
-    color: FreeShowTheme.colors.text,
-    letterSpacing: -0.3,
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: tokens.color.ink,
   },
   modalCloseButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: FreeShowTheme.colors.primaryLighter + '20',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: tokens.color.surface2,
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalList: {
     maxHeight: 350,
-    paddingHorizontal: FreeShowTheme.spacing.sm,
+    paddingHorizontal: 8,
   },
   modalOption: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: FreeShowTheme.spacing.md,
-    marginVertical: FreeShowTheme.spacing.xs / 2,
-    borderRadius: 12,
-    backgroundColor: FreeShowTheme.colors.primaryLighter + '10',
+    padding: 12,
+    marginVertical: 4,
+    borderRadius: 16,
+    backgroundColor: 'transparent',
     borderWidth: 1,
     borderColor: 'transparent',
   },
   modalOptionSelected: {
-    backgroundColor: FreeShowTheme.colors.secondary + '15',
-    borderColor: FreeShowTheme.colors.secondary + '30',
+    backgroundColor: tokens.color.surface2,
+    borderColor: tokens.color.accent,
   },
   modalOptionIcon: {
-    marginRight: FreeShowTheme.spacing.md,
+    marginRight: 12,
   },
   optionIconBg: {
-    width: 40,
-    height: 40,
+    width: 36,
+    height: 36,
     borderRadius: 12,
+    backgroundColor: tokens.color.surface2,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -682,24 +784,111 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   modalOptionTitle: {
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
-    marginBottom: FreeShowTheme.spacing.xs / 2,
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: tokens.color.ink,
+    marginBottom: 2,
   },
   modalOptionDescription: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    color: FreeShowTheme.colors.textSecondary,
+    fontSize: 13,
+    color: tokens.color.inkDim,
     lineHeight: 18,
-    opacity: 0.8,
   },
   checkmarkContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: FreeShowTheme.colors.secondary + '20',
+    width: 24,
+    height: 24,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+
+  // Phone layout
+  phoneContainer: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
+  phoneScrollContent: {
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 120,
+  },
+  phoneTitle: {
+    fontSize: 34,
+    fontWeight: 'bold',
+    color: tokens.color.ink,
+    marginHorizontal: 4,
+  },
+  phoneSubtitle: {
+    fontSize: 14,
+    color: tokens.color.inkDim,
+    marginHorizontal: 4,
+    marginTop: 4,
+    marginBottom: 6,
+  },
+  group: {
+    marginTop: 22,
+  },
+  groupLabel: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: tokens.color.inkDim,
+    marginHorizontal: 4,
+    marginBottom: 10,
+  },
+  groupCard: {
+    borderRadius: tokens.radius.card,
+    backgroundColor: tokens.color.surface,
+    overflow: 'hidden',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    minHeight: 64,
+  },
+  rowText: {
+    flex: 1,
+    paddingRight: 12,
+  },
+  rowTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: tokens.color.ink,
+  },
+  rowTitleDanger: {
+    color: tokens.color.danger,
+  },
+  rowDescription: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: tokens.color.inkDim,
+    marginTop: 2,
+  },
+  rowControl: {
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+  },
+  rowValue: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    maxWidth: 150,
+  },
+  rowValueText: {
+    fontSize: 15,
+    color: tokens.color.inkDim,
+  },
+  rowDivider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: tokens.color.line,
+    marginLeft: 16,
+    marginRight: 16,
+  },
+  footer: {
+    marginTop: 28,
+    textAlign: 'center',
+    fontSize: 13,
+    color: tokens.color.inkFaint,
   },
 });
 

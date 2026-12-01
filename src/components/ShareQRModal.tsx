@@ -213,7 +213,6 @@ const styles = StyleSheet.create({
     borderRadius: FreeShowTheme.borderRadius.xl,
     width: '100%',
     alignItems: 'center',
-    // Removed fixed padding and maxWidth - now handled dynamically
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -228,13 +227,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
-    marginBottom: FreeShowTheme.spacing.lg, // Reduced for tablets
+    marginBottom: FreeShowTheme.spacing.lg,
   },
   title: {
     fontWeight: 'bold',
     color: FreeShowTheme.colors.secondary,
     fontFamily: FreeShowTheme.fonts.system,
-    // fontSize now handled dynamically
   },
   closeButton: {
     padding: FreeShowTheme.spacing.sm,
@@ -244,7 +242,6 @@ const styles = StyleSheet.create({
   qrContainer: {
     backgroundColor: 'white',
     borderRadius: FreeShowTheme.borderRadius.lg,
-    // Padding and marginBottom now handled dynamically
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -257,27 +254,23 @@ const styles = StyleSheet.create({
   infoContainer: {
     alignItems: 'center',
     width: '100%',
-    // marginBottom now handled dynamically
   },
   urlText: {
     color: FreeShowTheme.colors.text,
     fontFamily: FreeShowTheme.fonts.system,
     textAlign: 'center',
     fontWeight: '500',
-    // fontSize and marginBottom now handled dynamically
   },
   instructionText: {
     color: FreeShowTheme.colors.text + '99',
     fontFamily: FreeShowTheme.fonts.system,
     textAlign: 'center',
-    // fontSize and lineHeight now handled dynamically
   },
   doneButton: {
     backgroundColor: FreeShowTheme.colors.secondary,
     borderRadius: FreeShowTheme.borderRadius.lg,
     minWidth: 120,
     alignItems: 'center',
-    // Padding now handled dynamically
     shadowColor: FreeShowTheme.colors.secondary,
     shadowOffset: {
       width: 0,
@@ -291,7 +284,6 @@ const styles = StyleSheet.create({
     color: 'white',
     fontWeight: '600',
     fontFamily: FreeShowTheme.fonts.system,
-    // fontSize now handled dynamically
   },
 });
 

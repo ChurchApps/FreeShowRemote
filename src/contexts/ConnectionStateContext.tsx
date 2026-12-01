@@ -124,7 +124,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
   const service = injectedService || new FreeShowService();
   const logContext = 'ConnectionProvider';
   const cancelConnectionRef = useRef(false);
-  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Update navigation ref when navigation prop changes
   useEffect(() => {
@@ -331,7 +331,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       isMounted: boolean
     ): Promise<boolean> => {
       const timeoutMs = configService.getNetworkConfig().autoConnectTimeout;
-      let timeoutHandle: NodeJS.Timeout | null = null;
+      let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
       let didTimeout = false;
 
       timeoutHandle = setTimeout(() => {
@@ -447,19 +447,8 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
             return;
           }
 
-          const defaultPorts = configService.getDefaultShowPorts();
-          const showOptions = [
-            { id: 'remote', port: defaultPorts.remote },
-            { id: 'stage', port: defaultPorts.stage },
-            { id: 'control', port: defaultPorts.control },
-            { id: 'output', port: defaultPorts.output },
-            { id: 'api', port: defaultPorts.api },
-          ];
-
-          const selectedShow = showOptions.find(
-            show => show.id === appSettings.autoLaunchInterface
-          );
-          if (selectedShow) {
+          const showIds = ['remote', 'stage', 'control', 'output', 'api'];
+          if (showIds.includes(appSettings.autoLaunchInterface)) {
             ErrorLogger.info(
               `[AutoLaunch] Launching ${appSettings.autoLaunchInterface} interface`,
               'ConnectionStateContext'
@@ -1125,17 +1114,4 @@ export const useConnection = (): ConnectionContextType => {
     throw new Error('useConnection must be used within a ConnectionProvider');
   }
   return context;
-};
-
-// Convenience hooks for specific parts of the context
-export const useConnectionState = (): ConnectionState => {
-  return useConnection().state;
-};
-
-export const useConnectionActions = (): ConnectionActions => {
-  return useConnection().actions;
-};
-
-export const useFreeShowService = (): IFreeShowService => {
-  return useConnection().service;
 };

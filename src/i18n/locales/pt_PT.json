@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Cancelar",
-    "confirm": "Confirmar",
-    "ok": "OK",
-    "save": "Guardar",
-    "delete": "Eliminar",
-    "edit": "Editar",
-    "close": "Fechar",
     "loading": "A carregar...",
     "error": "Erro",
-    "retry": "Tentar novamente",
     "share": "Partilhar",
     "disconnect": "Desligar",
     "connect": "Ligar",
@@ -32,8 +25,6 @@
     "disconnected": "Desligado"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Controle as suas apresentações",
     "manualConnection": "Ligação Manual",
     "connectionDetails": "Detalhes da Ligação",
     "serverAddress": "Endereço do Servidor",
@@ -122,29 +113,8 @@
     "none": "Nenhum",
     "noneDescription": "Permanecer no ecrã de Ligação"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Não ligado ao FreeShow",
-    "goToConnect": "Ir para Ligar",
-    "apiNotAvailable": "Interface de API Não Disponível",
-    "apiNotAvailableDescription": "A interface de API está desativada na sua ligação atual. Para usar os recursos de API, ative a porta de API no FreeShow e volte a ligar.",
-    "reconnectWithApi": "Religar com API",
-    "favorites": "Favoritos",
-    "noFavorites": "Nenhum favorito ainda. Toque na estrela em qualquer comando para o adicionar.",
-    "categories": "Categorias",
-    "customCommand": "Comando Personalizado",
-    "connectionFailed": "Falha na Ligação",
-    "setupFailed": "Falha na Configuração",
-    "commandFailed": "Falha no Comando",
-    "fullscreenHint": "Toque duas vezes em qualquer canto para sair do ecrã completo"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Desligar",
-      "message": "Tem a certeza de que deseja desligar do FreeShow?"
-    },
     "enableInterface": {
-      "title": "Ativar Interface",
       "invalidPort": "Porta Inválida",
       "invalidPortMessage": "Por favor, insira um número de porta válido entre 1 e 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Não é Possível Desativar a Interface",
       "cannotDisableMessage": "Pelo menos uma interface deve permanecer ativada. Por favor, ative outra interface antes de desativar esta."
     },
-    "runCommand": {
-      "title": "Executar Comando",
-      "message": "Tem a certeza de que deseja executar este comando?"
-    },
     "clearHistory": {
       "title": "Limpar Histórico",
       "message": "Tem a certeza de que deseja limpar todo o histórico de ligações?"
-    },
-    "removeConnection": {
-      "title": "Remover Ligação",
-      "message": "Tem a certeza de que deseja remover esta ligação do histórico?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Não é possível abrir URL no navegador",
     "failedToOpenUrl": "Falha ao abrir URL no navegador",
     "failedToEnableInterface": "Falha ao ativar interface. Por favor, tente novamente.",
-    "failedToDisableInterface": "Falha ao desativar interface. Por favor, tente novamente.",
-    "notConnectedToFreeShow": "Não ligado ao FreeShow",
-    "connectionFailed": "Falha na ligação",
-    "invalidConfiguration": "Configuração inválida"
-  },
-  "validation": {
-    "invalidHost": "Por favor, insira um endereço de host válido",
-    "invalidPortConfig": "Configuração de porta inválida"
+    "failedToDisableInterface": "Falha ao desativar interface. Por favor, tente novamente."
   },
   "ports": {
     "remote": "Remote",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Histórico de Ligações",
-    "subtitle": "Veja e gira as suas ligações anteriores",
-    "noHistory": "Nenhum histórico de ligações ainda",
-    "noHistoryDescription": "As suas ligações anteriores aparecerão aqui",
-    "lastUsed": "Usado pela última vez",
-    "remove": "Remover",
-    "clear": "Limpar",
-    "clearAll": "Limpar Tudo"
+    "clear": "Limpar"
   },
   "compactPopup": {
-    "copyUrl": "Copiar URL",
-    "openInBrowser": "Abrir no Navegador",
-    "openInterface": "Abrir Interface",
     "enableInterface": "Ativar Interface",
     "disableInterface": "Desativar Interface",
     "interfaceDisabled": "Interface Desativada",
     "port": "Porta"
-  },
-  "editNickname": {
-    "title": "Editar Nome da Ligação",
-    "label": "Nome da Ligação",
-    "placeholder": "Digite um nome para esta ligação"
   }
 }

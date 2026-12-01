@@ -3,13 +3,6 @@ import { Platform } from 'react-native';
 import { ConnectionHistory } from '../repositories';
 import { ErrorLogger } from './ErrorLogger';
 
-export interface QuickActionData {
-  type: 'connect-history';
-  connectionId: string;
-  host: string;
-  nickname?: string;
-}
-
 class QuickActionsService {
   /**
    * Update launcher shortcuts with the 3 most recent connections
@@ -25,7 +18,7 @@ class QuickActionsService {
         .sort((a, b) => new Date(b.lastUsed).getTime() - new Date(a.lastUsed).getTime())
         .slice(0, 3);
 
-      const quickActions: QuickActions.Action[] = recentConnections.map((connection, index) => ({
+      const quickActions: QuickActions.Action[] = recentConnections.map(connection => ({
         id: `connect-${connection.id}`,
         title: connection.nickname || connection.host,
         subtitle: connection.nickname ? connection.host : undefined,

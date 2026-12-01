@@ -92,6 +92,19 @@ const CompactPopup: React.FC<CompactPopupProps> = ({
     })
   );
   
+  const iconTile = (
+    <LinearGradient
+      colors={[`${show?.color || '#8B5CF6'}20`, `${show?.color || '#8B5CF6'}10`]}
+      style={styles.compactIconContainer}
+    >
+      <Ionicons
+        name={(show?.icon as any) || 'apps'}
+        size={28}
+        color={show?.color || '#8B5CF6'}
+      />
+    </LinearGradient>
+  );
+
   const modalTranslateY = slideAnim.interpolate({
     inputRange: [0, 1],
     outputRange: [400, 0], // Reduced from 600 to prevent cutting off
@@ -139,16 +152,7 @@ const CompactPopup: React.FC<CompactPopupProps> = ({
                   <View style={styles.compactHeaderContent}>
                     {isDisabled ? (
                       <View style={styles.compactIconWrapper}>
-                        <LinearGradient
-                          colors={[`${show?.color || '#8B5CF6'}20`, `${show?.color || '#8B5CF6'}10`]}
-                          style={styles.compactIconContainer}
-                        >
-                          <Ionicons
-                            name={(show?.icon as any) || 'apps'}
-                            size={28}
-                            color={show?.color || '#8B5CF6'}
-                          />
-                        </LinearGradient>
+                        {iconTile}
                         <View style={styles.disabledOverlay} />
                       </View>
                     ) : (
@@ -164,16 +168,7 @@ const CompactPopup: React.FC<CompactPopupProps> = ({
                           }
                         }}
                       >
-                        <LinearGradient
-                          colors={[`${show?.color || '#8B5CF6'}20`, `${show?.color || '#8B5CF6'}10`]}
-                          style={styles.compactIconContainer}
-                        >
-                          <Ionicons
-                            name={(show?.icon as any) || 'apps'}
-                            size={28}
-                            color={show?.color || '#8B5CF6'}
-                          />
-                        </LinearGradient>
+                        {iconTile}
                       </TouchableOpacity>
                     )}
                     {isDisabled ? (

@@ -44,7 +44,7 @@ export class FreeShowService implements IFreeShowService {
   private currentHost: string | null = null;
   private currentPort: number | null = null;
   private currentReconnectionAttempt: number = 0;
-  private heartbeatInterval: NodeJS.Timeout | null = null;
+  private heartbeatInterval: ReturnType<typeof setTimeout> | null = null;
   private requestQueue: RequestQueueManager;
   private readonly logContext = 'FreeShowService';
 

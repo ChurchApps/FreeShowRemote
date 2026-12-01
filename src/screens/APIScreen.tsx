@@ -59,7 +59,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
   const DOUBLE_TAP_DELAY = configService.getNetworkConfig().doubleTapDelay;
   
   const socketRef = useRef<Socket | null>(null);
-  const connectionErrorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const connectionErrorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasShownErrorRef = useRef<boolean>(false);
   const [errorModal, setErrorModal] = useState<{visible: boolean, title: string, message: string, onRetry?: () => void}>({
     visible: false,
@@ -249,8 +249,6 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
       setIsConnecting(false);
     }
   };
-
-  // const handleClearAll = () => sendApiCommand('clear_all');
 
   const { favorites, removeFavorite } = useApiFavorites();
 

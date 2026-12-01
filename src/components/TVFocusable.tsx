@@ -1,97 +1,108 @@
 import React, { useRef, useState } from 'react';
-import { Animated, Platform, Pressable, ViewStyle } from 'react-native';
-import { getDeviceType } from "../utils/navigationUtils"
+import { Animated, Pressable, ViewStyle } from 'react-native';
+
+import { tokens } from '../theme/tokens';
+import { getDeviceType } from '../utils/navigationUtils';
 
 interface TVFocusableProps {
   children: React.ReactNode;
   style?: ViewStyle | ViewStyle[];
   onPress?: () => void;
   onLongPress?: () => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
   hasTVPreferredFocus?: boolean;
   disabled?: boolean;
-  containerStyle?: ViewStyle
+  containerStyle?: ViewStyle;
+  /** Corner radius of the focus ring, in px. */
+  focusRadius?: number;
+  /** Scale applied while focused. */
+  focusScale?: number;
+  delayLongPress?: number;
 }
 
+/**
+ * Focus ring for D-pad navigation. Wraps its children in a Pressable and draws
+ * a 3px accent ring plus a small scale-up while focused.
+ */
 const TVFocusable: React.FC<TVFocusableProps> = ({
   children,
   style,
   onPress,
   onLongPress,
+  onFocus,
+  onBlur,
+  hasTVPreferredFocus = false,
   containerStyle = {},
   disabled = false,
+  focusRadius = 18,
+  focusScale = 1.04,
+  delayLongPress,
 }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current;
-  const opacityAnim = useRef(new Animated.Value(0)).current;
+  const [focused, setFocused] = useState(false);
 
   const handleFocus = () => {
-    Animated.parallel([
-      Animated.spring(scaleAnim, { toValue: 1.02, useNativeDriver: true }),
-      Animated.timing(opacityAnim, { toValue: 1, duration: 500, useNativeDriver: true }),
-    ]).start();
-  };
-
-  const handlePress = () => {
-    // Animated.timing(opacityAnim, {
-    //   toValue: 0,
-    //   duration: 100,
-    //   useNativeDriver: true,
-    // }).start();
-
-    if (onPress) onPress();
+    setFocused(true);
+    Animated.spring(scaleAnim, {
+      toValue: focusScale,
+      useNativeDriver: true,
+      speed: 28,
+      bounciness: 3,
+    }).start();
+    onFocus?.();
   };
 
   const handleBlur = () => {
-    Animated.parallel([
-      Animated.spring(scaleAnim, { toValue: 1, useNativeDriver: true }),
-      Animated.timing(opacityAnim, { toValue: 0, duration: 200, useNativeDriver: true }),
-    ]).start();
+    setFocused(false);
+    Animated.spring(scaleAnim, {
+      toValue: 1,
+      useNativeDriver: true,
+      speed: 28,
+      bounciness: 3,
+    }).start();
+    onBlur?.();
   };
 
   const isTV = getDeviceType().isTV;
   if (isTV === false) {
     return children as React.ReactElement;
-  } 
+  }
 
   return (
     <Animated.View
       style={[
         { transform: [{ scale: scaleAnim }] },
-        containerStyle && {...containerStyle},
-        {margin: 3}
+        containerStyle,
       ]}
     >
       <Pressable
         style={style}
-        onPress={handlePress}
+        onPress={onPress}
         onLongPress={onLongPress}
-        focusable={isTV}
-        onFocus={isTV ? handleFocus : undefined}
-        onBlur={isTV ? handleBlur : undefined}
+        delayLongPress={delayLongPress}
+        focusable={!disabled}
+        hasTVPreferredFocus={hasTVPreferredFocus}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
         disabled={disabled}
       >
-        <>
-          {children}
-          {isTV && (
-            <Animated.View
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                borderRadius: 12,
-                borderWidth: 1,
-                borderColor: '#fff',
-                opacity: opacityAnim,
-                shadowColor: '#fff',
-                shadowOpacity: 0.8,
-                shadowRadius: 10,
-                shadowOffset: { width: 0, height: 0 },
-              }}
-            />
-          )}
-        </>
+        {children}
+        {focused && (
+          <Animated.View
+            pointerEvents="none"
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              borderRadius: focusRadius,
+              borderWidth: 3,
+              borderColor: tokens.color.accent,
+            }}
+          />
+        )}
       </Pressable>
     </Animated.View>
   );

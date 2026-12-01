@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Annuler",
-    "confirm": "Confirmer",
-    "ok": "OK",
-    "save": "Enregistrer",
-    "delete": "Supprimer",
-    "edit": "Modifier",
-    "close": "Fermer",
     "loading": "Chargement...",
     "error": "Erreur",
-    "retry": "Réessayer",
     "share": "Partager",
     "disconnect": "Déconnecter",
     "connect": "Connecter",
@@ -32,8 +25,6 @@
     "disconnected": "Déconnecté"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Contrôlez vos présentations",
     "manualConnection": "Connexion manuelle",
     "connectionDetails": "Détails de connexion",
     "serverAddress": "Adresse du serveur",
@@ -122,29 +113,8 @@
     "none": "Aucun",
     "noneDescription": "Rester sur l'écran de connexion"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Non connecté à FreeShow",
-    "goToConnect": "Aller à la connexion",
-    "apiNotAvailable": "Interface API non disponible",
-    "apiNotAvailableDescription": "L'interface API est désactivée dans votre connexion actuelle. Pour utiliser les fonctionnalités API, activez le port API dans FreeShow et reconnectez-vous.",
-    "reconnectWithApi": "Reconnecter avec l'API",
-    "favorites": "Favoris",
-    "noFavorites": "Aucun favori pour le moment. Appuyez sur l'étoile de n'importe quelle commande pour l'ajouter.",
-    "categories": "Catégories",
-    "customCommand": "Commande personnalisée",
-    "connectionFailed": "Échec de la connexion",
-    "setupFailed": "Échec de la configuration",
-    "commandFailed": "Échec de la commande",
-    "fullscreenHint": "Appuyez deux fois sur n'importe quel coin pour quitter le plein écran"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Déconnecter",
-      "message": "Êtes-vous sûr de vouloir vous déconnecter de FreeShow ?"
-    },
     "enableInterface": {
-      "title": "Activer l'interface",
       "invalidPort": "Port invalide",
       "invalidPortMessage": "Veuillez entrer un numéro de port valide entre 1 et 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Impossible de désactiver l'interface",
       "cannotDisableMessage": "Au moins une interface doit rester activée. Veuillez activer une autre interface avant de désactiver celle-ci."
     },
-    "runCommand": {
-      "title": "Exécuter la commande",
-      "message": "Êtes-vous sûr de vouloir exécuter cette commande ?"
-    },
     "clearHistory": {
       "title": "Effacer l'historique",
       "message": "Êtes-vous sûr de vouloir effacer tout l'historique des connexions ?"
-    },
-    "removeConnection": {
-      "title": "Supprimer la connexion",
-      "message": "Êtes-vous sûr de vouloir supprimer cette connexion de l'historique ?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Impossible d'ouvrir l'URL dans le navigateur",
     "failedToOpenUrl": "Échec de l'ouverture de l'URL dans le navigateur",
     "failedToEnableInterface": "Échec de l'activation de l'interface. Veuillez réessayer.",
-    "failedToDisableInterface": "Échec de la désactivation de l'interface. Veuillez réessayer.",
-    "notConnectedToFreeShow": "Non connecté à FreeShow",
-    "connectionFailed": "Échec de la connexion",
-    "invalidConfiguration": "Configuration invalide"
-  },
-  "validation": {
-    "invalidHost": "Veuillez entrer une adresse d'hôte valide",
-    "invalidPortConfig": "Configuration de port invalide"
+    "failedToDisableInterface": "Échec de la désactivation de l'interface. Veuillez réessayer."
   },
   "ports": {
     "remote": "Remote",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Historique des connexions",
-    "subtitle": "Afficher et gérer vos connexions passées",
-    "noHistory": "Aucun historique de connexion pour le moment",
-    "noHistoryDescription": "Vos connexions passées apparaîtront ici",
-    "lastUsed": "Dernière utilisation",
-    "remove": "Supprimer",
-    "clear": "Effacer",
-    "clearAll": "Tout effacer"
+    "clear": "Effacer"
   },
   "compactPopup": {
-    "copyUrl": "Copier l'URL",
-    "openInBrowser": "Ouvrir dans le navigateur",
-    "openInterface": "Ouvrir l'interface",
     "enableInterface": "Activer l'interface",
     "disableInterface": "Désactiver l'interface",
     "interfaceDisabled": "Interface désactivée",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Modifier le nom de la connexion",
-    "label": "Nom de la connexion",
-    "placeholder": "Entrez un nom pour cette connexion"
   }
 }
