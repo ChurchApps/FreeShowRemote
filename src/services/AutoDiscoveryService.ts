@@ -1,4 +1,4 @@
-import Zeroconf, { ZeroconfService, ZeroconfError } from 'react-native-zeroconf';
+import type { MdnsService } from '../../modules/mdns';
 import { ErrorLogger } from './ErrorLogger';
 import { configService } from '../config/AppConfig';
 
@@ -26,6 +26,11 @@ export interface DiscoveredFreeShowInstance {
   };
   capabilities: string[];
   apiEnabled: boolean;
+  /** Optional platform hints broadcast in the Bonjour TXT record */
+  meta?: {
+    platform?: string;
+    device?: string;
+  };
 }
 
 export type DiscoveryEventCallback = (instances: DiscoveredFreeShowInstance[]) => void;
@@ -40,6 +45,10 @@ interface PendingService {
   capability: string;
   portKey: string;
   isApi: boolean;
+  meta?: {
+    platform?: string;
+    device?: string;
+  };
 }
 
 function parseServiceCapability(serviceName: string): { 
@@ -78,12 +87,13 @@ function getDisplayName(_serviceName: string, hostName: string, ip: string): str
 }
 
 class AutoDiscoveryService {
-  private zeroconf: Zeroconf | null = null;
+  private browse: ((type: string, timeoutMs: number) => Promise<MdnsService[]>) | null = null;
+  private scanId = 0;
   private discoveredServices: Map<string, DiscoveredFreeShowInstance> = new Map();
   private pendingServices: Map<string, PendingService[]> = new Map();
   private isScanning = false;
-  private scanTimeout: NodeJS.Timeout | null = null;
-  private updateThrottleTimeout: NodeJS.Timeout | null = null;
+  private scanTimeout: ReturnType<typeof setTimeout> | null = null;
+  private updateThrottleTimeout: ReturnType<typeof setTimeout> | null = null;
   private pendingUpdate = false;
   
   private listeners: {
@@ -96,28 +106,10 @@ class AutoDiscoveryService {
 
   constructor() {
     try {
-      this.zeroconf = new Zeroconf();
-      this.setupEventListeners();
-    } catch (error) {
-      this.handleInitializationError(error);
+      this.browse = require('../../modules/mdns').browse;
+    } catch {
+      ErrorLogger.info('AutoDiscovery: mDNS module unavailable (needs a development build)', 'AutoDiscoveryService');
     }
-  }
-
-  private handleInitializationError(error: unknown): void {
-    ErrorLogger.error('❌ AutoDiscovery: Failed to initialize Zeroconf', 'AutoDiscoveryService', 
-      error instanceof Error ? error : new Error(String(error)));
-    
-    const globalAny = global as any;
-    const isExpoGo = __DEV__ && globalAny.__expo?.packagerConnection;
-    
-    if (isExpoGo) {
-      ErrorLogger.info('💡 AutoDiscovery: Running in Expo Go - native modules not available', 'AutoDiscoveryService');
-      ErrorLogger.info('🔨 AutoDiscovery: Please create a development build to use autodiscovery', 'AutoDiscoveryService');
-    } else {
-      ErrorLogger.info('💡 AutoDiscovery: This may be due to missing native dependencies or permissions', 'AutoDiscoveryService');
-    }
-    
-    this.zeroconf = null;
   }
 
   private aggregateServicesForIP(ip: string): void {
@@ -130,6 +122,7 @@ class AutoDiscoveryService {
     let displayName = "";
     let allIps: string[] = [];
     let host = '';
+    let meta: { platform?: string; device?: string } | undefined;
 
     services.forEach((service: PendingService) => {
       if (service.portKey && service.port) {
@@ -138,6 +131,10 @@ class AutoDiscoveryService {
       
       if (service.capability && !capabilities.includes(service.capability)) {
         capabilities.push(service.capability);
+      }
+
+      if (service.meta && !meta) {
+        meta = service.meta;
       }
       
       if (service.host) {
@@ -164,92 +161,59 @@ class AutoDiscoveryService {
       },
       capabilities: capabilities,
       apiEnabled: capabilities.length > 0,
+      meta,
     };
 
     this.discoveredServices.set(ip, aggregatedInstance);
   }
 
-  private setupEventListeners(): void {
-    if (!this.zeroconf) {
-      ErrorLogger.warn('⚠️ AutoDiscovery: Zeroconf not initialized, skipping event listeners setup', 'AutoDiscoveryService');
-      return;
-    }
+  private handleService(service: MdnsService): void {
+    const txt = service.txt || {};
+    const ips = String(txt.ips || '').split(/[,\s]+/).filter(Boolean);
+    if (!ips.length && txt.ip) ips.push(txt.ip);
+    if (!ips.length && service.host) ips.push(service.host);
+    if (!ips.length) return;
 
-    this.zeroconf.on('start', () => {
-      ErrorLogger.info('🔍 AutoDiscovery: Started scanning for FreeShow instances', 'AutoDiscoveryService');
+    const primaryIP = ips[0];
+    const { capability, portKey, isApi } = parseServiceCapability(service.name);
+    const ipServices = this.pendingServices.get(primaryIP) || [];
+    if (ipServices.some(s => s.name === service.name)) return;
+
+    ipServices.push({
+      name: service.name || primaryIP,
+      host: service.host || '',
+      port: service.port ?? 0,
+      ips,
+      capability,
+      portKey,
+      isApi,
+      meta: txt.platform || txt.device ? { platform: txt.platform, device: txt.device } : undefined,
     });
+    this.pendingServices.set(primaryIP, ipServices);
+    this.aggregateServicesForIP(primaryIP);
+    this.notifyServicesUpdatedThrottled();
+  }
 
-    this.zeroconf.on('stop', () => {
-      ErrorLogger.info('🛑 AutoDiscovery: Stopped scanning', 'AutoDiscoveryService');
-      this.isScanning = false;
-      this.clearScanTimeout();
-    });
-
-    this.zeroconf.on('error', (error: ZeroconfError) => {
-      ErrorLogger.error('❌ AutoDiscovery Error', 'AutoDiscoveryService', new Error(error.message || 'Unknown error'));
-      this.notifyError(`Discovery error: ${error.message || 'Unknown error'}`);
-    });
-
-    this.zeroconf.on('resolved', (service: ZeroconfService) => {
-      ErrorLogger.info('✅ AutoDiscovery: FreeShow service resolved', 'AutoDiscoveryService', { 
-        name: service.name, 
-        host: service.host,
-        port: service.port
-      });
-
-      const txtIps = (service.txt as any)?.ips as string[] | undefined;
-      const ips = Array.isArray(txtIps) && txtIps.length > 0 ? txtIps : (service.addresses || []).filter(Boolean);
-      if (!ips.length) return;
-
-      const primaryIP = ips[0];
-
-      const { capability, portKey, isApi } = parseServiceCapability(service.name);
-
-      const ipServices = this.pendingServices.get(primaryIP) || [];
-
-      ipServices.push({
-        name: service.name || primaryIP,
-        host: service.host || '',
-        port: service.port,
-        ips,
-        capability,
-        portKey,
-        isApi,
-      });
-
-      this.pendingServices.set(primaryIP, ipServices);
-
-      this.aggregateServicesForIP(primaryIP);
-
-      this.notifyServicesUpdatedThrottled();
-    });
-
-    this.zeroconf.on('remove', (service: ZeroconfService) => {
-      ErrorLogger.info('🗑️ AutoDiscovery: FreeShow service removed', 'AutoDiscoveryService', { serviceName: service.name });
-      const primaryIP = service.addresses?.[0] || service.host;
-
-      const ipServices = this.pendingServices.get(primaryIP) || [];
-      const filteredServices = ipServices.filter(s =>
-        !(s.port === service.port && s.name === service.name)
-      );
-
-      if (filteredServices.length === 0) {
-        this.pendingServices.delete(primaryIP);
-        this.discoveredServices.delete(primaryIP);
-      } else {
-        this.pendingServices.set(primaryIP, filteredServices);
-        this.aggregateServicesForIP(primaryIP);
+  private async runScan(id: number, deadline: number): Promise<void> {
+    while (this.isScanning && id === this.scanId && Date.now() < deadline) {
+      try {
+        const found = await this.browse!('_freeshow._udp', Math.min(2500, Math.max(500, deadline - Date.now())));
+        if (id !== this.scanId) return;
+        found.forEach(svc => this.handleService(svc));
+      } catch (error) {
+        if (id !== this.scanId) return;
+        ErrorLogger.error('❌ AutoDiscovery Error', 'AutoDiscoveryService', error instanceof Error ? error : new Error(String(error)));
+        this.isScanning = false;
+        this.clearScanTimeout();
+        this.notifyError(`Discovery error: ${error}`);
+        return;
       }
-
-      this.notifyServicesUpdatedThrottled();
-    });
+    }
   }
 
   startDiscovery(): void {
-    if (!this.zeroconf) {
-      const error = 'Autodiscovery requires a development build. Please use manual connection.';
-      ErrorLogger.error('❌ AutoDiscovery', 'AutoDiscoveryService', new Error(error));
-      this.notifyError(error);
+    if (!this.browse) {
+      this.notifyError('Autodiscovery requires a development build. Please use manual connection.');
       return;
     }
 
@@ -260,63 +224,23 @@ class AutoDiscoveryService {
     }
 
     const config = configService.getNetworkConfig();
+    ErrorLogger.info(`🔍 AutoDiscovery: Scanning for FreeShow (${config.discoveryTimeout / 1000}s)`, 'AutoDiscoveryService');
 
-    try {
-      ErrorLogger.info(`🔍 AutoDiscovery: Starting scan for FreeShow services (${config.discoveryTimeout / 1000}s timeout)...`, 'AutoDiscoveryService');
-
-      try {
-        this.zeroconf.stop();
-      } catch {
-        ErrorLogger.debug('Previous scan stop attempt (expected if not running)', 'AutoDiscoveryService');
-      }
-
-      this.discoveredServices.clear();
-      this.pendingServices.clear();
-      this.isScanning = true;
-
-      this.setScanTimeout();
-
-      // Ensure zeroconf is properly stopped before starting
-      setTimeout(() => {
-        try {
-          this.zeroconf?.scan('freeshow', 'udp');
-        } catch (scanError) {
-          ErrorLogger.error('❌ AutoDiscovery: Failed to start scan after delay', 'AutoDiscoveryService',
-            scanError instanceof Error ? scanError : new Error(String(scanError)));
-          this.isScanning = false;
-          this.notifyError(`Failed to start discovery: ${scanError}. Try using manual connection instead.`);
-        }
-      }, 100);
-
-    } catch (error) {
-      ErrorLogger.error('❌ AutoDiscovery: Failed to start scanning', 'AutoDiscoveryService',
-        error instanceof Error ? error : new Error(String(error)));
-      this.isScanning = false;
-      this.notifyError(`Failed to start discovery: ${error}. Try using manual connection instead.`);
-    }
+    this.discoveredServices.clear();
+    this.pendingServices.clear();
+    this.isScanning = true;
+    this.setScanTimeout();
+    void this.runScan(++this.scanId, Date.now() + config.discoveryTimeout);
   }
 
   stopDiscovery(): void {
-    if (!this.zeroconf) {
-      ErrorLogger.warn('⚠️ AutoDiscovery: Zeroconf not initialized', 'AutoDiscoveryService');
-      return;
-    }
+    if (!this.isScanning) return;
 
-    if (!this.isScanning) {
-      ErrorLogger.debug('🛑 AutoDiscovery: Not currently scanning', 'AutoDiscoveryService');
-      return;
-    }
-
-    try {
-      ErrorLogger.info('🛑 AutoDiscovery: Stopping scan...', 'AutoDiscoveryService');
-      this.clearScanTimeout();
-      this.clearUpdateThrottle();
-      this.isScanning = false;
-      this.zeroconf.stop();
-    } catch (error) {
-      ErrorLogger.error('❌ AutoDiscovery: Failed to stop scanning', 'AutoDiscoveryService', error instanceof Error ? error : new Error(String(error)));
-      this.notifyError(`Failed to stop discovery: ${error}`);
-    }
+    ErrorLogger.info('🛑 AutoDiscovery: Stopping scan', 'AutoDiscoveryService');
+    this.clearScanTimeout();
+    this.clearUpdateThrottle();
+    this.isScanning = false;
+    this.scanId++;
   }
 
   getDiscoveredServices(): DiscoveredFreeShowInstance[] {
@@ -328,7 +252,7 @@ class AutoDiscoveryService {
   }
 
   isAvailable(): boolean {
-    return this.zeroconf !== null;
+    return this.browse !== null;
   }
 
   onServicesUpdated(callback: DiscoveryEventCallback): void {
@@ -375,15 +299,6 @@ class AutoDiscoveryService {
     this.pendingServices.clear();
     this.clearScanTimeout();
     this.clearUpdateThrottle();
-
-    if (this.zeroconf) {
-      try {
-        this.zeroconf.removeAllListeners();
-        this.zeroconf = null;
-      } catch (error) {
-        ErrorLogger.warn('Error cleaning up Zeroconf instance', 'AutoDiscoveryService', error instanceof Error ? error : new Error(String(error)));
-      }
-    }
   }
 
   private setScanTimeout(): void {
@@ -449,7 +364,7 @@ class AutoDiscoveryService {
   }
 
   private notifyError(error: string): void {
-    ErrorLogger.warn(`⚠️ AutoDiscovery: ${error}`, 'AutoDiscoveryService');
+    ErrorLogger.info(`AutoDiscovery: ${error}`, 'AutoDiscoveryService');
 
     this.listeners.onError.forEach(callback => {
       try {

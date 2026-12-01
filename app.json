@@ -6,7 +6,7 @@
     "orientation": "default",
     "icon": "./assets/icon-bg.png",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": false,
+    "newArchEnabled": true,
     "scheme": "freeshowremote",
     "platforms": ["ios", "android"],
     "splash": {

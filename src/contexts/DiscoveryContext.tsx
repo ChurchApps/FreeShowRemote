@@ -85,7 +85,7 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
         discoveryError: error,
         isDiscovering: false,
       }));
-      ErrorLogger.error('Discovery error', logContext, new Error(error));
+      ErrorLogger.info(`Discovery finished: ${error}`, logContext);
     };
 
     // Register event listeners using the correct methods
@@ -109,6 +109,7 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
             port: result.port,
             name: result.name,
             ip: result.metadata?.ip || result.host, // Use IP from metadata or fallback to host
+            ips: result.metadata?.ips || [result.metadata?.ip || result.host],
             ports: result.metadata?.ports,
             capabilities: result.metadata?.capabilities,
             apiEnabled: result.metadata?.apiEnabled,
@@ -318,11 +319,6 @@ export const useDiscovery = (): DiscoveryContextType => {
     throw new Error('useDiscovery must be used within a DiscoveryProvider');
   }
   return context;
-};
-
-// Convenience hooks for specific parts of the context
-export const useDiscoveryState = (): DiscoveryState => {
-  return useDiscovery().state;
 };
 
 export const useDiscoveryActions = (): DiscoveryActions => {

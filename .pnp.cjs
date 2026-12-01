@@ -42,8 +42,6 @@ const RAW_RUNTIME_STATE =
           ["@typescript-eslint/eslint-plugin", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:8.62.0"],\
           ["@typescript-eslint/parser", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:8.62.0"],\
           ["FreeShowRemote", "workspace:."],\
-          ["bonjour-service", "npm:1.4.2"],\
-          ["eas-build-cache-provider", "npm:16.30.0"],\
           ["eslint", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:9.39.4"],\
           ["eslint-config-expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:10.0.0"],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
@@ -64,18 +62,20 @@ const RAW_RUNTIME_STATE =
           ["expo-updates", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:29.0.18"],\
           ["freeshow-api", "npm:1.0.6"],\
           ["i18next", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:25.10.10"],\
-          ["patch-package", "npm:8.0.1"],\
+          ["phosphor-react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:3.0.6"],\
           ["prettier", "npm:3.8.5"],\
           ["react", "npm:19.1.0"],\
           ["react-i18next", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:16.6.6"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-gesture-handler", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:2.28.0"],\
           ["react-native-qrcode-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:6.3.21"],\
           ["react-native-safe-area-context", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:5.6.2"],\
           ["react-native-screens", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:4.16.0"],\
           ["react-native-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.12.1"],\
           ["react-native-webview", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:13.15.0"],\
-          ["react-native-zeroconf", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.13.8"],\
           ["socket.io-client", "npm:4.8.3"],\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
@@ -84,14 +84,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@0no-co/graphql.web", [\
       ["npm:1.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@0no-co-graphql.web-npm-1.3.2-2e112b6d6f-10c0.zip/node_modules/@0no-co/graphql.web/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@0no-co-graphql.web-npm-1.3.2-2e112b6d6f-10c0.zip/node_modules/@0no-co/graphql.web/",\
         "packageDependencies": [\
           ["@0no-co/graphql.web", "npm:1.3.2"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d99c53f9f6e620103eab8a7affb2a0a10f500c1d59884d461b9c4f1409327bad1b46d10c06e6dd5b7dfaab27946e0b494e90293f7066c198182cf2ac192cca50#npm:1.3.2", {\
-        "packageLocation": "./.yarn/__virtual__/@0no-co-graphql.web-virtual-da2c9eae9f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@0no-co-graphql.web-npm-1.3.2-2e112b6d6f-10c0.zip/node_modules/@0no-co/graphql.web/",\
+        "packageLocation": "./.yarn/__virtual__/@0no-co-graphql.web-virtual-da2c9eae9f/5/.yarn/berry/cache/@0no-co-graphql.web-npm-1.3.2-2e112b6d6f-10c0.zip/node_modules/@0no-co/graphql.web/",\
         "packageDependencies": [\
           ["@0no-co/graphql.web", "virtual:d99c53f9f6e620103eab8a7affb2a0a10f500c1d59884d461b9c4f1409327bad1b46d10c06e6dd5b7dfaab27946e0b494e90293f7066c198182cf2ac192cca50#npm:1.3.2"],\
           ["@types/graphql", null],\
@@ -106,24 +106,15 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/code-frame", [\
       ["npm:7.10.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-code-frame-npm-7.10.4-ab1ee3c93e-10c0.zip/node_modules/@babel/code-frame/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-code-frame-npm-7.10.4-ab1ee3c93e-10c0.zip/node_modules/@babel/code-frame/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.10.4"],\
           ["@babel/highlight", "npm:7.25.9"]\
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:7.23.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-code-frame-npm-7.23.5-cb10d08de6-10c0.zip/node_modules/@babel/code-frame/",\
-        "packageDependencies": [\
-          ["@babel/code-frame", "npm:7.23.5"],\
-          ["@babel/highlight", "npm:7.25.9"],\
-          ["chalk", "npm:2.4.2"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-code-frame-npm-7.29.7-cc910f9962-10c0.zip/node_modules/@babel/code-frame/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-code-frame-npm-7.29.7-cc910f9962-10c0.zip/node_modules/@babel/code-frame/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/helper-validator-identifier", "npm:7.29.7"],\
@@ -135,7 +126,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/compat-data", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-compat-data-npm-7.29.7-6487d724ba-10c0.zip/node_modules/@babel/compat-data/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-compat-data-npm-7.29.7-6487d724ba-10c0.zip/node_modules/@babel/compat-data/",\
         "packageDependencies": [\
           ["@babel/compat-data", "npm:7.29.7"]\
         ],\
@@ -144,7 +135,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/core", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-core-npm-7.29.7-78bc20dbf7-10c0.zip/node_modules/@babel/core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-core-npm-7.29.7-78bc20dbf7-10c0.zip/node_modules/@babel/core/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/core", "npm:7.29.7"],\
@@ -168,7 +159,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/generator", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-generator-npm-7.29.7-b512136a1f-10c0.zip/node_modules/@babel/generator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-generator-npm-7.29.7-b512136a1f-10c0.zip/node_modules/@babel/generator/",\
         "packageDependencies": [\
           ["@babel/generator", "npm:7.29.7"],\
           ["@babel/parser", "npm:7.29.7"],\
@@ -182,7 +173,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-annotate-as-pure", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-annotate-as-pure-npm-7.29.7-23c838e131-10c0.zip/node_modules/@babel/helper-annotate-as-pure/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-annotate-as-pure-npm-7.29.7-23c838e131-10c0.zip/node_modules/@babel/helper-annotate-as-pure/",\
         "packageDependencies": [\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
           ["@babel/types", "npm:7.29.7"]\
@@ -192,7 +183,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-compilation-targets", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-compilation-targets-npm-7.29.7-7cb31cc38d-10c0.zip/node_modules/@babel/helper-compilation-targets/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-compilation-targets-npm-7.29.7-7cb31cc38d-10c0.zip/node_modules/@babel/helper-compilation-targets/",\
         "packageDependencies": [\
           ["@babel/compat-data", "npm:7.29.7"],\
           ["@babel/helper-compilation-targets", "npm:7.29.7"],\
@@ -206,14 +197,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-create-class-features-plugin", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-create-class-features-plugin-npm-7.29.7-d2ad5f51e0-10c0.zip/node_modules/@babel/helper-create-class-features-plugin/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-create-class-features-plugin-npm-7.29.7-d2ad5f51e0-10c0.zip/node_modules/@babel/helper-create-class-features-plugin/",\
         "packageDependencies": [\
           ["@babel/helper-create-class-features-plugin", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:76c3118f7eeb824a9c21b19301073986d49bb08ed8e1aa4993eadfcc7d4efead3094ace5fab996ca23e752db5ad585a156284cc95c2963a9e3ad2b3042d5e77e#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-create-class-features-plugin-virtual-4cfde0461f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-create-class-features-plugin-npm-7.29.7-d2ad5f51e0-10c0.zip/node_modules/@babel/helper-create-class-features-plugin/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-create-class-features-plugin-virtual-4cfde0461f/5/.yarn/berry/cache/@babel-helper-create-class-features-plugin-npm-7.29.7-d2ad5f51e0-10c0.zip/node_modules/@babel/helper-create-class-features-plugin/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -233,7 +224,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:88ef31380c34f4e7643cf35fb9fe138eb8a6ca0d84b22f30ad348b634fc1487ac78851cdf5b8396808d222a3a6db624572a233b4b11135c72aa2dc394ffd4504#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-create-class-features-plugin-virtual-fca41f1f52/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-create-class-features-plugin-npm-7.29.7-d2ad5f51e0-10c0.zip/node_modules/@babel/helper-create-class-features-plugin/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-create-class-features-plugin-virtual-fca41f1f52/5/.yarn/berry/cache/@babel-helper-create-class-features-plugin-npm-7.29.7-d2ad5f51e0-10c0.zip/node_modules/@babel/helper-create-class-features-plugin/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -255,14 +246,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-create-regexp-features-plugin", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-create-regexp-features-plugin-npm-7.29.7-afcf0ca875-10c0.zip/node_modules/@babel/helper-create-regexp-features-plugin/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-create-regexp-features-plugin-npm-7.29.7-afcf0ca875-10c0.zip/node_modules/@babel/helper-create-regexp-features-plugin/",\
         "packageDependencies": [\
           ["@babel/helper-create-regexp-features-plugin", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:66c74f2d72fd42b09bf4ad9bfdfcfd834eecf4b86068070ffd8df279853e0c8ef6bb75e70be93ec7f2c0fb54f85ae38ce5fc33b85d78956de9868d0165ef13d9#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-create-regexp-features-plugin-virtual-45d15808f8/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-create-regexp-features-plugin-npm-7.29.7-afcf0ca875-10c0.zip/node_modules/@babel/helper-create-regexp-features-plugin/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-create-regexp-features-plugin-virtual-45d15808f8/5/.yarn/berry/cache/@babel-helper-create-regexp-features-plugin-npm-7.29.7-afcf0ca875-10c0.zip/node_modules/@babel/helper-create-regexp-features-plugin/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -280,14 +271,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-define-polyfill-provider", [\
       ["npm:0.6.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-define-polyfill-provider-npm-0.6.8-65b6b31041-10c0.zip/node_modules/@babel/helper-define-polyfill-provider/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-define-polyfill-provider-npm-0.6.8-65b6b31041-10c0.zip/node_modules/@babel/helper-define-polyfill-provider/",\
         "packageDependencies": [\
           ["@babel/helper-define-polyfill-provider", "npm:0.6.8"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:b74945ca32ebf8e33b9caa525095beb6ea489ae8660b5e581f97a4d24e2930a6db888c4617e2b11ae3e3ca1d0d0233c0373d278a4c8dce8742b223df327ead5f#npm:0.6.8", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-define-polyfill-provider-virtual-e8f8a38806/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-define-polyfill-provider-npm-0.6.8-65b6b31041-10c0.zip/node_modules/@babel/helper-define-polyfill-provider/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-define-polyfill-provider-virtual-e8f8a38806/5/.yarn/berry/cache/@babel-helper-define-polyfill-provider-npm-0.6.8-65b6b31041-10c0.zip/node_modules/@babel/helper-define-polyfill-provider/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-compilation-targets", "npm:7.29.7"],\
@@ -296,7 +287,7 @@ const RAW_RUNTIME_STATE =
           ["@types/babel__core", null],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
           ["lodash.debounce", "npm:4.0.8"],\
-          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=c3c19d"]\
+          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=9bd1a5"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -305,7 +296,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:c770718f29933a1a41284fe24af9cc311dd65759daaf37d161423faa11be5dfebf5bb64a6493e9ddfcbb167d736c48f6f008e5d50141314182854b8ecd1170ba#npm:0.6.8", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-define-polyfill-provider-virtual-813cd17a7c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-define-polyfill-provider-npm-0.6.8-65b6b31041-10c0.zip/node_modules/@babel/helper-define-polyfill-provider/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-define-polyfill-provider-virtual-813cd17a7c/5/.yarn/berry/cache/@babel-helper-define-polyfill-provider-npm-0.6.8-65b6b31041-10c0.zip/node_modules/@babel/helper-define-polyfill-provider/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-compilation-targets", "npm:7.29.7"],\
@@ -314,7 +305,7 @@ const RAW_RUNTIME_STATE =
           ["@types/babel__core", null],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
           ["lodash.debounce", "npm:4.0.8"],\
-          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=c3c19d"]\
+          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=9bd1a5"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -325,7 +316,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-globals", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-globals-npm-7.29.7-bb76425ef5-10c0.zip/node_modules/@babel/helper-globals/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-globals-npm-7.29.7-bb76425ef5-10c0.zip/node_modules/@babel/helper-globals/",\
         "packageDependencies": [\
           ["@babel/helper-globals", "npm:7.29.7"]\
         ],\
@@ -334,7 +325,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-member-expression-to-functions", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-member-expression-to-functions-npm-7.29.7-6e307e31eb-10c0.zip/node_modules/@babel/helper-member-expression-to-functions/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-member-expression-to-functions-npm-7.29.7-6e307e31eb-10c0.zip/node_modules/@babel/helper-member-expression-to-functions/",\
         "packageDependencies": [\
           ["@babel/helper-member-expression-to-functions", "npm:7.29.7"],\
           ["@babel/traverse", "npm:7.29.7"],\
@@ -345,7 +336,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-module-imports", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-module-imports-npm-7.29.7-c44b78302c-10c0.zip/node_modules/@babel/helper-module-imports/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-module-imports-npm-7.29.7-c44b78302c-10c0.zip/node_modules/@babel/helper-module-imports/",\
         "packageDependencies": [\
           ["@babel/helper-module-imports", "npm:7.29.7"],\
           ["@babel/traverse", "npm:7.29.7"],\
@@ -356,14 +347,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-module-transforms", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-module-transforms-npm-7.29.7-50e1c84dbd-10c0.zip/node_modules/@babel/helper-module-transforms/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-module-transforms-npm-7.29.7-50e1c84dbd-10c0.zip/node_modules/@babel/helper-module-transforms/",\
         "packageDependencies": [\
           ["@babel/helper-module-transforms", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:0c1754909189cde70da34de6b2e0c95be3f62207100c356e8c0b6ef4ac06e38348402325578751631e21135fe0937696b93ae4fdd4b4e4fd2272ac6f38bbd087#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-module-transforms-virtual-434f01bee5/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-module-transforms-npm-7.29.7-50e1c84dbd-10c0.zip/node_modules/@babel/helper-module-transforms/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-module-transforms-virtual-434f01bee5/5/.yarn/berry/cache/@babel-helper-module-transforms-npm-7.29.7-50e1c84dbd-10c0.zip/node_modules/@babel/helper-module-transforms/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-module-imports", "npm:7.29.7"],\
@@ -379,7 +370,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:78bc20dbf78cba6c65082eb5aff7e39fb1e65131367642c1c1f56d438aa3485100ac20e632291bf65b59c8dc6f30cf02e3c6b442edd0c12f687c22a4080aa3a2#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-module-transforms-virtual-bb17ae9247/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-module-transforms-npm-7.29.7-50e1c84dbd-10c0.zip/node_modules/@babel/helper-module-transforms/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-module-transforms-virtual-bb17ae9247/5/.yarn/berry/cache/@babel-helper-module-transforms-npm-7.29.7-50e1c84dbd-10c0.zip/node_modules/@babel/helper-module-transforms/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-module-imports", "npm:7.29.7"],\
@@ -397,7 +388,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-optimise-call-expression", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-optimise-call-expression-npm-7.29.7-a1156041fe-10c0.zip/node_modules/@babel/helper-optimise-call-expression/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-optimise-call-expression-npm-7.29.7-a1156041fe-10c0.zip/node_modules/@babel/helper-optimise-call-expression/",\
         "packageDependencies": [\
           ["@babel/helper-optimise-call-expression", "npm:7.29.7"],\
           ["@babel/types", "npm:7.29.7"]\
@@ -407,7 +398,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-plugin-utils", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-plugin-utils-npm-7.29.7-b50f319ba2-10c0.zip/node_modules/@babel/helper-plugin-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-plugin-utils-npm-7.29.7-b50f319ba2-10c0.zip/node_modules/@babel/helper-plugin-utils/",\
         "packageDependencies": [\
           ["@babel/helper-plugin-utils", "npm:7.29.7"]\
         ],\
@@ -416,14 +407,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-remap-async-to-generator", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-remap-async-to-generator-npm-7.29.7-6476c9e054-10c0.zip/node_modules/@babel/helper-remap-async-to-generator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-remap-async-to-generator-npm-7.29.7-6476c9e054-10c0.zip/node_modules/@babel/helper-remap-async-to-generator/",\
         "packageDependencies": [\
           ["@babel/helper-remap-async-to-generator", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:25e0002bf3249e5fdf6b64d59f48bfcbb9043bd7ffc63989147a866b2ad0245175410bfeee28ac222838fba88ef6e72139526489649f734fc3b2cab18c85935c#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-remap-async-to-generator-virtual-98886b9948/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-remap-async-to-generator-npm-7.29.7-6476c9e054-10c0.zip/node_modules/@babel/helper-remap-async-to-generator/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-remap-async-to-generator-virtual-98886b9948/5/.yarn/berry/cache/@babel-helper-remap-async-to-generator-npm-7.29.7-6476c9e054-10c0.zip/node_modules/@babel/helper-remap-async-to-generator/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -441,14 +432,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-replace-supers", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-replace-supers-npm-7.29.7-d22238da67-10c0.zip/node_modules/@babel/helper-replace-supers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-replace-supers-npm-7.29.7-d22238da67-10c0.zip/node_modules/@babel/helper-replace-supers/",\
         "packageDependencies": [\
           ["@babel/helper-replace-supers", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:4cfde0461faded24cb385e53f6c07110d90b51b4237e76b9e43ef40bc6a767c35345182826f2abd7a1adacf7a8b9f6cfea5696bdae2998150d2cf747f52b9334#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-replace-supers-virtual-c5834a3ec5/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-replace-supers-npm-7.29.7-d22238da67-10c0.zip/node_modules/@babel/helper-replace-supers/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-replace-supers-virtual-c5834a3ec5/5/.yarn/berry/cache/@babel-helper-replace-supers-npm-7.29.7-d22238da67-10c0.zip/node_modules/@babel/helper-replace-supers/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-member-expression-to-functions", "npm:7.29.7"],\
@@ -464,7 +455,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:fca41f1f523430c8d54f848bcac1ae44f2f66fe4ad59cffb2ad6def28d5b423ee8baaabafe122b02edcbddca69b27a6d7bd149ac8745c4152afe131cf87c85ea#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-helper-replace-supers-virtual-793abfe032/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-replace-supers-npm-7.29.7-d22238da67-10c0.zip/node_modules/@babel/helper-replace-supers/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-helper-replace-supers-virtual-793abfe032/5/.yarn/berry/cache/@babel-helper-replace-supers-npm-7.29.7-d22238da67-10c0.zip/node_modules/@babel/helper-replace-supers/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-member-expression-to-functions", "npm:7.29.7"],\
@@ -482,7 +473,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-skip-transparent-expression-wrappers", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-skip-transparent-expression-wrappers-npm-7.29.7-6a7aa12dea-10c0.zip/node_modules/@babel/helper-skip-transparent-expression-wrappers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-skip-transparent-expression-wrappers-npm-7.29.7-6a7aa12dea-10c0.zip/node_modules/@babel/helper-skip-transparent-expression-wrappers/",\
         "packageDependencies": [\
           ["@babel/helper-skip-transparent-expression-wrappers", "npm:7.29.7"],\
           ["@babel/traverse", "npm:7.29.7"],\
@@ -493,7 +484,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-string-parser", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-string-parser-npm-7.29.7-87998d618e-10c0.zip/node_modules/@babel/helper-string-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-string-parser-npm-7.29.7-87998d618e-10c0.zip/node_modules/@babel/helper-string-parser/",\
         "packageDependencies": [\
           ["@babel/helper-string-parser", "npm:7.29.7"]\
         ],\
@@ -502,7 +493,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-validator-identifier", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-validator-identifier-npm-7.29.7-9939aac13d-10c0.zip/node_modules/@babel/helper-validator-identifier/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-validator-identifier-npm-7.29.7-9939aac13d-10c0.zip/node_modules/@babel/helper-validator-identifier/",\
         "packageDependencies": [\
           ["@babel/helper-validator-identifier", "npm:7.29.7"]\
         ],\
@@ -511,7 +502,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-validator-option", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-validator-option-npm-7.29.7-635d603818-10c0.zip/node_modules/@babel/helper-validator-option/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-validator-option-npm-7.29.7-635d603818-10c0.zip/node_modules/@babel/helper-validator-option/",\
         "packageDependencies": [\
           ["@babel/helper-validator-option", "npm:7.29.7"]\
         ],\
@@ -520,7 +511,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helper-wrap-function", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helper-wrap-function-npm-7.29.7-1de4292536-10c0.zip/node_modules/@babel/helper-wrap-function/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helper-wrap-function-npm-7.29.7-1de4292536-10c0.zip/node_modules/@babel/helper-wrap-function/",\
         "packageDependencies": [\
           ["@babel/helper-wrap-function", "npm:7.29.7"],\
           ["@babel/template", "npm:7.29.7"],\
@@ -532,7 +523,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/helpers", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-helpers-npm-7.29.7-97e81ccfb9-10c0.zip/node_modules/@babel/helpers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-helpers-npm-7.29.7-97e81ccfb9-10c0.zip/node_modules/@babel/helpers/",\
         "packageDependencies": [\
           ["@babel/helpers", "npm:7.29.7"],\
           ["@babel/template", "npm:7.29.7"],\
@@ -543,7 +534,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/highlight", [\
       ["npm:7.25.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-highlight-npm-7.25.9-db4981b0e2-10c0.zip/node_modules/@babel/highlight/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-highlight-npm-7.25.9-db4981b0e2-10c0.zip/node_modules/@babel/highlight/",\
         "packageDependencies": [\
           ["@babel/helper-validator-identifier", "npm:7.29.7"],\
           ["@babel/highlight", "npm:7.25.9"],\
@@ -556,7 +547,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/parser", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-parser-npm-7.29.7-90d40e76ce-10c0.zip/node_modules/@babel/parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-parser-npm-7.29.7-90d40e76ce-10c0.zip/node_modules/@babel/parser/",\
         "packageDependencies": [\
           ["@babel/parser", "npm:7.29.7"],\
           ["@babel/types", "npm:7.29.7"]\
@@ -566,14 +557,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-proposal-decorators", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-proposal-decorators-npm-7.29.7-6c77327c8e-10c0.zip/node_modules/@babel/plugin-proposal-decorators/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-proposal-decorators-npm-7.29.7-6c77327c8e-10c0.zip/node_modules/@babel/plugin-proposal-decorators/",\
         "packageDependencies": [\
           ["@babel/plugin-proposal-decorators", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-proposal-decorators-virtual-76c3118f7e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-proposal-decorators-npm-7.29.7-6c77327c8e-10c0.zip/node_modules/@babel/plugin-proposal-decorators/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-proposal-decorators-virtual-76c3118f7e/5/.yarn/berry/cache/@babel-plugin-proposal-decorators-npm-7.29.7-6c77327c8e-10c0.zip/node_modules/@babel/plugin-proposal-decorators/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-create-class-features-plugin", "virtual:76c3118f7eeb824a9c21b19301073986d49bb08ed8e1aa4993eadfcc7d4efead3094ace5fab996ca23e752db5ad585a156284cc95c2963a9e3ad2b3042d5e77e#npm:7.29.7"],\
@@ -591,14 +582,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-proposal-export-default-from", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-proposal-export-default-from-npm-7.29.7-6df99ee7f6-10c0.zip/node_modules/@babel/plugin-proposal-export-default-from/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-proposal-export-default-from-npm-7.29.7-6df99ee7f6-10c0.zip/node_modules/@babel/plugin-proposal-export-default-from/",\
         "packageDependencies": [\
           ["@babel/plugin-proposal-export-default-from", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-proposal-export-default-from-virtual-871b2e3513/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-proposal-export-default-from-npm-7.29.7-6df99ee7f6-10c0.zip/node_modules/@babel/plugin-proposal-export-default-from/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-proposal-export-default-from-virtual-871b2e3513/5/.yarn/berry/cache/@babel-plugin-proposal-export-default-from-npm-7.29.7-6df99ee7f6-10c0.zip/node_modules/@babel/plugin-proposal-export-default-from/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -612,7 +603,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-proposal-export-default-from-virtual-201c8e643b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-proposal-export-default-from-npm-7.29.7-6df99ee7f6-10c0.zip/node_modules/@babel/plugin-proposal-export-default-from/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-proposal-export-default-from-virtual-201c8e643b/5/.yarn/berry/cache/@babel-plugin-proposal-export-default-from-npm-7.29.7-6df99ee7f6-10c0.zip/node_modules/@babel/plugin-proposal-export-default-from/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -628,18 +619,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-async-generators", [\
       ["npm:7.8.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-async-generators-npm-7.8.4-d10cf993c9-10c0.zip/node_modules/@babel/plugin-syntax-async-generators/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-async-generators-npm-7.8.4-d10cf993c9-10c0.zip/node_modules/@babel/plugin-syntax-async-generators/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-async-generators", "npm:7.8.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.4", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-async-generators-virtual-39637841e8/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-async-generators-npm-7.8.4-d10cf993c9-10c0.zip/node_modules/@babel/plugin-syntax-async-generators/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.4", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-async-generators-virtual-8755e1a9b4/5/.yarn/berry/cache/@babel-plugin-syntax-async-generators-npm-7.8.4-d10cf993c9-10c0.zip/node_modules/@babel/plugin-syntax-async-generators/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-async-generators", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.4"],\
+          ["@babel/plugin-syntax-async-generators", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.4"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -651,18 +642,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-bigint", [\
       ["npm:7.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-bigint-npm-7.8.3-b05d971e6c-10c0.zip/node_modules/@babel/plugin-syntax-bigint/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-bigint-npm-7.8.3-b05d971e6c-10c0.zip/node_modules/@babel/plugin-syntax-bigint/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-bigint", "npm:7.8.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-bigint-virtual-5aea1ad826/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-bigint-npm-7.8.3-b05d971e6c-10c0.zip/node_modules/@babel/plugin-syntax-bigint/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-bigint-virtual-3764e7e8a4/5/.yarn/berry/cache/@babel-plugin-syntax-bigint-npm-7.8.3-b05d971e6c-10c0.zip/node_modules/@babel/plugin-syntax-bigint/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-bigint", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
+          ["@babel/plugin-syntax-bigint", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -674,18 +665,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-class-properties", [\
       ["npm:7.12.13", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-class-properties-npm-7.12.13-002ee9d930-10c0.zip/node_modules/@babel/plugin-syntax-class-properties/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-class-properties-npm-7.12.13-002ee9d930-10c0.zip/node_modules/@babel/plugin-syntax-class-properties/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-class-properties", "npm:7.12.13"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.12.13", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-class-properties-virtual-b5c7b7e059/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-class-properties-npm-7.12.13-002ee9d930-10c0.zip/node_modules/@babel/plugin-syntax-class-properties/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.12.13", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-class-properties-virtual-d618c87984/5/.yarn/berry/cache/@babel-plugin-syntax-class-properties-npm-7.12.13-002ee9d930-10c0.zip/node_modules/@babel/plugin-syntax-class-properties/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-class-properties", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.12.13"],\
+          ["@babel/plugin-syntax-class-properties", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.12.13"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -697,18 +688,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-class-static-block", [\
       ["npm:7.14.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-class-static-block-npm-7.14.5-7bdd0ff1b3-10c0.zip/node_modules/@babel/plugin-syntax-class-static-block/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-class-static-block-npm-7.14.5-7bdd0ff1b3-10c0.zip/node_modules/@babel/plugin-syntax-class-static-block/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-class-static-block", "npm:7.14.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-class-static-block-virtual-9d676e4231/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-class-static-block-npm-7.14.5-7bdd0ff1b3-10c0.zip/node_modules/@babel/plugin-syntax-class-static-block/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-class-static-block-virtual-5b3a8114e0/5/.yarn/berry/cache/@babel-plugin-syntax-class-static-block-npm-7.14.5-7bdd0ff1b3-10c0.zip/node_modules/@babel/plugin-syntax-class-static-block/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-class-static-block", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5"],\
+          ["@babel/plugin-syntax-class-static-block", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -720,14 +711,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-decorators", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-decorators-npm-7.29.7-14d3d5c32e-10c0.zip/node_modules/@babel/plugin-syntax-decorators/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-decorators-npm-7.29.7-14d3d5c32e-10c0.zip/node_modules/@babel/plugin-syntax-decorators/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-decorators", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:76c3118f7eeb824a9c21b19301073986d49bb08ed8e1aa4993eadfcc7d4efead3094ace5fab996ca23e752db5ad585a156284cc95c2963a9e3ad2b3042d5e77e#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-decorators-virtual-4e5bdc6a78/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-decorators-npm-7.29.7-14d3d5c32e-10c0.zip/node_modules/@babel/plugin-syntax-decorators/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-decorators-virtual-4e5bdc6a78/5/.yarn/berry/cache/@babel-plugin-syntax-decorators-npm-7.29.7-14d3d5c32e-10c0.zip/node_modules/@babel/plugin-syntax-decorators/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -743,14 +734,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-dynamic-import", [\
       ["npm:7.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-dynamic-import-npm-7.8.3-fb9ff5634a-10c0.zip/node_modules/@babel/plugin-syntax-dynamic-import/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-dynamic-import-npm-7.8.3-fb9ff5634a-10c0.zip/node_modules/@babel/plugin-syntax-dynamic-import/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-dynamic-import", "npm:7.8.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-dynamic-import-virtual-d7ea07d47e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-dynamic-import-npm-7.8.3-fb9ff5634a-10c0.zip/node_modules/@babel/plugin-syntax-dynamic-import/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-dynamic-import-virtual-d7ea07d47e/5/.yarn/berry/cache/@babel-plugin-syntax-dynamic-import-npm-7.8.3-fb9ff5634a-10c0.zip/node_modules/@babel/plugin-syntax-dynamic-import/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -766,14 +757,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-export-default-from", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-export-default-from-npm-7.29.7-011427d148-10c0.zip/node_modules/@babel/plugin-syntax-export-default-from/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-export-default-from-npm-7.29.7-011427d148-10c0.zip/node_modules/@babel/plugin-syntax-export-default-from/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-export-default-from", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-export-default-from-virtual-0b3f2bc7ba/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-export-default-from-npm-7.29.7-011427d148-10c0.zip/node_modules/@babel/plugin-syntax-export-default-from/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-export-default-from-virtual-0b3f2bc7ba/5/.yarn/berry/cache/@babel-plugin-syntax-export-default-from-npm-7.29.7-011427d148-10c0.zip/node_modules/@babel/plugin-syntax-export-default-from/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -787,7 +778,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-export-default-from-virtual-2d9c5b503b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-export-default-from-npm-7.29.7-011427d148-10c0.zip/node_modules/@babel/plugin-syntax-export-default-from/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-export-default-from-virtual-2d9c5b503b/5/.yarn/berry/cache/@babel-plugin-syntax-export-default-from-npm-7.29.7-011427d148-10c0.zip/node_modules/@babel/plugin-syntax-export-default-from/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -803,14 +794,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-flow", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-flow-npm-7.29.7-d41f3a60ad-10c0.zip/node_modules/@babel/plugin-syntax-flow/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-flow-npm-7.29.7-d41f3a60ad-10c0.zip/node_modules/@babel/plugin-syntax-flow/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-flow", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:dbfa5d78ceba91dc4c6903e3f57858034d2ed0ae3caa8fb56389ef486ba370ede79dec0e6a1b07c93471d06023130473151dcf8b375baebc611a5b5af8d409f7#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-flow-virtual-d0666bec4c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-flow-npm-7.29.7-d41f3a60ad-10c0.zip/node_modules/@babel/plugin-syntax-flow/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-flow-virtual-d0666bec4c/5/.yarn/berry/cache/@babel-plugin-syntax-flow-npm-7.29.7-d41f3a60ad-10c0.zip/node_modules/@babel/plugin-syntax-flow/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -824,7 +815,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:e9c31f91d0b33daf94e1554234a692d8c8bf3b489fd052b7829198389ddfe257f315985dd9f3e3eae4549ef8b92c5179be1a722a53dbb96a7b388a94ba6e5a9f#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-flow-virtual-08b785c820/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-flow-npm-7.29.7-d41f3a60ad-10c0.zip/node_modules/@babel/plugin-syntax-flow/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-flow-virtual-08b785c820/5/.yarn/berry/cache/@babel-plugin-syntax-flow-npm-7.29.7-d41f3a60ad-10c0.zip/node_modules/@babel/plugin-syntax-flow/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -840,18 +831,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-import-attributes", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-import-attributes-npm-7.29.7-efe565cbb9-10c0.zip/node_modules/@babel/plugin-syntax-import-attributes/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-import-attributes-npm-7.29.7-efe565cbb9-10c0.zip/node_modules/@babel/plugin-syntax-import-attributes/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-import-attributes", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-import-attributes-virtual-05317c0dad/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-import-attributes-npm-7.29.7-efe565cbb9-10c0.zip/node_modules/@babel/plugin-syntax-import-attributes/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.29.7", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-import-attributes-virtual-a630016a50/5/.yarn/berry/cache/@babel-plugin-syntax-import-attributes-npm-7.29.7-efe565cbb9-10c0.zip/node_modules/@babel/plugin-syntax-import-attributes/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-import-attributes", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.29.7"],\
+          ["@babel/plugin-syntax-import-attributes", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.29.7"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -863,18 +854,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-import-meta", [\
       ["npm:7.10.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-import-meta-npm-7.10.4-4a0a0158bc-10c0.zip/node_modules/@babel/plugin-syntax-import-meta/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-import-meta-npm-7.10.4-4a0a0158bc-10c0.zip/node_modules/@babel/plugin-syntax-import-meta/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-import-meta", "npm:7.10.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-import-meta-virtual-bbf055bb7c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-import-meta-npm-7.10.4-4a0a0158bc-10c0.zip/node_modules/@babel/plugin-syntax-import-meta/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-import-meta-virtual-45dafbb344/5/.yarn/berry/cache/@babel-plugin-syntax-import-meta-npm-7.10.4-4a0a0158bc-10c0.zip/node_modules/@babel/plugin-syntax-import-meta/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-import-meta", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4"],\
+          ["@babel/plugin-syntax-import-meta", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -886,18 +877,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-json-strings", [\
       ["npm:7.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-json-strings-npm-7.8.3-6dc7848179-10c0.zip/node_modules/@babel/plugin-syntax-json-strings/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-json-strings-npm-7.8.3-6dc7848179-10c0.zip/node_modules/@babel/plugin-syntax-json-strings/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-json-strings", "npm:7.8.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-json-strings-virtual-5d81908b63/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-json-strings-npm-7.8.3-6dc7848179-10c0.zip/node_modules/@babel/plugin-syntax-json-strings/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-json-strings-virtual-4733502e55/5/.yarn/berry/cache/@babel-plugin-syntax-json-strings-npm-7.8.3-6dc7848179-10c0.zip/node_modules/@babel/plugin-syntax-json-strings/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-json-strings", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
+          ["@babel/plugin-syntax-json-strings", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -909,14 +900,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-jsx", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-jsx-npm-7.29.7-887bb0abd4-10c0.zip/node_modules/@babel/plugin-syntax-jsx/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-jsx-npm-7.29.7-887bb0abd4-10c0.zip/node_modules/@babel/plugin-syntax-jsx/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-jsx", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:080ffcabb45ae767887769a364622cf8d5a57530358b944368ae268dc2a9af2fcd79c40e05d8bb4c8431db12fe3110985a53c288c4bb9d75cb6d564abfd9949e#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-jsx-virtual-f3aa3f35fd/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-jsx-npm-7.29.7-887bb0abd4-10c0.zip/node_modules/@babel/plugin-syntax-jsx/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-jsx-virtual-f3aa3f35fd/5/.yarn/berry/cache/@babel-plugin-syntax-jsx-npm-7.29.7-887bb0abd4-10c0.zip/node_modules/@babel/plugin-syntax-jsx/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -930,7 +921,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:7d53107784a5f809829afbcceb92caf7e4b896a56e68d1532256f020d33bc602c6c487bd82be08a81a835b523f1acebda5eb1d78e7588b70bd9672f9e0ffe7fd#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-jsx-virtual-766b783951/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-jsx-npm-7.29.7-887bb0abd4-10c0.zip/node_modules/@babel/plugin-syntax-jsx/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-jsx-virtual-766b783951/5/.yarn/berry/cache/@babel-plugin-syntax-jsx-npm-7.29.7-887bb0abd4-10c0.zip/node_modules/@babel/plugin-syntax-jsx/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -946,18 +937,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-logical-assignment-operators", [\
       ["npm:7.10.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-logical-assignment-operators-npm-7.10.4-72ae00fdf6-10c0.zip/node_modules/@babel/plugin-syntax-logical-assignment-operators/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-logical-assignment-operators-npm-7.10.4-72ae00fdf6-10c0.zip/node_modules/@babel/plugin-syntax-logical-assignment-operators/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-logical-assignment-operators", "npm:7.10.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-logical-assignment-operators-virtual-5124cc0190/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-logical-assignment-operators-npm-7.10.4-72ae00fdf6-10c0.zip/node_modules/@babel/plugin-syntax-logical-assignment-operators/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-logical-assignment-operators-virtual-f0e9d2ce59/5/.yarn/berry/cache/@babel-plugin-syntax-logical-assignment-operators-npm-7.10.4-72ae00fdf6-10c0.zip/node_modules/@babel/plugin-syntax-logical-assignment-operators/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-logical-assignment-operators", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4"],\
+          ["@babel/plugin-syntax-logical-assignment-operators", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -969,14 +960,28 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-nullish-coalescing-operator", [\
       ["npm:7.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-nullish-coalescing-operator-npm-7.8.3-8a723173b5-10c0.zip/node_modules/@babel/plugin-syntax-nullish-coalescing-operator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-nullish-coalescing-operator-npm-7.8.3-8a723173b5-10c0.zip/node_modules/@babel/plugin-syntax-nullish-coalescing-operator/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-nullish-coalescing-operator", "npm:7.8.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-nullish-coalescing-operator-virtual-0ec9bdb792/5/.yarn/berry/cache/@babel-plugin-syntax-nullish-coalescing-operator-npm-7.8.3-8a723173b5-10c0.zip/node_modules/@babel/plugin-syntax-nullish-coalescing-operator/",\
+        "packageDependencies": [\
+          ["@babel/core", null],\
+          ["@babel/helper-plugin-utils", "npm:7.29.7"],\
+          ["@babel/plugin-syntax-nullish-coalescing-operator", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@types/babel__core", "npm:7.20.5"]\
+        ],\
+        "packagePeers": [\
+          "@babel/core",\
+          "@types/babel__core"\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-nullish-coalescing-operator-virtual-984c1bd240/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-nullish-coalescing-operator-npm-7.8.3-8a723173b5-10c0.zip/node_modules/@babel/plugin-syntax-nullish-coalescing-operator/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-nullish-coalescing-operator-virtual-984c1bd240/5/.yarn/berry/cache/@babel-plugin-syntax-nullish-coalescing-operator-npm-7.8.3-8a723173b5-10c0.zip/node_modules/@babel/plugin-syntax-nullish-coalescing-operator/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -988,36 +993,22 @@ const RAW_RUNTIME_STATE =
           "@types/babel__core"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-nullish-coalescing-operator-virtual-31e249553b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-nullish-coalescing-operator-npm-7.8.3-8a723173b5-10c0.zip/node_modules/@babel/plugin-syntax-nullish-coalescing-operator/",\
-        "packageDependencies": [\
-          ["@babel/core", null],\
-          ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-nullish-coalescing-operator", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@types/babel__core", "npm:7.20.5"]\
-        ],\
-        "packagePeers": [\
-          "@babel/core",\
-          "@types/babel__core"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@babel/plugin-syntax-numeric-separator", [\
       ["npm:7.10.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-numeric-separator-npm-7.10.4-81444be605-10c0.zip/node_modules/@babel/plugin-syntax-numeric-separator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-numeric-separator-npm-7.10.4-81444be605-10c0.zip/node_modules/@babel/plugin-syntax-numeric-separator/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-numeric-separator", "npm:7.10.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-numeric-separator-virtual-ec7e1f2a32/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-numeric-separator-npm-7.10.4-81444be605-10c0.zip/node_modules/@babel/plugin-syntax-numeric-separator/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-numeric-separator-virtual-1a17d3cea5/5/.yarn/berry/cache/@babel-plugin-syntax-numeric-separator-npm-7.10.4-81444be605-10c0.zip/node_modules/@babel/plugin-syntax-numeric-separator/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-numeric-separator", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4"],\
+          ["@babel/plugin-syntax-numeric-separator", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -1029,18 +1020,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-object-rest-spread", [\
       ["npm:7.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-object-rest-spread-npm-7.8.3-60bd05b6ae-10c0.zip/node_modules/@babel/plugin-syntax-object-rest-spread/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-object-rest-spread-npm-7.8.3-60bd05b6ae-10c0.zip/node_modules/@babel/plugin-syntax-object-rest-spread/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-object-rest-spread", "npm:7.8.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-object-rest-spread-virtual-e0158a3d8f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-object-rest-spread-npm-7.8.3-60bd05b6ae-10c0.zip/node_modules/@babel/plugin-syntax-object-rest-spread/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-object-rest-spread-virtual-35947a86d8/5/.yarn/berry/cache/@babel-plugin-syntax-object-rest-spread-npm-7.8.3-60bd05b6ae-10c0.zip/node_modules/@babel/plugin-syntax-object-rest-spread/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-object-rest-spread", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
+          ["@babel/plugin-syntax-object-rest-spread", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -1052,18 +1043,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-optional-catch-binding", [\
       ["npm:7.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-optional-catch-binding-npm-7.8.3-ce337427d8-10c0.zip/node_modules/@babel/plugin-syntax-optional-catch-binding/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-optional-catch-binding-npm-7.8.3-ce337427d8-10c0.zip/node_modules/@babel/plugin-syntax-optional-catch-binding/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-optional-catch-binding", "npm:7.8.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-optional-catch-binding-virtual-54724b36cb/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-optional-catch-binding-npm-7.8.3-ce337427d8-10c0.zip/node_modules/@babel/plugin-syntax-optional-catch-binding/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-optional-catch-binding-virtual-a96ba4c70a/5/.yarn/berry/cache/@babel-plugin-syntax-optional-catch-binding-npm-7.8.3-ce337427d8-10c0.zip/node_modules/@babel/plugin-syntax-optional-catch-binding/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-optional-catch-binding", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
+          ["@babel/plugin-syntax-optional-catch-binding", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -1075,14 +1066,28 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-optional-chaining", [\
       ["npm:7.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-optional-chaining-npm-7.8.3-f3f3c79579-10c0.zip/node_modules/@babel/plugin-syntax-optional-chaining/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-optional-chaining-npm-7.8.3-f3f3c79579-10c0.zip/node_modules/@babel/plugin-syntax-optional-chaining/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-optional-chaining", "npm:7.8.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-optional-chaining-virtual-da4655c19b/5/.yarn/berry/cache/@babel-plugin-syntax-optional-chaining-npm-7.8.3-f3f3c79579-10c0.zip/node_modules/@babel/plugin-syntax-optional-chaining/",\
+        "packageDependencies": [\
+          ["@babel/core", null],\
+          ["@babel/helper-plugin-utils", "npm:7.29.7"],\
+          ["@babel/plugin-syntax-optional-chaining", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@types/babel__core", "npm:7.20.5"]\
+        ],\
+        "packagePeers": [\
+          "@babel/core",\
+          "@types/babel__core"\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-optional-chaining-virtual-ed1240227d/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-optional-chaining-npm-7.8.3-f3f3c79579-10c0.zip/node_modules/@babel/plugin-syntax-optional-chaining/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-optional-chaining-virtual-ed1240227d/5/.yarn/berry/cache/@babel-plugin-syntax-optional-chaining-npm-7.8.3-f3f3c79579-10c0.zip/node_modules/@babel/plugin-syntax-optional-chaining/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1094,36 +1099,22 @@ const RAW_RUNTIME_STATE =
           "@types/babel__core"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-optional-chaining-virtual-4a96189ffd/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-optional-chaining-npm-7.8.3-f3f3c79579-10c0.zip/node_modules/@babel/plugin-syntax-optional-chaining/",\
-        "packageDependencies": [\
-          ["@babel/core", null],\
-          ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-optional-chaining", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@types/babel__core", "npm:7.20.5"]\
-        ],\
-        "packagePeers": [\
-          "@babel/core",\
-          "@types/babel__core"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@babel/plugin-syntax-private-property-in-object", [\
       ["npm:7.14.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-private-property-in-object-npm-7.14.5-ee837fdbb2-10c0.zip/node_modules/@babel/plugin-syntax-private-property-in-object/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-private-property-in-object-npm-7.14.5-ee837fdbb2-10c0.zip/node_modules/@babel/plugin-syntax-private-property-in-object/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-private-property-in-object", "npm:7.14.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-private-property-in-object-virtual-32520b6333/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-private-property-in-object-npm-7.14.5-ee837fdbb2-10c0.zip/node_modules/@babel/plugin-syntax-private-property-in-object/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-private-property-in-object-virtual-865755b501/5/.yarn/berry/cache/@babel-plugin-syntax-private-property-in-object-npm-7.14.5-ee837fdbb2-10c0.zip/node_modules/@babel/plugin-syntax-private-property-in-object/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-private-property-in-object", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5"],\
+          ["@babel/plugin-syntax-private-property-in-object", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -1135,18 +1126,18 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-top-level-await", [\
       ["npm:7.14.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-top-level-await-npm-7.14.5-60a0a2e83b-10c0.zip/node_modules/@babel/plugin-syntax-top-level-await/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-top-level-await-npm-7.14.5-60a0a2e83b-10c0.zip/node_modules/@babel/plugin-syntax-top-level-await/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-top-level-await", "npm:7.14.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-top-level-await-virtual-2e397683ba/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-top-level-await-npm-7.14.5-60a0a2e83b-10c0.zip/node_modules/@babel/plugin-syntax-top-level-await/",\
+      ["virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5", {\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-top-level-await-virtual-4a86ef64fc/5/.yarn/berry/cache/@babel-plugin-syntax-top-level-await-npm-7.14.5-60a0a2e83b-10c0.zip/node_modules/@babel/plugin-syntax-top-level-await/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
-          ["@babel/plugin-syntax-top-level-await", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5"],\
+          ["@babel/plugin-syntax-top-level-await", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5"],\
           ["@types/babel__core", "npm:7.20.5"]\
         ],\
         "packagePeers": [\
@@ -1158,14 +1149,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-syntax-typescript", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-typescript-npm-7.29.7-4784fd3786-10c0.zip/node_modules/@babel/plugin-syntax-typescript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-syntax-typescript-npm-7.29.7-4784fd3786-10c0.zip/node_modules/@babel/plugin-syntax-typescript/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-typescript", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:055e903d132e76c5a45bd4c1aecc8cd6a7e0eb7bb08918e06e04a773d05d6f9787482816aff851bd7450e0d153ac05653aa45dc96feef529a18f5c1359185551#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-typescript-virtual-4c761b56a8/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-typescript-npm-7.29.7-4784fd3786-10c0.zip/node_modules/@babel/plugin-syntax-typescript/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-typescript-virtual-4c761b56a8/5/.yarn/berry/cache/@babel-plugin-syntax-typescript-npm-7.29.7-4784fd3786-10c0.zip/node_modules/@babel/plugin-syntax-typescript/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1179,7 +1170,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:1dc6063afe5ac674af10be47a9fa8608fe619815c428415f3f6c9724bfffd75eb264f8a39d56612da7aeb8ad6b521eaa234ed5b4a9b00e05e321f230ed1bf1a0#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-typescript-virtual-b318c3a277/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-syntax-typescript-npm-7.29.7-4784fd3786-10c0.zip/node_modules/@babel/plugin-syntax-typescript/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-syntax-typescript-virtual-b318c3a277/5/.yarn/berry/cache/@babel-plugin-syntax-typescript-npm-7.29.7-4784fd3786-10c0.zip/node_modules/@babel/plugin-syntax-typescript/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1195,14 +1186,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-arrow-functions", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-arrow-functions-npm-7.29.7-1fca2ecac5-10c0.zip/node_modules/@babel/plugin-transform-arrow-functions/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-arrow-functions-npm-7.29.7-1fca2ecac5-10c0.zip/node_modules/@babel/plugin-transform-arrow-functions/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-arrow-functions", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-arrow-functions-virtual-4b422070f5/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-arrow-functions-npm-7.29.7-1fca2ecac5-10c0.zip/node_modules/@babel/plugin-transform-arrow-functions/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-arrow-functions-virtual-4b422070f5/5/.yarn/berry/cache/@babel-plugin-transform-arrow-functions-npm-7.29.7-1fca2ecac5-10c0.zip/node_modules/@babel/plugin-transform-arrow-functions/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1218,14 +1209,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-async-generator-functions", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-async-generator-functions-npm-7.29.7-515517ba9b-10c0.zip/node_modules/@babel/plugin-transform-async-generator-functions/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-async-generator-functions-npm-7.29.7-515517ba9b-10c0.zip/node_modules/@babel/plugin-transform-async-generator-functions/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-async-generator-functions", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-async-generator-functions-virtual-25e0002bf3/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-async-generator-functions-npm-7.29.7-515517ba9b-10c0.zip/node_modules/@babel/plugin-transform-async-generator-functions/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-async-generator-functions-virtual-25e0002bf3/5/.yarn/berry/cache/@babel-plugin-transform-async-generator-functions-npm-7.29.7-515517ba9b-10c0.zip/node_modules/@babel/plugin-transform-async-generator-functions/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1243,14 +1234,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-async-to-generator", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-async-to-generator-npm-7.29.7-827a7b6864-10c0.zip/node_modules/@babel/plugin-transform-async-to-generator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-async-to-generator-npm-7.29.7-827a7b6864-10c0.zip/node_modules/@babel/plugin-transform-async-to-generator/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-async-to-generator", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-async-to-generator-virtual-cbd9d1a5c0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-async-to-generator-npm-7.29.7-827a7b6864-10c0.zip/node_modules/@babel/plugin-transform-async-to-generator/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-async-to-generator-virtual-cbd9d1a5c0/5/.yarn/berry/cache/@babel-plugin-transform-async-to-generator-npm-7.29.7-827a7b6864-10c0.zip/node_modules/@babel/plugin-transform-async-to-generator/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-module-imports", "npm:7.29.7"],\
@@ -1268,14 +1259,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-block-scoping", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-block-scoping-npm-7.29.7-eaca55365a-10c0.zip/node_modules/@babel/plugin-transform-block-scoping/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-block-scoping-npm-7.29.7-eaca55365a-10c0.zip/node_modules/@babel/plugin-transform-block-scoping/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-block-scoping", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-block-scoping-virtual-536b43f613/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-block-scoping-npm-7.29.7-eaca55365a-10c0.zip/node_modules/@babel/plugin-transform-block-scoping/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-block-scoping-virtual-536b43f613/5/.yarn/berry/cache/@babel-plugin-transform-block-scoping-npm-7.29.7-eaca55365a-10c0.zip/node_modules/@babel/plugin-transform-block-scoping/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1291,14 +1282,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-class-properties", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-class-properties-npm-7.29.7-f4102291f1-10c0.zip/node_modules/@babel/plugin-transform-class-properties/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-class-properties-npm-7.29.7-f4102291f1-10c0.zip/node_modules/@babel/plugin-transform-class-properties/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-class-properties", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-class-properties-virtual-88ef31380c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-class-properties-npm-7.29.7-f4102291f1-10c0.zip/node_modules/@babel/plugin-transform-class-properties/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-class-properties-virtual-88ef31380c/5/.yarn/berry/cache/@babel-plugin-transform-class-properties-npm-7.29.7-f4102291f1-10c0.zip/node_modules/@babel/plugin-transform-class-properties/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-create-class-features-plugin", "virtual:88ef31380c34f4e7643cf35fb9fe138eb8a6ca0d84b22f30ad348b634fc1487ac78851cdf5b8396808d222a3a6db624572a233b4b11135c72aa2dc394ffd4504#npm:7.29.7"],\
@@ -1315,14 +1306,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-class-static-block", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-class-static-block-npm-7.29.7-1441d89f9a-10c0.zip/node_modules/@babel/plugin-transform-class-static-block/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-class-static-block-npm-7.29.7-1441d89f9a-10c0.zip/node_modules/@babel/plugin-transform-class-static-block/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-class-static-block", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-class-static-block-virtual-6f0a09237b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-class-static-block-npm-7.29.7-1441d89f9a-10c0.zip/node_modules/@babel/plugin-transform-class-static-block/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-class-static-block-virtual-6f0a09237b/5/.yarn/berry/cache/@babel-plugin-transform-class-static-block-npm-7.29.7-1441d89f9a-10c0.zip/node_modules/@babel/plugin-transform-class-static-block/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-create-class-features-plugin", "virtual:76c3118f7eeb824a9c21b19301073986d49bb08ed8e1aa4993eadfcc7d4efead3094ace5fab996ca23e752db5ad585a156284cc95c2963a9e3ad2b3042d5e77e#npm:7.29.7"],\
@@ -1339,14 +1330,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-classes", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-classes-npm-7.29.7-7c007c14af-10c0.zip/node_modules/@babel/plugin-transform-classes/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-classes-npm-7.29.7-7c007c14af-10c0.zip/node_modules/@babel/plugin-transform-classes/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-classes", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-classes-virtual-42b266384c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-classes-npm-7.29.7-7c007c14af-10c0.zip/node_modules/@babel/plugin-transform-classes/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-classes-virtual-42b266384c/5/.yarn/berry/cache/@babel-plugin-transform-classes-npm-7.29.7-7c007c14af-10c0.zip/node_modules/@babel/plugin-transform-classes/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -1367,14 +1358,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-computed-properties", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-computed-properties-npm-7.29.7-04b562814b-10c0.zip/node_modules/@babel/plugin-transform-computed-properties/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-computed-properties-npm-7.29.7-04b562814b-10c0.zip/node_modules/@babel/plugin-transform-computed-properties/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-computed-properties", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-computed-properties-virtual-f8bb0f030e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-computed-properties-npm-7.29.7-04b562814b-10c0.zip/node_modules/@babel/plugin-transform-computed-properties/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-computed-properties-virtual-f8bb0f030e/5/.yarn/berry/cache/@babel-plugin-transform-computed-properties-npm-7.29.7-04b562814b-10c0.zip/node_modules/@babel/plugin-transform-computed-properties/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1391,14 +1382,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-destructuring", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-destructuring-npm-7.29.7-7d419c193a-10c0.zip/node_modules/@babel/plugin-transform-destructuring/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-destructuring-npm-7.29.7-7d419c193a-10c0.zip/node_modules/@babel/plugin-transform-destructuring/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-destructuring", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:51884d8c4840f42f3d3e6c98a6902b2df80e9f52abed32cd1f22acebb8d6d27a26fd70e19f0e6c4679139c1c1ab679562d6dbd9e3423f359c9e7886648bc383d#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-destructuring-virtual-1a27918f75/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-destructuring-npm-7.29.7-7d419c193a-10c0.zip/node_modules/@babel/plugin-transform-destructuring/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-destructuring-virtual-1a27918f75/5/.yarn/berry/cache/@babel-plugin-transform-destructuring-npm-7.29.7-7d419c193a-10c0.zip/node_modules/@babel/plugin-transform-destructuring/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1413,7 +1404,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-destructuring-virtual-59cf9dfb89/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-destructuring-npm-7.29.7-7d419c193a-10c0.zip/node_modules/@babel/plugin-transform-destructuring/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-destructuring-virtual-59cf9dfb89/5/.yarn/berry/cache/@babel-plugin-transform-destructuring-npm-7.29.7-7d419c193a-10c0.zip/node_modules/@babel/plugin-transform-destructuring/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1430,14 +1421,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-export-namespace-from", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-export-namespace-from-npm-7.29.7-063a6b0922-10c0.zip/node_modules/@babel/plugin-transform-export-namespace-from/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-export-namespace-from-npm-7.29.7-063a6b0922-10c0.zip/node_modules/@babel/plugin-transform-export-namespace-from/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-export-namespace-from", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-export-namespace-from-virtual-edf88d9677/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-export-namespace-from-npm-7.29.7-063a6b0922-10c0.zip/node_modules/@babel/plugin-transform-export-namespace-from/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-export-namespace-from-virtual-edf88d9677/5/.yarn/berry/cache/@babel-plugin-transform-export-namespace-from-npm-7.29.7-063a6b0922-10c0.zip/node_modules/@babel/plugin-transform-export-namespace-from/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1453,14 +1444,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-flow-strip-types", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-flow-strip-types", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-90fa664809/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-90fa664809/5/.yarn/berry/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1475,7 +1466,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-e9c31f91d0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-flow-strip-types-virtual-e9c31f91d0/5/.yarn/berry/cache/@babel-plugin-transform-flow-strip-types-npm-7.29.7-7d249e90ed-10c0.zip/node_modules/@babel/plugin-transform-flow-strip-types/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1492,14 +1483,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-for-of", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-for-of-npm-7.29.7-018cc07c68-10c0.zip/node_modules/@babel/plugin-transform-for-of/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-for-of-npm-7.29.7-018cc07c68-10c0.zip/node_modules/@babel/plugin-transform-for-of/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-for-of", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-for-of-virtual-eeaa33871f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-for-of-npm-7.29.7-018cc07c68-10c0.zip/node_modules/@babel/plugin-transform-for-of/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-for-of-virtual-eeaa33871f/5/.yarn/berry/cache/@babel-plugin-transform-for-of-npm-7.29.7-018cc07c68-10c0.zip/node_modules/@babel/plugin-transform-for-of/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1516,14 +1507,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-function-name", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-function-name-npm-7.29.7-f615ee530a-10c0.zip/node_modules/@babel/plugin-transform-function-name/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-function-name-npm-7.29.7-f615ee530a-10c0.zip/node_modules/@babel/plugin-transform-function-name/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-function-name", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-function-name-virtual-525bf56c3b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-function-name-npm-7.29.7-f615ee530a-10c0.zip/node_modules/@babel/plugin-transform-function-name/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-function-name-virtual-525bf56c3b/5/.yarn/berry/cache/@babel-plugin-transform-function-name-npm-7.29.7-f615ee530a-10c0.zip/node_modules/@babel/plugin-transform-function-name/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-compilation-targets", "npm:7.29.7"],\
@@ -1541,14 +1532,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-literals", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-literals-npm-7.29.7-8498d15ac3-10c0.zip/node_modules/@babel/plugin-transform-literals/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-literals-npm-7.29.7-8498d15ac3-10c0.zip/node_modules/@babel/plugin-transform-literals/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-literals", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-literals-virtual-e9fde6b3cf/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-literals-npm-7.29.7-8498d15ac3-10c0.zip/node_modules/@babel/plugin-transform-literals/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-literals-virtual-e9fde6b3cf/5/.yarn/berry/cache/@babel-plugin-transform-literals-npm-7.29.7-8498d15ac3-10c0.zip/node_modules/@babel/plugin-transform-literals/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1564,14 +1555,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-logical-assignment-operators", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-logical-assignment-operators-npm-7.29.7-48eea3f2bb-10c0.zip/node_modules/@babel/plugin-transform-logical-assignment-operators/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-logical-assignment-operators-npm-7.29.7-48eea3f2bb-10c0.zip/node_modules/@babel/plugin-transform-logical-assignment-operators/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-logical-assignment-operators", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-logical-assignment-operators-virtual-b820010ee0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-logical-assignment-operators-npm-7.29.7-48eea3f2bb-10c0.zip/node_modules/@babel/plugin-transform-logical-assignment-operators/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-logical-assignment-operators-virtual-b820010ee0/5/.yarn/berry/cache/@babel-plugin-transform-logical-assignment-operators-npm-7.29.7-48eea3f2bb-10c0.zip/node_modules/@babel/plugin-transform-logical-assignment-operators/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1587,14 +1578,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-modules-commonjs", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-modules-commonjs-npm-7.29.7-4e669a8fff-10c0.zip/node_modules/@babel/plugin-transform-modules-commonjs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-modules-commonjs-npm-7.29.7-4e669a8fff-10c0.zip/node_modules/@babel/plugin-transform-modules-commonjs/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-modules-commonjs", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:19520542a0aa84defa607100a1749fb0254820808a88cd782e3fe70af6c936e7e5cd137ae5bda50589ba42aa60cc62b57adf049ae15a8bf2962559038edbfcc3#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-modules-commonjs-virtual-178a784b64/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-modules-commonjs-npm-7.29.7-4e669a8fff-10c0.zip/node_modules/@babel/plugin-transform-modules-commonjs/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-modules-commonjs-virtual-178a784b64/5/.yarn/berry/cache/@babel-plugin-transform-modules-commonjs-npm-7.29.7-4e669a8fff-10c0.zip/node_modules/@babel/plugin-transform-modules-commonjs/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-module-transforms", "virtual:78bc20dbf78cba6c65082eb5aff7e39fb1e65131367642c1c1f56d438aa3485100ac20e632291bf65b59c8dc6f30cf02e3c6b442edd0c12f687c22a4080aa3a2#npm:7.29.7"],\
@@ -1609,7 +1600,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-modules-commonjs-virtual-0c17549091/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-modules-commonjs-npm-7.29.7-4e669a8fff-10c0.zip/node_modules/@babel/plugin-transform-modules-commonjs/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-modules-commonjs-virtual-0c17549091/5/.yarn/berry/cache/@babel-plugin-transform-modules-commonjs-npm-7.29.7-4e669a8fff-10c0.zip/node_modules/@babel/plugin-transform-modules-commonjs/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-module-transforms", "virtual:0c1754909189cde70da34de6b2e0c95be3f62207100c356e8c0b6ef4ac06e38348402325578751631e21135fe0937696b93ae4fdd4b4e4fd2272ac6f38bbd087#npm:7.29.7"],\
@@ -1626,14 +1617,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-named-capturing-groups-regex", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-named-capturing-groups-regex-npm-7.29.7-b4aa8fa023-10c0.zip/node_modules/@babel/plugin-transform-named-capturing-groups-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-named-capturing-groups-regex-npm-7.29.7-b4aa8fa023-10c0.zip/node_modules/@babel/plugin-transform-named-capturing-groups-regex/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-named-capturing-groups-regex", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-named-capturing-groups-regex-virtual-66c74f2d72/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-named-capturing-groups-regex-npm-7.29.7-b4aa8fa023-10c0.zip/node_modules/@babel/plugin-transform-named-capturing-groups-regex/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-named-capturing-groups-regex-virtual-66c74f2d72/5/.yarn/berry/cache/@babel-plugin-transform-named-capturing-groups-regex-npm-7.29.7-b4aa8fa023-10c0.zip/node_modules/@babel/plugin-transform-named-capturing-groups-regex/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-create-regexp-features-plugin", "virtual:66c74f2d72fd42b09bf4ad9bfdfcfd834eecf4b86068070ffd8df279853e0c8ef6bb75e70be93ec7f2c0fb54f85ae38ce5fc33b85d78956de9868d0165ef13d9#npm:7.29.7"],\
@@ -1650,14 +1641,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-nullish-coalescing-operator", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-nullish-coalescing-operator-npm-7.29.7-1ea8485d4f-10c0.zip/node_modules/@babel/plugin-transform-nullish-coalescing-operator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-nullish-coalescing-operator-npm-7.29.7-1ea8485d4f-10c0.zip/node_modules/@babel/plugin-transform-nullish-coalescing-operator/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-nullish-coalescing-operator", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-nullish-coalescing-operator-virtual-931628d22b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-nullish-coalescing-operator-npm-7.29.7-1ea8485d4f-10c0.zip/node_modules/@babel/plugin-transform-nullish-coalescing-operator/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-nullish-coalescing-operator-virtual-931628d22b/5/.yarn/berry/cache/@babel-plugin-transform-nullish-coalescing-operator-npm-7.29.7-1ea8485d4f-10c0.zip/node_modules/@babel/plugin-transform-nullish-coalescing-operator/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1673,14 +1664,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-numeric-separator", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-numeric-separator-npm-7.29.7-f62950bdfc-10c0.zip/node_modules/@babel/plugin-transform-numeric-separator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-numeric-separator-npm-7.29.7-f62950bdfc-10c0.zip/node_modules/@babel/plugin-transform-numeric-separator/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-numeric-separator", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-numeric-separator-virtual-ec624c9552/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-numeric-separator-npm-7.29.7-f62950bdfc-10c0.zip/node_modules/@babel/plugin-transform-numeric-separator/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-numeric-separator-virtual-ec624c9552/5/.yarn/berry/cache/@babel-plugin-transform-numeric-separator-npm-7.29.7-f62950bdfc-10c0.zip/node_modules/@babel/plugin-transform-numeric-separator/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1696,14 +1687,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-object-rest-spread", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-object-rest-spread-npm-7.29.7-fde8b1d70e-10c0.zip/node_modules/@babel/plugin-transform-object-rest-spread/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-object-rest-spread-npm-7.29.7-fde8b1d70e-10c0.zip/node_modules/@babel/plugin-transform-object-rest-spread/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-object-rest-spread", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-object-rest-spread-virtual-51884d8c48/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-object-rest-spread-npm-7.29.7-fde8b1d70e-10c0.zip/node_modules/@babel/plugin-transform-object-rest-spread/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-object-rest-spread-virtual-51884d8c48/5/.yarn/berry/cache/@babel-plugin-transform-object-rest-spread-npm-7.29.7-fde8b1d70e-10c0.zip/node_modules/@babel/plugin-transform-object-rest-spread/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-compilation-targets", "npm:7.29.7"],\
@@ -1721,7 +1712,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-object-rest-spread-virtual-cc3dbc3991/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-object-rest-spread-npm-7.29.7-fde8b1d70e-10c0.zip/node_modules/@babel/plugin-transform-object-rest-spread/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-object-rest-spread-virtual-cc3dbc3991/5/.yarn/berry/cache/@babel-plugin-transform-object-rest-spread-npm-7.29.7-fde8b1d70e-10c0.zip/node_modules/@babel/plugin-transform-object-rest-spread/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-compilation-targets", "npm:7.29.7"],\
@@ -1741,14 +1732,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-optional-catch-binding", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-optional-catch-binding-npm-7.29.7-0fd199b1b5-10c0.zip/node_modules/@babel/plugin-transform-optional-catch-binding/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-optional-catch-binding-npm-7.29.7-0fd199b1b5-10c0.zip/node_modules/@babel/plugin-transform-optional-catch-binding/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-optional-catch-binding", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-optional-catch-binding-virtual-009f49ce24/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-optional-catch-binding-npm-7.29.7-0fd199b1b5-10c0.zip/node_modules/@babel/plugin-transform-optional-catch-binding/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-optional-catch-binding-virtual-009f49ce24/5/.yarn/berry/cache/@babel-plugin-transform-optional-catch-binding-npm-7.29.7-0fd199b1b5-10c0.zip/node_modules/@babel/plugin-transform-optional-catch-binding/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1764,14 +1755,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-optional-chaining", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-optional-chaining-npm-7.29.7-968c69098f-10c0.zip/node_modules/@babel/plugin-transform-optional-chaining/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-optional-chaining-npm-7.29.7-968c69098f-10c0.zip/node_modules/@babel/plugin-transform-optional-chaining/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-optional-chaining", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-optional-chaining-virtual-4fd646bea4/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-optional-chaining-npm-7.29.7-968c69098f-10c0.zip/node_modules/@babel/plugin-transform-optional-chaining/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-optional-chaining-virtual-4fd646bea4/5/.yarn/berry/cache/@babel-plugin-transform-optional-chaining-npm-7.29.7-968c69098f-10c0.zip/node_modules/@babel/plugin-transform-optional-chaining/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1788,14 +1779,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-parameters", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-parameters-npm-7.29.7-782ac94bf3-10c0.zip/node_modules/@babel/plugin-transform-parameters/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-parameters-npm-7.29.7-782ac94bf3-10c0.zip/node_modules/@babel/plugin-transform-parameters/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-parameters", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-parameters-virtual-9c456e2982/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-parameters-npm-7.29.7-782ac94bf3-10c0.zip/node_modules/@babel/plugin-transform-parameters/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-parameters-virtual-9c456e2982/5/.yarn/berry/cache/@babel-plugin-transform-parameters-npm-7.29.7-782ac94bf3-10c0.zip/node_modules/@babel/plugin-transform-parameters/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1809,7 +1800,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-parameters-virtual-aecb6f3c15/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-parameters-npm-7.29.7-782ac94bf3-10c0.zip/node_modules/@babel/plugin-transform-parameters/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-parameters-virtual-aecb6f3c15/5/.yarn/berry/cache/@babel-plugin-transform-parameters-npm-7.29.7-782ac94bf3-10c0.zip/node_modules/@babel/plugin-transform-parameters/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1825,14 +1816,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-private-methods", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-private-methods-npm-7.29.7-a97d685cc4-10c0.zip/node_modules/@babel/plugin-transform-private-methods/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-private-methods-npm-7.29.7-a97d685cc4-10c0.zip/node_modules/@babel/plugin-transform-private-methods/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-private-methods", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-methods-virtual-7bddd422ed/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-private-methods-npm-7.29.7-a97d685cc4-10c0.zip/node_modules/@babel/plugin-transform-private-methods/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-methods-virtual-7bddd422ed/5/.yarn/berry/cache/@babel-plugin-transform-private-methods-npm-7.29.7-a97d685cc4-10c0.zip/node_modules/@babel/plugin-transform-private-methods/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-create-class-features-plugin", "virtual:76c3118f7eeb824a9c21b19301073986d49bb08ed8e1aa4993eadfcc7d4efead3094ace5fab996ca23e752db5ad585a156284cc95c2963a9e3ad2b3042d5e77e#npm:7.29.7"],\
@@ -1847,7 +1838,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-methods-virtual-727b4e45b6/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-private-methods-npm-7.29.7-a97d685cc4-10c0.zip/node_modules/@babel/plugin-transform-private-methods/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-methods-virtual-727b4e45b6/5/.yarn/berry/cache/@babel-plugin-transform-private-methods-npm-7.29.7-a97d685cc4-10c0.zip/node_modules/@babel/plugin-transform-private-methods/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-create-class-features-plugin", "virtual:88ef31380c34f4e7643cf35fb9fe138eb8a6ca0d84b22f30ad348b634fc1487ac78851cdf5b8396808d222a3a6db624572a233b4b11135c72aa2dc394ffd4504#npm:7.29.7"],\
@@ -1864,14 +1855,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-private-property-in-object", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-private-property-in-object-npm-7.29.7-2072164ecf-10c0.zip/node_modules/@babel/plugin-transform-private-property-in-object/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-private-property-in-object-npm-7.29.7-2072164ecf-10c0.zip/node_modules/@babel/plugin-transform-private-property-in-object/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-private-property-in-object", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-property-in-object-virtual-049f114314/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-private-property-in-object-npm-7.29.7-2072164ecf-10c0.zip/node_modules/@babel/plugin-transform-private-property-in-object/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-property-in-object-virtual-049f114314/5/.yarn/berry/cache/@babel-plugin-transform-private-property-in-object-npm-7.29.7-2072164ecf-10c0.zip/node_modules/@babel/plugin-transform-private-property-in-object/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -1887,7 +1878,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-property-in-object-virtual-bd6da1a325/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-private-property-in-object-npm-7.29.7-2072164ecf-10c0.zip/node_modules/@babel/plugin-transform-private-property-in-object/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-private-property-in-object-virtual-bd6da1a325/5/.yarn/berry/cache/@babel-plugin-transform-private-property-in-object-npm-7.29.7-2072164ecf-10c0.zip/node_modules/@babel/plugin-transform-private-property-in-object/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -1905,14 +1896,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-react-display-name", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-display-name-npm-7.29.7-e5a79de884-10c0.zip/node_modules/@babel/plugin-transform-react-display-name/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-react-display-name-npm-7.29.7-e5a79de884-10c0.zip/node_modules/@babel/plugin-transform-react-display-name/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-react-display-name", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:8823c22f7292fb0d6946954c6f5209011ccb67d1d9fd29d6aee0fb416a25395e531a34f2fc9c71533b9e1515b0ab48cb611245dca447146002768c31ac9655e2#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-display-name-virtual-dadd7c7596/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-display-name-npm-7.29.7-e5a79de884-10c0.zip/node_modules/@babel/plugin-transform-react-display-name/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-display-name-virtual-dadd7c7596/5/.yarn/berry/cache/@babel-plugin-transform-react-display-name-npm-7.29.7-e5a79de884-10c0.zip/node_modules/@babel/plugin-transform-react-display-name/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1926,7 +1917,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-display-name-virtual-b8f89cb65f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-display-name-npm-7.29.7-e5a79de884-10c0.zip/node_modules/@babel/plugin-transform-react-display-name/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-display-name-virtual-b8f89cb65f/5/.yarn/berry/cache/@babel-plugin-transform-react-display-name-npm-7.29.7-e5a79de884-10c0.zip/node_modules/@babel/plugin-transform-react-display-name/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -1942,14 +1933,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-react-jsx", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-npm-7.29.7-b5550a3619-10c0.zip/node_modules/@babel/plugin-transform-react-jsx/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-react-jsx-npm-7.29.7-b5550a3619-10c0.zip/node_modules/@babel/plugin-transform-react-jsx/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-react-jsx", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:8823c22f7292fb0d6946954c6f5209011ccb67d1d9fd29d6aee0fb416a25395e531a34f2fc9c71533b9e1515b0ab48cb611245dca447146002768c31ac9655e2#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-virtual-7d53107784/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-npm-7.29.7-b5550a3619-10c0.zip/node_modules/@babel/plugin-transform-react-jsx/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-virtual-7d53107784/5/.yarn/berry/cache/@babel-plugin-transform-react-jsx-npm-7.29.7-b5550a3619-10c0.zip/node_modules/@babel/plugin-transform-react-jsx/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -1967,7 +1958,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-virtual-080ffcabb4/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-npm-7.29.7-b5550a3619-10c0.zip/node_modules/@babel/plugin-transform-react-jsx/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-virtual-080ffcabb4/5/.yarn/berry/cache/@babel-plugin-transform-react-jsx-npm-7.29.7-b5550a3619-10c0.zip/node_modules/@babel/plugin-transform-react-jsx/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -1987,14 +1978,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-react-jsx-development", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-development-npm-7.29.7-a6ca3acfbf-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-development/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-react-jsx-development-npm-7.29.7-a6ca3acfbf-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-development/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-react-jsx-development", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:8823c22f7292fb0d6946954c6f5209011ccb67d1d9fd29d6aee0fb416a25395e531a34f2fc9c71533b9e1515b0ab48cb611245dca447146002768c31ac9655e2#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-development-virtual-51f6a3639a/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-development-npm-7.29.7-a6ca3acfbf-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-development/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-development-virtual-51f6a3639a/5/.yarn/berry/cache/@babel-plugin-transform-react-jsx-development-npm-7.29.7-a6ca3acfbf-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-development/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/plugin-transform-react-jsx", "virtual:8823c22f7292fb0d6946954c6f5209011ccb67d1d9fd29d6aee0fb416a25395e531a34f2fc9c71533b9e1515b0ab48cb611245dca447146002768c31ac9655e2#npm:7.29.7"],\
@@ -2010,14 +2001,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-react-jsx-self", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-self-npm-7.29.7-1f7871f156-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-self/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-react-jsx-self-npm-7.29.7-1f7871f156-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-self/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-react-jsx-self", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-self-virtual-ce680212ec/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-self-npm-7.29.7-1f7871f156-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-self/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-self-virtual-ce680212ec/5/.yarn/berry/cache/@babel-plugin-transform-react-jsx-self-npm-7.29.7-1f7871f156-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-self/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2033,14 +2024,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-react-jsx-source", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-source-npm-7.29.7-1af2587488-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-source/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-react-jsx-source-npm-7.29.7-1af2587488-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-source/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-react-jsx-source", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-source-virtual-527c91e4c8/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-jsx-source-npm-7.29.7-1af2587488-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-source/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-jsx-source-virtual-527c91e4c8/5/.yarn/berry/cache/@babel-plugin-transform-react-jsx-source-npm-7.29.7-1af2587488-10c0.zip/node_modules/@babel/plugin-transform-react-jsx-source/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2056,14 +2047,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-react-pure-annotations", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-pure-annotations-npm-7.29.7-ffad7e39da-10c0.zip/node_modules/@babel/plugin-transform-react-pure-annotations/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-react-pure-annotations-npm-7.29.7-ffad7e39da-10c0.zip/node_modules/@babel/plugin-transform-react-pure-annotations/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-react-pure-annotations", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:8823c22f7292fb0d6946954c6f5209011ccb67d1d9fd29d6aee0fb416a25395e531a34f2fc9c71533b9e1515b0ab48cb611245dca447146002768c31ac9655e2#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-pure-annotations-virtual-3e1f482c07/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-react-pure-annotations-npm-7.29.7-ffad7e39da-10c0.zip/node_modules/@babel/plugin-transform-react-pure-annotations/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-react-pure-annotations-virtual-3e1f482c07/5/.yarn/berry/cache/@babel-plugin-transform-react-pure-annotations-npm-7.29.7-ffad7e39da-10c0.zip/node_modules/@babel/plugin-transform-react-pure-annotations/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -2080,14 +2071,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-regenerator", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-regenerator-npm-7.29.7-91655863a3-10c0.zip/node_modules/@babel/plugin-transform-regenerator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-regenerator-npm-7.29.7-91655863a3-10c0.zip/node_modules/@babel/plugin-transform-regenerator/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-regenerator", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-regenerator-virtual-7952962341/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-regenerator-npm-7.29.7-91655863a3-10c0.zip/node_modules/@babel/plugin-transform-regenerator/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-regenerator-virtual-7952962341/5/.yarn/berry/cache/@babel-plugin-transform-regenerator-npm-7.29.7-91655863a3-10c0.zip/node_modules/@babel/plugin-transform-regenerator/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2103,14 +2094,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-runtime", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-runtime-npm-7.29.7-edf705df4d-10c0.zip/node_modules/@babel/plugin-transform-runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-runtime-npm-7.29.7-edf705df4d-10c0.zip/node_modules/@babel/plugin-transform-runtime/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-runtime", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-runtime-virtual-80e940d144/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-runtime-npm-7.29.7-edf705df4d-10c0.zip/node_modules/@babel/plugin-transform-runtime/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-runtime-virtual-80e940d144/5/.yarn/berry/cache/@babel-plugin-transform-runtime-npm-7.29.7-edf705df4d-10c0.zip/node_modules/@babel/plugin-transform-runtime/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-module-imports", "npm:7.29.7"],\
@@ -2129,7 +2120,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-runtime-virtual-2f0033e45e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-runtime-npm-7.29.7-edf705df4d-10c0.zip/node_modules/@babel/plugin-transform-runtime/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-runtime-virtual-2f0033e45e/5/.yarn/berry/cache/@babel-plugin-transform-runtime-npm-7.29.7-edf705df4d-10c0.zip/node_modules/@babel/plugin-transform-runtime/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-module-imports", "npm:7.29.7"],\
@@ -2150,14 +2141,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-shorthand-properties", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-shorthand-properties-npm-7.29.7-4d6f6f9e1b-10c0.zip/node_modules/@babel/plugin-transform-shorthand-properties/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-shorthand-properties-npm-7.29.7-4d6f6f9e1b-10c0.zip/node_modules/@babel/plugin-transform-shorthand-properties/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-shorthand-properties", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-shorthand-properties-virtual-972dd8600c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-shorthand-properties-npm-7.29.7-4d6f6f9e1b-10c0.zip/node_modules/@babel/plugin-transform-shorthand-properties/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-shorthand-properties-virtual-972dd8600c/5/.yarn/berry/cache/@babel-plugin-transform-shorthand-properties-npm-7.29.7-4d6f6f9e1b-10c0.zip/node_modules/@babel/plugin-transform-shorthand-properties/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2173,14 +2164,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-spread", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-spread-npm-7.29.7-534950e479-10c0.zip/node_modules/@babel/plugin-transform-spread/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-spread-npm-7.29.7-534950e479-10c0.zip/node_modules/@babel/plugin-transform-spread/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-spread", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-spread-virtual-e0e68d156f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-spread-npm-7.29.7-534950e479-10c0.zip/node_modules/@babel/plugin-transform-spread/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-spread-virtual-e0e68d156f/5/.yarn/berry/cache/@babel-plugin-transform-spread-npm-7.29.7-534950e479-10c0.zip/node_modules/@babel/plugin-transform-spread/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2197,14 +2188,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-sticky-regex", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-sticky-regex-npm-7.29.7-e6d3a5ff8c-10c0.zip/node_modules/@babel/plugin-transform-sticky-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-sticky-regex-npm-7.29.7-e6d3a5ff8c-10c0.zip/node_modules/@babel/plugin-transform-sticky-regex/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-sticky-regex", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-sticky-regex-virtual-78a7660c7a/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-sticky-regex-npm-7.29.7-e6d3a5ff8c-10c0.zip/node_modules/@babel/plugin-transform-sticky-regex/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-sticky-regex-virtual-78a7660c7a/5/.yarn/berry/cache/@babel-plugin-transform-sticky-regex-npm-7.29.7-e6d3a5ff8c-10c0.zip/node_modules/@babel/plugin-transform-sticky-regex/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2220,14 +2211,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-typescript", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-typescript-npm-7.29.7-2404b035ea-10c0.zip/node_modules/@babel/plugin-transform-typescript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-typescript-npm-7.29.7-2404b035ea-10c0.zip/node_modules/@babel/plugin-transform-typescript/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-typescript", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:7526a7127e20eea58bad64469f730a092cfa1e6418ca98948d1600eba324ecb5ad46f698504be48cde3cb70669f043f92171d3e5dc0b7054aa137a1ff583c828#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-typescript-virtual-1dc6063afe/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-typescript-npm-7.29.7-2404b035ea-10c0.zip/node_modules/@babel/plugin-transform-typescript/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-typescript-virtual-1dc6063afe/5/.yarn/berry/cache/@babel-plugin-transform-typescript-npm-7.29.7-2404b035ea-10c0.zip/node_modules/@babel/plugin-transform-typescript/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -2245,7 +2236,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-typescript-virtual-055e903d13/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-typescript-npm-7.29.7-2404b035ea-10c0.zip/node_modules/@babel/plugin-transform-typescript/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-typescript-virtual-055e903d13/5/.yarn/berry/cache/@babel-plugin-transform-typescript-npm-7.29.7-2404b035ea-10c0.zip/node_modules/@babel/plugin-transform-typescript/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-annotate-as-pure", "npm:7.29.7"],\
@@ -2265,14 +2256,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/plugin-transform-unicode-regex", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-unicode-regex-npm-7.29.7-e5cfc255ce-10c0.zip/node_modules/@babel/plugin-transform-unicode-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-plugin-transform-unicode-regex-npm-7.29.7-e5cfc255ce-10c0.zip/node_modules/@babel/plugin-transform-unicode-regex/",\
         "packageDependencies": [\
           ["@babel/plugin-transform-unicode-regex", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-unicode-regex-virtual-77e03e755f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-plugin-transform-unicode-regex-npm-7.29.7-e5cfc255ce-10c0.zip/node_modules/@babel/plugin-transform-unicode-regex/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-plugin-transform-unicode-regex-virtual-77e03e755f/5/.yarn/berry/cache/@babel-plugin-transform-unicode-regex-npm-7.29.7-e5cfc255ce-10c0.zip/node_modules/@babel/plugin-transform-unicode-regex/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-create-regexp-features-plugin", "virtual:66c74f2d72fd42b09bf4ad9bfdfcfd834eecf4b86068070ffd8df279853e0c8ef6bb75e70be93ec7f2c0fb54f85ae38ce5fc33b85d78956de9868d0165ef13d9#npm:7.29.7"],\
@@ -2289,14 +2280,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/preset-react", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-preset-react-npm-7.29.7-63f809c996-10c0.zip/node_modules/@babel/preset-react/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-preset-react-npm-7.29.7-63f809c996-10c0.zip/node_modules/@babel/preset-react/",\
         "packageDependencies": [\
           ["@babel/preset-react", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-preset-react-virtual-8823c22f72/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-preset-react-npm-7.29.7-63f809c996-10c0.zip/node_modules/@babel/preset-react/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-preset-react-virtual-8823c22f72/5/.yarn/berry/cache/@babel-preset-react-npm-7.29.7-63f809c996-10c0.zip/node_modules/@babel/preset-react/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2317,14 +2308,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/preset-typescript", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-preset-typescript-npm-7.29.7-2dbc1e1fa1-10c0.zip/node_modules/@babel/preset-typescript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-preset-typescript-npm-7.29.7-2dbc1e1fa1-10c0.zip/node_modules/@babel/preset-typescript/",\
         "packageDependencies": [\
           ["@babel/preset-typescript", "npm:7.29.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7", {\
-        "packageLocation": "./.yarn/__virtual__/@babel-preset-typescript-virtual-7526a7127e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-preset-typescript-npm-7.29.7-2dbc1e1fa1-10c0.zip/node_modules/@babel/preset-typescript/",\
+        "packageLocation": "./.yarn/__virtual__/@babel-preset-typescript-virtual-7526a7127e/5/.yarn/berry/cache/@babel-preset-typescript-npm-7.29.7-2dbc1e1fa1-10c0.zip/node_modules/@babel/preset-typescript/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
@@ -2344,7 +2335,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/runtime", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-runtime-npm-7.29.7-423e8cd4b6-10c0.zip/node_modules/@babel/runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-runtime-npm-7.29.7-423e8cd4b6-10c0.zip/node_modules/@babel/runtime/",\
         "packageDependencies": [\
           ["@babel/runtime", "npm:7.29.7"]\
         ],\
@@ -2353,7 +2344,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/template", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-template-npm-7.29.7-46b79049c7-10c0.zip/node_modules/@babel/template/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-template-npm-7.29.7-46b79049c7-10c0.zip/node_modules/@babel/template/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/parser", "npm:7.29.7"],\
@@ -2365,7 +2356,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/traverse", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-traverse-npm-7.29.7-3d605855b6-10c0.zip/node_modules/@babel/traverse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-traverse-npm-7.29.7-3d605855b6-10c0.zip/node_modules/@babel/traverse/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/generator", "npm:7.29.7"],\
@@ -2381,7 +2372,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@babel/types", [\
       ["npm:7.29.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@babel-types-npm-7.29.7-8e5b8d613f-10c0.zip/node_modules/@babel/types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@babel-types-npm-7.29.7-8e5b8d613f-10c0.zip/node_modules/@babel/types/",\
         "packageDependencies": [\
           ["@babel/helper-string-parser", "npm:7.29.7"],\
           ["@babel/helper-validator-identifier", "npm:7.29.7"],\
@@ -2392,7 +2383,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@egjs/hammerjs", [\
       ["npm:2.0.17", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@egjs-hammerjs-npm-2.0.17-2e03ba4087-10c0.zip/node_modules/@egjs/hammerjs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@egjs-hammerjs-npm-2.0.17-2e03ba4087-10c0.zip/node_modules/@egjs/hammerjs/",\
         "packageDependencies": [\
           ["@egjs/hammerjs", "npm:2.0.17"],\
           ["@types/hammerjs", "npm:2.0.46"]\
@@ -2402,7 +2393,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@emnapi/core", [\
       ["npm:1.10.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@emnapi-core-npm-1.10.0-e5e48f37ba-10c0.zip/node_modules/@emnapi/core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@emnapi-core-npm-1.10.0-e5e48f37ba-10c0.zip/node_modules/@emnapi/core/",\
         "packageDependencies": [\
           ["@emnapi/core", "npm:1.10.0"],\
           ["@emnapi/wasi-threads", "npm:1.2.1"],\
@@ -2413,7 +2404,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@emnapi/runtime", [\
       ["npm:1.10.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@emnapi-runtime-npm-1.10.0-4648518988-10c0.zip/node_modules/@emnapi/runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@emnapi-runtime-npm-1.10.0-4648518988-10c0.zip/node_modules/@emnapi/runtime/",\
         "packageDependencies": [\
           ["@emnapi/runtime", "npm:1.10.0"],\
           ["tslib", "npm:2.8.1"]\
@@ -2423,7 +2414,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@emnapi/wasi-threads", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@emnapi-wasi-threads-npm-1.2.1-8626cfd5d3-10c0.zip/node_modules/@emnapi/wasi-threads/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@emnapi-wasi-threads-npm-1.2.1-8626cfd5d3-10c0.zip/node_modules/@emnapi/wasi-threads/",\
         "packageDependencies": [\
           ["@emnapi/wasi-threads", "npm:1.2.1"],\
           ["tslib", "npm:2.8.1"]\
@@ -2433,14 +2424,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint-community/eslint-utils", [\
       ["npm:4.9.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-community-eslint-utils-npm-4.9.1-30ad3d49de-10c0.zip/node_modules/@eslint-community/eslint-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-community-eslint-utils-npm-4.9.1-30ad3d49de-10c0.zip/node_modules/@eslint-community/eslint-utils/",\
         "packageDependencies": [\
           ["@eslint-community/eslint-utils", "npm:4.9.1"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:7ea0be9dae21e4ca63365f9d4cc320ddbb3da9a8e220f2cd7741115cacdc7ecae32f8ae5cc4444237cf6cb698735c26160537a84b448a2309cd9b1e84b676257#npm:4.9.1", {\
-        "packageLocation": "./.yarn/__virtual__/@eslint-community-eslint-utils-virtual-482ffb4ab0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-community-eslint-utils-npm-4.9.1-30ad3d49de-10c0.zip/node_modules/@eslint-community/eslint-utils/",\
+        "packageLocation": "./.yarn/__virtual__/@eslint-community-eslint-utils-virtual-482ffb4ab0/5/.yarn/berry/cache/@eslint-community-eslint-utils-npm-4.9.1-30ad3d49de-10c0.zip/node_modules/@eslint-community/eslint-utils/",\
         "packageDependencies": [\
           ["@eslint-community/eslint-utils", "virtual:7ea0be9dae21e4ca63365f9d4cc320ddbb3da9a8e220f2cd7741115cacdc7ecae32f8ae5cc4444237cf6cb698735c26160537a84b448a2309cd9b1e84b676257#npm:4.9.1"],\
           ["@types/eslint", null],\
@@ -2456,7 +2447,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint-community/regexpp", [\
       ["npm:4.12.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-community-regexpp-npm-4.12.2-3d54624470-10c0.zip/node_modules/@eslint-community/regexpp/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-community-regexpp-npm-4.12.2-3d54624470-10c0.zip/node_modules/@eslint-community/regexpp/",\
         "packageDependencies": [\
           ["@eslint-community/regexpp", "npm:4.12.2"]\
         ],\
@@ -2465,7 +2456,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint/config-array", [\
       ["npm:0.21.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-config-array-npm-0.21.2-a0cc6c6855-10c0.zip/node_modules/@eslint/config-array/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-config-array-npm-0.21.2-a0cc6c6855-10c0.zip/node_modules/@eslint/config-array/",\
         "packageDependencies": [\
           ["@eslint/config-array", "npm:0.21.2"],\
           ["@eslint/object-schema", "npm:2.1.7"],\
@@ -2477,7 +2468,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint/config-helpers", [\
       ["npm:0.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-config-helpers-npm-0.4.2-a55655f805-10c0.zip/node_modules/@eslint/config-helpers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-config-helpers-npm-0.4.2-a55655f805-10c0.zip/node_modules/@eslint/config-helpers/",\
         "packageDependencies": [\
           ["@eslint/config-helpers", "npm:0.4.2"],\
           ["@eslint/core", "npm:0.17.0"]\
@@ -2487,7 +2478,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint/core", [\
       ["npm:0.17.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-core-npm-0.17.0-8579df04c4-10c0.zip/node_modules/@eslint/core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-core-npm-0.17.0-8579df04c4-10c0.zip/node_modules/@eslint/core/",\
         "packageDependencies": [\
           ["@eslint/core", "npm:0.17.0"],\
           ["@types/json-schema", "npm:7.0.15"]\
@@ -2497,7 +2488,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint/eslintrc", [\
       ["npm:3.3.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-eslintrc-npm-3.3.5-7ab5ba52b9-10c0.zip/node_modules/@eslint/eslintrc/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-eslintrc-npm-3.3.5-7ab5ba52b9-10c0.zip/node_modules/@eslint/eslintrc/",\
         "packageDependencies": [\
           ["@eslint/eslintrc", "npm:3.3.5"],\
           ["ajv", "npm:6.15.0"],\
@@ -2515,7 +2506,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint/js", [\
       ["npm:9.39.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-js-npm-9.39.4-d661bbea79-10c0.zip/node_modules/@eslint/js/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-js-npm-9.39.4-d661bbea79-10c0.zip/node_modules/@eslint/js/",\
         "packageDependencies": [\
           ["@eslint/js", "npm:9.39.4"]\
         ],\
@@ -2524,7 +2515,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint/object-schema", [\
       ["npm:2.1.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-object-schema-npm-2.1.7-cb962a5b9b-10c0.zip/node_modules/@eslint/object-schema/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-object-schema-npm-2.1.7-cb962a5b9b-10c0.zip/node_modules/@eslint/object-schema/",\
         "packageDependencies": [\
           ["@eslint/object-schema", "npm:2.1.7"]\
         ],\
@@ -2533,7 +2524,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@eslint/plugin-kit", [\
       ["npm:0.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@eslint-plugin-kit-npm-0.4.1-3df70dd079-10c0.zip/node_modules/@eslint/plugin-kit/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@eslint-plugin-kit-npm-0.4.1-3df70dd079-10c0.zip/node_modules/@eslint/plugin-kit/",\
         "packageDependencies": [\
           ["@eslint/core", "npm:0.17.0"],\
           ["@eslint/plugin-kit", "npm:0.4.1"],\
@@ -2544,14 +2535,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/cli", [\
       ["npm:54.0.25", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-cli-npm-54.0.25-7fd2872f5a-10c0.zip/node_modules/@expo/cli/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-cli-npm-54.0.25-7fd2872f5a-10c0.zip/node_modules/@expo/cli/",\
         "packageDependencies": [\
           ["@expo/cli", "npm:54.0.25"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:54.0.25", {\
-        "packageLocation": "./.yarn/__virtual__/@expo-cli-virtual-e5c7329373/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-cli-npm-54.0.25-7fd2872f5a-10c0.zip/node_modules/@expo/cli/",\
+        "packageLocation": "./.yarn/__virtual__/@expo-cli-virtual-e5c7329373/5/.yarn/berry/cache/@expo-cli-npm-54.0.25-7fd2872f5a-10c0.zip/node_modules/@expo/cli/",\
         "packageDependencies": [\
           ["@0no-co/graphql.web", "virtual:d99c53f9f6e620103eab8a7affb2a0a10f500c1d59884d461b9c4f1409327bad1b46d10c06e6dd5b7dfaab27946e0b494e90293f7066c198182cf2ac192cca50#npm:1.3.2"],\
           ["@expo/cli", "virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:54.0.25"],\
@@ -2606,10 +2597,13 @@ const RAW_RUNTIME_STATE =
           ["progress", "npm:2.0.3"],\
           ["prompts", "npm:2.4.2"],\
           ["qrcode-terminal", "npm:0.11.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["require-from-string", "npm:2.0.2"],\
           ["requireg", "npm:0.2.2"],\
-          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=c3c19d"],\
+          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=9bd1a5"],\
           ["resolve-from", "npm:5.0.0"],\
           ["resolve.exports", "npm:2.0.3"],\
           ["semver", "npm:7.8.5"],\
@@ -2637,7 +2631,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/code-signing-certificates", [\
       ["npm:0.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-code-signing-certificates-npm-0.0.6-6970d18ae2-10c0.zip/node_modules/@expo/code-signing-certificates/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-code-signing-certificates-npm-0.0.6-6970d18ae2-10c0.zip/node_modules/@expo/code-signing-certificates/",\
         "packageDependencies": [\
           ["@expo/code-signing-certificates", "npm:0.0.6"],\
           ["node-forge", "npm:1.4.0"]\
@@ -2646,28 +2640,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@expo/config", [\
-      ["npm:11.0.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-config-npm-11.0.10-03ce3a367b-10c0.zip/node_modules/@expo/config/",\
-        "packageDependencies": [\
-          ["@babel/code-frame", "npm:7.10.4"],\
-          ["@expo/config", "npm:11.0.10"],\
-          ["@expo/config-plugins", "npm:10.0.3"],\
-          ["@expo/config-types", "npm:53.0.5"],\
-          ["@expo/json-file", "npm:9.1.5"],\
-          ["deepmerge", "npm:4.3.1"],\
-          ["getenv", "npm:1.0.0"],\
-          ["glob", "npm:10.5.0"],\
-          ["require-from-string", "npm:2.0.2"],\
-          ["resolve-from", "npm:5.0.0"],\
-          ["resolve-workspace-root", "npm:2.0.1"],\
-          ["semver", "npm:7.8.5"],\
-          ["slugify", "npm:1.6.9"],\
-          ["sucrase", "npm:3.35.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:12.0.13", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-config-npm-12.0.13-9ad5c47097-10c0.zip/node_modules/@expo/config/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-config-npm-12.0.13-9ad5c47097-10c0.zip/node_modules/@expo/config/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.10.4"],\
           ["@expo/config", "npm:12.0.13"],\
@@ -2688,29 +2662,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@expo/config-plugins", [\
-      ["npm:10.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-config-plugins-npm-10.0.3-735d4e0595-10c0.zip/node_modules/@expo/config-plugins/",\
-        "packageDependencies": [\
-          ["@expo/config-plugins", "npm:10.0.3"],\
-          ["@expo/config-types", "npm:53.0.5"],\
-          ["@expo/json-file", "npm:9.1.5"],\
-          ["@expo/plist", "npm:0.3.5"],\
-          ["@expo/sdk-runtime-versions", "npm:1.0.0"],\
-          ["chalk", "npm:4.1.2"],\
-          ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
-          ["getenv", "npm:2.0.0"],\
-          ["glob", "npm:10.5.0"],\
-          ["resolve-from", "npm:5.0.0"],\
-          ["semver", "npm:7.8.5"],\
-          ["slash", "npm:3.0.0"],\
-          ["slugify", "npm:1.6.9"],\
-          ["xcode", "npm:3.0.1"],\
-          ["xml2js", "npm:0.6.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:54.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-config-plugins-npm-54.0.4-4928be0bb3-10c0.zip/node_modules/@expo/config-plugins/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-config-plugins-npm-54.0.4-4928be0bb3-10c0.zip/node_modules/@expo/config-plugins/",\
         "packageDependencies": [\
           ["@expo/config-plugins", "npm:54.0.4"],\
           ["@expo/config-types", "npm:54.0.10"],\
@@ -2732,15 +2685,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@expo/config-types", [\
-      ["npm:53.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-config-types-npm-53.0.5-57f07945bd-10c0.zip/node_modules/@expo/config-types/",\
-        "packageDependencies": [\
-          ["@expo/config-types", "npm:53.0.5"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:54.0.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-config-types-npm-54.0.10-676ecaac02-10c0.zip/node_modules/@expo/config-types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-config-types-npm-54.0.10-676ecaac02-10c0.zip/node_modules/@expo/config-types/",\
         "packageDependencies": [\
           ["@expo/config-types", "npm:54.0.10"]\
         ],\
@@ -2749,7 +2695,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/devcert", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-devcert-npm-1.2.1-3bebd72189-10c0.zip/node_modules/@expo/devcert/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-devcert-npm-1.2.1-3bebd72189-10c0.zip/node_modules/@expo/devcert/",\
         "packageDependencies": [\
           ["@expo/devcert", "npm:1.2.1"],\
           ["@expo/sudo-prompt", "npm:9.3.2"],\
@@ -2760,21 +2706,24 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/devtools", [\
       ["npm:0.1.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-devtools-npm-0.1.8-e328c26312-10c0.zip/node_modules/@expo/devtools/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-devtools-npm-0.1.8-e328c26312-10c0.zip/node_modules/@expo/devtools/",\
         "packageDependencies": [\
           ["@expo/devtools", "npm:0.1.8"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:0.1.8", {\
-        "packageLocation": "./.yarn/__virtual__/@expo-devtools-virtual-c2f80d6ad2/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-devtools-npm-0.1.8-e328c26312-10c0.zip/node_modules/@expo/devtools/",\
+        "packageLocation": "./.yarn/__virtual__/@expo-devtools-virtual-c2f80d6ad2/5/.yarn/berry/cache/@expo-devtools-npm-0.1.8-e328c26312-10c0.zip/node_modules/@expo/devtools/",\
         "packageDependencies": [\
           ["@expo/devtools", "virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:0.1.8"],\
           ["@types/react", "npm:19.1.17"],\
           ["@types/react-native", null],\
           ["chalk", "npm:4.1.2"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/react-native",\
@@ -2787,7 +2736,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/env", [\
       ["npm:2.0.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-env-npm-2.0.11-d17f36aaf4-10c0.zip/node_modules/@expo/env/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-env-npm-2.0.11-d17f36aaf4-10c0.zip/node_modules/@expo/env/",\
         "packageDependencies": [\
           ["@expo/env", "npm:2.0.11"],\
           ["chalk", "npm:4.1.2"],\
@@ -2801,7 +2750,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/fingerprint", [\
       ["npm:0.15.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-fingerprint-npm-0.15.5-5cfec8f48d-10c0.zip/node_modules/@expo/fingerprint/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-fingerprint-npm-0.15.5-5cfec8f48d-10c0.zip/node_modules/@expo/fingerprint/",\
         "packageDependencies": [\
           ["@expo/fingerprint", "npm:0.15.5"],\
           ["@expo/spawn-async", "npm:1.8.0"],\
@@ -2821,7 +2770,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/image-utils", [\
       ["npm:0.8.14", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-image-utils-npm-0.8.14-074504ed00-10c0.zip/node_modules/@expo/image-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-image-utils-npm-0.8.14-074504ed00-10c0.zip/node_modules/@expo/image-utils/",\
         "packageDependencies": [\
           ["@expo/image-utils", "npm:0.8.14"],\
           ["@expo/require-utils", "virtual:074504ed00e685de329c258aab10add9863f75a0d51041b7ab530120e5498c3a8849df481016890d78f8cc6e1a224f4f48e30ff16be73007dfa079b8699b9518#npm:55.0.5"],\
@@ -2837,7 +2786,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/json-file", [\
       ["npm:10.0.16", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-json-file-npm-10.0.16-b5807caf5c-10c0.zip/node_modules/@expo/json-file/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-json-file-npm-10.0.16-b5807caf5c-10c0.zip/node_modules/@expo/json-file/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.10.4"],\
           ["@expo/json-file", "npm:10.0.16"],\
@@ -2846,7 +2795,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:10.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-json-file-npm-10.2.0-2886093ba1-10c0.zip/node_modules/@expo/json-file/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-json-file-npm-10.2.0-2886093ba1-10c0.zip/node_modules/@expo/json-file/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@expo/json-file", "npm:10.2.0"],\
@@ -2855,19 +2804,10 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:11.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-json-file-npm-11.0.0-599d281371-10c0.zip/node_modules/@expo/json-file/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-json-file-npm-11.0.0-599d281371-10c0.zip/node_modules/@expo/json-file/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@expo/json-file", "npm:11.0.0"],\
-          ["json5", "npm:2.2.3"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:9.1.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-json-file-npm-9.1.5-a9e88a5b23-10c0.zip/node_modules/@expo/json-file/",\
-        "packageDependencies": [\
-          ["@babel/code-frame", "npm:7.10.4"],\
-          ["@expo/json-file", "npm:9.1.5"],\
           ["json5", "npm:2.2.3"]\
         ],\
         "linkType": "HARD"\
@@ -2875,7 +2815,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/metro", [\
       ["npm:54.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-metro-npm-54.2.0-a71c53afe6-10c0.zip/node_modules/@expo/metro/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-metro-npm-54.2.0-a71c53afe6-10c0.zip/node_modules/@expo/metro/",\
         "packageDependencies": [\
           ["@expo/metro", "npm:54.2.0"],\
           ["metro", "npm:0.83.3"],\
@@ -2898,14 +2838,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/metro-config", [\
       ["npm:54.0.16", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-metro-config-npm-54.0.16-e92a6039c1-10c0.zip/node_modules/@expo/metro-config/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-metro-config-npm-54.0.16-e92a6039c1-10c0.zip/node_modules/@expo/metro-config/",\
         "packageDependencies": [\
           ["@expo/metro-config", "npm:54.0.16"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:54.0.16", {\
-        "packageLocation": "./.yarn/__virtual__/@expo-metro-config-virtual-be04adf5ac/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-metro-config-npm-54.0.16-e92a6039c1-10c0.zip/node_modules/@expo/metro-config/",\
+        "packageLocation": "./.yarn/__virtual__/@expo-metro-config-virtual-be04adf5ac/5/.yarn/berry/cache/@expo-metro-config-npm-54.0.16-e92a6039c1-10c0.zip/node_modules/@expo/metro-config/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/core", "npm:7.29.7"],\
@@ -2941,14 +2881,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/metro-runtime", [\
       ["npm:6.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-metro-runtime-npm-6.1.2-59c988127c-10c0.zip/node_modules/@expo/metro-runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-metro-runtime-npm-6.1.2-59c988127c-10c0.zip/node_modules/@expo/metro-runtime/",\
         "packageDependencies": [\
           ["@expo/metro-runtime", "npm:6.1.2"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:6.1.2", {\
-        "packageLocation": "./.yarn/__virtual__/@expo-metro-runtime-virtual-82eeeba7b0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-metro-runtime-npm-6.1.2-59c988127c-10c0.zip/node_modules/@expo/metro-runtime/",\
+        "packageLocation": "./.yarn/__virtual__/@expo-metro-runtime-virtual-82eeeba7b0/5/.yarn/berry/cache/@expo-metro-runtime-npm-6.1.2-59c988127c-10c0.zip/node_modules/@expo/metro-runtime/",\
         "packageDependencies": [\
           ["@expo/metro-runtime", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:6.1.2"],\
           ["@types/expo", null],\
@@ -2960,7 +2900,10 @@ const RAW_RUNTIME_STATE =
           ["pretty-format", "npm:29.7.0"],\
           ["react", "npm:19.1.0"],\
           ["react-dom", null],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["stacktrace-parser", "npm:0.1.11"],\
           ["whatwg-fetch", "npm:3.6.20"]\
         ],\
@@ -2979,7 +2922,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/osascript", [\
       ["npm:2.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-osascript-npm-2.7.0-43239968e1-10c0.zip/node_modules/@expo/osascript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-osascript-npm-2.7.0-43239968e1-10c0.zip/node_modules/@expo/osascript/",\
         "packageDependencies": [\
           ["@expo/osascript", "npm:2.7.0"],\
           ["@expo/spawn-async", "npm:1.8.0"]\
@@ -2989,7 +2932,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/package-manager", [\
       ["npm:1.13.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-package-manager-npm-1.13.0-6a6e7c26ff-10c0.zip/node_modules/@expo/package-manager/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-package-manager-npm-1.13.0-6a6e7c26ff-10c0.zip/node_modules/@expo/package-manager/",\
         "packageDependencies": [\
           ["@expo/json-file", "npm:11.0.0"],\
           ["@expo/package-manager", "npm:1.13.0"],\
@@ -3003,18 +2946,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@expo/plist", [\
-      ["npm:0.3.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-plist-npm-0.3.5-93420055b0-10c0.zip/node_modules/@expo/plist/",\
-        "packageDependencies": [\
-          ["@expo/plist", "npm:0.3.5"],\
-          ["@xmldom/xmldom", "npm:0.8.13"],\
-          ["base64-js", "npm:1.5.1"],\
-          ["xmlbuilder", "npm:15.1.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:0.4.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-plist-npm-0.4.9-4222e32df3-10c0.zip/node_modules/@expo/plist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-plist-npm-0.4.9-4222e32df3-10c0.zip/node_modules/@expo/plist/",\
         "packageDependencies": [\
           ["@expo/plist", "npm:0.4.9"],\
           ["@xmldom/xmldom", "npm:0.8.13"],\
@@ -3026,14 +2959,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/prebuild-config", [\
       ["npm:54.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-prebuild-config-npm-54.0.8-83762da454-10c0.zip/node_modules/@expo/prebuild-config/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-prebuild-config-npm-54.0.8-83762da454-10c0.zip/node_modules/@expo/prebuild-config/",\
         "packageDependencies": [\
           ["@expo/prebuild-config", "npm:54.0.8"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:ad738e746d9b1477583bd19600bc54f62e178ae37d66943ddd9a7145e10f07f0cd32bc348b867153c94cbb94108f17a5781f44169422086b9308ac5fa11b29ba#npm:54.0.8", {\
-        "packageLocation": "./.yarn/__virtual__/@expo-prebuild-config-virtual-f0485d1b59/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-prebuild-config-npm-54.0.8-83762da454-10c0.zip/node_modules/@expo/prebuild-config/",\
+        "packageLocation": "./.yarn/__virtual__/@expo-prebuild-config-virtual-f0485d1b59/5/.yarn/berry/cache/@expo-prebuild-config-npm-54.0.8-83762da454-10c0.zip/node_modules/@expo/prebuild-config/",\
         "packageDependencies": [\
           ["@expo/config", "npm:12.0.13"],\
           ["@expo/config-plugins", "npm:54.0.4"],\
@@ -3058,14 +2991,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/require-utils", [\
       ["npm:55.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-require-utils-npm-55.0.5-06cee85278-10c0.zip/node_modules/@expo/require-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-require-utils-npm-55.0.5-06cee85278-10c0.zip/node_modules/@expo/require-utils/",\
         "packageDependencies": [\
           ["@expo/require-utils", "npm:55.0.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:074504ed00e685de329c258aab10add9863f75a0d51041b7ab530120e5498c3a8849df481016890d78f8cc6e1a224f4f48e30ff16be73007dfa079b8699b9518#npm:55.0.5", {\
-        "packageLocation": "./.yarn/__virtual__/@expo-require-utils-virtual-19520542a0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-require-utils-npm-55.0.5-06cee85278-10c0.zip/node_modules/@expo/require-utils/",\
+        "packageLocation": "./.yarn/__virtual__/@expo-require-utils-virtual-19520542a0/5/.yarn/berry/cache/@expo-require-utils-npm-55.0.5-06cee85278-10c0.zip/node_modules/@expo/require-utils/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/core", "npm:7.29.7"],\
@@ -3083,7 +3016,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/schema-utils", [\
       ["npm:0.1.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-schema-utils-npm-0.1.8-f6bd68c2e3-10c0.zip/node_modules/@expo/schema-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-schema-utils-npm-0.1.8-f6bd68c2e3-10c0.zip/node_modules/@expo/schema-utils/",\
         "packageDependencies": [\
           ["@expo/schema-utils", "npm:0.1.8"]\
         ],\
@@ -3092,7 +3025,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/sdk-runtime-versions", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-sdk-runtime-versions-npm-1.0.0-f9b9f9beab-10c0.zip/node_modules/@expo/sdk-runtime-versions/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-sdk-runtime-versions-npm-1.0.0-f9b9f9beab-10c0.zip/node_modules/@expo/sdk-runtime-versions/",\
         "packageDependencies": [\
           ["@expo/sdk-runtime-versions", "npm:1.0.0"]\
         ],\
@@ -3101,7 +3034,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/spawn-async", [\
       ["npm:1.8.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-spawn-async-npm-1.8.0-c6fcf4b6df-10c0.zip/node_modules/@expo/spawn-async/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-spawn-async-npm-1.8.0-c6fcf4b6df-10c0.zip/node_modules/@expo/spawn-async/",\
         "packageDependencies": [\
           ["@expo/spawn-async", "npm:1.8.0"],\
           ["cross-spawn", "npm:7.0.6"]\
@@ -3111,7 +3044,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/sudo-prompt", [\
       ["npm:9.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-sudo-prompt-npm-9.3.2-2844b8f3da-10c0.zip/node_modules/@expo/sudo-prompt/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-sudo-prompt-npm-9.3.2-2844b8f3da-10c0.zip/node_modules/@expo/sudo-prompt/",\
         "packageDependencies": [\
           ["@expo/sudo-prompt", "npm:9.3.2"]\
         ],\
@@ -3120,14 +3053,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/vector-icons", [\
       ["npm:15.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-vector-icons-npm-15.1.1-293058193f-10c0.zip/node_modules/@expo/vector-icons/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-vector-icons-npm-15.1.1-293058193f-10c0.zip/node_modules/@expo/vector-icons/",\
         "packageDependencies": [\
           ["@expo/vector-icons", "npm:15.1.1"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.1.1", {\
-        "packageLocation": "./.yarn/__virtual__/@expo-vector-icons-virtual-7ed9310ed6/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-vector-icons-npm-15.1.1-293058193f-10c0.zip/node_modules/@expo/vector-icons/",\
+        "packageLocation": "./.yarn/__virtual__/@expo-vector-icons-virtual-7ed9310ed6/5/.yarn/berry/cache/@expo-vector-icons-npm-15.1.1-293058193f-10c0.zip/node_modules/@expo/vector-icons/",\
         "packageDependencies": [\
           ["@expo/vector-icons", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.1.1"],\
           ["@types/expo-font", null],\
@@ -3135,7 +3068,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-native", null],\
           ["expo-font", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:14.0.12"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo-font",\
@@ -3150,7 +3086,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/ws-tunnel", [\
       ["npm:1.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-ws-tunnel-npm-1.0.6-a1562c1ae2-10c0.zip/node_modules/@expo/ws-tunnel/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-ws-tunnel-npm-1.0.6-a1562c1ae2-10c0.zip/node_modules/@expo/ws-tunnel/",\
         "packageDependencies": [\
           ["@expo/ws-tunnel", "npm:1.0.6"]\
         ],\
@@ -3159,7 +3095,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@expo/xcpretty", [\
       ["npm:4.4.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@expo-xcpretty-npm-4.4.4-577a6a2bbb-10c0.zip/node_modules/@expo/xcpretty/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@expo-xcpretty-npm-4.4.4-577a6a2bbb-10c0.zip/node_modules/@expo/xcpretty/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@expo/xcpretty", "npm:4.4.4"],\
@@ -3171,7 +3107,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@humanfs/core", [\
       ["npm:0.19.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@humanfs-core-npm-0.19.2-ad081ed090-10c0.zip/node_modules/@humanfs/core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@humanfs-core-npm-0.19.2-ad081ed090-10c0.zip/node_modules/@humanfs/core/",\
         "packageDependencies": [\
           ["@humanfs/core", "npm:0.19.2"],\
           ["@humanfs/types", "npm:0.15.0"]\
@@ -3181,7 +3117,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@humanfs/node", [\
       ["npm:0.16.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@humanfs-node-npm-0.16.8-80d1509ded-10c0.zip/node_modules/@humanfs/node/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@humanfs-node-npm-0.16.8-80d1509ded-10c0.zip/node_modules/@humanfs/node/",\
         "packageDependencies": [\
           ["@humanfs/core", "npm:0.19.2"],\
           ["@humanfs/node", "npm:0.16.8"],\
@@ -3193,7 +3129,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@humanfs/types", [\
       ["npm:0.15.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@humanfs-types-npm-0.15.0-e47e8568ba-10c0.zip/node_modules/@humanfs/types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@humanfs-types-npm-0.15.0-e47e8568ba-10c0.zip/node_modules/@humanfs/types/",\
         "packageDependencies": [\
           ["@humanfs/types", "npm:0.15.0"]\
         ],\
@@ -3202,7 +3138,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@humanwhocodes/module-importer", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@humanwhocodes-module-importer-npm-1.0.1-9d07ed2e4a-10c0.zip/node_modules/@humanwhocodes/module-importer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@humanwhocodes-module-importer-npm-1.0.1-9d07ed2e4a-10c0.zip/node_modules/@humanwhocodes/module-importer/",\
         "packageDependencies": [\
           ["@humanwhocodes/module-importer", "npm:1.0.1"]\
         ],\
@@ -3211,7 +3147,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@humanwhocodes/retry", [\
       ["npm:0.4.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@humanwhocodes-retry-npm-0.4.3-a8d7ca1663-10c0.zip/node_modules/@humanwhocodes/retry/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@humanwhocodes-retry-npm-0.4.3-a8d7ca1663-10c0.zip/node_modules/@humanwhocodes/retry/",\
         "packageDependencies": [\
           ["@humanwhocodes/retry", "npm:0.4.3"]\
         ],\
@@ -3219,30 +3155,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@isaacs/cliui", [\
-      ["npm:8.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@isaacs-cliui-npm-8.0.2-f4364666d5-10c0.zip/node_modules/@isaacs/cliui/",\
-        "packageDependencies": [\
-          ["@isaacs/cliui", "npm:8.0.2"],\
-          ["string-width", "npm:5.1.2"],\
-          ["string-width-cjs", [\
-            "string-width",\
-            "npm:4.2.3"\
-          ]],\
-          ["strip-ansi", "npm:7.2.0"],\
-          ["strip-ansi-cjs", [\
-            "strip-ansi",\
-            "npm:6.0.1"\
-          ]],\
-          ["wrap-ansi", "npm:8.1.0"],\
-          ["wrap-ansi-cjs", [\
-            "wrap-ansi",\
-            "npm:7.0.0"\
-          ]]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:9.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@isaacs-cliui-npm-9.0.0-f5b610cfb2-10c0.zip/node_modules/@isaacs/cliui/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@isaacs-cliui-npm-9.0.0-f5b610cfb2-10c0.zip/node_modules/@isaacs/cliui/",\
         "packageDependencies": [\
           ["@isaacs/cliui", "npm:9.0.0"]\
         ],\
@@ -3251,7 +3165,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@isaacs/fs-minipass", [\
       ["npm:4.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@isaacs-fs-minipass-npm-4.0.1-677026e841-10c0.zip/node_modules/@isaacs/fs-minipass/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@isaacs-fs-minipass-npm-4.0.1-677026e841-10c0.zip/node_modules/@isaacs/fs-minipass/",\
         "packageDependencies": [\
           ["@isaacs/fs-minipass", "npm:4.0.1"],\
           ["minipass", "npm:7.1.3"]\
@@ -3261,7 +3175,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@isaacs/ttlcache", [\
       ["npm:1.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@isaacs-ttlcache-npm-1.4.1-1de33cdaab-10c0.zip/node_modules/@isaacs/ttlcache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@isaacs-ttlcache-npm-1.4.1-1de33cdaab-10c0.zip/node_modules/@isaacs/ttlcache/",\
         "packageDependencies": [\
           ["@isaacs/ttlcache", "npm:1.4.1"]\
         ],\
@@ -3270,7 +3184,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@istanbuljs/load-nyc-config", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@istanbuljs-load-nyc-config-npm-1.1.0-42d17c9cb1-10c0.zip/node_modules/@istanbuljs/load-nyc-config/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@istanbuljs-load-nyc-config-npm-1.1.0-42d17c9cb1-10c0.zip/node_modules/@istanbuljs/load-nyc-config/",\
         "packageDependencies": [\
           ["@istanbuljs/load-nyc-config", "npm:1.1.0"],\
           ["camelcase", "npm:5.3.1"],\
@@ -3284,7 +3198,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@istanbuljs/schema", [\
       ["npm:0.1.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@istanbuljs-schema-npm-0.1.6-958cdcc3d9-10c0.zip/node_modules/@istanbuljs/schema/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@istanbuljs-schema-npm-0.1.6-958cdcc3d9-10c0.zip/node_modules/@istanbuljs/schema/",\
         "packageDependencies": [\
           ["@istanbuljs/schema", "npm:0.1.6"]\
         ],\
@@ -3293,7 +3207,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jest/create-cache-key-function", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jest-create-cache-key-function-npm-29.7.0-786396764f-10c0.zip/node_modules/@jest/create-cache-key-function/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jest-create-cache-key-function-npm-29.7.0-786396764f-10c0.zip/node_modules/@jest/create-cache-key-function/",\
         "packageDependencies": [\
           ["@jest/create-cache-key-function", "npm:29.7.0"],\
           ["@jest/types", "npm:29.6.3"]\
@@ -3303,7 +3217,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jest/environment", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jest-environment-npm-29.7.0-97705658d0-10c0.zip/node_modules/@jest/environment/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jest-environment-npm-29.7.0-97705658d0-10c0.zip/node_modules/@jest/environment/",\
         "packageDependencies": [\
           ["@jest/environment", "npm:29.7.0"],\
           ["@jest/fake-timers", "npm:29.7.0"],\
@@ -3316,7 +3230,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jest/fake-timers", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jest-fake-timers-npm-29.7.0-e4174d1b56-10c0.zip/node_modules/@jest/fake-timers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jest-fake-timers-npm-29.7.0-e4174d1b56-10c0.zip/node_modules/@jest/fake-timers/",\
         "packageDependencies": [\
           ["@jest/fake-timers", "npm:29.7.0"],\
           ["@jest/types", "npm:29.6.3"],\
@@ -3331,7 +3245,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jest/schemas", [\
       ["npm:29.6.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jest-schemas-npm-29.6.3-292730e442-10c0.zip/node_modules/@jest/schemas/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jest-schemas-npm-29.6.3-292730e442-10c0.zip/node_modules/@jest/schemas/",\
         "packageDependencies": [\
           ["@jest/schemas", "npm:29.6.3"],\
           ["@sinclair/typebox", "npm:0.27.10"]\
@@ -3341,7 +3255,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jest/transform", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jest-transform-npm-29.7.0-af20d68b57-10c0.zip/node_modules/@jest/transform/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jest-transform-npm-29.7.0-af20d68b57-10c0.zip/node_modules/@jest/transform/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@jest/transform", "npm:29.7.0"],\
@@ -3365,7 +3279,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jest/types", [\
       ["npm:29.6.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jest-types-npm-29.6.3-a584ca999d-10c0.zip/node_modules/@jest/types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jest-types-npm-29.6.3-a584ca999d-10c0.zip/node_modules/@jest/types/",\
         "packageDependencies": [\
           ["@jest/schemas", "npm:29.6.3"],\
           ["@jest/types", "npm:29.6.3"],\
@@ -3380,7 +3294,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jridgewell/gen-mapping", [\
       ["npm:0.3.13", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jridgewell-gen-mapping-npm-0.3.13-9bd96ac800-10c0.zip/node_modules/@jridgewell/gen-mapping/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jridgewell-gen-mapping-npm-0.3.13-9bd96ac800-10c0.zip/node_modules/@jridgewell/gen-mapping/",\
         "packageDependencies": [\
           ["@jridgewell/gen-mapping", "npm:0.3.13"],\
           ["@jridgewell/sourcemap-codec", "npm:1.5.5"],\
@@ -3391,7 +3305,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jridgewell/remapping", [\
       ["npm:2.3.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jridgewell-remapping-npm-2.3.5-df8dacc063-10c0.zip/node_modules/@jridgewell/remapping/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jridgewell-remapping-npm-2.3.5-df8dacc063-10c0.zip/node_modules/@jridgewell/remapping/",\
         "packageDependencies": [\
           ["@jridgewell/gen-mapping", "npm:0.3.13"],\
           ["@jridgewell/remapping", "npm:2.3.5"],\
@@ -3402,7 +3316,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jridgewell/resolve-uri", [\
       ["npm:3.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jridgewell-resolve-uri-npm-3.1.2-5bc4245992-10c0.zip/node_modules/@jridgewell/resolve-uri/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jridgewell-resolve-uri-npm-3.1.2-5bc4245992-10c0.zip/node_modules/@jridgewell/resolve-uri/",\
         "packageDependencies": [\
           ["@jridgewell/resolve-uri", "npm:3.1.2"]\
         ],\
@@ -3411,7 +3325,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jridgewell/source-map", [\
       ["npm:0.3.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jridgewell-source-map-npm-0.3.11-4cf013eacf-10c0.zip/node_modules/@jridgewell/source-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jridgewell-source-map-npm-0.3.11-4cf013eacf-10c0.zip/node_modules/@jridgewell/source-map/",\
         "packageDependencies": [\
           ["@jridgewell/gen-mapping", "npm:0.3.13"],\
           ["@jridgewell/source-map", "npm:0.3.11"],\
@@ -3422,7 +3336,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jridgewell/sourcemap-codec", [\
       ["npm:1.5.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jridgewell-sourcemap-codec-npm-1.5.5-5189d9fc79-10c0.zip/node_modules/@jridgewell/sourcemap-codec/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jridgewell-sourcemap-codec-npm-1.5.5-5189d9fc79-10c0.zip/node_modules/@jridgewell/sourcemap-codec/",\
         "packageDependencies": [\
           ["@jridgewell/sourcemap-codec", "npm:1.5.5"]\
         ],\
@@ -3431,7 +3345,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@jridgewell/trace-mapping", [\
       ["npm:0.3.31", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@jridgewell-trace-mapping-npm-0.3.31-1ae81d75ac-10c0.zip/node_modules/@jridgewell/trace-mapping/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@jridgewell-trace-mapping-npm-0.3.31-1ae81d75ac-10c0.zip/node_modules/@jridgewell/trace-mapping/",\
         "packageDependencies": [\
           ["@jridgewell/resolve-uri", "npm:3.1.2"],\
           ["@jridgewell/sourcemap-codec", "npm:1.5.5"],\
@@ -3440,25 +3354,16 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["@leichtgewicht/ip-codec", [\
-      ["npm:2.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@leichtgewicht-ip-codec-npm-2.0.5-23deb9e4c5-10c0.zip/node_modules/@leichtgewicht/ip-codec/",\
-        "packageDependencies": [\
-          ["@leichtgewicht/ip-codec", "npm:2.0.5"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["@napi-rs/wasm-runtime", [\
       ["npm:1.1.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@napi-rs-wasm-runtime-npm-1.1.6-5f9034136b-10c0.zip/node_modules/@napi-rs/wasm-runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@napi-rs-wasm-runtime-npm-1.1.6-5f9034136b-10c0.zip/node_modules/@napi-rs/wasm-runtime/",\
         "packageDependencies": [\
           ["@napi-rs/wasm-runtime", "npm:1.1.6"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:9e0a630c32787581e107e9143fe7fc3f0c717982fd09c52d418383fcdb2ee25558cd8b9784fb6307baf20e4f35dd14b04a8d0daa0b3cf7edee7222842d596aa8#npm:1.1.6", {\
-        "packageLocation": "./.yarn/__virtual__/@napi-rs-wasm-runtime-virtual-22324c1dd9/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@napi-rs-wasm-runtime-npm-1.1.6-5f9034136b-10c0.zip/node_modules/@napi-rs/wasm-runtime/",\
+        "packageLocation": "./.yarn/__virtual__/@napi-rs-wasm-runtime-virtual-22324c1dd9/5/.yarn/berry/cache/@napi-rs-wasm-runtime-npm-1.1.6-5f9034136b-10c0.zip/node_modules/@napi-rs/wasm-runtime/",\
         "packageDependencies": [\
           ["@emnapi/core", "npm:1.10.0"],\
           ["@emnapi/runtime", "npm:1.10.0"],\
@@ -3478,18 +3383,9 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@nolyfill/is-core-module", [\
       ["npm:1.0.39", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@nolyfill-is-core-module-npm-1.0.39-9ff248572b-10c0.zip/node_modules/@nolyfill/is-core-module/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@nolyfill-is-core-module-npm-1.0.39-9ff248572b-10c0.zip/node_modules/@nolyfill/is-core-module/",\
         "packageDependencies": [\
           ["@nolyfill/is-core-module", "npm:1.0.39"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["@pkgjs/parseargs", [\
-      ["npm:0.11.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@pkgjs-parseargs-npm-0.11.0-cd2a3fe948-10c0.zip/node_modules/@pkgjs/parseargs/",\
-        "packageDependencies": [\
-          ["@pkgjs/parseargs", "npm:0.11.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -3508,7 +3404,10 @@ const RAW_RUNTIME_STATE =
           ["@react-native-async-storage/async-storage", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:2.2.0"],\
           ["@types/react-native", null],\
           ["merge-options", "npm:3.0.4"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/react-native",\
@@ -3519,14 +3418,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@react-native-tvos/config-tv", [\
       ["npm:0.1.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-tvos-config-tv-npm-0.1.6-7c7957f268-10c0.zip/node_modules/@react-native-tvos/config-tv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-tvos-config-tv-npm-0.1.6-7c7957f268-10c0.zip/node_modules/@react-native-tvos/config-tv/",\
         "packageDependencies": [\
           ["@react-native-tvos/config-tv", "npm:0.1.6"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.1.6", {\
-        "packageLocation": "./.yarn/__virtual__/@react-native-tvos-config-tv-virtual-5b75d8fd01/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-tvos-config-tv-npm-0.1.6-7c7957f268-10c0.zip/node_modules/@react-native-tvos/config-tv/",\
+        "packageLocation": "./.yarn/__virtual__/@react-native-tvos-config-tv-virtual-5b75d8fd01/5/.yarn/berry/cache/@react-native-tvos-config-tv-npm-0.1.6-7c7957f268-10c0.zip/node_modules/@react-native-tvos/config-tv/",\
         "packageDependencies": [\
           ["@react-native-tvos/config-tv", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.1.6"],\
           ["@types/expo", null],\
@@ -3541,18 +3440,46 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["@react-native/assets-registry", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-assets-registry-npm-0.81.4-b878b04fda-10c0.zip/node_modules/@react-native/assets-registry/",\
+    ["@react-native-tvos/virtualized-lists", [\
+      ["npm:0.81.5-2", {\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-tvos-virtualized-lists-npm-0.81.5-2-28df5514e4-10c0.zip/node_modules/@react-native-tvos/virtualized-lists/",\
         "packageDependencies": [\
-          ["@react-native/assets-registry", "npm:0.81.4"]\
+          ["@react-native-tvos/virtualized-lists", "npm:0.81.5-2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:0.81.5-2", {\
+        "packageLocation": "./.yarn/__virtual__/@react-native-tvos-virtualized-lists-virtual-9e2a07ea92/5/.yarn/berry/cache/@react-native-tvos-virtualized-lists-npm-0.81.5-2-28df5514e4-10c0.zip/node_modules/@react-native-tvos/virtualized-lists/",\
+        "packageDependencies": [\
+          ["@react-native-tvos/virtualized-lists", "virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:0.81.5-2"],\
+          ["@types/react", "npm:19.1.17"],\
+          ["@types/react-native", null],\
+          ["invariant", "npm:2.2.4"],\
+          ["nullthrows", "npm:1.1.1"],\
+          ["react", "npm:19.1.0"],\
+          ["react-native", null]\
+        ],\
+        "packagePeers": [\
+          "@types/react-native",\
+          "@types/react",\
+          "react-native",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@react-native/assets-registry", [\
+      ["npm:0.81.5", {\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-assets-registry-npm-0.81.5-a41f30e40c-10c0.zip/node_modules/@react-native/assets-registry/",\
+        "packageDependencies": [\
+          ["@react-native/assets-registry", "npm:0.81.5"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@react-native/babel-plugin-codegen", [\
       ["npm:0.81.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-babel-plugin-codegen-npm-0.81.5-4231ea152f-10c0.zip/node_modules/@react-native/babel-plugin-codegen/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-babel-plugin-codegen-npm-0.81.5-4231ea152f-10c0.zip/node_modules/@react-native/babel-plugin-codegen/",\
         "packageDependencies": [\
           ["@babel/traverse", "npm:7.29.7"],\
           ["@react-native/babel-plugin-codegen", "npm:0.81.5"],\
@@ -3563,14 +3490,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@react-native/babel-preset", [\
       ["npm:0.81.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-babel-preset-npm-0.81.5-7064bb4cd6-10c0.zip/node_modules/@react-native/babel-preset/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-babel-preset-npm-0.81.5-7064bb4cd6-10c0.zip/node_modules/@react-native/babel-preset/",\
         "packageDependencies": [\
           ["@react-native/babel-preset", "npm:0.81.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:0.81.5", {\
-        "packageLocation": "./.yarn/__virtual__/@react-native-babel-preset-virtual-d0b589e943/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-babel-preset-npm-0.81.5-7064bb4cd6-10c0.zip/node_modules/@react-native/babel-preset/",\
+        "packageLocation": "./.yarn/__virtual__/@react-native-babel-preset-virtual-d0b589e943/5/.yarn/berry/cache/@react-native-babel-preset-npm-0.81.5-7064bb4cd6-10c0.zip/node_modules/@react-native/babel-preset/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/plugin-proposal-export-default-from", "virtual:d0b589e9437523d01acd46fff64e6578e3c7514e216d4abae70c3e1bf01d7c19ce89ddb49de27feaacdc0e7d06688c6e29b6b41e7f39c00beea7d962c241ed93#npm:7.29.7"],\
@@ -3627,22 +3554,15 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@react-native/codegen", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-codegen-npm-0.81.4-624248cc8b-10c0.zip/node_modules/@react-native/codegen/",\
-        "packageDependencies": [\
-          ["@react-native/codegen", "npm:0.81.4"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
       ["npm:0.81.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-codegen-npm-0.81.5-262d070e7f-10c0.zip/node_modules/@react-native/codegen/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-codegen-npm-0.81.5-262d070e7f-10c0.zip/node_modules/@react-native/codegen/",\
         "packageDependencies": [\
           ["@react-native/codegen", "npm:0.81.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:4231ea152ff30d0486da6a69e27b3523cc5d3add5f72c03c6c2b7805cb098e1e104957d57665ec0514bc2acb4332872b363c12b9b4e6012e81d6d1e351c3b5dc#npm:0.81.5", {\
-        "packageLocation": "./.yarn/__virtual__/@react-native-codegen-virtual-f101e2cdec/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-codegen-npm-0.81.5-262d070e7f-10c0.zip/node_modules/@react-native/codegen/",\
+        "packageLocation": "./.yarn/__virtual__/@react-native-codegen-virtual-f101e2cdec/5/.yarn/berry/cache/@react-native-codegen-npm-0.81.5-262d070e7f-10c0.zip/node_modules/@react-native/codegen/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/parser", "npm:7.29.7"],\
@@ -3658,40 +3578,22 @@ const RAW_RUNTIME_STATE =
           "@types/babel__core"\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4", {\
-        "packageLocation": "./.yarn/__virtual__/@react-native-codegen-virtual-f0ad63acec/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-codegen-npm-0.81.4-624248cc8b-10c0.zip/node_modules/@react-native/codegen/",\
-        "packageDependencies": [\
-          ["@babel/core", "npm:7.29.7"],\
-          ["@babel/parser", "npm:7.29.7"],\
-          ["@react-native/codegen", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4"],\
-          ["@types/babel__core", null],\
-          ["glob", "npm:7.2.3"],\
-          ["hermes-parser", "npm:0.29.1"],\
-          ["invariant", "npm:2.2.4"],\
-          ["nullthrows", "npm:1.1.1"],\
-          ["yargs", "npm:17.7.3"]\
-        ],\
-        "packagePeers": [\
-          "@types/babel__core"\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["@react-native/community-cli-plugin", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-community-cli-plugin-npm-0.81.4-7dcf104217-10c0.zip/node_modules/@react-native/community-cli-plugin/",\
+      ["npm:0.81.5", {\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-community-cli-plugin-npm-0.81.5-d708eaffd6-10c0.zip/node_modules/@react-native/community-cli-plugin/",\
         "packageDependencies": [\
-          ["@react-native/community-cli-plugin", "npm:0.81.4"]\
+          ["@react-native/community-cli-plugin", "npm:0.81.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4", {\
-        "packageLocation": "./.yarn/__virtual__/@react-native-community-cli-plugin-virtual-ca1ab4394d/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-community-cli-plugin-npm-0.81.4-7dcf104217-10c0.zip/node_modules/@react-native/community-cli-plugin/",\
+      ["virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:0.81.5", {\
+        "packageLocation": "./.yarn/__virtual__/@react-native-community-cli-plugin-virtual-00b5b39928/5/.yarn/berry/cache/@react-native-community-cli-plugin-npm-0.81.5-d708eaffd6-10c0.zip/node_modules/@react-native/community-cli-plugin/",\
         "packageDependencies": [\
           ["@react-native-community/cli", null],\
-          ["@react-native/community-cli-plugin", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4"],\
-          ["@react-native/dev-middleware", "npm:0.81.4"],\
+          ["@react-native/community-cli-plugin", "virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:0.81.5"],\
+          ["@react-native/dev-middleware", "npm:0.81.5"],\
           ["@react-native/metro-config", null],\
           ["@types/react-native-community__cli", null],\
           ["@types/react-native__metro-config", null],\
@@ -3712,15 +3614,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@react-native/debugger-frontend", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-debugger-frontend-npm-0.81.4-5f719c2500-10c0.zip/node_modules/@react-native/debugger-frontend/",\
-        "packageDependencies": [\
-          ["@react-native/debugger-frontend", "npm:0.81.4"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:0.81.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-debugger-frontend-npm-0.81.5-7c3529b1fd-10c0.zip/node_modules/@react-native/debugger-frontend/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-debugger-frontend-npm-0.81.5-7c3529b1fd-10c0.zip/node_modules/@react-native/debugger-frontend/",\
         "packageDependencies": [\
           ["@react-native/debugger-frontend", "npm:0.81.5"]\
         ],\
@@ -3728,26 +3623,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@react-native/dev-middleware", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-dev-middleware-npm-0.81.4-265c52132a-10c0.zip/node_modules/@react-native/dev-middleware/",\
-        "packageDependencies": [\
-          ["@isaacs/ttlcache", "npm:1.4.1"],\
-          ["@react-native/debugger-frontend", "npm:0.81.4"],\
-          ["@react-native/dev-middleware", "npm:0.81.4"],\
-          ["chrome-launcher", "npm:0.15.2"],\
-          ["chromium-edge-launcher", "npm:0.2.0"],\
-          ["connect", "npm:3.7.0"],\
-          ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
-          ["invariant", "npm:2.2.4"],\
-          ["nullthrows", "npm:1.1.1"],\
-          ["open", "npm:7.4.2"],\
-          ["serve-static", "npm:1.16.3"],\
-          ["ws", "virtual:c02760b4a9ea136ce4791c882da78b0343140ab90d88277f373b72f4ff5a5c9d3caa4a13985a39d31b702b71434b1409b6a34a7b1767d100c260b27fc40e6111#npm:6.2.4"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:0.81.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-dev-middleware-npm-0.81.5-c02760b4a9-10c0.zip/node_modules/@react-native/dev-middleware/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-dev-middleware-npm-0.81.5-c02760b4a9-10c0.zip/node_modules/@react-native/dev-middleware/",\
         "packageDependencies": [\
           ["@isaacs/ttlcache", "npm:1.4.1"],\
           ["@react-native/debugger-frontend", "npm:0.81.5"],\
@@ -3766,77 +3643,42 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@react-native/gradle-plugin", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "./.yarn/unplugged/@react-native-gradle-plugin-npm-0.81.4-964849f6eb/node_modules/@react-native/gradle-plugin/",\
+      ["npm:0.81.5", {\
+        "packageLocation": "./.yarn/unplugged/@react-native-gradle-plugin-npm-0.81.5-9ecba3e986/node_modules/@react-native/gradle-plugin/",\
         "packageDependencies": [\
-          ["@react-native/gradle-plugin", "npm:0.81.4"]\
+          ["@react-native/gradle-plugin", "npm:0.81.5"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@react-native/js-polyfills", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-js-polyfills-npm-0.81.4-d4d3779ae7-10c0.zip/node_modules/@react-native/js-polyfills/",\
+      ["npm:0.81.5", {\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-js-polyfills-npm-0.81.5-0ab47e564f-10c0.zip/node_modules/@react-native/js-polyfills/",\
         "packageDependencies": [\
-          ["@react-native/js-polyfills", "npm:0.81.4"]\
+          ["@react-native/js-polyfills", "npm:0.81.5"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["@react-native/normalize-colors", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-normalize-colors-npm-0.81.4-d31428f52d-10c0.zip/node_modules/@react-native/normalize-colors/",\
-        "packageDependencies": [\
-          ["@react-native/normalize-colors", "npm:0.81.4"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:0.81.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-normalize-colors-npm-0.81.5-6eed48a81c-10c0.zip/node_modules/@react-native/normalize-colors/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-native-normalize-colors-npm-0.81.5-6eed48a81c-10c0.zip/node_modules/@react-native/normalize-colors/",\
         "packageDependencies": [\
           ["@react-native/normalize-colors", "npm:0.81.5"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["@react-native/virtualized-lists", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-virtualized-lists-npm-0.81.4-52afef8dd7-10c0.zip/node_modules/@react-native/virtualized-lists/",\
-        "packageDependencies": [\
-          ["@react-native/virtualized-lists", "npm:0.81.4"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4", {\
-        "packageLocation": "./.yarn/__virtual__/@react-native-virtualized-lists-virtual-1fa3506c3e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-native-virtualized-lists-npm-0.81.4-52afef8dd7-10c0.zip/node_modules/@react-native/virtualized-lists/",\
-        "packageDependencies": [\
-          ["@react-native/virtualized-lists", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4"],\
-          ["@types/react", "npm:19.1.17"],\
-          ["@types/react-native", null],\
-          ["invariant", "npm:2.2.4"],\
-          ["nullthrows", "npm:1.1.1"],\
-          ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-native",\
-          "@types/react",\
-          "react-native",\
-          "react"\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["@react-navigation/bottom-tabs", [\
       ["npm:7.18.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-bottom-tabs-npm-7.18.3-73af413efd-10c0.zip/node_modules/@react-navigation/bottom-tabs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-navigation-bottom-tabs-npm-7.18.3-73af413efd-10c0.zip/node_modules/@react-navigation/bottom-tabs/",\
         "packageDependencies": [\
           ["@react-navigation/bottom-tabs", "npm:7.18.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:7.18.3", {\
-        "packageLocation": "./.yarn/__virtual__/@react-navigation-bottom-tabs-virtual-f25c3bde9e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-bottom-tabs-npm-7.18.3-73af413efd-10c0.zip/node_modules/@react-navigation/bottom-tabs/",\
+        "packageLocation": "./.yarn/__virtual__/@react-navigation-bottom-tabs-virtual-f25c3bde9e/5/.yarn/berry/cache/@react-navigation-bottom-tabs-npm-7.18.3-73af413efd-10c0.zip/node_modules/@react-navigation/bottom-tabs/",\
         "packageDependencies": [\
           ["@react-navigation/bottom-tabs", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:7.18.3"],\
           ["@react-navigation/elements", "virtual:f25c3bde9e21fb5679d82d2daaa0f57c22918bdaf6205b13e8f54b1bb47a986e6c25e0301dedfa32f32ce897ad53aeae58fe569dc877bae7a95b88a5c964116f#npm:2.9.26"],\
@@ -3848,7 +3690,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-navigation__native", null],\
           ["color", "npm:4.2.3"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-safe-area-context", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:5.6.2"],\
           ["react-native-screens", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:4.16.0"],\
           ["sf-symbols-typescript", "npm:2.2.0"]\
@@ -3870,14 +3715,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@react-navigation/core", [\
       ["npm:7.21.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-core-npm-7.21.2-faa575a921-10c0.zip/node_modules/@react-navigation/core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-navigation-core-npm-7.21.2-faa575a921-10c0.zip/node_modules/@react-navigation/core/",\
         "packageDependencies": [\
           ["@react-navigation/core", "npm:7.21.2"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:26c2a7588700c56733f805d97bf9aa3ba56c5663aba80ba8e31ffbcf627c55f4c2b0e05859c017519a9b99e952af5b767547098ffc42d418534452eea75994f4#npm:7.21.2", {\
-        "packageLocation": "./.yarn/__virtual__/@react-navigation-core-virtual-4bf6456ac6/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-core-npm-7.21.2-faa575a921-10c0.zip/node_modules/@react-navigation/core/",\
+        "packageLocation": "./.yarn/__virtual__/@react-navigation-core-virtual-4bf6456ac6/5/.yarn/berry/cache/@react-navigation-core-npm-7.21.2-faa575a921-10c0.zip/node_modules/@react-navigation/core/",\
         "packageDependencies": [\
           ["@react-navigation/core", "virtual:26c2a7588700c56733f805d97bf9aa3ba56c5663aba80ba8e31ffbcf627c55f4c2b0e05859c017519a9b99e952af5b767547098ffc42d418534452eea75994f4#npm:7.21.2"],\
           ["@react-navigation/routers", "npm:7.6.0"],\
@@ -3900,14 +3745,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@react-navigation/elements", [\
       ["npm:2.9.26", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-elements-npm-2.9.26-ddcf9a8cb0-10c0.zip/node_modules/@react-navigation/elements/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-navigation-elements-npm-2.9.26-ddcf9a8cb0-10c0.zip/node_modules/@react-navigation/elements/",\
         "packageDependencies": [\
           ["@react-navigation/elements", "npm:2.9.26"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:f25c3bde9e21fb5679d82d2daaa0f57c22918bdaf6205b13e8f54b1bb47a986e6c25e0301dedfa32f32ce897ad53aeae58fe569dc877bae7a95b88a5c964116f#npm:2.9.26", {\
-        "packageLocation": "./.yarn/__virtual__/@react-navigation-elements-virtual-a6a38cfa2e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-elements-npm-2.9.26-ddcf9a8cb0-10c0.zip/node_modules/@react-navigation/elements/",\
+        "packageLocation": "./.yarn/__virtual__/@react-navigation-elements-virtual-a6a38cfa2e/5/.yarn/berry/cache/@react-navigation-elements-npm-2.9.26-ddcf9a8cb0-10c0.zip/node_modules/@react-navigation/elements/",\
         "packageDependencies": [\
           ["@react-native-masked-view/masked-view", null],\
           ["@react-navigation/elements", "virtual:f25c3bde9e21fb5679d82d2daaa0f57c22918bdaf6205b13e8f54b1bb47a986e6c25e0301dedfa32f32ce897ad53aeae58fe569dc877bae7a95b88a5c964116f#npm:2.9.26"],\
@@ -3919,7 +3764,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-navigation__native", null],\
           ["color", "npm:4.2.3"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-safe-area-context", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:5.6.2"],\
           ["use-latest-callback", "virtual:a6a38cfa2ea49fa56d0bddea6a27347d4d3701f3728666722560f6be1b7b9c02d754a4ff8b72b919c8b587593a03b9437b71d5e966dcf2c5c40e398382c0b9ce#npm:0.2.6"],\
           ["use-sync-external-store", "virtual:a6a38cfa2ea49fa56d0bddea6a27347d4d3701f3728666722560f6be1b7b9c02d754a4ff8b72b919c8b587593a03b9437b71d5e966dcf2c5c40e398382c0b9ce#npm:1.6.0"]\
@@ -3941,14 +3789,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@react-navigation/native", [\
       ["npm:7.3.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-native-npm-7.3.4-8abbd25458-10c0.zip/node_modules/@react-navigation/native/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-navigation-native-npm-7.3.4-8abbd25458-10c0.zip/node_modules/@react-navigation/native/",\
         "packageDependencies": [\
           ["@react-navigation/native", "npm:7.3.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:7.3.4", {\
-        "packageLocation": "./.yarn/__virtual__/@react-navigation-native-virtual-26c2a75887/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-native-npm-7.3.4-8abbd25458-10c0.zip/node_modules/@react-navigation/native/",\
+        "packageLocation": "./.yarn/__virtual__/@react-navigation-native-virtual-26c2a75887/5/.yarn/berry/cache/@react-navigation-native-npm-7.3.4-8abbd25458-10c0.zip/node_modules/@react-navigation/native/",\
         "packageDependencies": [\
           ["@react-navigation/core", "virtual:26c2a7588700c56733f805d97bf9aa3ba56c5663aba80ba8e31ffbcf627c55f4c2b0e05859c017519a9b99e952af5b767547098ffc42d418534452eea75994f4#npm:7.21.2"],\
           ["@react-navigation/native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:7.3.4"],\
@@ -3958,7 +3806,10 @@ const RAW_RUNTIME_STATE =
           ["fast-deep-equal", "npm:3.1.3"],\
           ["nanoid", "npm:3.3.15"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["standard-navigation", "npm:0.0.7"],\
           ["use-latest-callback", "virtual:a6a38cfa2ea49fa56d0bddea6a27347d4d3701f3728666722560f6be1b7b9c02d754a4ff8b72b919c8b587593a03b9437b71d5e966dcf2c5c40e398382c0b9ce#npm:0.2.6"]\
         ],\
@@ -3973,7 +3824,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@react-navigation/routers", [\
       ["npm:7.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-routers-npm-7.6.0-064d357d48-10c0.zip/node_modules/@react-navigation/routers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-navigation-routers-npm-7.6.0-064d357d48-10c0.zip/node_modules/@react-navigation/routers/",\
         "packageDependencies": [\
           ["@react-navigation/routers", "npm:7.6.0"],\
           ["nanoid", "npm:3.3.15"]\
@@ -3983,14 +3834,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@react-navigation/stack", [\
       ["npm:7.10.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-stack-npm-7.10.6-e65e39bf48-10c0.zip/node_modules/@react-navigation/stack/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@react-navigation-stack-npm-7.10.6-e65e39bf48-10c0.zip/node_modules/@react-navigation/stack/",\
         "packageDependencies": [\
           ["@react-navigation/stack", "npm:7.10.6"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:7.10.6", {\
-        "packageLocation": "./.yarn/__virtual__/@react-navigation-stack-virtual-f04c0ff181/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@react-navigation-stack-npm-7.10.6-e65e39bf48-10c0.zip/node_modules/@react-navigation/stack/",\
+        "packageLocation": "./.yarn/__virtual__/@react-navigation-stack-virtual-f04c0ff181/5/.yarn/berry/cache/@react-navigation-stack-npm-7.10.6-e65e39bf48-10c0.zip/node_modules/@react-navigation/stack/",\
         "packageDependencies": [\
           ["@react-navigation/elements", "virtual:f25c3bde9e21fb5679d82d2daaa0f57c22918bdaf6205b13e8f54b1bb47a986e6c25e0301dedfa32f32ce897ad53aeae58fe569dc877bae7a95b88a5c964116f#npm:2.9.26"],\
           ["@react-navigation/native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:7.3.4"],\
@@ -4003,7 +3854,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-navigation__native", null],\
           ["color", "npm:4.2.3"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-gesture-handler", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:2.28.0"],\
           ["react-native-safe-area-context", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:5.6.2"],\
           ["react-native-screens", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:4.16.0"],\
@@ -4028,7 +3882,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@rtsao/scc", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@rtsao-scc-npm-1.1.0-f4ba9ceb2c-10c0.zip/node_modules/@rtsao/scc/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@rtsao-scc-npm-1.1.0-f4ba9ceb2c-10c0.zip/node_modules/@rtsao/scc/",\
         "packageDependencies": [\
           ["@rtsao/scc", "npm:1.1.0"]\
         ],\
@@ -4037,7 +3891,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry-internal/browser-utils", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-internal-browser-utils-npm-10.38.0-328bbfdc8e-10c0.zip/node_modules/@sentry-internal/browser-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-internal-browser-utils-npm-10.38.0-328bbfdc8e-10c0.zip/node_modules/@sentry-internal/browser-utils/",\
         "packageDependencies": [\
           ["@sentry-internal/browser-utils", "npm:10.38.0"],\
           ["@sentry/core", "npm:10.38.0"]\
@@ -4047,7 +3901,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry-internal/feedback", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-internal-feedback-npm-10.38.0-c8fa336906-10c0.zip/node_modules/@sentry-internal/feedback/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-internal-feedback-npm-10.38.0-c8fa336906-10c0.zip/node_modules/@sentry-internal/feedback/",\
         "packageDependencies": [\
           ["@sentry-internal/feedback", "npm:10.38.0"],\
           ["@sentry/core", "npm:10.38.0"]\
@@ -4057,7 +3911,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry-internal/replay", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-internal-replay-npm-10.38.0-0b97d66700-10c0.zip/node_modules/@sentry-internal/replay/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-internal-replay-npm-10.38.0-0b97d66700-10c0.zip/node_modules/@sentry-internal/replay/",\
         "packageDependencies": [\
           ["@sentry-internal/browser-utils", "npm:10.38.0"],\
           ["@sentry-internal/replay", "npm:10.38.0"],\
@@ -4068,7 +3922,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry-internal/replay-canvas", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-internal-replay-canvas-npm-10.38.0-d35103ca52-10c0.zip/node_modules/@sentry-internal/replay-canvas/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-internal-replay-canvas-npm-10.38.0-d35103ca52-10c0.zip/node_modules/@sentry-internal/replay-canvas/",\
         "packageDependencies": [\
           ["@sentry-internal/replay", "npm:10.38.0"],\
           ["@sentry-internal/replay-canvas", "npm:10.38.0"],\
@@ -4079,7 +3933,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry/babel-plugin-component-annotate", [\
       ["npm:4.9.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-babel-plugin-component-annotate-npm-4.9.1-2078607ef3-10c0.zip/node_modules/@sentry/babel-plugin-component-annotate/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-babel-plugin-component-annotate-npm-4.9.1-2078607ef3-10c0.zip/node_modules/@sentry/babel-plugin-component-annotate/",\
         "packageDependencies": [\
           ["@sentry/babel-plugin-component-annotate", "npm:4.9.1"]\
         ],\
@@ -4088,7 +3942,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry/browser", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-browser-npm-10.38.0-d1e984c1c7-10c0.zip/node_modules/@sentry/browser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-browser-npm-10.38.0-d1e984c1c7-10c0.zip/node_modules/@sentry/browser/",\
         "packageDependencies": [\
           ["@sentry-internal/browser-utils", "npm:10.38.0"],\
           ["@sentry-internal/feedback", "npm:10.38.0"],\
@@ -4102,7 +3956,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry/cli", [\
       ["npm:2.58.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-cli-npm-2.58.4-9c599beaea-10c0.zip/node_modules/@sentry/cli/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-cli-npm-2.58.4-9c599beaea-10c0.zip/node_modules/@sentry/cli/",\
         "packageDependencies": [\
           ["@sentry/cli", "npm:2.58.4"],\
           ["@sentry/cli-darwin", "npm:2.58.4"],\
@@ -4196,7 +4050,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry/core", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-core-npm-10.38.0-059d87532e-10c0.zip/node_modules/@sentry/core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-core-npm-10.38.0-059d87532e-10c0.zip/node_modules/@sentry/core/",\
         "packageDependencies": [\
           ["@sentry/core", "npm:10.38.0"]\
         ],\
@@ -4205,14 +4059,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry/react", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-react-npm-10.38.0-7215b7a2f1-10c0.zip/node_modules/@sentry/react/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-react-npm-10.38.0-7215b7a2f1-10c0.zip/node_modules/@sentry/react/",\
         "packageDependencies": [\
           ["@sentry/react", "npm:10.38.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:dca0e221243f44fa653cf11d8f24e56168adddb7665b1ec19b6a3fc5349509853acbabfe1307789297dfea16f45a94d12e05004d27b513c4a8df9021508f8e22#npm:10.38.0", {\
-        "packageLocation": "./.yarn/__virtual__/@sentry-react-virtual-26f3fa66bc/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-react-npm-10.38.0-7215b7a2f1-10c0.zip/node_modules/@sentry/react/",\
+        "packageLocation": "./.yarn/__virtual__/@sentry-react-virtual-26f3fa66bc/5/.yarn/berry/cache/@sentry-react-npm-10.38.0-7215b7a2f1-10c0.zip/node_modules/@sentry/react/",\
         "packageDependencies": [\
           ["@sentry/browser", "npm:10.38.0"],\
           ["@sentry/core", "npm:10.38.0"],\
@@ -4250,7 +4104,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-native", null],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -4265,7 +4122,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sentry/types", [\
       ["npm:10.38.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sentry-types-npm-10.38.0-86e9bebe54-10c0.zip/node_modules/@sentry/types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sentry-types-npm-10.38.0-86e9bebe54-10c0.zip/node_modules/@sentry/types/",\
         "packageDependencies": [\
           ["@sentry/core", "npm:10.38.0"],\
           ["@sentry/types", "npm:10.38.0"]\
@@ -4275,7 +4132,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sinclair/typebox", [\
       ["npm:0.27.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sinclair-typebox-npm-0.27.10-115ad96ee7-10c0.zip/node_modules/@sinclair/typebox/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sinclair-typebox-npm-0.27.10-115ad96ee7-10c0.zip/node_modules/@sinclair/typebox/",\
         "packageDependencies": [\
           ["@sinclair/typebox", "npm:0.27.10"]\
         ],\
@@ -4284,7 +4141,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sinonjs/commons", [\
       ["npm:3.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sinonjs-commons-npm-3.0.1-bffb9f5a53-10c0.zip/node_modules/@sinonjs/commons/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sinonjs-commons-npm-3.0.1-bffb9f5a53-10c0.zip/node_modules/@sinonjs/commons/",\
         "packageDependencies": [\
           ["@sinonjs/commons", "npm:3.0.1"],\
           ["type-detect", "npm:4.0.8"]\
@@ -4294,7 +4151,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@sinonjs/fake-timers", [\
       ["npm:10.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@sinonjs-fake-timers-npm-10.3.0-7417f876b4-10c0.zip/node_modules/@sinonjs/fake-timers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@sinonjs-fake-timers-npm-10.3.0-7417f876b4-10c0.zip/node_modules/@sinonjs/fake-timers/",\
         "packageDependencies": [\
           ["@sinonjs/commons", "npm:3.0.1"],\
           ["@sinonjs/fake-timers", "npm:10.3.0"]\
@@ -4304,7 +4161,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@socket.io/component-emitter", [\
       ["npm:3.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@socket.io-component-emitter-npm-3.1.2-bc4133d33f-10c0.zip/node_modules/@socket.io/component-emitter/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@socket.io-component-emitter-npm-3.1.2-bc4133d33f-10c0.zip/node_modules/@socket.io/component-emitter/",\
         "packageDependencies": [\
           ["@socket.io/component-emitter", "npm:3.1.2"]\
         ],\
@@ -4313,7 +4170,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@tybys/wasm-util", [\
       ["npm:0.10.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@tybys-wasm-util-npm-0.10.3-502dc15495-10c0.zip/node_modules/@tybys/wasm-util/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@tybys-wasm-util-npm-0.10.3-502dc15495-10c0.zip/node_modules/@tybys/wasm-util/",\
         "packageDependencies": [\
           ["@tybys/wasm-util", "npm:0.10.3"],\
           ["tslib", "npm:2.8.1"]\
@@ -4323,7 +4180,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/babel__core", [\
       ["npm:7.20.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-babel__core-npm-7.20.5-4d95f75eab-10c0.zip/node_modules/@types/babel__core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-babel__core-npm-7.20.5-4d95f75eab-10c0.zip/node_modules/@types/babel__core/",\
         "packageDependencies": [\
           ["@babel/parser", "npm:7.29.7"],\
           ["@babel/types", "npm:7.29.7"],\
@@ -4337,7 +4194,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/babel__generator", [\
       ["npm:7.27.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-babel__generator-npm-7.27.0-a5af33547a-10c0.zip/node_modules/@types/babel__generator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-babel__generator-npm-7.27.0-a5af33547a-10c0.zip/node_modules/@types/babel__generator/",\
         "packageDependencies": [\
           ["@babel/types", "npm:7.29.7"],\
           ["@types/babel__generator", "npm:7.27.0"]\
@@ -4347,7 +4204,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/babel__template", [\
       ["npm:7.4.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-babel__template-npm-7.4.4-f34eba762c-10c0.zip/node_modules/@types/babel__template/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-babel__template-npm-7.4.4-f34eba762c-10c0.zip/node_modules/@types/babel__template/",\
         "packageDependencies": [\
           ["@babel/parser", "npm:7.29.7"],\
           ["@babel/types", "npm:7.29.7"],\
@@ -4358,7 +4215,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/babel__traverse", [\
       ["npm:7.28.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-babel__traverse-npm-7.28.0-44a48c1b20-10c0.zip/node_modules/@types/babel__traverse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-babel__traverse-npm-7.28.0-44a48c1b20-10c0.zip/node_modules/@types/babel__traverse/",\
         "packageDependencies": [\
           ["@babel/types", "npm:7.29.7"],\
           ["@types/babel__traverse", "npm:7.28.0"]\
@@ -4368,7 +4225,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/estree", [\
       ["npm:1.0.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-estree-npm-1.0.9-63428f58ff-10c0.zip/node_modules/@types/estree/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-estree-npm-1.0.9-63428f58ff-10c0.zip/node_modules/@types/estree/",\
         "packageDependencies": [\
           ["@types/estree", "npm:1.0.9"]\
         ],\
@@ -4377,7 +4234,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/graceful-fs", [\
       ["npm:4.1.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-graceful-fs-npm-4.1.9-ebd697fe83-10c0.zip/node_modules/@types/graceful-fs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-graceful-fs-npm-4.1.9-ebd697fe83-10c0.zip/node_modules/@types/graceful-fs/",\
         "packageDependencies": [\
           ["@types/graceful-fs", "npm:4.1.9"],\
           ["@types/node", "npm:26.0.1"]\
@@ -4387,7 +4244,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/hammerjs", [\
       ["npm:2.0.46", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-hammerjs-npm-2.0.46-de99d4d9d1-10c0.zip/node_modules/@types/hammerjs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-hammerjs-npm-2.0.46-de99d4d9d1-10c0.zip/node_modules/@types/hammerjs/",\
         "packageDependencies": [\
           ["@types/hammerjs", "npm:2.0.46"]\
         ],\
@@ -4396,7 +4253,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/istanbul-lib-coverage", [\
       ["npm:2.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-istanbul-lib-coverage-npm-2.0.6-2ea31fda9c-10c0.zip/node_modules/@types/istanbul-lib-coverage/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-istanbul-lib-coverage-npm-2.0.6-2ea31fda9c-10c0.zip/node_modules/@types/istanbul-lib-coverage/",\
         "packageDependencies": [\
           ["@types/istanbul-lib-coverage", "npm:2.0.6"]\
         ],\
@@ -4405,7 +4262,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/istanbul-lib-report", [\
       ["npm:3.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-istanbul-lib-report-npm-3.0.3-a5c0ef4b88-10c0.zip/node_modules/@types/istanbul-lib-report/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-istanbul-lib-report-npm-3.0.3-a5c0ef4b88-10c0.zip/node_modules/@types/istanbul-lib-report/",\
         "packageDependencies": [\
           ["@types/istanbul-lib-coverage", "npm:2.0.6"],\
           ["@types/istanbul-lib-report", "npm:3.0.3"]\
@@ -4415,7 +4272,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/istanbul-reports", [\
       ["npm:3.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-istanbul-reports-npm-3.0.4-1afa69db29-10c0.zip/node_modules/@types/istanbul-reports/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-istanbul-reports-npm-3.0.4-1afa69db29-10c0.zip/node_modules/@types/istanbul-reports/",\
         "packageDependencies": [\
           ["@types/istanbul-lib-report", "npm:3.0.3"],\
           ["@types/istanbul-reports", "npm:3.0.4"]\
@@ -4425,7 +4282,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/json-schema", [\
       ["npm:7.0.15", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-json-schema-npm-7.0.15-fd16381786-10c0.zip/node_modules/@types/json-schema/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-json-schema-npm-7.0.15-fd16381786-10c0.zip/node_modules/@types/json-schema/",\
         "packageDependencies": [\
           ["@types/json-schema", "npm:7.0.15"]\
         ],\
@@ -4434,7 +4291,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/json5", [\
       ["npm:0.0.29", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-json5-npm-0.0.29-f63a7916bd-10c0.zip/node_modules/@types/json5/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-json5-npm-0.0.29-f63a7916bd-10c0.zip/node_modules/@types/json5/",\
         "packageDependencies": [\
           ["@types/json5", "npm:0.0.29"]\
         ],\
@@ -4443,7 +4300,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/node", [\
       ["npm:26.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-node-npm-26.0.1-5dbc91981f-10c0.zip/node_modules/@types/node/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-node-npm-26.0.1-5dbc91981f-10c0.zip/node_modules/@types/node/",\
         "packageDependencies": [\
           ["@types/node", "npm:26.0.1"],\
           ["undici-types", "npm:8.3.0"]\
@@ -4453,7 +4310,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/react", [\
       ["npm:19.1.17", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-react-npm-19.1.17-74e00bfbef-10c0.zip/node_modules/@types/react/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-react-npm-19.1.17-74e00bfbef-10c0.zip/node_modules/@types/react/",\
         "packageDependencies": [\
           ["@types/react", "npm:19.1.17"],\
           ["csstype", "npm:3.2.3"]\
@@ -4463,7 +4320,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/stack-utils", [\
       ["npm:2.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-stack-utils-npm-2.0.3-48a0a03262-10c0.zip/node_modules/@types/stack-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-stack-utils-npm-2.0.3-48a0a03262-10c0.zip/node_modules/@types/stack-utils/",\
         "packageDependencies": [\
           ["@types/stack-utils", "npm:2.0.3"]\
         ],\
@@ -4472,7 +4329,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/yargs", [\
       ["npm:17.0.35", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-yargs-npm-17.0.35-c5495bc7ea-10c0.zip/node_modules/@types/yargs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-yargs-npm-17.0.35-c5495bc7ea-10c0.zip/node_modules/@types/yargs/",\
         "packageDependencies": [\
           ["@types/yargs", "npm:17.0.35"],\
           ["@types/yargs-parser", "npm:21.0.3"]\
@@ -4482,7 +4339,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@types/yargs-parser", [\
       ["npm:21.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@types-yargs-parser-npm-21.0.3-1d265246a1-10c0.zip/node_modules/@types/yargs-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@types-yargs-parser-npm-21.0.3-1d265246a1-10c0.zip/node_modules/@types/yargs-parser/",\
         "packageDependencies": [\
           ["@types/yargs-parser", "npm:21.0.3"]\
         ],\
@@ -4491,14 +4348,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/eslint-plugin", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-eslint-plugin-npm-8.62.0-6f956dd3f3-10c0.zip/node_modules/@typescript-eslint/eslint-plugin/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-eslint-plugin-npm-8.62.0-6f956dd3f3-10c0.zip/node_modules/@typescript-eslint/eslint-plugin/",\
         "packageDependencies": [\
           ["@typescript-eslint/eslint-plugin", "npm:8.62.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-eslint-plugin-virtual-8ee75c0754/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-eslint-plugin-npm-8.62.0-6f956dd3f3-10c0.zip/node_modules/@typescript-eslint/eslint-plugin/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-eslint-plugin-virtual-8ee75c0754/5/.yarn/berry/cache/@typescript-eslint-eslint-plugin-npm-8.62.0-6f956dd3f3-10c0.zip/node_modules/@typescript-eslint/eslint-plugin/",\
         "packageDependencies": [\
           ["@eslint-community/regexpp", "npm:4.12.2"],\
           ["@types/eslint", null],\
@@ -4527,7 +4384,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-eslint-plugin-virtual-e2d75bf602/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-eslint-plugin-npm-8.62.0-6f956dd3f3-10c0.zip/node_modules/@typescript-eslint/eslint-plugin/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-eslint-plugin-virtual-e2d75bf602/5/.yarn/berry/cache/@typescript-eslint-eslint-plugin-npm-8.62.0-6f956dd3f3-10c0.zip/node_modules/@typescript-eslint/eslint-plugin/",\
         "packageDependencies": [\
           ["@eslint-community/regexpp", "npm:4.12.2"],\
           ["@types/eslint", null],\
@@ -4558,14 +4415,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/parser", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-parser-npm-8.62.0-ad67f1cf56-10c0.zip/node_modules/@typescript-eslint/parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-parser-npm-8.62.0-ad67f1cf56-10c0.zip/node_modules/@typescript-eslint/parser/",\
         "packageDependencies": [\
           ["@typescript-eslint/parser", "npm:8.62.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-parser-virtual-3327807f06/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-parser-npm-8.62.0-ad67f1cf56-10c0.zip/node_modules/@typescript-eslint/parser/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-parser-virtual-3327807f06/5/.yarn/berry/cache/@typescript-eslint-parser-npm-8.62.0-ad67f1cf56-10c0.zip/node_modules/@typescript-eslint/parser/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["@types/typescript", null],\
@@ -4587,7 +4444,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-parser-virtual-265daa06ee/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-parser-npm-8.62.0-ad67f1cf56-10c0.zip/node_modules/@typescript-eslint/parser/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-parser-virtual-265daa06ee/5/.yarn/berry/cache/@typescript-eslint-parser-npm-8.62.0-ad67f1cf56-10c0.zip/node_modules/@typescript-eslint/parser/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["@types/typescript", null],\
@@ -4611,14 +4468,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/project-service", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-project-service-npm-8.62.0-2dd53d8e69-10c0.zip/node_modules/@typescript-eslint/project-service/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-project-service-npm-8.62.0-2dd53d8e69-10c0.zip/node_modules/@typescript-eslint/project-service/",\
         "packageDependencies": [\
           ["@typescript-eslint/project-service", "npm:8.62.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:5af490cc9284be39809ddaa17cb1205e0e434be46d62b43e23d64a236979d1c1b2d4b2a54326528a6a0346ab2293f563bb9a772eefe397c63b76ec3016f67167#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-project-service-virtual-f2f54a6680/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-project-service-npm-8.62.0-2dd53d8e69-10c0.zip/node_modules/@typescript-eslint/project-service/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-project-service-virtual-f2f54a6680/5/.yarn/berry/cache/@typescript-eslint-project-service-npm-8.62.0-2dd53d8e69-10c0.zip/node_modules/@typescript-eslint/project-service/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/project-service", "virtual:5af490cc9284be39809ddaa17cb1205e0e434be46d62b43e23d64a236979d1c1b2d4b2a54326528a6a0346ab2293f563bb9a772eefe397c63b76ec3016f67167#npm:8.62.0"],\
@@ -4634,7 +4491,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:b1e45db99a143c8f801f6e106828313f0789c8c5927a5ef3e07b1afde8d8c9d726637fd9ca44f18c18abe5b21824274f74aac1cf17c825584d229fe2deddeacd#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-project-service-virtual-7dea8d1781/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-project-service-npm-8.62.0-2dd53d8e69-10c0.zip/node_modules/@typescript-eslint/project-service/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-project-service-virtual-7dea8d1781/5/.yarn/berry/cache/@typescript-eslint-project-service-npm-8.62.0-2dd53d8e69-10c0.zip/node_modules/@typescript-eslint/project-service/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/project-service", "virtual:b1e45db99a143c8f801f6e106828313f0789c8c5927a5ef3e07b1afde8d8c9d726637fd9ca44f18c18abe5b21824274f74aac1cf17c825584d229fe2deddeacd#npm:8.62.0"],\
@@ -4652,7 +4509,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/scope-manager", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-scope-manager-npm-8.62.0-185271fc8e-10c0.zip/node_modules/@typescript-eslint/scope-manager/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-scope-manager-npm-8.62.0-185271fc8e-10c0.zip/node_modules/@typescript-eslint/scope-manager/",\
         "packageDependencies": [\
           ["@typescript-eslint/scope-manager", "npm:8.62.0"],\
           ["@typescript-eslint/types", "npm:8.62.0"],\
@@ -4663,14 +4520,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/tsconfig-utils", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-tsconfig-utils-npm-8.62.0-100deefc19-10c0.zip/node_modules/@typescript-eslint/tsconfig-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-tsconfig-utils-npm-8.62.0-100deefc19-10c0.zip/node_modules/@typescript-eslint/tsconfig-utils/",\
         "packageDependencies": [\
           ["@typescript-eslint/tsconfig-utils", "npm:8.62.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:5af490cc9284be39809ddaa17cb1205e0e434be46d62b43e23d64a236979d1c1b2d4b2a54326528a6a0346ab2293f563bb9a772eefe397c63b76ec3016f67167#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-tsconfig-utils-virtual-ee60af5af3/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-tsconfig-utils-npm-8.62.0-100deefc19-10c0.zip/node_modules/@typescript-eslint/tsconfig-utils/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-tsconfig-utils-virtual-ee60af5af3/5/.yarn/berry/cache/@typescript-eslint-tsconfig-utils-npm-8.62.0-100deefc19-10c0.zip/node_modules/@typescript-eslint/tsconfig-utils/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/tsconfig-utils", "virtual:5af490cc9284be39809ddaa17cb1205e0e434be46d62b43e23d64a236979d1c1b2d4b2a54326528a6a0346ab2293f563bb9a772eefe397c63b76ec3016f67167#npm:8.62.0"],\
@@ -4683,7 +4540,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:b1e45db99a143c8f801f6e106828313f0789c8c5927a5ef3e07b1afde8d8c9d726637fd9ca44f18c18abe5b21824274f74aac1cf17c825584d229fe2deddeacd#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-tsconfig-utils-virtual-7db29bebae/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-tsconfig-utils-npm-8.62.0-100deefc19-10c0.zip/node_modules/@typescript-eslint/tsconfig-utils/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-tsconfig-utils-virtual-7db29bebae/5/.yarn/berry/cache/@typescript-eslint-tsconfig-utils-npm-8.62.0-100deefc19-10c0.zip/node_modules/@typescript-eslint/tsconfig-utils/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/tsconfig-utils", "virtual:b1e45db99a143c8f801f6e106828313f0789c8c5927a5ef3e07b1afde8d8c9d726637fd9ca44f18c18abe5b21824274f74aac1cf17c825584d229fe2deddeacd#npm:8.62.0"],\
@@ -4698,14 +4555,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/type-utils", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-type-utils-npm-8.62.0-e26fd6058f-10c0.zip/node_modules/@typescript-eslint/type-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-type-utils-npm-8.62.0-e26fd6058f-10c0.zip/node_modules/@typescript-eslint/type-utils/",\
         "packageDependencies": [\
           ["@typescript-eslint/type-utils", "npm:8.62.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:8ee75c07543c3bd59bccb18d733b3539a947d6a6775e9de56074ca5c966da47cf9808b0b6390ce8278f85c75ccac457137e206d932f23d2cf89472e5dc91c401#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-type-utils-virtual-1cd5ec8ef7/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-type-utils-npm-8.62.0-e26fd6058f-10c0.zip/node_modules/@typescript-eslint/type-utils/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-type-utils-virtual-1cd5ec8ef7/5/.yarn/berry/cache/@typescript-eslint-type-utils-npm-8.62.0-e26fd6058f-10c0.zip/node_modules/@typescript-eslint/type-utils/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["@types/typescript", null],\
@@ -4727,7 +4584,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:e2d75bf60237fa5424c2489a4b3987d41ef1db272ad0d3f1033cda9e32a10ff0a72ea23e86abec4aec53f00b993898ac06bebcd628a221cf4d4e8ae05a100fc3#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-type-utils-virtual-bb71b66ee0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-type-utils-npm-8.62.0-e26fd6058f-10c0.zip/node_modules/@typescript-eslint/type-utils/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-type-utils-virtual-bb71b66ee0/5/.yarn/berry/cache/@typescript-eslint-type-utils-npm-8.62.0-e26fd6058f-10c0.zip/node_modules/@typescript-eslint/type-utils/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["@types/typescript", null],\
@@ -4751,7 +4608,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/types", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-types-npm-8.62.0-c7dc74f23e-10c0.zip/node_modules/@typescript-eslint/types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-types-npm-8.62.0-c7dc74f23e-10c0.zip/node_modules/@typescript-eslint/types/",\
         "packageDependencies": [\
           ["@typescript-eslint/types", "npm:8.62.0"]\
         ],\
@@ -4760,14 +4617,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/typescript-estree", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-typescript-estree-npm-8.62.0-3ac8cba4d8-10c0.zip/node_modules/@typescript-eslint/typescript-estree/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-typescript-estree-npm-8.62.0-3ac8cba4d8-10c0.zip/node_modules/@typescript-eslint/typescript-estree/",\
         "packageDependencies": [\
           ["@typescript-eslint/typescript-estree", "npm:8.62.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:1cd5ec8ef74ad932c2c81edb92dc0b84ec15033efb68d718edaf86c92bcd7a255cf374bc2365a8e9db0a7d74c868279d8bfc84addcdd588b8baf045def83c400#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-typescript-estree-virtual-5af490cc92/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-typescript-estree-npm-8.62.0-3ac8cba4d8-10c0.zip/node_modules/@typescript-eslint/typescript-estree/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-typescript-estree-virtual-5af490cc92/5/.yarn/berry/cache/@typescript-eslint-typescript-estree-npm-8.62.0-3ac8cba4d8-10c0.zip/node_modules/@typescript-eslint/typescript-estree/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/project-service", "virtual:5af490cc9284be39809ddaa17cb1205e0e434be46d62b43e23d64a236979d1c1b2d4b2a54326528a6a0346ab2293f563bb9a772eefe397c63b76ec3016f67167#npm:8.62.0"],\
@@ -4789,7 +4646,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:bb71b66ee00257a44f272fb72ed48cd2be282f19e26ba01b942f2ea17be0b7fddd280f8abbda91f7a306bc8db6a6943467c0dd528f910dc6c29a1d8793c5123d#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-typescript-estree-virtual-b1e45db99a/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-typescript-estree-npm-8.62.0-3ac8cba4d8-10c0.zip/node_modules/@typescript-eslint/typescript-estree/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-typescript-estree-virtual-b1e45db99a/5/.yarn/berry/cache/@typescript-eslint-typescript-estree-npm-8.62.0-3ac8cba4d8-10c0.zip/node_modules/@typescript-eslint/typescript-estree/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["@typescript-eslint/project-service", "virtual:b1e45db99a143c8f801f6e106828313f0789c8c5927a5ef3e07b1afde8d8c9d726637fd9ca44f18c18abe5b21824274f74aac1cf17c825584d229fe2deddeacd#npm:8.62.0"],\
@@ -4813,14 +4670,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/utils", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-utils-npm-8.62.0-f9056abbbb-10c0.zip/node_modules/@typescript-eslint/utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-utils-npm-8.62.0-f9056abbbb-10c0.zip/node_modules/@typescript-eslint/utils/",\
         "packageDependencies": [\
           ["@typescript-eslint/utils", "npm:8.62.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:8ee75c07543c3bd59bccb18d733b3539a947d6a6775e9de56074ca5c966da47cf9808b0b6390ce8278f85c75ccac457137e206d932f23d2cf89472e5dc91c401#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-utils-virtual-6b9b8355ae/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-utils-npm-8.62.0-f9056abbbb-10c0.zip/node_modules/@typescript-eslint/utils/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-utils-virtual-6b9b8355ae/5/.yarn/berry/cache/@typescript-eslint-utils-npm-8.62.0-f9056abbbb-10c0.zip/node_modules/@typescript-eslint/utils/",\
         "packageDependencies": [\
           ["@eslint-community/eslint-utils", "virtual:7ea0be9dae21e4ca63365f9d4cc320ddbb3da9a8e220f2cd7741115cacdc7ecae32f8ae5cc4444237cf6cb698735c26160537a84b448a2309cd9b1e84b676257#npm:4.9.1"],\
           ["@types/eslint", null],\
@@ -4841,7 +4698,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:e2d75bf60237fa5424c2489a4b3987d41ef1db272ad0d3f1033cda9e32a10ff0a72ea23e86abec4aec53f00b993898ac06bebcd628a221cf4d4e8ae05a100fc3#npm:8.62.0", {\
-        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-utils-virtual-7ea0be9dae/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-utils-npm-8.62.0-f9056abbbb-10c0.zip/node_modules/@typescript-eslint/utils/",\
+        "packageLocation": "./.yarn/__virtual__/@typescript-eslint-utils-virtual-7ea0be9dae/5/.yarn/berry/cache/@typescript-eslint-utils-npm-8.62.0-f9056abbbb-10c0.zip/node_modules/@typescript-eslint/utils/",\
         "packageDependencies": [\
           ["@eslint-community/eslint-utils", "virtual:7ea0be9dae21e4ca63365f9d4cc320ddbb3da9a8e220f2cd7741115cacdc7ecae32f8ae5cc4444237cf6cb698735c26160537a84b448a2309cd9b1e84b676257#npm:4.9.1"],\
           ["@types/eslint", null],\
@@ -4864,7 +4721,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@typescript-eslint/visitor-keys", [\
       ["npm:8.62.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@typescript-eslint-visitor-keys-npm-8.62.0-a759a79527-10c0.zip/node_modules/@typescript-eslint/visitor-keys/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@typescript-eslint-visitor-keys-npm-8.62.0-a759a79527-10c0.zip/node_modules/@typescript-eslint/visitor-keys/",\
         "packageDependencies": [\
           ["@typescript-eslint/types", "npm:8.62.0"],\
           ["@typescript-eslint/visitor-keys", "npm:8.62.0"],\
@@ -4875,7 +4732,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@ungap/structured-clone", [\
       ["npm:1.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@ungap-structured-clone-npm-1.3.2-cffe3316a4-10c0.zip/node_modules/@ungap/structured-clone/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@ungap-structured-clone-npm-1.3.2-cffe3316a4-10c0.zip/node_modules/@ungap/structured-clone/",\
         "packageDependencies": [\
           ["@ungap/structured-clone", "npm:1.3.2"]\
         ],\
@@ -5085,7 +4942,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@urql/core", [\
       ["npm:5.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@urql-core-npm-5.2.0-d99c53f9f6-10c0.zip/node_modules/@urql/core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@urql-core-npm-5.2.0-d99c53f9f6-10c0.zip/node_modules/@urql/core/",\
         "packageDependencies": [\
           ["@0no-co/graphql.web", "virtual:d99c53f9f6e620103eab8a7affb2a0a10f500c1d59884d461b9c4f1409327bad1b46d10c06e6dd5b7dfaab27946e0b494e90293f7066c198182cf2ac192cca50#npm:1.3.2"],\
           ["@urql/core", "npm:5.2.0"],\
@@ -5096,14 +4953,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@urql/exchange-retry", [\
       ["npm:1.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@urql-exchange-retry-npm-1.3.2-a78a89c1ff-10c0.zip/node_modules/@urql/exchange-retry/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@urql-exchange-retry-npm-1.3.2-a78a89c1ff-10c0.zip/node_modules/@urql/exchange-retry/",\
         "packageDependencies": [\
           ["@urql/exchange-retry", "npm:1.3.2"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:e5c7329373a251d64468bbaf4d93be67f250254afd1cf46c8a3125e77910131b55df53fea22746d523288207cc5af40358153bf1e68f9fec80e93f756b18fe44#npm:1.3.2", {\
-        "packageLocation": "./.yarn/__virtual__/@urql-exchange-retry-virtual-a01396805c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@urql-exchange-retry-npm-1.3.2-a78a89c1ff-10c0.zip/node_modules/@urql/exchange-retry/",\
+        "packageLocation": "./.yarn/__virtual__/@urql-exchange-retry-virtual-a01396805c/5/.yarn/berry/cache/@urql-exchange-retry-npm-1.3.2-a78a89c1ff-10c0.zip/node_modules/@urql/exchange-retry/",\
         "packageDependencies": [\
           ["@types/urql__core", null],\
           ["@urql/core", "npm:5.2.0"],\
@@ -5119,25 +4976,16 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["@xmldom/xmldom", [\
       ["npm:0.8.13", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@xmldom-xmldom-npm-0.8.13-0d167e2228-10c0.zip/node_modules/@xmldom/xmldom/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@xmldom-xmldom-npm-0.8.13-0d167e2228-10c0.zip/node_modules/@xmldom/xmldom/",\
         "packageDependencies": [\
           ["@xmldom/xmldom", "npm:0.8.13"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:0.9.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@xmldom-xmldom-npm-0.9.10-69fe656037-10c0.zip/node_modules/@xmldom/xmldom/",\
+        "packageLocation": "../../../../.yarn/berry/cache/@xmldom-xmldom-npm-0.9.10-69fe656037-10c0.zip/node_modules/@xmldom/xmldom/",\
         "packageDependencies": [\
           ["@xmldom/xmldom", "npm:0.9.10"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["@yarnpkg/lockfile", [\
-      ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/@yarnpkg-lockfile-npm-1.1.0-6e0da4acd2-10c0.zip/node_modules/@yarnpkg/lockfile/",\
-        "packageDependencies": [\
-          ["@yarnpkg/lockfile", "npm:1.1.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -5160,8 +5008,6 @@ const RAW_RUNTIME_STATE =
           ["@typescript-eslint/eslint-plugin", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:8.62.0"],\
           ["@typescript-eslint/parser", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:8.62.0"],\
           ["FreeShowRemote", "workspace:."],\
-          ["bonjour-service", "npm:1.4.2"],\
-          ["eas-build-cache-provider", "npm:16.30.0"],\
           ["eslint", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:9.39.4"],\
           ["eslint-config-expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:10.0.0"],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
@@ -5182,18 +5028,20 @@ const RAW_RUNTIME_STATE =
           ["expo-updates", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:29.0.18"],\
           ["freeshow-api", "npm:1.0.6"],\
           ["i18next", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:25.10.10"],\
-          ["patch-package", "npm:8.0.1"],\
+          ["phosphor-react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:3.0.6"],\
           ["prettier", "npm:3.8.5"],\
           ["react", "npm:19.1.0"],\
           ["react-i18next", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:16.6.6"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-gesture-handler", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:2.28.0"],\
           ["react-native-qrcode-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:6.3.21"],\
           ["react-native-safe-area-context", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:5.6.2"],\
           ["react-native-screens", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:4.16.0"],\
           ["react-native-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.12.1"],\
           ["react-native-webview", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:13.15.0"],\
-          ["react-native-zeroconf", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.13.8"],\
           ["socket.io-client", "npm:4.8.3"],\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
@@ -5202,7 +5050,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["abbrev", [\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/abbrev-npm-5.0.0-31d7ffe3c8-10c0.zip/node_modules/abbrev/",\
+        "packageLocation": "../../../../.yarn/berry/cache/abbrev-npm-5.0.0-31d7ffe3c8-10c0.zip/node_modules/abbrev/",\
         "packageDependencies": [\
           ["abbrev", "npm:5.0.0"]\
         ],\
@@ -5211,7 +5059,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["abort-controller", [\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/abort-controller-npm-3.0.0-2f3a9a2bcb-10c0.zip/node_modules/abort-controller/",\
+        "packageLocation": "../../../../.yarn/berry/cache/abort-controller-npm-3.0.0-2f3a9a2bcb-10c0.zip/node_modules/abort-controller/",\
         "packageDependencies": [\
           ["abort-controller", "npm:3.0.0"],\
           ["event-target-shim", "npm:5.0.1"]\
@@ -5221,7 +5069,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["accepts", [\
       ["npm:1.3.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/accepts-npm-1.3.8-9a812371c9-10c0.zip/node_modules/accepts/",\
+        "packageLocation": "../../../../.yarn/berry/cache/accepts-npm-1.3.8-9a812371c9-10c0.zip/node_modules/accepts/",\
         "packageDependencies": [\
           ["accepts", "npm:1.3.8"],\
           ["mime-types", "npm:2.1.35"],\
@@ -5230,7 +5078,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/accepts-npm-2.0.0-134226d1d0-10c0.zip/node_modules/accepts/",\
+        "packageLocation": "../../../../.yarn/berry/cache/accepts-npm-2.0.0-134226d1d0-10c0.zip/node_modules/accepts/",\
         "packageDependencies": [\
           ["accepts", "npm:2.0.0"],\
           ["mime-types", "npm:3.0.2"],\
@@ -5241,7 +5089,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["acorn", [\
       ["npm:8.17.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/acorn-npm-8.17.0-c53f71d3b1-10c0.zip/node_modules/acorn/",\
+        "packageLocation": "../../../../.yarn/berry/cache/acorn-npm-8.17.0-c53f71d3b1-10c0.zip/node_modules/acorn/",\
         "packageDependencies": [\
           ["acorn", "npm:8.17.0"]\
         ],\
@@ -5250,14 +5098,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["acorn-jsx", [\
       ["npm:5.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/acorn-jsx-npm-5.3.2-d7594599ea-10c0.zip/node_modules/acorn-jsx/",\
+        "packageLocation": "../../../../.yarn/berry/cache/acorn-jsx-npm-5.3.2-d7594599ea-10c0.zip/node_modules/acorn-jsx/",\
         "packageDependencies": [\
           ["acorn-jsx", "npm:5.3.2"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:9633b00e55c5aebf81b0127f50addd44705c175a47a287258963782da8f9f4e66c2da6640a60ed2826e19f024f73cd554a58729ee1644f93800bbd0d7b7ddd79#npm:5.3.2", {\
-        "packageLocation": "./.yarn/__virtual__/acorn-jsx-virtual-642bf0c873/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/acorn-jsx-npm-5.3.2-d7594599ea-10c0.zip/node_modules/acorn-jsx/",\
+        "packageLocation": "./.yarn/__virtual__/acorn-jsx-virtual-642bf0c873/5/.yarn/berry/cache/acorn-jsx-npm-5.3.2-d7594599ea-10c0.zip/node_modules/acorn-jsx/",\
         "packageDependencies": [\
           ["@types/acorn", null],\
           ["acorn", "npm:8.17.0"],\
@@ -5272,7 +5120,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["agent-base", [\
       ["npm:6.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/agent-base-npm-6.0.2-428f325a93-10c0.zip/node_modules/agent-base/",\
+        "packageLocation": "../../../../.yarn/berry/cache/agent-base-npm-6.0.2-428f325a93-10c0.zip/node_modules/agent-base/",\
         "packageDependencies": [\
           ["agent-base", "npm:6.0.2"],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"]\
@@ -5280,7 +5128,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:7.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/agent-base-npm-7.1.4-cb8b4604d5-10c0.zip/node_modules/agent-base/",\
+        "packageLocation": "../../../../.yarn/berry/cache/agent-base-npm-7.1.4-cb8b4604d5-10c0.zip/node_modules/agent-base/",\
         "packageDependencies": [\
           ["agent-base", "npm:7.1.4"]\
         ],\
@@ -5289,7 +5137,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ajv", [\
       ["npm:6.15.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ajv-npm-6.15.0-0a6bf8fa72-10c0.zip/node_modules/ajv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ajv-npm-6.15.0-0a6bf8fa72-10c0.zip/node_modules/ajv/",\
         "packageDependencies": [\
           ["ajv", "npm:6.15.0"],\
           ["fast-deep-equal", "npm:3.1.3"],\
@@ -5300,7 +5148,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:8.20.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ajv-npm-8.20.0-d622223dad-10c0.zip/node_modules/ajv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ajv-npm-8.20.0-d622223dad-10c0.zip/node_modules/ajv/",\
         "packageDependencies": [\
           ["ajv", "npm:8.20.0"],\
           ["fast-deep-equal", "npm:3.1.3"],\
@@ -5313,14 +5161,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ajv-formats", [\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ajv-formats-npm-2.1.1-3cec02eae9-10c0.zip/node_modules/ajv-formats/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ajv-formats-npm-2.1.1-3cec02eae9-10c0.zip/node_modules/ajv-formats/",\
         "packageDependencies": [\
           ["ajv-formats", "npm:2.1.1"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:4954c4a72ee1ac7afec22da3b17d9a937f807567fbfd843f7fb4d48a0c27456b3fd63f5453a6ffa910bcac753ec013f5554ffe0d1c324703fa4d0658622f21bd#npm:2.1.1", {\
-        "packageLocation": "./.yarn/__virtual__/ajv-formats-virtual-dfbb778217/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ajv-formats-npm-2.1.1-3cec02eae9-10c0.zip/node_modules/ajv-formats/",\
+        "packageLocation": "./.yarn/__virtual__/ajv-formats-virtual-dfbb778217/5/.yarn/berry/cache/ajv-formats-npm-2.1.1-3cec02eae9-10c0.zip/node_modules/ajv-formats/",\
         "packageDependencies": [\
           ["@types/ajv", null],\
           ["ajv", "npm:8.20.0"],\
@@ -5335,14 +5183,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ajv-keywords", [\
       ["npm:5.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ajv-keywords-npm-5.1.0-ee670a3944-10c0.zip/node_modules/ajv-keywords/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ajv-keywords-npm-5.1.0-ee670a3944-10c0.zip/node_modules/ajv-keywords/",\
         "packageDependencies": [\
           ["ajv-keywords", "npm:5.1.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:4954c4a72ee1ac7afec22da3b17d9a937f807567fbfd843f7fb4d48a0c27456b3fd63f5453a6ffa910bcac753ec013f5554ffe0d1c324703fa4d0658622f21bd#npm:5.1.0", {\
-        "packageLocation": "./.yarn/__virtual__/ajv-keywords-virtual-bf8e723e64/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ajv-keywords-npm-5.1.0-ee670a3944-10c0.zip/node_modules/ajv-keywords/",\
+        "packageLocation": "./.yarn/__virtual__/ajv-keywords-virtual-bf8e723e64/5/.yarn/berry/cache/ajv-keywords-npm-5.1.0-ee670a3944-10c0.zip/node_modules/ajv-keywords/",\
         "packageDependencies": [\
           ["@types/ajv", null],\
           ["ajv", "npm:8.20.0"],\
@@ -5358,7 +5206,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["anser", [\
       ["npm:1.4.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/anser-npm-1.4.10-3fa41e8526-10c0.zip/node_modules/anser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/anser-npm-1.4.10-3fa41e8526-10c0.zip/node_modules/anser/",\
         "packageDependencies": [\
           ["anser", "npm:1.4.10"]\
         ],\
@@ -5367,7 +5215,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ansi-escapes", [\
       ["npm:4.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-escapes-npm-4.3.2-3ad173702f-10c0.zip/node_modules/ansi-escapes/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ansi-escapes-npm-4.3.2-3ad173702f-10c0.zip/node_modules/ansi-escapes/",\
         "packageDependencies": [\
           ["ansi-escapes", "npm:4.3.2"],\
           ["type-fest", "npm:0.21.3"]\
@@ -5377,30 +5225,23 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ansi-regex", [\
       ["npm:4.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-regex-npm-4.1.1-af0a582bb9-10c0.zip/node_modules/ansi-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ansi-regex-npm-4.1.1-af0a582bb9-10c0.zip/node_modules/ansi-regex/",\
         "packageDependencies": [\
           ["ansi-regex", "npm:4.1.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-regex-npm-5.0.1-c963a48615-10c0.zip/node_modules/ansi-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ansi-regex-npm-5.0.1-c963a48615-10c0.zip/node_modules/ansi-regex/",\
         "packageDependencies": [\
           ["ansi-regex", "npm:5.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:6.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-regex-npm-6.2.2-f2d6691eb1-10c0.zip/node_modules/ansi-regex/",\
-        "packageDependencies": [\
-          ["ansi-regex", "npm:6.2.2"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["ansi-styles", [\
       ["npm:3.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-styles-npm-3.2.1-8cb8107983-10c0.zip/node_modules/ansi-styles/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ansi-styles-npm-3.2.1-8cb8107983-10c0.zip/node_modules/ansi-styles/",\
         "packageDependencies": [\
           ["ansi-styles", "npm:3.2.1"],\
           ["color-convert", "npm:1.9.3"]\
@@ -5408,7 +5249,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:4.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-styles-npm-4.3.0-245c7d42c7-10c0.zip/node_modules/ansi-styles/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ansi-styles-npm-4.3.0-245c7d42c7-10c0.zip/node_modules/ansi-styles/",\
         "packageDependencies": [\
           ["ansi-styles", "npm:4.3.0"],\
           ["color-convert", "npm:2.0.1"]\
@@ -5416,23 +5257,16 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:5.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-styles-npm-5.2.0-72fc7003e3-10c0.zip/node_modules/ansi-styles/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ansi-styles-npm-5.2.0-72fc7003e3-10c0.zip/node_modules/ansi-styles/",\
         "packageDependencies": [\
           ["ansi-styles", "npm:5.2.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:6.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ansi-styles-npm-6.2.3-6fc7ca2bf5-10c0.zip/node_modules/ansi-styles/",\
-        "packageDependencies": [\
-          ["ansi-styles", "npm:6.2.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["any-promise", [\
       ["npm:1.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/any-promise-npm-1.3.0-f34eeaa7e7-10c0.zip/node_modules/any-promise/",\
+        "packageLocation": "../../../../.yarn/berry/cache/any-promise-npm-1.3.0-f34eeaa7e7-10c0.zip/node_modules/any-promise/",\
         "packageDependencies": [\
           ["any-promise", "npm:1.3.0"]\
         ],\
@@ -5441,7 +5275,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["anymatch", [\
       ["npm:3.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/anymatch-npm-3.1.3-bc81d103b1-10c0.zip/node_modules/anymatch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/anymatch-npm-3.1.3-bc81d103b1-10c0.zip/node_modules/anymatch/",\
         "packageDependencies": [\
           ["anymatch", "npm:3.1.3"],\
           ["normalize-path", "npm:3.0.0"],\
@@ -5452,14 +5286,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["arg", [\
       ["npm:4.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/arg-npm-4.1.0-71ce2f9dcc-10c0.zip/node_modules/arg/",\
+        "packageLocation": "../../../../.yarn/berry/cache/arg-npm-4.1.0-71ce2f9dcc-10c0.zip/node_modules/arg/",\
         "packageDependencies": [\
           ["arg", "npm:4.1.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/arg-npm-5.0.2-2f5805a547-10c0.zip/node_modules/arg/",\
+        "packageLocation": "../../../../.yarn/berry/cache/arg-npm-5.0.2-2f5805a547-10c0.zip/node_modules/arg/",\
         "packageDependencies": [\
           ["arg", "npm:5.0.2"]\
         ],\
@@ -5468,7 +5302,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["argparse", [\
       ["npm:1.0.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/argparse-npm-1.0.10-528934e59d-10c0.zip/node_modules/argparse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/argparse-npm-1.0.10-528934e59d-10c0.zip/node_modules/argparse/",\
         "packageDependencies": [\
           ["argparse", "npm:1.0.10"],\
           ["sprintf-js", "npm:1.0.3"]\
@@ -5476,7 +5310,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/argparse-npm-2.0.1-faff7999e6-10c0.zip/node_modules/argparse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/argparse-npm-2.0.1-faff7999e6-10c0.zip/node_modules/argparse/",\
         "packageDependencies": [\
           ["argparse", "npm:2.0.1"]\
         ],\
@@ -5485,7 +5319,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["array-buffer-byte-length", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/array-buffer-byte-length-npm-1.0.2-c2be1e97e0-10c0.zip/node_modules/array-buffer-byte-length/",\
+        "packageLocation": "../../../../.yarn/berry/cache/array-buffer-byte-length-npm-1.0.2-c2be1e97e0-10c0.zip/node_modules/array-buffer-byte-length/",\
         "packageDependencies": [\
           ["array-buffer-byte-length", "npm:1.0.2"],\
           ["call-bound", "npm:1.0.4"],\
@@ -5496,7 +5330,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["array-includes", [\
       ["npm:3.1.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/array-includes-npm-3.1.9-b081638946-10c0.zip/node_modules/array-includes/",\
+        "packageLocation": "../../../../.yarn/berry/cache/array-includes-npm-3.1.9-b081638946-10c0.zip/node_modules/array-includes/",\
         "packageDependencies": [\
           ["array-includes", "npm:3.1.9"],\
           ["call-bind", "npm:1.0.9"],\
@@ -5513,7 +5347,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["array.prototype.findlast", [\
       ["npm:1.2.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/array.prototype.findlast-npm-1.2.5-316cb71d39-10c0.zip/node_modules/array.prototype.findlast/",\
+        "packageLocation": "../../../../.yarn/berry/cache/array.prototype.findlast-npm-1.2.5-316cb71d39-10c0.zip/node_modules/array.prototype.findlast/",\
         "packageDependencies": [\
           ["array.prototype.findlast", "npm:1.2.5"],\
           ["call-bind", "npm:1.0.9"],\
@@ -5528,7 +5362,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["array.prototype.findlastindex", [\
       ["npm:1.2.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/array.prototype.findlastindex-npm-1.2.6-65fef3f969-10c0.zip/node_modules/array.prototype.findlastindex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/array.prototype.findlastindex-npm-1.2.6-65fef3f969-10c0.zip/node_modules/array.prototype.findlastindex/",\
         "packageDependencies": [\
           ["array.prototype.findlastindex", "npm:1.2.6"],\
           ["call-bind", "npm:1.0.9"],\
@@ -5544,7 +5378,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["array.prototype.flat", [\
       ["npm:1.3.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/array.prototype.flat-npm-1.3.3-51377719d9-10c0.zip/node_modules/array.prototype.flat/",\
+        "packageLocation": "../../../../.yarn/berry/cache/array.prototype.flat-npm-1.3.3-51377719d9-10c0.zip/node_modules/array.prototype.flat/",\
         "packageDependencies": [\
           ["array.prototype.flat", "npm:1.3.3"],\
           ["call-bind", "npm:1.0.9"],\
@@ -5557,7 +5391,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["array.prototype.flatmap", [\
       ["npm:1.3.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/array.prototype.flatmap-npm-1.3.3-db3afdbfda-10c0.zip/node_modules/array.prototype.flatmap/",\
+        "packageLocation": "../../../../.yarn/berry/cache/array.prototype.flatmap-npm-1.3.3-db3afdbfda-10c0.zip/node_modules/array.prototype.flatmap/",\
         "packageDependencies": [\
           ["array.prototype.flatmap", "npm:1.3.3"],\
           ["call-bind", "npm:1.0.9"],\
@@ -5570,7 +5404,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["array.prototype.tosorted", [\
       ["npm:1.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/array.prototype.tosorted-npm-1.1.4-c1fc919434-10c0.zip/node_modules/array.prototype.tosorted/",\
+        "packageLocation": "../../../../.yarn/berry/cache/array.prototype.tosorted-npm-1.1.4-c1fc919434-10c0.zip/node_modules/array.prototype.tosorted/",\
         "packageDependencies": [\
           ["array.prototype.tosorted", "npm:1.1.4"],\
           ["call-bind", "npm:1.0.9"],\
@@ -5584,7 +5418,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["arraybuffer.prototype.slice", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/arraybuffer.prototype.slice-npm-1.0.4-01f62a9713-10c0.zip/node_modules/arraybuffer.prototype.slice/",\
+        "packageLocation": "../../../../.yarn/berry/cache/arraybuffer.prototype.slice-npm-1.0.4-01f62a9713-10c0.zip/node_modules/arraybuffer.prototype.slice/",\
         "packageDependencies": [\
           ["array-buffer-byte-length", "npm:1.0.2"],\
           ["arraybuffer.prototype.slice", "npm:1.0.4"],\
@@ -5600,7 +5434,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["asap", [\
       ["npm:2.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/asap-npm-2.0.6-36714d439d-10c0.zip/node_modules/asap/",\
+        "packageLocation": "../../../../.yarn/berry/cache/asap-npm-2.0.6-36714d439d-10c0.zip/node_modules/asap/",\
         "packageDependencies": [\
           ["asap", "npm:2.0.6"]\
         ],\
@@ -5609,7 +5443,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["async-function", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/async-function-npm-1.0.0-a81667ebcd-10c0.zip/node_modules/async-function/",\
+        "packageLocation": "../../../../.yarn/berry/cache/async-function-npm-1.0.0-a81667ebcd-10c0.zip/node_modules/async-function/",\
         "packageDependencies": [\
           ["async-function", "npm:1.0.0"]\
         ],\
@@ -5618,7 +5452,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["async-generator-function", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/async-generator-function-npm-1.0.0-14cf981d13-10c0.zip/node_modules/async-generator-function/",\
+        "packageLocation": "../../../../.yarn/berry/cache/async-generator-function-npm-1.0.0-14cf981d13-10c0.zip/node_modules/async-generator-function/",\
         "packageDependencies": [\
           ["async-generator-function", "npm:1.0.0"]\
         ],\
@@ -5627,7 +5461,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["async-limiter", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/async-limiter-npm-1.0.1-7e6819bcdb-10c0.zip/node_modules/async-limiter/",\
+        "packageLocation": "../../../../.yarn/berry/cache/async-limiter-npm-1.0.1-7e6819bcdb-10c0.zip/node_modules/async-limiter/",\
         "packageDependencies": [\
           ["async-limiter", "npm:1.0.1"]\
         ],\
@@ -5636,7 +5470,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["available-typed-arrays", [\
       ["npm:1.0.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/available-typed-arrays-npm-1.0.7-e5e5d79687-10c0.zip/node_modules/available-typed-arrays/",\
+        "packageLocation": "../../../../.yarn/berry/cache/available-typed-arrays-npm-1.0.7-e5e5d79687-10c0.zip/node_modules/available-typed-arrays/",\
         "packageDependencies": [\
           ["available-typed-arrays", "npm:1.0.7"],\
           ["possible-typed-array-names", "npm:1.1.0"]\
@@ -5646,21 +5480,21 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-jest", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-jest-npm-29.7.0-273152fbe9-10c0.zip/node_modules/babel-jest/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-jest-npm-29.7.0-273152fbe9-10c0.zip/node_modules/babel-jest/",\
         "packageDependencies": [\
           ["babel-jest", "npm:29.7.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:29.7.0", {\
-        "packageLocation": "./.yarn/__virtual__/babel-jest-virtual-d7875d944e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-jest-npm-29.7.0-273152fbe9-10c0.zip/node_modules/babel-jest/",\
+      ["virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:29.7.0", {\
+        "packageLocation": "./.yarn/__virtual__/babel-jest-virtual-2a9003c654/5/.yarn/berry/cache/babel-jest-npm-29.7.0-273152fbe9-10c0.zip/node_modules/babel-jest/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@jest/transform", "npm:29.7.0"],\
           ["@types/babel__core", "npm:7.20.5"],\
-          ["babel-jest", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:29.7.0"],\
+          ["babel-jest", "virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:29.7.0"],\
           ["babel-plugin-istanbul", "npm:6.1.1"],\
-          ["babel-preset-jest", "virtual:d7875d944ec39a51afa1cddfb757a5592c840427a0b85ad620f402d1c80d705e270957af116d396a4963593fd703ee553111459f9e2fe0bb145f110abec860fe#npm:29.6.3"],\
+          ["babel-preset-jest", "virtual:2a9003c654b913e011a36d8e5850117e17991f15c566cd61d7605f48a3698400c6f2be674208edbbddb920df52f45271d0452eebce2a50c000899946e8216ca9#npm:29.6.3"],\
           ["chalk", "npm:4.1.2"],\
           ["graceful-fs", "npm:4.2.11"],\
           ["slash", "npm:3.0.0"]\
@@ -5673,7 +5507,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-istanbul", [\
       ["npm:6.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-istanbul-npm-6.1.1-df824055e4-10c0.zip/node_modules/babel-plugin-istanbul/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-istanbul-npm-6.1.1-df824055e4-10c0.zip/node_modules/babel-plugin-istanbul/",\
         "packageDependencies": [\
           ["@babel/helper-plugin-utils", "npm:7.29.7"],\
           ["@istanbuljs/load-nyc-config", "npm:1.1.0"],\
@@ -5687,7 +5521,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-jest-hoist", [\
       ["npm:29.6.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-jest-hoist-npm-29.6.3-46120a3297-10c0.zip/node_modules/babel-plugin-jest-hoist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-jest-hoist-npm-29.6.3-46120a3297-10c0.zip/node_modules/babel-plugin-jest-hoist/",\
         "packageDependencies": [\
           ["@babel/template", "npm:7.29.7"],\
           ["@babel/types", "npm:7.29.7"],\
@@ -5700,14 +5534,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-polyfill-corejs2", [\
       ["npm:0.4.17", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-corejs2-npm-0.4.17-0f25e0dfad-10c0.zip/node_modules/babel-plugin-polyfill-corejs2/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-polyfill-corejs2-npm-0.4.17-0f25e0dfad-10c0.zip/node_modules/babel-plugin-polyfill-corejs2/",\
         "packageDependencies": [\
           ["babel-plugin-polyfill-corejs2", "npm:0.4.17"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:2f0033e45e7995011e07c1d669e631e64294df463b0119056f69734f9ce160f55bba9932c7b22fd50f45a46dc54d091ac842ca36d10caad916177074b2e674ad#npm:0.4.17", {\
-        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs2-virtual-b74945ca32/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-corejs2-npm-0.4.17-0f25e0dfad-10c0.zip/node_modules/babel-plugin-polyfill-corejs2/",\
+        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs2-virtual-b74945ca32/5/.yarn/berry/cache/babel-plugin-polyfill-corejs2-npm-0.4.17-0f25e0dfad-10c0.zip/node_modules/babel-plugin-polyfill-corejs2/",\
         "packageDependencies": [\
           ["@babel/compat-data", "npm:7.29.7"],\
           ["@babel/core", "npm:7.29.7"],\
@@ -5723,7 +5557,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:80e940d144c4943a85704ca8fc68fa86750f5b637c1c50dcfceea8d782fd1c1d7df60a528227f422e13f3d945a011c0b02ca6ade8c2b8d6f72a0053427834cf9#npm:0.4.17", {\
-        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs2-virtual-c770718f29/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-corejs2-npm-0.4.17-0f25e0dfad-10c0.zip/node_modules/babel-plugin-polyfill-corejs2/",\
+        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs2-virtual-c770718f29/5/.yarn/berry/cache/babel-plugin-polyfill-corejs2-npm-0.4.17-0f25e0dfad-10c0.zip/node_modules/babel-plugin-polyfill-corejs2/",\
         "packageDependencies": [\
           ["@babel/compat-data", "npm:7.29.7"],\
           ["@babel/core", null],\
@@ -5741,14 +5575,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-polyfill-corejs3", [\
       ["npm:0.13.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-corejs3-npm-0.13.0-180f7738ff-10c0.zip/node_modules/babel-plugin-polyfill-corejs3/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-polyfill-corejs3-npm-0.13.0-180f7738ff-10c0.zip/node_modules/babel-plugin-polyfill-corejs3/",\
         "packageDependencies": [\
           ["babel-plugin-polyfill-corejs3", "npm:0.13.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:2f0033e45e7995011e07c1d669e631e64294df463b0119056f69734f9ce160f55bba9932c7b22fd50f45a46dc54d091ac842ca36d10caad916177074b2e674ad#npm:0.13.0", {\
-        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs3-virtual-fa4d2e6e46/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-corejs3-npm-0.13.0-180f7738ff-10c0.zip/node_modules/babel-plugin-polyfill-corejs3/",\
+        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs3-virtual-fa4d2e6e46/5/.yarn/berry/cache/babel-plugin-polyfill-corejs3-npm-0.13.0-180f7738ff-10c0.zip/node_modules/babel-plugin-polyfill-corejs3/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-define-polyfill-provider", "virtual:b74945ca32ebf8e33b9caa525095beb6ea489ae8660b5e581f97a4d24e2930a6db888c4617e2b11ae3e3ca1d0d0233c0373d278a4c8dce8742b223df327ead5f#npm:0.6.8"],\
@@ -5763,7 +5597,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:80e940d144c4943a85704ca8fc68fa86750f5b637c1c50dcfceea8d782fd1c1d7df60a528227f422e13f3d945a011c0b02ca6ade8c2b8d6f72a0053427834cf9#npm:0.13.0", {\
-        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs3-virtual-4018e5bc0c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-corejs3-npm-0.13.0-180f7738ff-10c0.zip/node_modules/babel-plugin-polyfill-corejs3/",\
+        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-corejs3-virtual-4018e5bc0c/5/.yarn/berry/cache/babel-plugin-polyfill-corejs3-npm-0.13.0-180f7738ff-10c0.zip/node_modules/babel-plugin-polyfill-corejs3/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-define-polyfill-provider", "virtual:c770718f29933a1a41284fe24af9cc311dd65759daaf37d161423faa11be5dfebf5bb64a6493e9ddfcbb167d736c48f6f008e5d50141314182854b8ecd1170ba#npm:0.6.8"],\
@@ -5780,14 +5614,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-polyfill-regenerator", [\
       ["npm:0.6.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-regenerator-npm-0.6.8-59675073c3-10c0.zip/node_modules/babel-plugin-polyfill-regenerator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-polyfill-regenerator-npm-0.6.8-59675073c3-10c0.zip/node_modules/babel-plugin-polyfill-regenerator/",\
         "packageDependencies": [\
           ["babel-plugin-polyfill-regenerator", "npm:0.6.8"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:2f0033e45e7995011e07c1d669e631e64294df463b0119056f69734f9ce160f55bba9932c7b22fd50f45a46dc54d091ac842ca36d10caad916177074b2e674ad#npm:0.6.8", {\
-        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-regenerator-virtual-9bd9c47d87/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-regenerator-npm-0.6.8-59675073c3-10c0.zip/node_modules/babel-plugin-polyfill-regenerator/",\
+        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-regenerator-virtual-9bd9c47d87/5/.yarn/berry/cache/babel-plugin-polyfill-regenerator-npm-0.6.8-59675073c3-10c0.zip/node_modules/babel-plugin-polyfill-regenerator/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/helper-define-polyfill-provider", "virtual:b74945ca32ebf8e33b9caa525095beb6ea489ae8660b5e581f97a4d24e2930a6db888c4617e2b11ae3e3ca1d0d0233c0373d278a4c8dce8742b223df327ead5f#npm:0.6.8"],\
@@ -5801,7 +5635,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:80e940d144c4943a85704ca8fc68fa86750f5b637c1c50dcfceea8d782fd1c1d7df60a528227f422e13f3d945a011c0b02ca6ade8c2b8d6f72a0053427834cf9#npm:0.6.8", {\
-        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-regenerator-virtual-77fb3ec124/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-polyfill-regenerator-npm-0.6.8-59675073c3-10c0.zip/node_modules/babel-plugin-polyfill-regenerator/",\
+        "packageLocation": "./.yarn/__virtual__/babel-plugin-polyfill-regenerator-virtual-77fb3ec124/5/.yarn/berry/cache/babel-plugin-polyfill-regenerator-npm-0.6.8-59675073c3-10c0.zip/node_modules/babel-plugin-polyfill-regenerator/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@babel/helper-define-polyfill-provider", "virtual:c770718f29933a1a41284fe24af9cc311dd65759daaf37d161423faa11be5dfebf5bb64a6493e9ddfcbb167d736c48f6f008e5d50141314182854b8ecd1170ba#npm:0.6.8"],\
@@ -5817,7 +5651,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-react-compiler", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-react-compiler-npm-1.0.0-5beba4221c-10c0.zip/node_modules/babel-plugin-react-compiler/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-react-compiler-npm-1.0.0-5beba4221c-10c0.zip/node_modules/babel-plugin-react-compiler/",\
         "packageDependencies": [\
           ["@babel/types", "npm:7.29.7"],\
           ["babel-plugin-react-compiler", "npm:1.0.0"]\
@@ -5827,7 +5661,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-react-native-web", [\
       ["npm:0.21.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-react-native-web-npm-0.21.2-262228f914-10c0.zip/node_modules/babel-plugin-react-native-web/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-react-native-web-npm-0.21.2-262228f914-10c0.zip/node_modules/babel-plugin-react-native-web/",\
         "packageDependencies": [\
           ["babel-plugin-react-native-web", "npm:0.21.2"]\
         ],\
@@ -5836,7 +5670,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-syntax-hermes-parser", [\
       ["npm:0.29.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-syntax-hermes-parser-npm-0.29.1-9bbe7f94bc-10c0.zip/node_modules/babel-plugin-syntax-hermes-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-syntax-hermes-parser-npm-0.29.1-9bbe7f94bc-10c0.zip/node_modules/babel-plugin-syntax-hermes-parser/",\
         "packageDependencies": [\
           ["babel-plugin-syntax-hermes-parser", "npm:0.29.1"],\
           ["hermes-parser", "npm:0.29.1"]\
@@ -5846,7 +5680,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-plugin-transform-flow-enums", [\
       ["npm:0.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-plugin-transform-flow-enums-npm-0.0.2-dbfa5d78ce-10c0.zip/node_modules/babel-plugin-transform-flow-enums/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-plugin-transform-flow-enums-npm-0.0.2-dbfa5d78ce-10c0.zip/node_modules/babel-plugin-transform-flow-enums/",\
         "packageDependencies": [\
           ["@babel/plugin-syntax-flow", "virtual:dbfa5d78ceba91dc4c6903e3f57858034d2ed0ae3caa8fb56389ef486ba370ede79dec0e6a1b07c93471d06023130473151dcf8b375baebc611a5b5af8d409f7#npm:7.29.7"],\
           ["babel-plugin-transform-flow-enums", "npm:0.0.2"]\
@@ -5856,33 +5690,33 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-preset-current-node-syntax", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-preset-current-node-syntax-npm-1.2.0-a954a29b2b-10c0.zip/node_modules/babel-preset-current-node-syntax/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-preset-current-node-syntax-npm-1.2.0-a954a29b2b-10c0.zip/node_modules/babel-preset-current-node-syntax/",\
         "packageDependencies": [\
           ["babel-preset-current-node-syntax", "npm:1.2.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:6b31fb83037f72058caa6c51ceaf5ab6775fc890ff5ce6f48304d6e93c61acc85918a015bcf1d14b009dcb8522a8cdbea5f5e645e840d6c11b7a97bf531ebe35#npm:1.2.0", {\
-        "packageLocation": "./.yarn/__virtual__/babel-preset-current-node-syntax-virtual-edb688c56c/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-preset-current-node-syntax-npm-1.2.0-a954a29b2b-10c0.zip/node_modules/babel-preset-current-node-syntax/",\
+      ["virtual:cb5e2f881fc7f1119281c08d53f5a925fb400977a02943899890838f08577d59eec5ed20caee8a3800ad68debc63cac89818afe6dce231766ea7f9f32b111e03#npm:1.2.0", {\
+        "packageLocation": "./.yarn/__virtual__/babel-preset-current-node-syntax-virtual-69abd596b2/5/.yarn/berry/cache/babel-preset-current-node-syntax-npm-1.2.0-a954a29b2b-10c0.zip/node_modules/babel-preset-current-node-syntax/",\
         "packageDependencies": [\
           ["@babel/core", null],\
-          ["@babel/plugin-syntax-async-generators", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.4"],\
-          ["@babel/plugin-syntax-bigint", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@babel/plugin-syntax-class-properties", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.12.13"],\
-          ["@babel/plugin-syntax-class-static-block", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5"],\
-          ["@babel/plugin-syntax-import-attributes", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.29.7"],\
-          ["@babel/plugin-syntax-import-meta", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4"],\
-          ["@babel/plugin-syntax-json-strings", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@babel/plugin-syntax-logical-assignment-operators", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4"],\
-          ["@babel/plugin-syntax-nullish-coalescing-operator", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@babel/plugin-syntax-numeric-separator", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.10.4"],\
-          ["@babel/plugin-syntax-object-rest-spread", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@babel/plugin-syntax-optional-catch-binding", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@babel/plugin-syntax-optional-chaining", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.8.3"],\
-          ["@babel/plugin-syntax-private-property-in-object", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5"],\
-          ["@babel/plugin-syntax-top-level-await", "virtual:edb688c56c2925a5c16a89a46ac9220eb204c5c1a2bd441ae09f78b1a07df0c85437667cab945e12c8e36618d3f070c7c341245c4491600c0af3b55c6339de62#npm:7.14.5"],\
+          ["@babel/plugin-syntax-async-generators", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.4"],\
+          ["@babel/plugin-syntax-bigint", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@babel/plugin-syntax-class-properties", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.12.13"],\
+          ["@babel/plugin-syntax-class-static-block", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5"],\
+          ["@babel/plugin-syntax-import-attributes", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.29.7"],\
+          ["@babel/plugin-syntax-import-meta", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4"],\
+          ["@babel/plugin-syntax-json-strings", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@babel/plugin-syntax-logical-assignment-operators", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4"],\
+          ["@babel/plugin-syntax-nullish-coalescing-operator", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@babel/plugin-syntax-numeric-separator", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.10.4"],\
+          ["@babel/plugin-syntax-object-rest-spread", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@babel/plugin-syntax-optional-catch-binding", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@babel/plugin-syntax-optional-chaining", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.8.3"],\
+          ["@babel/plugin-syntax-private-property-in-object", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5"],\
+          ["@babel/plugin-syntax-top-level-await", "virtual:69abd596b269312ed8b4db1866bbd7d542eefa7166d345c9e9e9cc5dbb23e150a21913ece80552f4e122fd428b4e7cce58d37ccf21f043679830497d75593e4a#npm:7.14.5"],\
           ["@types/babel__core", "npm:7.20.5"],\
-          ["babel-preset-current-node-syntax", "virtual:6b31fb83037f72058caa6c51ceaf5ab6775fc890ff5ce6f48304d6e93c61acc85918a015bcf1d14b009dcb8522a8cdbea5f5e645e840d6c11b7a97bf531ebe35#npm:1.2.0"]\
+          ["babel-preset-current-node-syntax", "virtual:cb5e2f881fc7f1119281c08d53f5a925fb400977a02943899890838f08577d59eec5ed20caee8a3800ad68debc63cac89818afe6dce231766ea7f9f32b111e03#npm:1.2.0"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -5893,14 +5727,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-preset-expo", [\
       ["npm:54.0.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-preset-expo-npm-54.0.11-3ec4cf56d1-10c0.zip/node_modules/babel-preset-expo/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-preset-expo-npm-54.0.11-3ec4cf56d1-10c0.zip/node_modules/babel-preset-expo/",\
         "packageDependencies": [\
           ["babel-preset-expo", "npm:54.0.11"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:54.0.11", {\
-        "packageLocation": "./.yarn/__virtual__/babel-preset-expo-virtual-1e31e8f753/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-preset-expo-npm-54.0.11-3ec4cf56d1-10c0.zip/node_modules/babel-preset-expo/",\
+        "packageLocation": "./.yarn/__virtual__/babel-preset-expo-virtual-1e31e8f753/5/.yarn/berry/cache/babel-preset-expo-npm-54.0.11-3ec4cf56d1-10c0.zip/node_modules/babel-preset-expo/",\
         "packageDependencies": [\
           ["@babel/helper-module-imports", "npm:7.29.7"],\
           ["@babel/plugin-proposal-decorators", "virtual:1e31e8f753605d4eee2880219ae8b113b7ea71f1b4734763eb61f142515758ecb96ae75fbb564b804e6a51a8f2c26b4c9f3f9aec2fe0753f91a0d222cd4f2b70#npm:7.29.7"],\
@@ -5945,20 +5779,20 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["babel-preset-jest", [\
       ["npm:29.6.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-preset-jest-npm-29.6.3-44bf6eeda9-10c0.zip/node_modules/babel-preset-jest/",\
+        "packageLocation": "../../../../.yarn/berry/cache/babel-preset-jest-npm-29.6.3-44bf6eeda9-10c0.zip/node_modules/babel-preset-jest/",\
         "packageDependencies": [\
           ["babel-preset-jest", "npm:29.6.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
-      ["virtual:d7875d944ec39a51afa1cddfb757a5592c840427a0b85ad620f402d1c80d705e270957af116d396a4963593fd703ee553111459f9e2fe0bb145f110abec860fe#npm:29.6.3", {\
-        "packageLocation": "./.yarn/__virtual__/babel-preset-jest-virtual-6b31fb8303/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/babel-preset-jest-npm-29.6.3-44bf6eeda9-10c0.zip/node_modules/babel-preset-jest/",\
+      ["virtual:2a9003c654b913e011a36d8e5850117e17991f15c566cd61d7605f48a3698400c6f2be674208edbbddb920df52f45271d0452eebce2a50c000899946e8216ca9#npm:29.6.3", {\
+        "packageLocation": "./.yarn/__virtual__/babel-preset-jest-virtual-cb5e2f881f/5/.yarn/berry/cache/babel-preset-jest-npm-29.6.3-44bf6eeda9-10c0.zip/node_modules/babel-preset-jest/",\
         "packageDependencies": [\
           ["@babel/core", null],\
           ["@types/babel__core", "npm:7.20.5"],\
           ["babel-plugin-jest-hoist", "npm:29.6.3"],\
-          ["babel-preset-current-node-syntax", "virtual:6b31fb83037f72058caa6c51ceaf5ab6775fc890ff5ce6f48304d6e93c61acc85918a015bcf1d14b009dcb8522a8cdbea5f5e645e840d6c11b7a97bf531ebe35#npm:1.2.0"],\
-          ["babel-preset-jest", "virtual:d7875d944ec39a51afa1cddfb757a5592c840427a0b85ad620f402d1c80d705e270957af116d396a4963593fd703ee553111459f9e2fe0bb145f110abec860fe#npm:29.6.3"]\
+          ["babel-preset-current-node-syntax", "virtual:cb5e2f881fc7f1119281c08d53f5a925fb400977a02943899890838f08577d59eec5ed20caee8a3800ad68debc63cac89818afe6dce231766ea7f9f32b111e03#npm:1.2.0"],\
+          ["babel-preset-jest", "virtual:2a9003c654b913e011a36d8e5850117e17991f15c566cd61d7605f48a3698400c6f2be674208edbbddb920df52f45271d0452eebce2a50c000899946e8216ca9#npm:29.6.3"]\
         ],\
         "packagePeers": [\
           "@babel/core",\
@@ -5969,14 +5803,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["balanced-match", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/balanced-match-npm-1.0.2-a53c126459-10c0.zip/node_modules/balanced-match/",\
+        "packageLocation": "../../../../.yarn/berry/cache/balanced-match-npm-1.0.2-a53c126459-10c0.zip/node_modules/balanced-match/",\
         "packageDependencies": [\
           ["balanced-match", "npm:1.0.2"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/balanced-match-npm-4.0.4-fd666b3c7f-10c0.zip/node_modules/balanced-match/",\
+        "packageLocation": "../../../../.yarn/berry/cache/balanced-match-npm-4.0.4-fd666b3c7f-10c0.zip/node_modules/balanced-match/",\
         "packageDependencies": [\
           ["balanced-match", "npm:4.0.4"]\
         ],\
@@ -5985,7 +5819,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["base64-js", [\
       ["npm:1.5.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/base64-js-npm-1.5.1-b2f7275641-10c0.zip/node_modules/base64-js/",\
+        "packageLocation": "../../../../.yarn/berry/cache/base64-js-npm-1.5.1-b2f7275641-10c0.zip/node_modules/base64-js/",\
         "packageDependencies": [\
           ["base64-js", "npm:1.5.1"]\
         ],\
@@ -5994,7 +5828,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["baseline-browser-mapping", [\
       ["npm:2.10.40", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/baseline-browser-mapping-npm-2.10.40-b4753d0d1b-10c0.zip/node_modules/baseline-browser-mapping/",\
+        "packageLocation": "../../../../.yarn/berry/cache/baseline-browser-mapping-npm-2.10.40-b4753d0d1b-10c0.zip/node_modules/baseline-browser-mapping/",\
         "packageDependencies": [\
           ["baseline-browser-mapping", "npm:2.10.40"]\
         ],\
@@ -6003,7 +5837,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["better-opn", [\
       ["npm:3.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/better-opn-npm-3.0.2-fa4dbc0e63-10c0.zip/node_modules/better-opn/",\
+        "packageLocation": "../../../../.yarn/berry/cache/better-opn-npm-3.0.2-fa4dbc0e63-10c0.zip/node_modules/better-opn/",\
         "packageDependencies": [\
           ["better-opn", "npm:3.0.2"],\
           ["open", "npm:8.4.2"]\
@@ -6013,27 +5847,16 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["big-integer", [\
       ["npm:1.6.52", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/big-integer-npm-1.6.52-4bec75720c-10c0.zip/node_modules/big-integer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/big-integer-npm-1.6.52-4bec75720c-10c0.zip/node_modules/big-integer/",\
         "packageDependencies": [\
           ["big-integer", "npm:1.6.52"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["bonjour-service", [\
-      ["npm:1.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/bonjour-service-npm-1.4.2-bcc056a3fd-10c0.zip/node_modules/bonjour-service/",\
-        "packageDependencies": [\
-          ["bonjour-service", "npm:1.4.2"],\
-          ["fast-deep-equal", "npm:3.1.3"],\
-          ["multicast-dns", "npm:7.2.5"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["boolbase", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/boolbase-npm-1.0.0-965fe9af6d-10c0.zip/node_modules/boolbase/",\
+        "packageLocation": "../../../../.yarn/berry/cache/boolbase-npm-1.0.0-965fe9af6d-10c0.zip/node_modules/boolbase/",\
         "packageDependencies": [\
           ["boolbase", "npm:1.0.0"]\
         ],\
@@ -6042,7 +5865,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["bplist-creator", [\
       ["npm:0.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/bplist-creator-npm-0.1.0-f194332b98-10c0.zip/node_modules/bplist-creator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/bplist-creator-npm-0.1.0-f194332b98-10c0.zip/node_modules/bplist-creator/",\
         "packageDependencies": [\
           ["bplist-creator", "npm:0.1.0"],\
           ["stream-buffers", "npm:2.2.0"]\
@@ -6050,7 +5873,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/bplist-creator-npm-0.1.1-46ec2e397c-10c0.zip/node_modules/bplist-creator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/bplist-creator-npm-0.1.1-46ec2e397c-10c0.zip/node_modules/bplist-creator/",\
         "packageDependencies": [\
           ["bplist-creator", "npm:0.1.1"],\
           ["stream-buffers", "npm:2.2.0"]\
@@ -6060,7 +5883,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["bplist-parser", [\
       ["npm:0.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/bplist-parser-npm-0.3.2-94c89d7427-10c0.zip/node_modules/bplist-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/bplist-parser-npm-0.3.2-94c89d7427-10c0.zip/node_modules/bplist-parser/",\
         "packageDependencies": [\
           ["big-integer", "npm:1.6.52"],\
           ["bplist-parser", "npm:0.3.2"]\
@@ -6070,7 +5893,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["brace-expansion", [\
       ["npm:1.1.15", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/brace-expansion-npm-1.1.15-f6d8185c59-10c0.zip/node_modules/brace-expansion/",\
+        "packageLocation": "../../../../.yarn/berry/cache/brace-expansion-npm-1.1.15-f6d8185c59-10c0.zip/node_modules/brace-expansion/",\
         "packageDependencies": [\
           ["balanced-match", "npm:1.0.2"],\
           ["brace-expansion", "npm:1.1.15"],\
@@ -6079,7 +5902,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/brace-expansion-npm-2.1.1-7f1a6372a0-10c0.zip/node_modules/brace-expansion/",\
+        "packageLocation": "../../../../.yarn/berry/cache/brace-expansion-npm-2.1.1-7f1a6372a0-10c0.zip/node_modules/brace-expansion/",\
         "packageDependencies": [\
           ["balanced-match", "npm:1.0.2"],\
           ["brace-expansion", "npm:2.1.1"]\
@@ -6087,7 +5910,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:5.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/brace-expansion-npm-5.0.6-abf39a1281-10c0.zip/node_modules/brace-expansion/",\
+        "packageLocation": "../../../../.yarn/berry/cache/brace-expansion-npm-5.0.6-abf39a1281-10c0.zip/node_modules/brace-expansion/",\
         "packageDependencies": [\
           ["balanced-match", "npm:4.0.4"],\
           ["brace-expansion", "npm:5.0.6"]\
@@ -6097,7 +5920,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["braces", [\
       ["npm:3.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/braces-npm-3.0.3-582c14023c-10c0.zip/node_modules/braces/",\
+        "packageLocation": "../../../../.yarn/berry/cache/braces-npm-3.0.3-582c14023c-10c0.zip/node_modules/braces/",\
         "packageDependencies": [\
           ["braces", "npm:3.0.3"],\
           ["fill-range", "npm:7.1.1"]\
@@ -6107,7 +5930,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["browserslist", [\
       ["npm:4.28.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/browserslist-npm-4.28.4-d2a4019f9c-10c0.zip/node_modules/browserslist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/browserslist-npm-4.28.4-d2a4019f9c-10c0.zip/node_modules/browserslist/",\
         "packageDependencies": [\
           ["baseline-browser-mapping", "npm:2.10.40"],\
           ["browserslist", "npm:4.28.4"],\
@@ -6121,7 +5944,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["bser", [\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/bser-npm-2.1.1-cc902055ce-10c0.zip/node_modules/bser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/bser-npm-2.1.1-cc902055ce-10c0.zip/node_modules/bser/",\
         "packageDependencies": [\
           ["bser", "npm:2.1.1"],\
           ["node-int64", "npm:0.4.0"]\
@@ -6131,7 +5954,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["buffer", [\
       ["npm:5.7.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/buffer-npm-5.7.1-513ef8259e-10c0.zip/node_modules/buffer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/buffer-npm-5.7.1-513ef8259e-10c0.zip/node_modules/buffer/",\
         "packageDependencies": [\
           ["base64-js", "npm:1.5.1"],\
           ["buffer", "npm:5.7.1"],\
@@ -6142,7 +5965,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["buffer-from", [\
       ["npm:1.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/buffer-from-npm-1.1.2-03d2f20d7e-10c0.zip/node_modules/buffer-from/",\
+        "packageLocation": "../../../../.yarn/berry/cache/buffer-from-npm-1.1.2-03d2f20d7e-10c0.zip/node_modules/buffer-from/",\
         "packageDependencies": [\
           ["buffer-from", "npm:1.1.2"]\
         ],\
@@ -6151,7 +5974,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["bytes", [\
       ["npm:3.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/bytes-npm-3.1.2-28b8643004-10c0.zip/node_modules/bytes/",\
+        "packageLocation": "../../../../.yarn/berry/cache/bytes-npm-3.1.2-28b8643004-10c0.zip/node_modules/bytes/",\
         "packageDependencies": [\
           ["bytes", "npm:3.1.2"]\
         ],\
@@ -6160,7 +5983,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["call-bind", [\
       ["npm:1.0.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/call-bind-npm-1.0.9-975ac9b39b-10c0.zip/node_modules/call-bind/",\
+        "packageLocation": "../../../../.yarn/berry/cache/call-bind-npm-1.0.9-975ac9b39b-10c0.zip/node_modules/call-bind/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bind-apply-helpers", "npm:1.0.2"],\
@@ -6173,7 +5996,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["call-bind-apply-helpers", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/call-bind-apply-helpers-npm-1.0.2-3eedbea3bb-10c0.zip/node_modules/call-bind-apply-helpers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/call-bind-apply-helpers-npm-1.0.2-3eedbea3bb-10c0.zip/node_modules/call-bind-apply-helpers/",\
         "packageDependencies": [\
           ["call-bind-apply-helpers", "npm:1.0.2"],\
           ["es-errors", "npm:1.3.0"],\
@@ -6184,7 +6007,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["call-bound", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/call-bound-npm-1.0.4-359cfa32c7-10c0.zip/node_modules/call-bound/",\
+        "packageLocation": "../../../../.yarn/berry/cache/call-bound-npm-1.0.4-359cfa32c7-10c0.zip/node_modules/call-bound/",\
         "packageDependencies": [\
           ["call-bind-apply-helpers", "npm:1.0.2"],\
           ["call-bound", "npm:1.0.4"],\
@@ -6195,7 +6018,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["callsites", [\
       ["npm:3.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/callsites-npm-3.1.0-268f989910-10c0.zip/node_modules/callsites/",\
+        "packageLocation": "../../../../.yarn/berry/cache/callsites-npm-3.1.0-268f989910-10c0.zip/node_modules/callsites/",\
         "packageDependencies": [\
           ["callsites", "npm:3.1.0"]\
         ],\
@@ -6204,14 +6027,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["camelcase", [\
       ["npm:5.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/camelcase-npm-5.3.1-5db8af62c5-10c0.zip/node_modules/camelcase/",\
+        "packageLocation": "../../../../.yarn/berry/cache/camelcase-npm-5.3.1-5db8af62c5-10c0.zip/node_modules/camelcase/",\
         "packageDependencies": [\
           ["camelcase", "npm:5.3.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:6.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/camelcase-npm-6.3.0-e5e42a0d15-10c0.zip/node_modules/camelcase/",\
+        "packageLocation": "../../../../.yarn/berry/cache/camelcase-npm-6.3.0-e5e42a0d15-10c0.zip/node_modules/camelcase/",\
         "packageDependencies": [\
           ["camelcase", "npm:6.3.0"]\
         ],\
@@ -6220,7 +6043,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["caniuse-lite", [\
       ["npm:1.0.30001799", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/caniuse-lite-npm-1.0.30001799-1fb8e6b00a-10c0.zip/node_modules/caniuse-lite/",\
+        "packageLocation": "../../../../.yarn/berry/cache/caniuse-lite-npm-1.0.30001799-1fb8e6b00a-10c0.zip/node_modules/caniuse-lite/",\
         "packageDependencies": [\
           ["caniuse-lite", "npm:1.0.30001799"]\
         ],\
@@ -6229,7 +6052,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["chalk", [\
       ["npm:2.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/chalk-npm-2.4.2-3ea16dd91e-10c0.zip/node_modules/chalk/",\
+        "packageLocation": "../../../../.yarn/berry/cache/chalk-npm-2.4.2-3ea16dd91e-10c0.zip/node_modules/chalk/",\
         "packageDependencies": [\
           ["ansi-styles", "npm:3.2.1"],\
           ["chalk", "npm:2.4.2"],\
@@ -6239,7 +6062,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:4.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/chalk-npm-4.1.2-ba8b67ab80-10c0.zip/node_modules/chalk/",\
+        "packageLocation": "../../../../.yarn/berry/cache/chalk-npm-4.1.2-ba8b67ab80-10c0.zip/node_modules/chalk/",\
         "packageDependencies": [\
           ["ansi-styles", "npm:4.3.0"],\
           ["chalk", "npm:4.1.2"],\
@@ -6250,7 +6073,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["chownr", [\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/chownr-npm-3.0.0-5275e85d25-10c0.zip/node_modules/chownr/",\
+        "packageLocation": "../../../../.yarn/berry/cache/chownr-npm-3.0.0-5275e85d25-10c0.zip/node_modules/chownr/",\
         "packageDependencies": [\
           ["chownr", "npm:3.0.0"]\
         ],\
@@ -6259,7 +6082,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["chrome-launcher", [\
       ["npm:0.15.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/chrome-launcher-npm-0.15.2-bafd42e412-10c0.zip/node_modules/chrome-launcher/",\
+        "packageLocation": "../../../../.yarn/berry/cache/chrome-launcher-npm-0.15.2-bafd42e412-10c0.zip/node_modules/chrome-launcher/",\
         "packageDependencies": [\
           ["@types/node", "npm:26.0.1"],\
           ["chrome-launcher", "npm:0.15.2"],\
@@ -6272,7 +6095,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["chromium-edge-launcher", [\
       ["npm:0.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/chromium-edge-launcher-npm-0.2.0-0dd84584c9-10c0.zip/node_modules/chromium-edge-launcher/",\
+        "packageLocation": "../../../../.yarn/berry/cache/chromium-edge-launcher-npm-0.2.0-0dd84584c9-10c0.zip/node_modules/chromium-edge-launcher/",\
         "packageDependencies": [\
           ["@types/node", "npm:26.0.1"],\
           ["chromium-edge-launcher", "npm:0.2.0"],\
@@ -6287,14 +6110,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ci-info", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ci-info-npm-2.0.0-78012236a1-10c0.zip/node_modules/ci-info/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ci-info-npm-2.0.0-78012236a1-10c0.zip/node_modules/ci-info/",\
         "packageDependencies": [\
           ["ci-info", "npm:2.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:3.9.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ci-info-npm-3.9.0-646784ca0e-10c0.zip/node_modules/ci-info/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ci-info-npm-3.9.0-646784ca0e-10c0.zip/node_modules/ci-info/",\
         "packageDependencies": [\
           ["ci-info", "npm:3.9.0"]\
         ],\
@@ -6303,7 +6126,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["cli-cursor", [\
       ["npm:2.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/cli-cursor-npm-2.1.0-3920629c9c-10c0.zip/node_modules/cli-cursor/",\
+        "packageLocation": "../../../../.yarn/berry/cache/cli-cursor-npm-2.1.0-3920629c9c-10c0.zip/node_modules/cli-cursor/",\
         "packageDependencies": [\
           ["cli-cursor", "npm:2.1.0"],\
           ["restore-cursor", "npm:2.0.0"]\
@@ -6313,7 +6136,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["cli-spinners", [\
       ["npm:2.9.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/cli-spinners-npm-2.9.2-be9c08efee-10c0.zip/node_modules/cli-spinners/",\
+        "packageLocation": "../../../../.yarn/berry/cache/cli-spinners-npm-2.9.2-be9c08efee-10c0.zip/node_modules/cli-spinners/",\
         "packageDependencies": [\
           ["cli-spinners", "npm:2.9.2"]\
         ],\
@@ -6322,7 +6145,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["cliui", [\
       ["npm:6.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/cliui-npm-6.0.0-488b2414c6-10c0.zip/node_modules/cliui/",\
+        "packageLocation": "../../../../.yarn/berry/cache/cliui-npm-6.0.0-488b2414c6-10c0.zip/node_modules/cliui/",\
         "packageDependencies": [\
           ["cliui", "npm:6.0.0"],\
           ["string-width", "npm:4.2.3"],\
@@ -6332,7 +6155,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:8.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/cliui-npm-8.0.1-3b029092cf-10c0.zip/node_modules/cliui/",\
+        "packageLocation": "../../../../.yarn/berry/cache/cliui-npm-8.0.1-3b029092cf-10c0.zip/node_modules/cliui/",\
         "packageDependencies": [\
           ["cliui", "npm:8.0.1"],\
           ["string-width", "npm:4.2.3"],\
@@ -6344,7 +6167,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["clone", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/clone-npm-1.0.4-a610fcbcf9-10c0.zip/node_modules/clone/",\
+        "packageLocation": "../../../../.yarn/berry/cache/clone-npm-1.0.4-a610fcbcf9-10c0.zip/node_modules/clone/",\
         "packageDependencies": [\
           ["clone", "npm:1.0.4"]\
         ],\
@@ -6353,7 +6176,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["color", [\
       ["npm:4.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/color-npm-4.2.3-4a23227581-10c0.zip/node_modules/color/",\
+        "packageLocation": "../../../../.yarn/berry/cache/color-npm-4.2.3-4a23227581-10c0.zip/node_modules/color/",\
         "packageDependencies": [\
           ["color", "npm:4.2.3"],\
           ["color-convert", "npm:2.0.1"],\
@@ -6364,7 +6187,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["color-convert", [\
       ["npm:1.9.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/color-convert-npm-1.9.3-1fe690075e-10c0.zip/node_modules/color-convert/",\
+        "packageLocation": "../../../../.yarn/berry/cache/color-convert-npm-1.9.3-1fe690075e-10c0.zip/node_modules/color-convert/",\
         "packageDependencies": [\
           ["color-convert", "npm:1.9.3"],\
           ["color-name", "npm:1.1.3"]\
@@ -6372,7 +6195,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/color-convert-npm-2.0.1-79730e935b-10c0.zip/node_modules/color-convert/",\
+        "packageLocation": "../../../../.yarn/berry/cache/color-convert-npm-2.0.1-79730e935b-10c0.zip/node_modules/color-convert/",\
         "packageDependencies": [\
           ["color-convert", "npm:2.0.1"],\
           ["color-name", "npm:1.1.4"]\
@@ -6382,14 +6205,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["color-name", [\
       ["npm:1.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/color-name-npm-1.1.3-728b7b5d39-10c0.zip/node_modules/color-name/",\
+        "packageLocation": "../../../../.yarn/berry/cache/color-name-npm-1.1.3-728b7b5d39-10c0.zip/node_modules/color-name/",\
         "packageDependencies": [\
           ["color-name", "npm:1.1.3"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:1.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/color-name-npm-1.1.4-025792b0ea-10c0.zip/node_modules/color-name/",\
+        "packageLocation": "../../../../.yarn/berry/cache/color-name-npm-1.1.4-025792b0ea-10c0.zip/node_modules/color-name/",\
         "packageDependencies": [\
           ["color-name", "npm:1.1.4"]\
         ],\
@@ -6398,7 +6221,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["color-string", [\
       ["npm:1.9.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/color-string-npm-1.9.1-dc020e56be-10c0.zip/node_modules/color-string/",\
+        "packageLocation": "../../../../.yarn/berry/cache/color-string-npm-1.9.1-dc020e56be-10c0.zip/node_modules/color-string/",\
         "packageDependencies": [\
           ["color-name", "npm:1.1.4"],\
           ["color-string", "npm:1.9.1"],\
@@ -6409,28 +6232,28 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["commander", [\
       ["npm:12.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/commander-npm-12.1.0-65c868e907-10c0.zip/node_modules/commander/",\
+        "packageLocation": "../../../../.yarn/berry/cache/commander-npm-12.1.0-65c868e907-10c0.zip/node_modules/commander/",\
         "packageDependencies": [\
           ["commander", "npm:12.1.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:2.20.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/commander-npm-2.20.3-d8dcbaa39b-10c0.zip/node_modules/commander/",\
+        "packageLocation": "../../../../.yarn/berry/cache/commander-npm-2.20.3-d8dcbaa39b-10c0.zip/node_modules/commander/",\
         "packageDependencies": [\
           ["commander", "npm:2.20.3"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/commander-npm-4.1.1-22a0fe921b-10c0.zip/node_modules/commander/",\
+        "packageLocation": "../../../../.yarn/berry/cache/commander-npm-4.1.1-22a0fe921b-10c0.zip/node_modules/commander/",\
         "packageDependencies": [\
           ["commander", "npm:4.1.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:7.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/commander-npm-7.2.0-19178180f8-10c0.zip/node_modules/commander/",\
+        "packageLocation": "../../../../.yarn/berry/cache/commander-npm-7.2.0-19178180f8-10c0.zip/node_modules/commander/",\
         "packageDependencies": [\
           ["commander", "npm:7.2.0"]\
         ],\
@@ -6439,7 +6262,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["compressible", [\
       ["npm:2.0.18", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/compressible-npm-2.0.18-ee5ab04d88-10c0.zip/node_modules/compressible/",\
+        "packageLocation": "../../../../.yarn/berry/cache/compressible-npm-2.0.18-ee5ab04d88-10c0.zip/node_modules/compressible/",\
         "packageDependencies": [\
           ["compressible", "npm:2.0.18"],\
           ["mime-db", "npm:1.54.0"]\
@@ -6449,7 +6272,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["compression", [\
       ["npm:1.8.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/compression-npm-1.8.1-e34a5db404-10c0.zip/node_modules/compression/",\
+        "packageLocation": "../../../../.yarn/berry/cache/compression-npm-1.8.1-e34a5db404-10c0.zip/node_modules/compression/",\
         "packageDependencies": [\
           ["bytes", "npm:3.1.2"],\
           ["compressible", "npm:2.0.18"],\
@@ -6465,7 +6288,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["concat-map", [\
       ["npm:0.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/concat-map-npm-0.0.1-85a921b7ee-10c0.zip/node_modules/concat-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/concat-map-npm-0.0.1-85a921b7ee-10c0.zip/node_modules/concat-map/",\
         "packageDependencies": [\
           ["concat-map", "npm:0.0.1"]\
         ],\
@@ -6474,7 +6297,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["connect", [\
       ["npm:3.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/connect-npm-3.7.0-25ccb085cc-10c0.zip/node_modules/connect/",\
+        "packageLocation": "../../../../.yarn/berry/cache/connect-npm-3.7.0-25ccb085cc-10c0.zip/node_modules/connect/",\
         "packageDependencies": [\
           ["connect", "npm:3.7.0"],\
           ["debug", "virtual:55a75d6b53eecd7db4cd99f7cd21a62e8acccdc5f5ca6f93b58377ad5035bc5edd0b12c9d7bc7e9b2b35a852dfc912166d29b6102b57b60527bfcee563b1b4f6#npm:2.6.9"],\
@@ -6487,7 +6310,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["convert-source-map", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/convert-source-map-npm-2.0.0-7ab664dc4e-10c0.zip/node_modules/convert-source-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/convert-source-map-npm-2.0.0-7ab664dc4e-10c0.zip/node_modules/convert-source-map/",\
         "packageDependencies": [\
           ["convert-source-map", "npm:2.0.0"]\
         ],\
@@ -6496,7 +6319,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["core-js-compat", [\
       ["npm:3.49.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/core-js-compat-npm-3.49.0-7124aa5467-10c0.zip/node_modules/core-js-compat/",\
+        "packageLocation": "../../../../.yarn/berry/cache/core-js-compat-npm-3.49.0-7124aa5467-10c0.zip/node_modules/core-js-compat/",\
         "packageDependencies": [\
           ["browserslist", "npm:4.28.4"],\
           ["core-js-compat", "npm:3.49.0"]\
@@ -6506,7 +6329,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["cross-spawn", [\
       ["npm:7.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/cross-spawn-npm-7.0.6-264bddf921-10c0.zip/node_modules/cross-spawn/",\
+        "packageLocation": "../../../../.yarn/berry/cache/cross-spawn-npm-7.0.6-264bddf921-10c0.zip/node_modules/cross-spawn/",\
         "packageDependencies": [\
           ["cross-spawn", "npm:7.0.6"],\
           ["path-key", "npm:3.1.1"],\
@@ -6518,7 +6341,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["css-select", [\
       ["npm:5.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/css-select-npm-5.2.2-6385fe3687-10c0.zip/node_modules/css-select/",\
+        "packageLocation": "../../../../.yarn/berry/cache/css-select-npm-5.2.2-6385fe3687-10c0.zip/node_modules/css-select/",\
         "packageDependencies": [\
           ["boolbase", "npm:1.0.0"],\
           ["css-select", "npm:5.2.2"],\
@@ -6532,7 +6355,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["css-tree", [\
       ["npm:1.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/css-tree-npm-1.1.3-9c46f35513-10c0.zip/node_modules/css-tree/",\
+        "packageLocation": "../../../../.yarn/berry/cache/css-tree-npm-1.1.3-9c46f35513-10c0.zip/node_modules/css-tree/",\
         "packageDependencies": [\
           ["css-tree", "npm:1.1.3"],\
           ["mdn-data", "npm:2.0.14"],\
@@ -6543,7 +6366,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["css-what", [\
       ["npm:6.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/css-what-npm-6.2.2-c497de3935-10c0.zip/node_modules/css-what/",\
+        "packageLocation": "../../../../.yarn/berry/cache/css-what-npm-6.2.2-c497de3935-10c0.zip/node_modules/css-what/",\
         "packageDependencies": [\
           ["css-what", "npm:6.2.2"]\
         ],\
@@ -6552,7 +6375,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["csstype", [\
       ["npm:3.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/csstype-npm-3.2.3-741053244e-10c0.zip/node_modules/csstype/",\
+        "packageLocation": "../../../../.yarn/berry/cache/csstype-npm-3.2.3-741053244e-10c0.zip/node_modules/csstype/",\
         "packageDependencies": [\
           ["csstype", "npm:3.2.3"]\
         ],\
@@ -6561,7 +6384,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["data-view-buffer", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/data-view-buffer-npm-1.0.2-93c9247e37-10c0.zip/node_modules/data-view-buffer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/data-view-buffer-npm-1.0.2-93c9247e37-10c0.zip/node_modules/data-view-buffer/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["data-view-buffer", "npm:1.0.2"],\
@@ -6573,7 +6396,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["data-view-byte-length", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/data-view-byte-length-npm-1.0.2-96d312fb9c-10c0.zip/node_modules/data-view-byte-length/",\
+        "packageLocation": "../../../../.yarn/berry/cache/data-view-byte-length-npm-1.0.2-96d312fb9c-10c0.zip/node_modules/data-view-byte-length/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["data-view-byte-length", "npm:1.0.2"],\
@@ -6585,7 +6408,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["data-view-byte-offset", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/data-view-byte-offset-npm-1.0.1-315a12a556-10c0.zip/node_modules/data-view-byte-offset/",\
+        "packageLocation": "../../../../.yarn/berry/cache/data-view-byte-offset-npm-1.0.1-315a12a556-10c0.zip/node_modules/data-view-byte-offset/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["data-view-byte-offset", "npm:1.0.1"],\
@@ -6597,28 +6420,28 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["debug", [\
       ["npm:2.6.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/debug-npm-2.6.9-7d4cb597dc-10c0.zip/node_modules/debug/",\
+        "packageLocation": "../../../../.yarn/berry/cache/debug-npm-2.6.9-7d4cb597dc-10c0.zip/node_modules/debug/",\
         "packageDependencies": [\
           ["debug", "npm:2.6.9"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["npm:3.2.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/debug-npm-3.2.7-754e818c7a-10c0.zip/node_modules/debug/",\
+        "packageLocation": "../../../../.yarn/berry/cache/debug-npm-3.2.7-754e818c7a-10c0.zip/node_modules/debug/",\
         "packageDependencies": [\
           ["debug", "npm:3.2.7"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["npm:4.4.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/debug-npm-4.4.3-0105c6123a-10c0.zip/node_modules/debug/",\
+        "packageLocation": "../../../../.yarn/berry/cache/debug-npm-4.4.3-0105c6123a-10c0.zip/node_modules/debug/",\
         "packageDependencies": [\
           ["debug", "npm:4.4.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3", {\
-        "packageLocation": "./.yarn/__virtual__/debug-virtual-6b3bf52d5a/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/debug-npm-4.4.3-0105c6123a-10c0.zip/node_modules/debug/",\
+        "packageLocation": "./.yarn/__virtual__/debug-virtual-6b3bf52d5a/5/.yarn/berry/cache/debug-npm-4.4.3-0105c6123a-10c0.zip/node_modules/debug/",\
         "packageDependencies": [\
           ["@types/supports-color", null],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
@@ -6632,7 +6455,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:55a75d6b53eecd7db4cd99f7cd21a62e8acccdc5f5ca6f93b58377ad5035bc5edd0b12c9d7bc7e9b2b35a852dfc912166d29b6102b57b60527bfcee563b1b4f6#npm:2.6.9", {\
-        "packageLocation": "./.yarn/__virtual__/debug-virtual-03dd9f9f13/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/debug-npm-2.6.9-7d4cb597dc-10c0.zip/node_modules/debug/",\
+        "packageLocation": "./.yarn/__virtual__/debug-virtual-03dd9f9f13/5/.yarn/berry/cache/debug-npm-2.6.9-7d4cb597dc-10c0.zip/node_modules/debug/",\
         "packageDependencies": [\
           ["@types/supports-color", null],\
           ["debug", "virtual:55a75d6b53eecd7db4cd99f7cd21a62e8acccdc5f5ca6f93b58377ad5035bc5edd0b12c9d7bc7e9b2b35a852dfc912166d29b6102b57b60527bfcee563b1b4f6#npm:2.6.9"],\
@@ -6646,7 +6469,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:6222a0508ef2c103024170ee3be03c9c728dff2c8e115217d5ea37bc4e62e9204a2675e296dba444b3b9f309e70e3e1fbeb3ef177862ab12d9b84dda1becc476#npm:3.2.7", {\
-        "packageLocation": "./.yarn/__virtual__/debug-virtual-64a6bccce6/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/debug-npm-3.2.7-754e818c7a-10c0.zip/node_modules/debug/",\
+        "packageLocation": "./.yarn/__virtual__/debug-virtual-64a6bccce6/5/.yarn/berry/cache/debug-npm-3.2.7-754e818c7a-10c0.zip/node_modules/debug/",\
         "packageDependencies": [\
           ["@types/supports-color", null],\
           ["debug", "virtual:6222a0508ef2c103024170ee3be03c9c728dff2c8e115217d5ea37bc4e62e9204a2675e296dba444b3b9f309e70e3e1fbeb3ef177862ab12d9b84dda1becc476#npm:3.2.7"],\
@@ -6662,7 +6485,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["decamelize", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/decamelize-npm-1.2.0-c5a2fdc622-10c0.zip/node_modules/decamelize/",\
+        "packageLocation": "../../../../.yarn/berry/cache/decamelize-npm-1.2.0-c5a2fdc622-10c0.zip/node_modules/decamelize/",\
         "packageDependencies": [\
           ["decamelize", "npm:1.2.0"]\
         ],\
@@ -6671,7 +6494,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["decode-uri-component", [\
       ["npm:0.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/decode-uri-component-npm-0.2.2-e22e2aa917-10c0.zip/node_modules/decode-uri-component/",\
+        "packageLocation": "../../../../.yarn/berry/cache/decode-uri-component-npm-0.2.2-e22e2aa917-10c0.zip/node_modules/decode-uri-component/",\
         "packageDependencies": [\
           ["decode-uri-component", "npm:0.2.2"]\
         ],\
@@ -6680,7 +6503,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["deep-extend", [\
       ["npm:0.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/deep-extend-npm-0.6.0-e182924219-10c0.zip/node_modules/deep-extend/",\
+        "packageLocation": "../../../../.yarn/berry/cache/deep-extend-npm-0.6.0-e182924219-10c0.zip/node_modules/deep-extend/",\
         "packageDependencies": [\
           ["deep-extend", "npm:0.6.0"]\
         ],\
@@ -6689,7 +6512,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["deep-is", [\
       ["npm:0.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/deep-is-npm-0.1.4-88938b5a67-10c0.zip/node_modules/deep-is/",\
+        "packageLocation": "../../../../.yarn/berry/cache/deep-is-npm-0.1.4-88938b5a67-10c0.zip/node_modules/deep-is/",\
         "packageDependencies": [\
           ["deep-is", "npm:0.1.4"]\
         ],\
@@ -6698,7 +6521,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["deepmerge", [\
       ["npm:4.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/deepmerge-npm-4.3.1-4f751a0844-10c0.zip/node_modules/deepmerge/",\
+        "packageLocation": "../../../../.yarn/berry/cache/deepmerge-npm-4.3.1-4f751a0844-10c0.zip/node_modules/deepmerge/",\
         "packageDependencies": [\
           ["deepmerge", "npm:4.3.1"]\
         ],\
@@ -6707,7 +6530,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["defaults", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/defaults-npm-1.0.4-f3fbaf2528-10c0.zip/node_modules/defaults/",\
+        "packageLocation": "../../../../.yarn/berry/cache/defaults-npm-1.0.4-f3fbaf2528-10c0.zip/node_modules/defaults/",\
         "packageDependencies": [\
           ["clone", "npm:1.0.4"],\
           ["defaults", "npm:1.0.4"]\
@@ -6717,7 +6540,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["define-data-property", [\
       ["npm:1.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/define-data-property-npm-1.1.4-4cbd8efc51-10c0.zip/node_modules/define-data-property/",\
+        "packageLocation": "../../../../.yarn/berry/cache/define-data-property-npm-1.1.4-4cbd8efc51-10c0.zip/node_modules/define-data-property/",\
         "packageDependencies": [\
           ["define-data-property", "npm:1.1.4"],\
           ["es-define-property", "npm:1.0.1"],\
@@ -6729,7 +6552,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["define-lazy-prop", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/define-lazy-prop-npm-2.0.0-bba0cd91a7-10c0.zip/node_modules/define-lazy-prop/",\
+        "packageLocation": "../../../../.yarn/berry/cache/define-lazy-prop-npm-2.0.0-bba0cd91a7-10c0.zip/node_modules/define-lazy-prop/",\
         "packageDependencies": [\
           ["define-lazy-prop", "npm:2.0.0"]\
         ],\
@@ -6738,7 +6561,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["define-properties", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/define-properties-npm-1.2.1-8a4d42413b-10c0.zip/node_modules/define-properties/",\
+        "packageLocation": "../../../../.yarn/berry/cache/define-properties-npm-1.2.1-8a4d42413b-10c0.zip/node_modules/define-properties/",\
         "packageDependencies": [\
           ["define-data-property", "npm:1.1.4"],\
           ["define-properties", "npm:1.2.1"],\
@@ -6750,7 +6573,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["depd", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/depd-npm-2.0.0-b6c51a4b43-10c0.zip/node_modules/depd/",\
+        "packageLocation": "../../../../.yarn/berry/cache/depd-npm-2.0.0-b6c51a4b43-10c0.zip/node_modules/depd/",\
         "packageDependencies": [\
           ["depd", "npm:2.0.0"]\
         ],\
@@ -6759,7 +6582,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["destroy", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/destroy-npm-1.2.0-6a511802e2-10c0.zip/node_modules/destroy/",\
+        "packageLocation": "../../../../.yarn/berry/cache/destroy-npm-1.2.0-6a511802e2-10c0.zip/node_modules/destroy/",\
         "packageDependencies": [\
           ["destroy", "npm:1.2.0"]\
         ],\
@@ -6768,7 +6591,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["detect-libc", [\
       ["npm:2.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/detect-libc-npm-2.1.2-d0c382b1e2-10c0.zip/node_modules/detect-libc/",\
+        "packageLocation": "../../../../.yarn/berry/cache/detect-libc-npm-2.1.2-d0c382b1e2-10c0.zip/node_modules/detect-libc/",\
         "packageDependencies": [\
           ["detect-libc", "npm:2.1.2"]\
         ],\
@@ -6777,26 +6600,16 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["dijkstrajs", [\
       ["npm:1.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/dijkstrajs-npm-1.0.3-d5b1d1b11a-10c0.zip/node_modules/dijkstrajs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/dijkstrajs-npm-1.0.3-d5b1d1b11a-10c0.zip/node_modules/dijkstrajs/",\
         "packageDependencies": [\
           ["dijkstrajs", "npm:1.0.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["dns-packet", [\
-      ["npm:5.6.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/dns-packet-npm-5.6.1-9543a780b5-10c0.zip/node_modules/dns-packet/",\
-        "packageDependencies": [\
-          ["@leichtgewicht/ip-codec", "npm:2.0.5"],\
-          ["dns-packet", "npm:5.6.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["doctrine", [\
       ["npm:2.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/doctrine-npm-2.1.0-ac15d049b7-10c0.zip/node_modules/doctrine/",\
+        "packageLocation": "../../../../.yarn/berry/cache/doctrine-npm-2.1.0-ac15d049b7-10c0.zip/node_modules/doctrine/",\
         "packageDependencies": [\
           ["doctrine", "npm:2.1.0"],\
           ["esutils", "npm:2.0.3"]\
@@ -6806,7 +6619,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["dom-serializer", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/dom-serializer-npm-2.0.0-378ebc7200-10c0.zip/node_modules/dom-serializer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/dom-serializer-npm-2.0.0-378ebc7200-10c0.zip/node_modules/dom-serializer/",\
         "packageDependencies": [\
           ["dom-serializer", "npm:2.0.0"],\
           ["domelementtype", "npm:2.3.0"],\
@@ -6818,7 +6631,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["domelementtype", [\
       ["npm:2.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/domelementtype-npm-2.3.0-02de7cbfba-10c0.zip/node_modules/domelementtype/",\
+        "packageLocation": "../../../../.yarn/berry/cache/domelementtype-npm-2.3.0-02de7cbfba-10c0.zip/node_modules/domelementtype/",\
         "packageDependencies": [\
           ["domelementtype", "npm:2.3.0"]\
         ],\
@@ -6827,7 +6640,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["domhandler", [\
       ["npm:5.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/domhandler-npm-5.0.3-3ede73dc10-10c0.zip/node_modules/domhandler/",\
+        "packageLocation": "../../../../.yarn/berry/cache/domhandler-npm-5.0.3-3ede73dc10-10c0.zip/node_modules/domhandler/",\
         "packageDependencies": [\
           ["domelementtype", "npm:2.3.0"],\
           ["domhandler", "npm:5.0.3"]\
@@ -6837,7 +6650,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["domutils", [\
       ["npm:3.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/domutils-npm-3.2.2-290180a284-10c0.zip/node_modules/domutils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/domutils-npm-3.2.2-290180a284-10c0.zip/node_modules/domutils/",\
         "packageDependencies": [\
           ["dom-serializer", "npm:2.0.0"],\
           ["domelementtype", "npm:2.3.0"],\
@@ -6849,14 +6662,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["dotenv", [\
       ["npm:16.4.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/dotenv-npm-16.4.7-29680c94f8-10c0.zip/node_modules/dotenv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/dotenv-npm-16.4.7-29680c94f8-10c0.zip/node_modules/dotenv/",\
         "packageDependencies": [\
           ["dotenv", "npm:16.4.7"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:16.6.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/dotenv-npm-16.6.1-01334288ea-10c0.zip/node_modules/dotenv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/dotenv-npm-16.6.1-01334288ea-10c0.zip/node_modules/dotenv/",\
         "packageDependencies": [\
           ["dotenv", "npm:16.6.1"]\
         ],\
@@ -6865,7 +6678,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["dotenv-expand", [\
       ["npm:11.0.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/dotenv-expand-npm-11.0.7-3d83888ae0-10c0.zip/node_modules/dotenv-expand/",\
+        "packageLocation": "../../../../.yarn/berry/cache/dotenv-expand-npm-11.0.7-3d83888ae0-10c0.zip/node_modules/dotenv-expand/",\
         "packageDependencies": [\
           ["dotenv", "npm:16.6.1"],\
           ["dotenv-expand", "npm:11.0.7"]\
@@ -6875,7 +6688,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["dunder-proto", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/dunder-proto-npm-1.0.1-90eb6829db-10c0.zip/node_modules/dunder-proto/",\
+        "packageLocation": "../../../../.yarn/berry/cache/dunder-proto-npm-1.0.1-90eb6829db-10c0.zip/node_modules/dunder-proto/",\
         "packageDependencies": [\
           ["call-bind-apply-helpers", "npm:1.0.2"],\
           ["dunder-proto", "npm:1.0.1"],\
@@ -6885,38 +6698,9 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["eas-build-cache-provider", [\
-      ["npm:16.30.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eas-build-cache-provider-npm-16.30.0-b7d946c820-10c0.zip/node_modules/eas-build-cache-provider/",\
-        "packageDependencies": [\
-          ["@babel/code-frame", "npm:7.23.5"],\
-          ["@expo/config", "npm:11.0.10"],\
-          ["@expo/spawn-async", "npm:1.8.0"],\
-          ["chalk", "npm:4.1.2"],\
-          ["eas-build-cache-provider", "npm:16.30.0"],\
-          ["figures", "npm:3.2.0"],\
-          ["fs-extra", "npm:11.2.0"],\
-          ["getenv", "npm:1.0.0"],\
-          ["log-symbols", "npm:4.1.0"],\
-          ["semver", "npm:7.5.2"],\
-          ["terminal-link", "npm:2.1.1"],\
-          ["tslib", "npm:2.4.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["eastasianwidth", [\
-      ["npm:0.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eastasianwidth-npm-0.2.0-c37eb16bd1-10c0.zip/node_modules/eastasianwidth/",\
-        "packageDependencies": [\
-          ["eastasianwidth", "npm:0.2.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["ee-first", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ee-first-npm-1.1.1-33f8535b39-10c0.zip/node_modules/ee-first/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ee-first-npm-1.1.1-33f8535b39-10c0.zip/node_modules/ee-first/",\
         "packageDependencies": [\
           ["ee-first", "npm:1.1.1"]\
         ],\
@@ -6925,7 +6709,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["electron-to-chromium", [\
       ["npm:1.5.379", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/electron-to-chromium-npm-1.5.379-4e578d6de2-10c0.zip/node_modules/electron-to-chromium/",\
+        "packageLocation": "../../../../.yarn/berry/cache/electron-to-chromium-npm-1.5.379-4e578d6de2-10c0.zip/node_modules/electron-to-chromium/",\
         "packageDependencies": [\
           ["electron-to-chromium", "npm:1.5.379"]\
         ],\
@@ -6934,30 +6718,23 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["emoji-regex", [\
       ["npm:8.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/emoji-regex-npm-8.0.0-213764015c-10c0.zip/node_modules/emoji-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/emoji-regex-npm-8.0.0-213764015c-10c0.zip/node_modules/emoji-regex/",\
         "packageDependencies": [\
           ["emoji-regex", "npm:8.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:9.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/emoji-regex-npm-9.2.2-e6fac8d058-10c0.zip/node_modules/emoji-regex/",\
-        "packageDependencies": [\
-          ["emoji-regex", "npm:9.2.2"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["encodeurl", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/encodeurl-npm-1.0.2-f8c8454c41-10c0.zip/node_modules/encodeurl/",\
+        "packageLocation": "../../../../.yarn/berry/cache/encodeurl-npm-1.0.2-f8c8454c41-10c0.zip/node_modules/encodeurl/",\
         "packageDependencies": [\
           ["encodeurl", "npm:1.0.2"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/encodeurl-npm-2.0.0-3660bcc92a-10c0.zip/node_modules/encodeurl/",\
+        "packageLocation": "../../../../.yarn/berry/cache/encodeurl-npm-2.0.0-3660bcc92a-10c0.zip/node_modules/encodeurl/",\
         "packageDependencies": [\
           ["encodeurl", "npm:2.0.0"]\
         ],\
@@ -6966,7 +6743,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["engine.io-client", [\
       ["npm:6.6.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/engine.io-client-npm-6.6.6-fd14f4b531-10c0.zip/node_modules/engine.io-client/",\
+        "packageLocation": "../../../../.yarn/berry/cache/engine.io-client-npm-6.6.6-fd14f4b531-10c0.zip/node_modules/engine.io-client/",\
         "packageDependencies": [\
           ["@socket.io/component-emitter", "npm:3.1.2"],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
@@ -6980,7 +6757,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["engine.io-parser", [\
       ["npm:5.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/engine.io-parser-npm-5.2.3-6dfa36cede-10c0.zip/node_modules/engine.io-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/engine.io-parser-npm-5.2.3-6dfa36cede-10c0.zip/node_modules/engine.io-parser/",\
         "packageDependencies": [\
           ["engine.io-parser", "npm:5.2.3"]\
         ],\
@@ -6989,7 +6766,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["entities", [\
       ["npm:4.5.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/entities-npm-4.5.0-7cdb83b832-10c0.zip/node_modules/entities/",\
+        "packageLocation": "../../../../.yarn/berry/cache/entities-npm-4.5.0-7cdb83b832-10c0.zip/node_modules/entities/",\
         "packageDependencies": [\
           ["entities", "npm:4.5.0"]\
         ],\
@@ -6998,7 +6775,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["env-editor", [\
       ["npm:0.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/env-editor-npm-0.4.2-d4b2e50a3f-10c0.zip/node_modules/env-editor/",\
+        "packageLocation": "../../../../.yarn/berry/cache/env-editor-npm-0.4.2-d4b2e50a3f-10c0.zip/node_modules/env-editor/",\
         "packageDependencies": [\
           ["env-editor", "npm:0.4.2"]\
         ],\
@@ -7007,7 +6784,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["env-paths", [\
       ["npm:2.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/env-paths-npm-2.2.1-7c7577428c-10c0.zip/node_modules/env-paths/",\
+        "packageLocation": "../../../../.yarn/berry/cache/env-paths-npm-2.2.1-7c7577428c-10c0.zip/node_modules/env-paths/",\
         "packageDependencies": [\
           ["env-paths", "npm:2.2.1"]\
         ],\
@@ -7016,7 +6793,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["error-stack-parser", [\
       ["npm:2.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/error-stack-parser-npm-2.1.4-5b9f7fc0c2-10c0.zip/node_modules/error-stack-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/error-stack-parser-npm-2.1.4-5b9f7fc0c2-10c0.zip/node_modules/error-stack-parser/",\
         "packageDependencies": [\
           ["error-stack-parser", "npm:2.1.4"],\
           ["stackframe", "npm:1.3.4"]\
@@ -7026,7 +6803,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-abstract", [\
       ["npm:1.24.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-abstract-npm-1.24.2-4dfe3c5503-10c0.zip/node_modules/es-abstract/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-abstract-npm-1.24.2-4dfe3c5503-10c0.zip/node_modules/es-abstract/",\
         "packageDependencies": [\
           ["array-buffer-byte-length", "npm:1.0.2"],\
           ["arraybuffer.prototype.slice", "npm:1.0.4"],\
@@ -7089,7 +6866,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-abstract-get", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-abstract-get-npm-1.0.0-9e0fdc3945-10c0.zip/node_modules/es-abstract-get/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-abstract-get-npm-1.0.0-9e0fdc3945-10c0.zip/node_modules/es-abstract-get/",\
         "packageDependencies": [\
           ["es-abstract-get", "npm:1.0.0"],\
           ["es-errors", "npm:1.3.0"],\
@@ -7102,7 +6879,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-define-property", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-define-property-npm-1.0.1-3fc6324f1c-10c0.zip/node_modules/es-define-property/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-define-property-npm-1.0.1-3fc6324f1c-10c0.zip/node_modules/es-define-property/",\
         "packageDependencies": [\
           ["es-define-property", "npm:1.0.1"]\
         ],\
@@ -7111,7 +6888,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-errors", [\
       ["npm:1.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-errors-npm-1.3.0-fda0c9b8a8-10c0.zip/node_modules/es-errors/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-errors-npm-1.3.0-fda0c9b8a8-10c0.zip/node_modules/es-errors/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"]\
         ],\
@@ -7120,7 +6897,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-iterator-helpers", [\
       ["npm:1.3.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-iterator-helpers-npm-1.3.3-639fccad53-10c0.zip/node_modules/es-iterator-helpers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-iterator-helpers-npm-1.3.3-639fccad53-10c0.zip/node_modules/es-iterator-helpers/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -7145,7 +6922,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-object-atoms", [\
       ["npm:1.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-object-atoms-npm-1.1.2-97972d8992-10c0.zip/node_modules/es-object-atoms/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-object-atoms-npm-1.1.2-97972d8992-10c0.zip/node_modules/es-object-atoms/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["es-object-atoms", "npm:1.1.2"]\
@@ -7155,7 +6932,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-set-tostringtag", [\
       ["npm:2.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-set-tostringtag-npm-2.1.0-4e55705d3f-10c0.zip/node_modules/es-set-tostringtag/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-set-tostringtag-npm-2.1.0-4e55705d3f-10c0.zip/node_modules/es-set-tostringtag/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["es-set-tostringtag", "npm:2.1.0"],\
@@ -7168,7 +6945,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-shim-unscopables", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-shim-unscopables-npm-1.1.0-13f1970345-10c0.zip/node_modules/es-shim-unscopables/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-shim-unscopables-npm-1.1.0-13f1970345-10c0.zip/node_modules/es-shim-unscopables/",\
         "packageDependencies": [\
           ["es-shim-unscopables", "npm:1.1.0"],\
           ["hasown", "npm:2.0.4"]\
@@ -7178,7 +6955,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["es-to-primitive", [\
       ["npm:1.3.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/es-to-primitive-npm-1.3.4-b96e77be8e-10c0.zip/node_modules/es-to-primitive/",\
+        "packageLocation": "../../../../.yarn/berry/cache/es-to-primitive-npm-1.3.4-b96e77be8e-10c0.zip/node_modules/es-to-primitive/",\
         "packageDependencies": [\
           ["es-abstract-get", "npm:1.0.0"],\
           ["es-define-property", "npm:1.0.1"],\
@@ -7193,7 +6970,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["escalade", [\
       ["npm:3.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/escalade-npm-3.2.0-19b50dd48f-10c0.zip/node_modules/escalade/",\
+        "packageLocation": "../../../../.yarn/berry/cache/escalade-npm-3.2.0-19b50dd48f-10c0.zip/node_modules/escalade/",\
         "packageDependencies": [\
           ["escalade", "npm:3.2.0"]\
         ],\
@@ -7202,7 +6979,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["escape-html", [\
       ["npm:1.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/escape-html-npm-1.0.3-376c22ee74-10c0.zip/node_modules/escape-html/",\
+        "packageLocation": "../../../../.yarn/berry/cache/escape-html-npm-1.0.3-376c22ee74-10c0.zip/node_modules/escape-html/",\
         "packageDependencies": [\
           ["escape-html", "npm:1.0.3"]\
         ],\
@@ -7211,21 +6988,21 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["escape-string-regexp", [\
       ["npm:1.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/escape-string-regexp-npm-1.0.5-3284de402f-10c0.zip/node_modules/escape-string-regexp/",\
+        "packageLocation": "../../../../.yarn/berry/cache/escape-string-regexp-npm-1.0.5-3284de402f-10c0.zip/node_modules/escape-string-regexp/",\
         "packageDependencies": [\
           ["escape-string-regexp", "npm:1.0.5"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/escape-string-regexp-npm-2.0.0-aef69d2a25-10c0.zip/node_modules/escape-string-regexp/",\
+        "packageLocation": "../../../../.yarn/berry/cache/escape-string-regexp-npm-2.0.0-aef69d2a25-10c0.zip/node_modules/escape-string-regexp/",\
         "packageDependencies": [\
           ["escape-string-regexp", "npm:2.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/escape-string-regexp-npm-4.0.0-4b531d8d59-10c0.zip/node_modules/escape-string-regexp/",\
+        "packageLocation": "../../../../.yarn/berry/cache/escape-string-regexp-npm-4.0.0-4b531d8d59-10c0.zip/node_modules/escape-string-regexp/",\
         "packageDependencies": [\
           ["escape-string-regexp", "npm:4.0.0"]\
         ],\
@@ -7234,14 +7011,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint", [\
       ["npm:9.39.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-npm-9.39.4-81a84865c0-10c0.zip/node_modules/eslint/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-npm-9.39.4-81a84865c0-10c0.zip/node_modules/eslint/",\
         "packageDependencies": [\
           ["eslint", "npm:9.39.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:9.39.4", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-virtual-397517723d/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-npm-9.39.4-81a84865c0-10c0.zip/node_modules/eslint/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-virtual-397517723d/5/.yarn/berry/cache/eslint-npm-9.39.4-81a84865c0-10c0.zip/node_modules/eslint/",\
         "packageDependencies": [\
           ["@eslint-community/eslint-utils", "virtual:7ea0be9dae21e4ca63365f9d4cc320ddbb3da9a8e220f2cd7741115cacdc7ecae32f8ae5cc4444237cf6cb698735c26160537a84b448a2309cd9b1e84b676257#npm:4.9.1"],\
           ["@eslint-community/regexpp", "npm:4.12.2"],\
@@ -7290,14 +7067,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-config-expo", [\
       ["npm:10.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-config-expo-npm-10.0.0-a92ae9b043-10c0.zip/node_modules/eslint-config-expo/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-config-expo-npm-10.0.0-a92ae9b043-10c0.zip/node_modules/eslint-config-expo/",\
         "packageDependencies": [\
           ["eslint-config-expo", "npm:10.0.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:10.0.0", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-config-expo-virtual-a4e9e6f1d0/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-config-expo-npm-10.0.0-a92ae9b043-10c0.zip/node_modules/eslint-config-expo/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-config-expo-virtual-a4e9e6f1d0/5/.yarn/berry/cache/eslint-config-expo-npm-10.0.0-a92ae9b043-10c0.zip/node_modules/eslint-config-expo/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["@typescript-eslint/eslint-plugin", "virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:8.62.0"],\
@@ -7320,26 +7097,26 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-import-resolver-node", [\
       ["npm:0.3.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-import-resolver-node-npm-0.3.10-6222a0508e-10c0.zip/node_modules/eslint-import-resolver-node/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-import-resolver-node-npm-0.3.10-6222a0508e-10c0.zip/node_modules/eslint-import-resolver-node/",\
         "packageDependencies": [\
           ["debug", "virtual:6222a0508ef2c103024170ee3be03c9c728dff2c8e115217d5ea37bc4e62e9204a2675e296dba444b3b9f309e70e3e1fbeb3ef177862ab12d9b84dda1becc476#npm:3.2.7"],\
           ["eslint-import-resolver-node", "npm:0.3.10"],\
           ["is-core-module", "npm:2.16.2"],\
-          ["resolve", "patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=c3c19d"]\
+          ["resolve", "patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=9bd1a5"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["eslint-import-resolver-typescript", [\
       ["npm:3.10.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-import-resolver-typescript-npm-3.10.1-ad66521f1d-10c0.zip/node_modules/eslint-import-resolver-typescript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-import-resolver-typescript-npm-3.10.1-ad66521f1d-10c0.zip/node_modules/eslint-import-resolver-typescript/",\
         "packageDependencies": [\
           ["eslint-import-resolver-typescript", "npm:3.10.1"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:3.10.1", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-import-resolver-typescript-virtual-f6bf08317f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-import-resolver-typescript-npm-3.10.1-ad66521f1d-10c0.zip/node_modules/eslint-import-resolver-typescript/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-import-resolver-typescript-virtual-f6bf08317f/5/.yarn/berry/cache/eslint-import-resolver-typescript-npm-3.10.1-ad66521f1d-10c0.zip/node_modules/eslint-import-resolver-typescript/",\
         "packageDependencies": [\
           ["@nolyfill/is-core-module", "npm:1.0.39"],\
           ["@types/eslint", null],\
@@ -7369,14 +7146,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-module-utils", [\
       ["npm:2.13.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-module-utils-npm-2.13.0-47e76b20a3-10c0.zip/node_modules/eslint-module-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-module-utils-npm-2.13.0-47e76b20a3-10c0.zip/node_modules/eslint-module-utils/",\
         "packageDependencies": [\
           ["eslint-module-utils", "npm:2.13.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:dd97a99bb720d93e3ccb9ff5ff50b87b4711db2397c7f16de92f7641f3348f865d825d692affed12f72990261f7246b0f38ae07463c836fa08fe46f78f01a098#npm:2.13.0", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-module-utils-virtual-c075cbeb00/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-module-utils-npm-2.13.0-47e76b20a3-10c0.zip/node_modules/eslint-module-utils/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-module-utils-virtual-c075cbeb00/5/.yarn/berry/cache/eslint-module-utils-npm-2.13.0-47e76b20a3-10c0.zip/node_modules/eslint-module-utils/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["@types/eslint-import-resolver-node", null],\
@@ -7408,14 +7185,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-plugin-expo", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-expo-npm-1.1.0-88164ee80c-10c0.zip/node_modules/eslint-plugin-expo/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-plugin-expo-npm-1.1.0-88164ee80c-10c0.zip/node_modules/eslint-plugin-expo/",\
         "packageDependencies": [\
           ["eslint-plugin-expo", "npm:1.1.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:1.1.0", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-plugin-expo-virtual-5fe2d49fad/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-expo-npm-1.1.0-88164ee80c-10c0.zip/node_modules/eslint-plugin-expo/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-plugin-expo-virtual-5fe2d49fad/5/.yarn/berry/cache/eslint-plugin-expo-npm-1.1.0-88164ee80c-10c0.zip/node_modules/eslint-plugin-expo/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["@typescript-eslint/types", "npm:8.62.0"],\
@@ -7432,14 +7209,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-plugin-import", [\
       ["npm:2.32.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-import-npm-2.32.0-a1643bce9b-10c0.zip/node_modules/eslint-plugin-import/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-plugin-import-npm-2.32.0-a1643bce9b-10c0.zip/node_modules/eslint-plugin-import/",\
         "packageDependencies": [\
           ["eslint-plugin-import", "npm:2.32.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:2.32.0", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-plugin-import-virtual-dd97a99bb7/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-import-npm-2.32.0-a1643bce9b-10c0.zip/node_modules/eslint-plugin-import/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-plugin-import-virtual-dd97a99bb7/5/.yarn/berry/cache/eslint-plugin-import-npm-2.32.0-a1643bce9b-10c0.zip/node_modules/eslint-plugin-import/",\
         "packageDependencies": [\
           ["@rtsao/scc", "npm:1.1.0"],\
           ["@types/eslint", null],\
@@ -7477,14 +7254,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-plugin-react", [\
       ["npm:7.37.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-react-npm-7.37.5-d03f6b6543-10c0.zip/node_modules/eslint-plugin-react/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-plugin-react-npm-7.37.5-d03f6b6543-10c0.zip/node_modules/eslint-plugin-react/",\
         "packageDependencies": [\
           ["eslint-plugin-react", "npm:7.37.5"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:7.37.5", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-plugin-react-virtual-2b5692a46b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-react-npm-7.37.5-d03f6b6543-10c0.zip/node_modules/eslint-plugin-react/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-plugin-react-virtual-2b5692a46b/5/.yarn/berry/cache/eslint-plugin-react-npm-7.37.5-d03f6b6543-10c0.zip/node_modules/eslint-plugin-react/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["array-includes", "npm:3.1.9"],\
@@ -7503,7 +7280,7 @@ const RAW_RUNTIME_STATE =
           ["object.fromentries", "npm:2.0.8"],\
           ["object.values", "npm:1.2.1"],\
           ["prop-types", "npm:15.8.1"],\
-          ["resolve", "patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=c3c19d"],\
+          ["resolve", "patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=9bd1a5"],\
           ["semver", "npm:6.3.1"],\
           ["string.prototype.matchall", "npm:4.0.12"],\
           ["string.prototype.repeat", "npm:1.0.0"]\
@@ -7517,14 +7294,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-plugin-react-hooks", [\
       ["npm:5.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-react-hooks-npm-5.2.0-1c4af50caf-10c0.zip/node_modules/eslint-plugin-react-hooks/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-plugin-react-hooks-npm-5.2.0-1c4af50caf-10c0.zip/node_modules/eslint-plugin-react-hooks/",\
         "packageDependencies": [\
           ["eslint-plugin-react-hooks", "npm:5.2.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a4e9e6f1d0b591663ee0ff5fffcf5f43d808614fb5a03ed57e502fcde95367bffdf0f4a977481282d30657dd846e159dc878b4d3c2bd43683582bcd4af40c4ed#npm:5.2.0", {\
-        "packageLocation": "./.yarn/__virtual__/eslint-plugin-react-hooks-virtual-9694bd13be/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-plugin-react-hooks-npm-5.2.0-1c4af50caf-10c0.zip/node_modules/eslint-plugin-react-hooks/",\
+        "packageLocation": "./.yarn/__virtual__/eslint-plugin-react-hooks-virtual-9694bd13be/5/.yarn/berry/cache/eslint-plugin-react-hooks-npm-5.2.0-1c4af50caf-10c0.zip/node_modules/eslint-plugin-react-hooks/",\
         "packageDependencies": [\
           ["@types/eslint", null],\
           ["eslint", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:9.39.4"],\
@@ -7539,7 +7316,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-scope", [\
       ["npm:8.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-scope-npm-8.4.0-8ed12feb40-10c0.zip/node_modules/eslint-scope/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-scope-npm-8.4.0-8ed12feb40-10c0.zip/node_modules/eslint-scope/",\
         "packageDependencies": [\
           ["eslint-scope", "npm:8.4.0"],\
           ["esrecurse", "npm:4.3.0"],\
@@ -7550,21 +7327,21 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["eslint-visitor-keys", [\
       ["npm:3.4.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-visitor-keys-npm-3.4.3-a356ac7e46-10c0.zip/node_modules/eslint-visitor-keys/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-visitor-keys-npm-3.4.3-a356ac7e46-10c0.zip/node_modules/eslint-visitor-keys/",\
         "packageDependencies": [\
           ["eslint-visitor-keys", "npm:3.4.3"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-visitor-keys-npm-4.2.1-435d5be22a-10c0.zip/node_modules/eslint-visitor-keys/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-visitor-keys-npm-4.2.1-435d5be22a-10c0.zip/node_modules/eslint-visitor-keys/",\
         "packageDependencies": [\
           ["eslint-visitor-keys", "npm:4.2.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/eslint-visitor-keys-npm-5.0.1-30a44b062b-10c0.zip/node_modules/eslint-visitor-keys/",\
+        "packageLocation": "../../../../.yarn/berry/cache/eslint-visitor-keys-npm-5.0.1-30a44b062b-10c0.zip/node_modules/eslint-visitor-keys/",\
         "packageDependencies": [\
           ["eslint-visitor-keys", "npm:5.0.1"]\
         ],\
@@ -7573,7 +7350,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["espree", [\
       ["npm:10.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/espree-npm-10.4.0-9633b00e55-10c0.zip/node_modules/espree/",\
+        "packageLocation": "../../../../.yarn/berry/cache/espree-npm-10.4.0-9633b00e55-10c0.zip/node_modules/espree/",\
         "packageDependencies": [\
           ["acorn", "npm:8.17.0"],\
           ["acorn-jsx", "virtual:9633b00e55c5aebf81b0127f50addd44705c175a47a287258963782da8f9f4e66c2da6640a60ed2826e19f024f73cd554a58729ee1644f93800bbd0d7b7ddd79#npm:5.3.2"],\
@@ -7585,7 +7362,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["esprima", [\
       ["npm:4.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/esprima-npm-4.0.1-1084e98778-10c0.zip/node_modules/esprima/",\
+        "packageLocation": "../../../../.yarn/berry/cache/esprima-npm-4.0.1-1084e98778-10c0.zip/node_modules/esprima/",\
         "packageDependencies": [\
           ["esprima", "npm:4.0.1"]\
         ],\
@@ -7594,7 +7371,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["esquery", [\
       ["npm:1.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/esquery-npm-1.7.0-c1e8da438a-10c0.zip/node_modules/esquery/",\
+        "packageLocation": "../../../../.yarn/berry/cache/esquery-npm-1.7.0-c1e8da438a-10c0.zip/node_modules/esquery/",\
         "packageDependencies": [\
           ["esquery", "npm:1.7.0"],\
           ["estraverse", "npm:5.3.0"]\
@@ -7604,7 +7381,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["esrecurse", [\
       ["npm:4.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/esrecurse-npm-4.3.0-10b86a887a-10c0.zip/node_modules/esrecurse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/esrecurse-npm-4.3.0-10b86a887a-10c0.zip/node_modules/esrecurse/",\
         "packageDependencies": [\
           ["esrecurse", "npm:4.3.0"],\
           ["estraverse", "npm:5.3.0"]\
@@ -7614,7 +7391,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["estraverse", [\
       ["npm:5.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/estraverse-npm-5.3.0-03284f8f63-10c0.zip/node_modules/estraverse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/estraverse-npm-5.3.0-03284f8f63-10c0.zip/node_modules/estraverse/",\
         "packageDependencies": [\
           ["estraverse", "npm:5.3.0"]\
         ],\
@@ -7623,7 +7400,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["esutils", [\
       ["npm:2.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/esutils-npm-2.0.3-f865beafd5-10c0.zip/node_modules/esutils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/esutils-npm-2.0.3-f865beafd5-10c0.zip/node_modules/esutils/",\
         "packageDependencies": [\
           ["esutils", "npm:2.0.3"]\
         ],\
@@ -7632,7 +7409,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["etag", [\
       ["npm:1.8.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/etag-npm-1.8.1-54a3b989d9-10c0.zip/node_modules/etag/",\
+        "packageLocation": "../../../../.yarn/berry/cache/etag-npm-1.8.1-54a3b989d9-10c0.zip/node_modules/etag/",\
         "packageDependencies": [\
           ["etag", "npm:1.8.1"]\
         ],\
@@ -7641,18 +7418,9 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["event-target-shim", [\
       ["npm:5.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/event-target-shim-npm-5.0.1-cb48709025-10c0.zip/node_modules/event-target-shim/",\
+        "packageLocation": "../../../../.yarn/berry/cache/event-target-shim-npm-5.0.1-cb48709025-10c0.zip/node_modules/event-target-shim/",\
         "packageDependencies": [\
           ["event-target-shim", "npm:5.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["events", [\
-      ["npm:3.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/events-npm-3.3.0-c280bc7e48-10c0.zip/node_modules/events/",\
-        "packageDependencies": [\
-          ["events", "npm:3.3.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -7696,7 +7464,10 @@ const RAW_RUNTIME_STATE =
           ["expo-modules-core", "virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:3.0.30"],\
           ["pretty-format", "npm:29.7.0"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-webview", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:13.15.0"],\
           ["react-refresh", "npm:0.14.2"],\
           ["whatwg-url-without-unicode", "npm:8.0.0-3"]\
@@ -7735,7 +7506,10 @@ const RAW_RUNTIME_STATE =
           ["expo-asset", "virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:12.0.13"],\
           ["expo-constants", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:18.0.13"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -7765,7 +7539,10 @@ const RAW_RUNTIME_STATE =
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["expo-blur", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.0.8"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -7780,14 +7557,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-build-properties", [\
       ["npm:1.0.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-build-properties-npm-1.0.10-67fa35b611-10c0.zip/node_modules/expo-build-properties/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-build-properties-npm-1.0.10-67fa35b611-10c0.zip/node_modules/expo-build-properties/",\
         "packageDependencies": [\
           ["expo-build-properties", "npm:1.0.10"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:1.0.10", {\
-        "packageLocation": "./.yarn/__virtual__/expo-build-properties-virtual-65ce01bb8b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-build-properties-npm-1.0.10-67fa35b611-10c0.zip/node_modules/expo-build-properties/",\
+        "packageLocation": "./.yarn/__virtual__/expo-build-properties-virtual-65ce01bb8b/5/.yarn/berry/cache/expo-build-properties-npm-1.0.10-67fa35b611-10c0.zip/node_modules/expo-build-properties/",\
         "packageDependencies": [\
           ["@types/expo", null],\
           ["ajv", "npm:8.20.0"],\
@@ -7821,7 +7598,10 @@ const RAW_RUNTIME_STATE =
           ["expo-camera", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:17.0.10"],\
           ["invariant", "npm:2.2.4"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-web", null]\
         ],\
         "packagePeers": [\
@@ -7854,7 +7634,10 @@ const RAW_RUNTIME_STATE =
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["expo-clipboard", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:8.0.8"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -7884,7 +7667,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-native", null],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["expo-constants", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:18.0.13"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -7897,7 +7683,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-eas-client", [\
       ["npm:1.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-eas-client-npm-1.0.8-95ea5b0ef0-10c0.zip/node_modules/expo-eas-client/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-eas-client-npm-1.0.8-95ea5b0ef0-10c0.zip/node_modules/expo-eas-client/",\
         "packageDependencies": [\
           ["expo-eas-client", "npm:1.0.8"]\
         ],\
@@ -7919,7 +7705,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-native", null],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["expo-file-system", "virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:19.0.23"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -7948,7 +7737,10 @@ const RAW_RUNTIME_STATE =
           ["expo-font", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:14.0.12"],\
           ["fontfaceobserver", "npm:2.3.0"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -8013,7 +7805,10 @@ const RAW_RUNTIME_STATE =
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["expo-linear-gradient", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.0.8"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -8055,14 +7850,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-manifests", [\
       ["npm:1.0.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-manifests-npm-1.0.11-bdd1b13954-10c0.zip/node_modules/expo-manifests/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-manifests-npm-1.0.11-bdd1b13954-10c0.zip/node_modules/expo-manifests/",\
         "packageDependencies": [\
           ["expo-manifests", "npm:1.0.11"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:2d873032d6a9f159f036ca2f7bbff8032c338116fede0db606bf9b2820c9ee796934514eea7d317a5302de0d5026146f66ec99988ccb9d8654ddb4bda0a0a737#npm:1.0.11", {\
-        "packageLocation": "./.yarn/__virtual__/expo-manifests-virtual-d60a60ec0b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-manifests-npm-1.0.11-bdd1b13954-10c0.zip/node_modules/expo-manifests/",\
+        "packageLocation": "./.yarn/__virtual__/expo-manifests-virtual-d60a60ec0b/5/.yarn/berry/cache/expo-manifests-npm-1.0.11-bdd1b13954-10c0.zip/node_modules/expo-manifests/",\
         "packageDependencies": [\
           ["@expo/config", "npm:12.0.13"],\
           ["@types/expo", null],\
@@ -8079,7 +7874,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-modules-autolinking", [\
       ["npm:3.0.26", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-modules-autolinking-npm-3.0.26-099df8f875-10c0.zip/node_modules/expo-modules-autolinking/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-modules-autolinking-npm-3.0.26-099df8f875-10c0.zip/node_modules/expo-modules-autolinking/",\
         "packageDependencies": [\
           ["@expo/spawn-async", "npm:1.8.0"],\
           ["chalk", "npm:4.1.2"],\
@@ -8107,7 +7902,10 @@ const RAW_RUNTIME_STATE =
           ["expo-modules-core", "virtual:b2e1092e7175955b8aa1ea44905913bbbb9055b5ff1b9962ec5469d936b0c5fe6080aa0297888517a5593c504bbd68e22b18dd4c3ba35145d0a4c8a4960f2653#npm:3.0.30"],\
           ["invariant", "npm:2.2.4"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/react-native",\
@@ -8120,14 +7918,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-quick-actions", [\
       ["npm:6.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-quick-actions-npm-6.0.2-33ff8359b1-10c0.zip/node_modules/expo-quick-actions/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-quick-actions-npm-6.0.2-33ff8359b1-10c0.zip/node_modules/expo-quick-actions/",\
         "packageDependencies": [\
           ["expo-quick-actions", "npm:6.0.2"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:6.0.2", {\
-        "packageLocation": "./.yarn/__virtual__/expo-quick-actions-virtual-dd52b488bc/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-quick-actions-npm-6.0.2-33ff8359b1-10c0.zip/node_modules/expo-quick-actions/",\
+        "packageLocation": "./.yarn/__virtual__/expo-quick-actions-virtual-dd52b488bc/5/.yarn/berry/cache/expo-quick-actions-npm-6.0.2-33ff8359b1-10c0.zip/node_modules/expo-quick-actions/",\
         "packageDependencies": [\
           ["@expo/image-utils", "npm:0.8.14"],\
           ["@types/expo", null],\
@@ -8158,7 +7956,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-native", null],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["expo-screen-orientation", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:9.0.9"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"]\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]]\
         ],\
         "packagePeers": [\
           "@types/expo",\
@@ -8171,7 +7972,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-server", [\
       ["npm:1.0.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-server-npm-1.0.7-08c638bbf8-10c0.zip/node_modules/expo-server/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-server-npm-1.0.7-08c638bbf8-10c0.zip/node_modules/expo-server/",\
         "packageDependencies": [\
           ["expo-server", "npm:1.0.7"]\
         ],\
@@ -8203,20 +8004,23 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-status-bar", [\
       ["npm:3.0.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-status-bar-npm-3.0.9-0d74334d7e-10c0.zip/node_modules/expo-status-bar/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-status-bar-npm-3.0.9-0d74334d7e-10c0.zip/node_modules/expo-status-bar/",\
         "packageDependencies": [\
           ["expo-status-bar", "npm:3.0.9"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:3.0.9", {\
-        "packageLocation": "./.yarn/__virtual__/expo-status-bar-virtual-6377b6f3a6/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-status-bar-npm-3.0.9-0d74334d7e-10c0.zip/node_modules/expo-status-bar/",\
+        "packageLocation": "./.yarn/__virtual__/expo-status-bar-virtual-6377b6f3a6/5/.yarn/berry/cache/expo-status-bar-npm-3.0.9-0d74334d7e-10c0.zip/node_modules/expo-status-bar/",\
         "packageDependencies": [\
           ["@types/react", "npm:19.1.17"],\
           ["@types/react-native", null],\
           ["expo-status-bar", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:3.0.9"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-is-edge-to-edge", "virtual:6377b6f3a6e13d9ad15be9dc4d9607a2ed15867e7a221f4aef3bb363fe8716158b817ade35fd39831faa0864bf351e44b16f44cc11e37f4f114ce0a53d1d5cc8#npm:1.3.1"]\
         ],\
         "packagePeers": [\
@@ -8255,7 +8059,10 @@ const RAW_RUNTIME_STATE =
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
           ["expo-system-ui", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:6.0.9"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-web", null]\
         ],\
         "packagePeers": [\
@@ -8299,7 +8106,10 @@ const RAW_RUNTIME_STATE =
           ["glob", "npm:13.0.6"],\
           ["ignore", "npm:5.3.2"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["resolve-from", "npm:5.0.0"]\
         ],\
         "packagePeers": [\
@@ -8315,14 +8125,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["expo-updates-interface", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-updates-interface-npm-2.0.0-578b0946c7-10c0.zip/node_modules/expo-updates-interface/",\
+        "packageLocation": "../../../../.yarn/berry/cache/expo-updates-interface-npm-2.0.0-578b0946c7-10c0.zip/node_modules/expo-updates-interface/",\
         "packageDependencies": [\
           ["expo-updates-interface", "npm:2.0.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:2d873032d6a9f159f036ca2f7bbff8032c338116fede0db606bf9b2820c9ee796934514eea7d317a5302de0d5026146f66ec99988ccb9d8654ddb4bda0a0a737#npm:2.0.0", {\
-        "packageLocation": "./.yarn/__virtual__/expo-updates-interface-virtual-8f9ceebb62/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/expo-updates-interface-npm-2.0.0-578b0946c7-10c0.zip/node_modules/expo-updates-interface/",\
+        "packageLocation": "./.yarn/__virtual__/expo-updates-interface-virtual-8f9ceebb62/5/.yarn/berry/cache/expo-updates-interface-npm-2.0.0-578b0946c7-10c0.zip/node_modules/expo-updates-interface/",\
         "packageDependencies": [\
           ["@types/expo", null],\
           ["expo", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:54.0.35"],\
@@ -8337,7 +8147,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["exponential-backoff", [\
       ["npm:3.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/exponential-backoff-npm-3.1.3-28be78d98e-10c0.zip/node_modules/exponential-backoff/",\
+        "packageLocation": "../../../../.yarn/berry/cache/exponential-backoff-npm-3.1.3-28be78d98e-10c0.zip/node_modules/exponential-backoff/",\
         "packageDependencies": [\
           ["exponential-backoff", "npm:3.1.3"]\
         ],\
@@ -8346,7 +8156,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fast-deep-equal", [\
       ["npm:3.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fast-deep-equal-npm-3.1.3-790edcfcf5-10c0.zip/node_modules/fast-deep-equal/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fast-deep-equal-npm-3.1.3-790edcfcf5-10c0.zip/node_modules/fast-deep-equal/",\
         "packageDependencies": [\
           ["fast-deep-equal", "npm:3.1.3"]\
         ],\
@@ -8355,7 +8165,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fast-json-stable-stringify", [\
       ["npm:2.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fast-json-stable-stringify-npm-2.1.0-02e8905fda-10c0.zip/node_modules/fast-json-stable-stringify/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fast-json-stable-stringify-npm-2.1.0-02e8905fda-10c0.zip/node_modules/fast-json-stable-stringify/",\
         "packageDependencies": [\
           ["fast-json-stable-stringify", "npm:2.1.0"]\
         ],\
@@ -8364,7 +8174,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fast-levenshtein", [\
       ["npm:2.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fast-levenshtein-npm-2.0.6-fcd74b8df5-10c0.zip/node_modules/fast-levenshtein/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fast-levenshtein-npm-2.0.6-fcd74b8df5-10c0.zip/node_modules/fast-levenshtein/",\
         "packageDependencies": [\
           ["fast-levenshtein", "npm:2.0.6"]\
         ],\
@@ -8373,7 +8183,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fast-uri", [\
       ["npm:3.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fast-uri-npm-3.1.2-7ef4943d40-10c0.zip/node_modules/fast-uri/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fast-uri-npm-3.1.2-7ef4943d40-10c0.zip/node_modules/fast-uri/",\
         "packageDependencies": [\
           ["fast-uri", "npm:3.1.2"]\
         ],\
@@ -8382,7 +8192,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fb-watchman", [\
       ["npm:2.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fb-watchman-npm-2.0.2-bcb6f8f831-10c0.zip/node_modules/fb-watchman/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fb-watchman-npm-2.0.2-bcb6f8f831-10c0.zip/node_modules/fb-watchman/",\
         "packageDependencies": [\
           ["bser", "npm:2.1.1"],\
           ["fb-watchman", "npm:2.0.2"]\
@@ -8392,14 +8202,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fdir", [\
       ["npm:6.5.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fdir-npm-6.5.0-8814a0dec7-10c0.zip/node_modules/fdir/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fdir-npm-6.5.0-8814a0dec7-10c0.zip/node_modules/fdir/",\
         "packageDependencies": [\
           ["fdir", "npm:6.5.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:f2c3ddb9177a69fd371e15c77b73bfaf3f96b278d9e45c2d22b493c8bc3e58f571555e32a44df0c8c1a132e08889c6c9fdf9f21791163f07c9a5aef76fddb09f#npm:6.5.0", {\
-        "packageLocation": "./.yarn/__virtual__/fdir-virtual-c66b857741/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fdir-npm-6.5.0-8814a0dec7-10c0.zip/node_modules/fdir/",\
+        "packageLocation": "./.yarn/__virtual__/fdir-virtual-c66b857741/5/.yarn/berry/cache/fdir-npm-6.5.0-8814a0dec7-10c0.zip/node_modules/fdir/",\
         "packageDependencies": [\
           ["@types/picomatch", null],\
           ["fdir", "virtual:f2c3ddb9177a69fd371e15c77b73bfaf3f96b278d9e45c2d22b493c8bc3e58f571555e32a44df0c8c1a132e08889c6c9fdf9f21791163f07c9a5aef76fddb09f#npm:6.5.0"],\
@@ -8412,19 +8222,9 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["figures", [\
-      ["npm:3.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/figures-npm-3.2.0-85d357e955-10c0.zip/node_modules/figures/",\
-        "packageDependencies": [\
-          ["escape-string-regexp", "npm:1.0.5"],\
-          ["figures", "npm:3.2.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["file-entry-cache", [\
       ["npm:8.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/file-entry-cache-npm-8.0.0-5b09d19a83-10c0.zip/node_modules/file-entry-cache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/file-entry-cache-npm-8.0.0-5b09d19a83-10c0.zip/node_modules/file-entry-cache/",\
         "packageDependencies": [\
           ["file-entry-cache", "npm:8.0.0"],\
           ["flat-cache", "npm:4.0.1"]\
@@ -8434,7 +8234,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fill-range", [\
       ["npm:7.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fill-range-npm-7.1.1-bf491486db-10c0.zip/node_modules/fill-range/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fill-range-npm-7.1.1-bf491486db-10c0.zip/node_modules/fill-range/",\
         "packageDependencies": [\
           ["fill-range", "npm:7.1.1"],\
           ["to-regex-range", "npm:5.0.1"]\
@@ -8444,7 +8244,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["filter-obj", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/filter-obj-npm-1.1.0-84128fc26d-10c0.zip/node_modules/filter-obj/",\
+        "packageLocation": "../../../../.yarn/berry/cache/filter-obj-npm-1.1.0-84128fc26d-10c0.zip/node_modules/filter-obj/",\
         "packageDependencies": [\
           ["filter-obj", "npm:1.1.0"]\
         ],\
@@ -8453,7 +8253,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["finalhandler", [\
       ["npm:1.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/finalhandler-npm-1.1.2-55a75d6b53-10c0.zip/node_modules/finalhandler/",\
+        "packageLocation": "../../../../.yarn/berry/cache/finalhandler-npm-1.1.2-55a75d6b53-10c0.zip/node_modules/finalhandler/",\
         "packageDependencies": [\
           ["debug", "virtual:55a75d6b53eecd7db4cd99f7cd21a62e8acccdc5f5ca6f93b58377ad5035bc5edd0b12c9d7bc7e9b2b35a852dfc912166d29b6102b57b60527bfcee563b1b4f6#npm:2.6.9"],\
           ["encodeurl", "npm:1.0.2"],\
@@ -8469,7 +8269,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["find-up", [\
       ["npm:4.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/find-up-npm-4.1.0-c3ccf8d855-10c0.zip/node_modules/find-up/",\
+        "packageLocation": "../../../../.yarn/berry/cache/find-up-npm-4.1.0-c3ccf8d855-10c0.zip/node_modules/find-up/",\
         "packageDependencies": [\
           ["find-up", "npm:4.1.0"],\
           ["locate-path", "npm:5.0.0"],\
@@ -8478,7 +8278,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/find-up-npm-5.0.0-e03e9b796d-10c0.zip/node_modules/find-up/",\
+        "packageLocation": "../../../../.yarn/berry/cache/find-up-npm-5.0.0-e03e9b796d-10c0.zip/node_modules/find-up/",\
         "packageDependencies": [\
           ["find-up", "npm:5.0.0"],\
           ["locate-path", "npm:6.0.0"],\
@@ -8487,19 +8287,9 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["find-yarn-workspace-root", [\
-      ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/find-yarn-workspace-root-npm-2.0.0-e58a501607-10c0.zip/node_modules/find-yarn-workspace-root/",\
-        "packageDependencies": [\
-          ["find-yarn-workspace-root", "npm:2.0.0"],\
-          ["micromatch", "npm:4.0.8"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["flat-cache", [\
       ["npm:4.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/flat-cache-npm-4.0.1-12bf2455f7-10c0.zip/node_modules/flat-cache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/flat-cache-npm-4.0.1-12bf2455f7-10c0.zip/node_modules/flat-cache/",\
         "packageDependencies": [\
           ["flat-cache", "npm:4.0.1"],\
           ["flatted", "npm:3.4.2"],\
@@ -8510,7 +8300,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["flatted", [\
       ["npm:3.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/flatted-npm-3.4.2-e32280259b-10c0.zip/node_modules/flatted/",\
+        "packageLocation": "../../../../.yarn/berry/cache/flatted-npm-3.4.2-e32280259b-10c0.zip/node_modules/flatted/",\
         "packageDependencies": [\
           ["flatted", "npm:3.4.2"]\
         ],\
@@ -8519,7 +8309,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["flow-enums-runtime", [\
       ["npm:0.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/flow-enums-runtime-npm-0.0.6-e57295284d-10c0.zip/node_modules/flow-enums-runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/flow-enums-runtime-npm-0.0.6-e57295284d-10c0.zip/node_modules/flow-enums-runtime/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"]\
         ],\
@@ -8528,7 +8318,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fontfaceobserver", [\
       ["npm:2.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fontfaceobserver-npm-2.3.0-fe7e521e97-10c0.zip/node_modules/fontfaceobserver/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fontfaceobserver-npm-2.3.0-fe7e521e97-10c0.zip/node_modules/fontfaceobserver/",\
         "packageDependencies": [\
           ["fontfaceobserver", "npm:2.3.0"]\
         ],\
@@ -8537,7 +8327,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["for-each", [\
       ["npm:0.3.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/for-each-npm-0.3.5-b74c5c5ba7-10c0.zip/node_modules/for-each/",\
+        "packageLocation": "../../../../.yarn/berry/cache/for-each-npm-0.3.5-b74c5c5ba7-10c0.zip/node_modules/for-each/",\
         "packageDependencies": [\
           ["for-each", "npm:0.3.5"],\
           ["is-callable", "npm:1.2.7"]\
@@ -8547,7 +8337,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["foreground-child", [\
       ["npm:3.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/foreground-child-npm-3.3.1-b7775fda04-10c0.zip/node_modules/foreground-child/",\
+        "packageLocation": "../../../../.yarn/berry/cache/foreground-child-npm-3.3.1-b7775fda04-10c0.zip/node_modules/foreground-child/",\
         "packageDependencies": [\
           ["cross-spawn", "npm:7.0.6"],\
           ["foreground-child", "npm:3.3.1"],\
@@ -8558,7 +8348,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["freeport-async", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/freeport-async-npm-2.0.0-7230625f68-10c0.zip/node_modules/freeport-async/",\
+        "packageLocation": "../../../../.yarn/berry/cache/freeport-async-npm-2.0.0-7230625f68-10c0.zip/node_modules/freeport-async/",\
         "packageDependencies": [\
           ["freeport-async", "npm:2.0.0"]\
         ],\
@@ -8567,7 +8357,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["freeshow-api", [\
       ["npm:1.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/freeshow-api-npm-1.0.6-c17363d824-10c0.zip/node_modules/freeshow-api/",\
+        "packageLocation": "../../../../.yarn/berry/cache/freeshow-api-npm-1.0.6-c17363d824-10c0.zip/node_modules/freeshow-api/",\
         "packageDependencies": [\
           ["freeshow-api", "npm:1.0.6"],\
           ["socket.io-client", "npm:4.8.3"]\
@@ -8577,38 +8367,16 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["fresh", [\
       ["npm:0.5.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fresh-npm-0.5.2-ad2bb4c0a2-10c0.zip/node_modules/fresh/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fresh-npm-0.5.2-ad2bb4c0a2-10c0.zip/node_modules/fresh/",\
         "packageDependencies": [\
           ["fresh", "npm:0.5.2"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["fs-extra", [\
-      ["npm:10.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fs-extra-npm-10.1.0-86573680ed-10c0.zip/node_modules/fs-extra/",\
-        "packageDependencies": [\
-          ["fs-extra", "npm:10.1.0"],\
-          ["graceful-fs", "npm:4.2.11"],\
-          ["jsonfile", "npm:6.2.1"],\
-          ["universalify", "npm:2.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:11.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fs-extra-npm-11.2.0-6783080799-10c0.zip/node_modules/fs-extra/",\
-        "packageDependencies": [\
-          ["fs-extra", "npm:11.2.0"],\
-          ["graceful-fs", "npm:4.2.11"],\
-          ["jsonfile", "npm:6.2.1"],\
-          ["universalify", "npm:2.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["fs.realpath", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/fs.realpath-npm-1.0.0-c8f05d8126-10c0.zip/node_modules/fs.realpath/",\
+        "packageLocation": "../../../../.yarn/berry/cache/fs.realpath-npm-1.0.0-c8f05d8126-10c0.zip/node_modules/fs.realpath/",\
         "packageDependencies": [\
           ["fs.realpath", "npm:1.0.0"]\
         ],\
@@ -8627,7 +8395,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["function-bind", [\
       ["npm:1.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/function-bind-npm-1.1.2-7a55be9b03-10c0.zip/node_modules/function-bind/",\
+        "packageLocation": "../../../../.yarn/berry/cache/function-bind-npm-1.1.2-7a55be9b03-10c0.zip/node_modules/function-bind/",\
         "packageDependencies": [\
           ["function-bind", "npm:1.1.2"]\
         ],\
@@ -8636,7 +8404,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["function.prototype.name", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/function.prototype.name-npm-1.2.0-a11e871f26-10c0.zip/node_modules/function.prototype.name/",\
+        "packageLocation": "../../../../.yarn/berry/cache/function.prototype.name-npm-1.2.0-a11e871f26-10c0.zip/node_modules/function.prototype.name/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -8654,7 +8422,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["functions-have-names", [\
       ["npm:1.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/functions-have-names-npm-1.2.3-e5cf1e2208-10c0.zip/node_modules/functions-have-names/",\
+        "packageLocation": "../../../../.yarn/berry/cache/functions-have-names-npm-1.2.3-e5cf1e2208-10c0.zip/node_modules/functions-have-names/",\
         "packageDependencies": [\
           ["functions-have-names", "npm:1.2.3"]\
         ],\
@@ -8663,7 +8431,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["generator-function", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/generator-function-npm-2.0.1-aed34a724a-10c0.zip/node_modules/generator-function/",\
+        "packageLocation": "../../../../.yarn/berry/cache/generator-function-npm-2.0.1-aed34a724a-10c0.zip/node_modules/generator-function/",\
         "packageDependencies": [\
           ["generator-function", "npm:2.0.1"]\
         ],\
@@ -8672,7 +8440,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["gensync", [\
       ["npm:1.0.0-beta.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/",\
+        "packageLocation": "../../../../.yarn/berry/cache/gensync-npm-1.0.0-beta.2-224666d72f-10c0.zip/node_modules/gensync/",\
         "packageDependencies": [\
           ["gensync", "npm:1.0.0-beta.2"]\
         ],\
@@ -8681,7 +8449,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["get-caller-file", [\
       ["npm:2.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/get-caller-file-npm-2.0.5-80e8a86305-10c0.zip/node_modules/get-caller-file/",\
+        "packageLocation": "../../../../.yarn/berry/cache/get-caller-file-npm-2.0.5-80e8a86305-10c0.zip/node_modules/get-caller-file/",\
         "packageDependencies": [\
           ["get-caller-file", "npm:2.0.5"]\
         ],\
@@ -8690,7 +8458,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["get-intrinsic", [\
       ["npm:1.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/get-intrinsic-npm-1.3.1-2f734f40ec-10c0.zip/node_modules/get-intrinsic/",\
+        "packageLocation": "../../../../.yarn/berry/cache/get-intrinsic-npm-1.3.1-2f734f40ec-10c0.zip/node_modules/get-intrinsic/",\
         "packageDependencies": [\
           ["async-function", "npm:1.0.0"],\
           ["async-generator-function", "npm:1.0.0"],\
@@ -8712,7 +8480,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["get-package-type", [\
       ["npm:0.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/get-package-type-npm-0.1.0-6c70cdc8ab-10c0.zip/node_modules/get-package-type/",\
+        "packageLocation": "../../../../.yarn/berry/cache/get-package-type-npm-0.1.0-6c70cdc8ab-10c0.zip/node_modules/get-package-type/",\
         "packageDependencies": [\
           ["get-package-type", "npm:0.1.0"]\
         ],\
@@ -8721,7 +8489,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["get-proto", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/get-proto-npm-1.0.1-4d30bac614-10c0.zip/node_modules/get-proto/",\
+        "packageLocation": "../../../../.yarn/berry/cache/get-proto-npm-1.0.1-4d30bac614-10c0.zip/node_modules/get-proto/",\
         "packageDependencies": [\
           ["dunder-proto", "npm:1.0.1"],\
           ["es-object-atoms", "npm:1.1.2"],\
@@ -8732,7 +8500,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["get-symbol-description", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/get-symbol-description-npm-1.1.0-7a9e0b1c24-10c0.zip/node_modules/get-symbol-description/",\
+        "packageLocation": "../../../../.yarn/berry/cache/get-symbol-description-npm-1.1.0-7a9e0b1c24-10c0.zip/node_modules/get-symbol-description/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["es-errors", "npm:1.3.0"],\
@@ -8744,7 +8512,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["get-tsconfig", [\
       ["npm:4.14.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/get-tsconfig-npm-4.14.0-d00c9e5b5f-10c0.zip/node_modules/get-tsconfig/",\
+        "packageLocation": "../../../../.yarn/berry/cache/get-tsconfig-npm-4.14.0-d00c9e5b5f-10c0.zip/node_modules/get-tsconfig/",\
         "packageDependencies": [\
           ["get-tsconfig", "npm:4.14.0"],\
           ["resolve-pkg-maps", "npm:1.0.0"]\
@@ -8754,14 +8522,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["getenv", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/getenv-npm-1.0.0-2bc94a27fb-10c0.zip/node_modules/getenv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/getenv-npm-1.0.0-2bc94a27fb-10c0.zip/node_modules/getenv/",\
         "packageDependencies": [\
           ["getenv", "npm:1.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/getenv-npm-2.0.0-f38c6997d7-10c0.zip/node_modules/getenv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/getenv-npm-2.0.0-f38c6997d7-10c0.zip/node_modules/getenv/",\
         "packageDependencies": [\
           ["getenv", "npm:2.0.0"]\
         ],\
@@ -8769,21 +8537,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["glob", [\
-      ["npm:10.5.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/glob-npm-10.5.0-b569657078-10c0.zip/node_modules/glob/",\
-        "packageDependencies": [\
-          ["foreground-child", "npm:3.3.1"],\
-          ["glob", "npm:10.5.0"],\
-          ["jackspeak", "npm:3.4.3"],\
-          ["minimatch", "npm:9.0.9"],\
-          ["minipass", "npm:7.1.3"],\
-          ["package-json-from-dist", "npm:1.0.1"],\
-          ["path-scurry", "npm:1.11.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:11.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/glob-npm-11.1.0-9420ed5efe-10c0.zip/node_modules/glob/",\
+        "packageLocation": "../../../../.yarn/berry/cache/glob-npm-11.1.0-9420ed5efe-10c0.zip/node_modules/glob/",\
         "packageDependencies": [\
           ["foreground-child", "npm:3.3.1"],\
           ["glob", "npm:11.1.0"],\
@@ -8796,7 +8551,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:13.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/glob-npm-13.0.6-864eb0cece-10c0.zip/node_modules/glob/",\
+        "packageLocation": "../../../../.yarn/berry/cache/glob-npm-13.0.6-864eb0cece-10c0.zip/node_modules/glob/",\
         "packageDependencies": [\
           ["glob", "npm:13.0.6"],\
           ["minimatch", "npm:10.2.5"],\
@@ -8806,7 +8561,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:7.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/glob-npm-7.2.3-2d866d17a5-10c0.zip/node_modules/glob/",\
+        "packageLocation": "../../../../.yarn/berry/cache/glob-npm-7.2.3-2d866d17a5-10c0.zip/node_modules/glob/",\
         "packageDependencies": [\
           ["fs.realpath", "npm:1.0.0"],\
           ["glob", "npm:7.2.3"],\
@@ -8821,7 +8576,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["glob-parent", [\
       ["npm:6.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/glob-parent-npm-6.0.2-2cbef12738-10c0.zip/node_modules/glob-parent/",\
+        "packageLocation": "../../../../.yarn/berry/cache/glob-parent-npm-6.0.2-2cbef12738-10c0.zip/node_modules/glob-parent/",\
         "packageDependencies": [\
           ["glob-parent", "npm:6.0.2"],\
           ["is-glob", "npm:4.0.3"]\
@@ -8831,14 +8586,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["globals", [\
       ["npm:14.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/globals-npm-14.0.0-5fc3d8d5da-10c0.zip/node_modules/globals/",\
+        "packageLocation": "../../../../.yarn/berry/cache/globals-npm-14.0.0-5fc3d8d5da-10c0.zip/node_modules/globals/",\
         "packageDependencies": [\
           ["globals", "npm:14.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:16.5.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/globals-npm-16.5.0-9e83817f44-10c0.zip/node_modules/globals/",\
+        "packageLocation": "../../../../.yarn/berry/cache/globals-npm-16.5.0-9e83817f44-10c0.zip/node_modules/globals/",\
         "packageDependencies": [\
           ["globals", "npm:16.5.0"]\
         ],\
@@ -8847,7 +8602,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["globalthis", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/globalthis-npm-1.0.4-de22ac6193-10c0.zip/node_modules/globalthis/",\
+        "packageLocation": "../../../../.yarn/berry/cache/globalthis-npm-1.0.4-de22ac6193-10c0.zip/node_modules/globalthis/",\
         "packageDependencies": [\
           ["define-properties", "npm:1.2.1"],\
           ["globalthis", "npm:1.0.4"],\
@@ -8858,7 +8613,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["gopd", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/gopd-npm-1.2.0-df89ffa78e-10c0.zip/node_modules/gopd/",\
+        "packageLocation": "../../../../.yarn/berry/cache/gopd-npm-1.2.0-df89ffa78e-10c0.zip/node_modules/gopd/",\
         "packageDependencies": [\
           ["gopd", "npm:1.2.0"]\
         ],\
@@ -8867,7 +8622,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["graceful-fs", [\
       ["npm:4.2.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/graceful-fs-npm-4.2.11-24bb648a68-10c0.zip/node_modules/graceful-fs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/graceful-fs-npm-4.2.11-24bb648a68-10c0.zip/node_modules/graceful-fs/",\
         "packageDependencies": [\
           ["graceful-fs", "npm:4.2.11"]\
         ],\
@@ -8876,7 +8631,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["has-bigints", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/has-bigints-npm-1.1.0-d481f8ed50-10c0.zip/node_modules/has-bigints/",\
+        "packageLocation": "../../../../.yarn/berry/cache/has-bigints-npm-1.1.0-d481f8ed50-10c0.zip/node_modules/has-bigints/",\
         "packageDependencies": [\
           ["has-bigints", "npm:1.1.0"]\
         ],\
@@ -8885,14 +8640,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["has-flag", [\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/has-flag-npm-3.0.0-16ac11fe05-10c0.zip/node_modules/has-flag/",\
+        "packageLocation": "../../../../.yarn/berry/cache/has-flag-npm-3.0.0-16ac11fe05-10c0.zip/node_modules/has-flag/",\
         "packageDependencies": [\
           ["has-flag", "npm:3.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/has-flag-npm-4.0.0-32af9f0536-10c0.zip/node_modules/has-flag/",\
+        "packageLocation": "../../../../.yarn/berry/cache/has-flag-npm-4.0.0-32af9f0536-10c0.zip/node_modules/has-flag/",\
         "packageDependencies": [\
           ["has-flag", "npm:4.0.0"]\
         ],\
@@ -8901,7 +8656,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["has-property-descriptors", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/has-property-descriptors-npm-1.0.2-d7077d09f1-10c0.zip/node_modules/has-property-descriptors/",\
+        "packageLocation": "../../../../.yarn/berry/cache/has-property-descriptors-npm-1.0.2-d7077d09f1-10c0.zip/node_modules/has-property-descriptors/",\
         "packageDependencies": [\
           ["es-define-property", "npm:1.0.1"],\
           ["has-property-descriptors", "npm:1.0.2"]\
@@ -8911,7 +8666,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["has-proto", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/has-proto-npm-1.2.0-0108d177d3-10c0.zip/node_modules/has-proto/",\
+        "packageLocation": "../../../../.yarn/berry/cache/has-proto-npm-1.2.0-0108d177d3-10c0.zip/node_modules/has-proto/",\
         "packageDependencies": [\
           ["dunder-proto", "npm:1.0.1"],\
           ["has-proto", "npm:1.2.0"]\
@@ -8921,7 +8676,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["has-symbols", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/has-symbols-npm-1.1.0-9aa7dc2ac1-10c0.zip/node_modules/has-symbols/",\
+        "packageLocation": "../../../../.yarn/berry/cache/has-symbols-npm-1.1.0-9aa7dc2ac1-10c0.zip/node_modules/has-symbols/",\
         "packageDependencies": [\
           ["has-symbols", "npm:1.1.0"]\
         ],\
@@ -8930,7 +8685,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["has-tostringtag", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/has-tostringtag-npm-1.0.2-74a4800369-10c0.zip/node_modules/has-tostringtag/",\
+        "packageLocation": "../../../../.yarn/berry/cache/has-tostringtag-npm-1.0.2-74a4800369-10c0.zip/node_modules/has-tostringtag/",\
         "packageDependencies": [\
           ["has-symbols", "npm:1.1.0"],\
           ["has-tostringtag", "npm:1.0.2"]\
@@ -8940,7 +8695,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["hasown", [\
       ["npm:2.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hasown-npm-2.0.4-75e16c9c2a-10c0.zip/node_modules/hasown/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hasown-npm-2.0.4-75e16c9c2a-10c0.zip/node_modules/hasown/",\
         "packageDependencies": [\
           ["function-bind", "npm:1.1.2"],\
           ["hasown", "npm:2.0.4"]\
@@ -8950,21 +8705,21 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["hermes-estree", [\
       ["npm:0.29.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hermes-estree-npm-0.29.1-eef82fa8e7-10c0.zip/node_modules/hermes-estree/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hermes-estree-npm-0.29.1-eef82fa8e7-10c0.zip/node_modules/hermes-estree/",\
         "packageDependencies": [\
           ["hermes-estree", "npm:0.29.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:0.32.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hermes-estree-npm-0.32.0-db6c9d651c-10c0.zip/node_modules/hermes-estree/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hermes-estree-npm-0.32.0-db6c9d651c-10c0.zip/node_modules/hermes-estree/",\
         "packageDependencies": [\
           ["hermes-estree", "npm:0.32.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:0.35.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hermes-estree-npm-0.35.0-36cd428a6e-10c0.zip/node_modules/hermes-estree/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hermes-estree-npm-0.35.0-36cd428a6e-10c0.zip/node_modules/hermes-estree/",\
         "packageDependencies": [\
           ["hermes-estree", "npm:0.35.0"]\
         ],\
@@ -8973,7 +8728,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["hermes-parser", [\
       ["npm:0.29.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hermes-parser-npm-0.29.1-0e3ba3489a-10c0.zip/node_modules/hermes-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hermes-parser-npm-0.29.1-0e3ba3489a-10c0.zip/node_modules/hermes-parser/",\
         "packageDependencies": [\
           ["hermes-estree", "npm:0.29.1"],\
           ["hermes-parser", "npm:0.29.1"]\
@@ -8981,7 +8736,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.32.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hermes-parser-npm-0.32.0-c22cf2b126-10c0.zip/node_modules/hermes-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hermes-parser-npm-0.32.0-c22cf2b126-10c0.zip/node_modules/hermes-parser/",\
         "packageDependencies": [\
           ["hermes-estree", "npm:0.32.0"],\
           ["hermes-parser", "npm:0.32.0"]\
@@ -8989,7 +8744,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.35.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hermes-parser-npm-0.35.0-0093806764-10c0.zip/node_modules/hermes-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hermes-parser-npm-0.35.0-0093806764-10c0.zip/node_modules/hermes-parser/",\
         "packageDependencies": [\
           ["hermes-estree", "npm:0.35.0"],\
           ["hermes-parser", "npm:0.35.0"]\
@@ -8999,7 +8754,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["hoist-non-react-statics", [\
       ["npm:3.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hoist-non-react-statics-npm-3.3.2-e7b709e6c1-10c0.zip/node_modules/hoist-non-react-statics/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hoist-non-react-statics-npm-3.3.2-e7b709e6c1-10c0.zip/node_modules/hoist-non-react-statics/",\
         "packageDependencies": [\
           ["hoist-non-react-statics", "npm:3.3.2"],\
           ["react-is", "npm:16.13.1"]\
@@ -9009,7 +8764,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["hosted-git-info", [\
       ["npm:7.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/hosted-git-info-npm-7.0.2-cd527dd33f-10c0.zip/node_modules/hosted-git-info/",\
+        "packageLocation": "../../../../.yarn/berry/cache/hosted-git-info-npm-7.0.2-cd527dd33f-10c0.zip/node_modules/hosted-git-info/",\
         "packageDependencies": [\
           ["hosted-git-info", "npm:7.0.2"],\
           ["lru-cache", "npm:10.4.3"]\
@@ -9019,7 +8774,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["html-parse-stringify", [\
       ["npm:3.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/html-parse-stringify-npm-3.0.1-5762cd4b01-10c0.zip/node_modules/html-parse-stringify/",\
+        "packageLocation": "../../../../.yarn/berry/cache/html-parse-stringify-npm-3.0.1-5762cd4b01-10c0.zip/node_modules/html-parse-stringify/",\
         "packageDependencies": [\
           ["html-parse-stringify", "npm:3.0.1"],\
           ["void-elements", "npm:3.1.0"]\
@@ -9029,7 +8784,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["http-errors", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/http-errors-npm-2.0.1-6d19ab492e-10c0.zip/node_modules/http-errors/",\
+        "packageLocation": "../../../../.yarn/berry/cache/http-errors-npm-2.0.1-6d19ab492e-10c0.zip/node_modules/http-errors/",\
         "packageDependencies": [\
           ["depd", "npm:2.0.0"],\
           ["http-errors", "npm:2.0.1"],\
@@ -9043,7 +8798,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["https-proxy-agent", [\
       ["npm:5.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/https-proxy-agent-npm-5.0.1-42d65f358e-10c0.zip/node_modules/https-proxy-agent/",\
+        "packageLocation": "../../../../.yarn/berry/cache/https-proxy-agent-npm-5.0.1-42d65f358e-10c0.zip/node_modules/https-proxy-agent/",\
         "packageDependencies": [\
           ["agent-base", "npm:6.0.2"],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
@@ -9052,7 +8807,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:7.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/https-proxy-agent-npm-7.0.6-27a95c2690-10c0.zip/node_modules/https-proxy-agent/",\
+        "packageLocation": "../../../../.yarn/berry/cache/https-proxy-agent-npm-7.0.6-27a95c2690-10c0.zip/node_modules/https-proxy-agent/",\
         "packageDependencies": [\
           ["agent-base", "npm:7.1.4"],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
@@ -9063,14 +8818,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["i18next", [\
       ["npm:25.10.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/i18next-npm-25.10.10-fe3144fcbf-10c0.zip/node_modules/i18next/",\
+        "packageLocation": "../../../../.yarn/berry/cache/i18next-npm-25.10.10-fe3144fcbf-10c0.zip/node_modules/i18next/",\
         "packageDependencies": [\
           ["i18next", "npm:25.10.10"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:25.10.10", {\
-        "packageLocation": "./.yarn/__virtual__/i18next-virtual-5e0ebacde1/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/i18next-npm-25.10.10-fe3144fcbf-10c0.zip/node_modules/i18next/",\
+        "packageLocation": "./.yarn/__virtual__/i18next-virtual-5e0ebacde1/5/.yarn/berry/cache/i18next-npm-25.10.10-fe3144fcbf-10c0.zip/node_modules/i18next/",\
         "packageDependencies": [\
           ["@babel/runtime", "npm:7.29.7"],\
           ["@types/typescript", null],\
@@ -9086,7 +8841,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ieee754", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ieee754-npm-1.2.1-fb63b3caeb-10c0.zip/node_modules/ieee754/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ieee754-npm-1.2.1-fb63b3caeb-10c0.zip/node_modules/ieee754/",\
         "packageDependencies": [\
           ["ieee754", "npm:1.2.1"]\
         ],\
@@ -9095,14 +8850,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ignore", [\
       ["npm:5.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ignore-npm-5.3.2-346d3ba017-10c0.zip/node_modules/ignore/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ignore-npm-5.3.2-346d3ba017-10c0.zip/node_modules/ignore/",\
         "packageDependencies": [\
           ["ignore", "npm:5.3.2"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:7.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ignore-npm-7.0.5-dea34ee430-10c0.zip/node_modules/ignore/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ignore-npm-7.0.5-dea34ee430-10c0.zip/node_modules/ignore/",\
         "packageDependencies": [\
           ["ignore", "npm:7.0.5"]\
         ],\
@@ -9111,7 +8866,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["image-size", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/image-size-npm-1.2.1-e285f3c080-10c0.zip/node_modules/image-size/",\
+        "packageLocation": "../../../../.yarn/berry/cache/image-size-npm-1.2.1-e285f3c080-10c0.zip/node_modules/image-size/",\
         "packageDependencies": [\
           ["image-size", "npm:1.2.1"],\
           ["queue", "npm:6.0.2"]\
@@ -9121,7 +8876,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["import-fresh", [\
       ["npm:3.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/import-fresh-npm-3.3.1-1916794950-10c0.zip/node_modules/import-fresh/",\
+        "packageLocation": "../../../../.yarn/berry/cache/import-fresh-npm-3.3.1-1916794950-10c0.zip/node_modules/import-fresh/",\
         "packageDependencies": [\
           ["import-fresh", "npm:3.3.1"],\
           ["parent-module", "npm:1.0.1"],\
@@ -9132,7 +8887,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["imurmurhash", [\
       ["npm:0.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/imurmurhash-npm-0.1.4-610c5068a0-10c0.zip/node_modules/imurmurhash/",\
+        "packageLocation": "../../../../.yarn/berry/cache/imurmurhash-npm-0.1.4-610c5068a0-10c0.zip/node_modules/imurmurhash/",\
         "packageDependencies": [\
           ["imurmurhash", "npm:0.1.4"]\
         ],\
@@ -9141,7 +8896,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["inflight", [\
       ["npm:1.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/inflight-npm-1.0.6-ccedb4b908-10c0.zip/node_modules/inflight/",\
+        "packageLocation": "../../../../.yarn/berry/cache/inflight-npm-1.0.6-ccedb4b908-10c0.zip/node_modules/inflight/",\
         "packageDependencies": [\
           ["inflight", "npm:1.0.6"],\
           ["once", "npm:1.4.0"],\
@@ -9152,7 +8907,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["inherits", [\
       ["npm:2.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/inherits-npm-2.0.4-c66b3957a0-10c0.zip/node_modules/inherits/",\
+        "packageLocation": "../../../../.yarn/berry/cache/inherits-npm-2.0.4-c66b3957a0-10c0.zip/node_modules/inherits/",\
         "packageDependencies": [\
           ["inherits", "npm:2.0.4"]\
         ],\
@@ -9161,7 +8916,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ini", [\
       ["npm:1.3.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ini-npm-1.3.8-fb5040b4c0-10c0.zip/node_modules/ini/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ini-npm-1.3.8-fb5040b4c0-10c0.zip/node_modules/ini/",\
         "packageDependencies": [\
           ["ini", "npm:1.3.8"]\
         ],\
@@ -9170,7 +8925,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["internal-slot", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/internal-slot-npm-1.1.0-269ac0e8be-10c0.zip/node_modules/internal-slot/",\
+        "packageLocation": "../../../../.yarn/berry/cache/internal-slot-npm-1.1.0-269ac0e8be-10c0.zip/node_modules/internal-slot/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["hasown", "npm:2.0.4"],\
@@ -9182,7 +8937,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["invariant", [\
       ["npm:2.2.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/invariant-npm-2.2.4-717fbdb119-10c0.zip/node_modules/invariant/",\
+        "packageLocation": "../../../../.yarn/berry/cache/invariant-npm-2.2.4-717fbdb119-10c0.zip/node_modules/invariant/",\
         "packageDependencies": [\
           ["invariant", "npm:2.2.4"],\
           ["loose-envify", "npm:1.4.0"]\
@@ -9192,7 +8947,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-array-buffer", [\
       ["npm:3.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-array-buffer-npm-3.0.5-8f0828e156-10c0.zip/node_modules/is-array-buffer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-array-buffer-npm-3.0.5-8f0828e156-10c0.zip/node_modules/is-array-buffer/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -9204,7 +8959,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-arrayish", [\
       ["npm:0.3.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-arrayish-npm-0.3.4-1f3b251b0c-10c0.zip/node_modules/is-arrayish/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-arrayish-npm-0.3.4-1f3b251b0c-10c0.zip/node_modules/is-arrayish/",\
         "packageDependencies": [\
           ["is-arrayish", "npm:0.3.4"]\
         ],\
@@ -9213,7 +8968,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-async-function", [\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-async-function-npm-2.1.1-547309fbf2-10c0.zip/node_modules/is-async-function/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-async-function-npm-2.1.1-547309fbf2-10c0.zip/node_modules/is-async-function/",\
         "packageDependencies": [\
           ["async-function", "npm:1.0.0"],\
           ["call-bound", "npm:1.0.4"],\
@@ -9227,7 +8982,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-bigint", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-bigint-npm-1.1.0-963b4e89e1-10c0.zip/node_modules/is-bigint/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-bigint-npm-1.1.0-963b4e89e1-10c0.zip/node_modules/is-bigint/",\
         "packageDependencies": [\
           ["has-bigints", "npm:1.1.0"],\
           ["is-bigint", "npm:1.1.0"]\
@@ -9237,7 +8992,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-boolean-object", [\
       ["npm:1.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-boolean-object-npm-1.2.2-ceb8c82b17-10c0.zip/node_modules/is-boolean-object/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-boolean-object-npm-1.2.2-ceb8c82b17-10c0.zip/node_modules/is-boolean-object/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["has-tostringtag", "npm:1.0.2"],\
@@ -9248,7 +9003,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-bun-module", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-bun-module-npm-2.0.0-820a4713ec-10c0.zip/node_modules/is-bun-module/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-bun-module-npm-2.0.0-820a4713ec-10c0.zip/node_modules/is-bun-module/",\
         "packageDependencies": [\
           ["is-bun-module", "npm:2.0.0"],\
           ["semver", "npm:7.8.5"]\
@@ -9258,7 +9013,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-callable", [\
       ["npm:1.2.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-callable-npm-1.2.7-808a303e61-10c0.zip/node_modules/is-callable/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-callable-npm-1.2.7-808a303e61-10c0.zip/node_modules/is-callable/",\
         "packageDependencies": [\
           ["is-callable", "npm:1.2.7"]\
         ],\
@@ -9267,7 +9022,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-core-module", [\
       ["npm:2.16.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-core-module-npm-2.16.2-f7b0e85c93-10c0.zip/node_modules/is-core-module/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-core-module-npm-2.16.2-f7b0e85c93-10c0.zip/node_modules/is-core-module/",\
         "packageDependencies": [\
           ["hasown", "npm:2.0.4"],\
           ["is-core-module", "npm:2.16.2"]\
@@ -9277,7 +9032,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-data-view", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-data-view-npm-1.0.2-8a9e34c5e6-10c0.zip/node_modules/is-data-view/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-data-view-npm-1.0.2-8a9e34c5e6-10c0.zip/node_modules/is-data-view/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["get-intrinsic", "npm:1.3.1"],\
@@ -9289,7 +9044,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-date-object", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-date-object-npm-1.1.0-c444eba828-10c0.zip/node_modules/is-date-object/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-date-object-npm-1.1.0-c444eba828-10c0.zip/node_modules/is-date-object/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["has-tostringtag", "npm:1.0.2"],\
@@ -9300,7 +9055,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-docker", [\
       ["npm:2.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-docker-npm-2.2.1-3f18a53aff-10c0.zip/node_modules/is-docker/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-docker-npm-2.2.1-3f18a53aff-10c0.zip/node_modules/is-docker/",\
         "packageDependencies": [\
           ["is-docker", "npm:2.2.1"]\
         ],\
@@ -9309,7 +9064,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-document.all", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-document.all-npm-1.0.0-8651a8369d-10c0.zip/node_modules/is-document.all/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-document.all-npm-1.0.0-8651a8369d-10c0.zip/node_modules/is-document.all/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["is-document.all", "npm:1.0.0"]\
@@ -9319,7 +9074,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-extglob", [\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-extglob-npm-2.1.1-0870ea68b5-10c0.zip/node_modules/is-extglob/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-extglob-npm-2.1.1-0870ea68b5-10c0.zip/node_modules/is-extglob/",\
         "packageDependencies": [\
           ["is-extglob", "npm:2.1.1"]\
         ],\
@@ -9328,7 +9083,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-finalizationregistry", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-finalizationregistry-npm-1.1.1-f9cad6c9aa-10c0.zip/node_modules/is-finalizationregistry/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-finalizationregistry-npm-1.1.1-f9cad6c9aa-10c0.zip/node_modules/is-finalizationregistry/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["is-finalizationregistry", "npm:1.1.1"]\
@@ -9338,7 +9093,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-fullwidth-code-point", [\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-fullwidth-code-point-npm-3.0.0-1ecf4ebee5-10c0.zip/node_modules/is-fullwidth-code-point/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-fullwidth-code-point-npm-3.0.0-1ecf4ebee5-10c0.zip/node_modules/is-fullwidth-code-point/",\
         "packageDependencies": [\
           ["is-fullwidth-code-point", "npm:3.0.0"]\
         ],\
@@ -9347,7 +9102,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-generator-function", [\
       ["npm:1.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-generator-function-npm-1.1.2-d0a84b1a72-10c0.zip/node_modules/is-generator-function/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-generator-function-npm-1.1.2-d0a84b1a72-10c0.zip/node_modules/is-generator-function/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["generator-function", "npm:2.0.1"],\
@@ -9361,7 +9116,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-glob", [\
       ["npm:4.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-glob-npm-4.0.3-cb87bf1bdb-10c0.zip/node_modules/is-glob/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-glob-npm-4.0.3-cb87bf1bdb-10c0.zip/node_modules/is-glob/",\
         "packageDependencies": [\
           ["is-extglob", "npm:2.1.1"],\
           ["is-glob", "npm:4.0.3"]\
@@ -9371,7 +9126,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-map", [\
       ["npm:2.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-map-npm-2.0.3-9e061e76e3-10c0.zip/node_modules/is-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-map-npm-2.0.3-9e061e76e3-10c0.zip/node_modules/is-map/",\
         "packageDependencies": [\
           ["is-map", "npm:2.0.3"]\
         ],\
@@ -9380,7 +9135,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-negative-zero", [\
       ["npm:2.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-negative-zero-npm-2.0.3-d06b09e322-10c0.zip/node_modules/is-negative-zero/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-negative-zero-npm-2.0.3-d06b09e322-10c0.zip/node_modules/is-negative-zero/",\
         "packageDependencies": [\
           ["is-negative-zero", "npm:2.0.3"]\
         ],\
@@ -9389,7 +9144,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-number", [\
       ["npm:7.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-number-npm-7.0.0-060086935c-10c0.zip/node_modules/is-number/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-number-npm-7.0.0-060086935c-10c0.zip/node_modules/is-number/",\
         "packageDependencies": [\
           ["is-number", "npm:7.0.0"]\
         ],\
@@ -9398,7 +9153,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-number-object", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-number-object-npm-1.1.1-010c417fc6-10c0.zip/node_modules/is-number-object/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-number-object-npm-1.1.1-010c417fc6-10c0.zip/node_modules/is-number-object/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["has-tostringtag", "npm:1.0.2"],\
@@ -9409,7 +9164,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-plain-obj", [\
       ["npm:2.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-plain-obj-npm-2.1.0-8dffd7ae9c-10c0.zip/node_modules/is-plain-obj/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-plain-obj-npm-2.1.0-8dffd7ae9c-10c0.zip/node_modules/is-plain-obj/",\
         "packageDependencies": [\
           ["is-plain-obj", "npm:2.1.0"]\
         ],\
@@ -9418,7 +9173,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-regex", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-regex-npm-1.2.1-70a484f2c8-10c0.zip/node_modules/is-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-regex-npm-1.2.1-70a484f2c8-10c0.zip/node_modules/is-regex/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["gopd", "npm:1.2.0"],\
@@ -9431,7 +9186,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-set", [\
       ["npm:2.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-set-npm-2.0.3-1b72c9a855-10c0.zip/node_modules/is-set/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-set-npm-2.0.3-1b72c9a855-10c0.zip/node_modules/is-set/",\
         "packageDependencies": [\
           ["is-set", "npm:2.0.3"]\
         ],\
@@ -9440,7 +9195,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-shared-array-buffer", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-shared-array-buffer-npm-1.0.4-70c977585b-10c0.zip/node_modules/is-shared-array-buffer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-shared-array-buffer-npm-1.0.4-70c977585b-10c0.zip/node_modules/is-shared-array-buffer/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["is-shared-array-buffer", "npm:1.0.4"]\
@@ -9450,7 +9205,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-string", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-string-npm-1.1.1-d2c4f9f448-10c0.zip/node_modules/is-string/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-string-npm-1.1.1-d2c4f9f448-10c0.zip/node_modules/is-string/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["has-tostringtag", "npm:1.0.2"],\
@@ -9461,7 +9216,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-symbol", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-symbol-npm-1.1.1-f17b666ca9-10c0.zip/node_modules/is-symbol/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-symbol-npm-1.1.1-f17b666ca9-10c0.zip/node_modules/is-symbol/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["has-symbols", "npm:1.1.0"],\
@@ -9473,7 +9228,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-typed-array", [\
       ["npm:1.1.15", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-typed-array-npm-1.1.15-33aa18e28f-10c0.zip/node_modules/is-typed-array/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-typed-array-npm-1.1.15-33aa18e28f-10c0.zip/node_modules/is-typed-array/",\
         "packageDependencies": [\
           ["is-typed-array", "npm:1.1.15"],\
           ["which-typed-array", "npm:1.1.22"]\
@@ -9481,18 +9236,9 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["is-unicode-supported", [\
-      ["npm:0.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-unicode-supported-npm-0.1.0-0833e1bbfb-10c0.zip/node_modules/is-unicode-supported/",\
-        "packageDependencies": [\
-          ["is-unicode-supported", "npm:0.1.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["is-weakmap", [\
       ["npm:2.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-weakmap-npm-2.0.2-ced3cab2dc-10c0.zip/node_modules/is-weakmap/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-weakmap-npm-2.0.2-ced3cab2dc-10c0.zip/node_modules/is-weakmap/",\
         "packageDependencies": [\
           ["is-weakmap", "npm:2.0.2"]\
         ],\
@@ -9501,7 +9247,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-weakref", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-weakref-npm-1.1.1-e6458807f4-10c0.zip/node_modules/is-weakref/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-weakref-npm-1.1.1-e6458807f4-10c0.zip/node_modules/is-weakref/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["is-weakref", "npm:1.1.1"]\
@@ -9511,7 +9257,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-weakset", [\
       ["npm:2.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-weakset-npm-2.0.4-155b83e84b-10c0.zip/node_modules/is-weakset/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-weakset-npm-2.0.4-155b83e84b-10c0.zip/node_modules/is-weakset/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["get-intrinsic", "npm:1.3.1"],\
@@ -9522,7 +9268,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["is-wsl", [\
       ["npm:2.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/is-wsl-npm-2.2.0-2ba10d6393-10c0.zip/node_modules/is-wsl/",\
+        "packageLocation": "../../../../.yarn/berry/cache/is-wsl-npm-2.2.0-2ba10d6393-10c0.zip/node_modules/is-wsl/",\
         "packageDependencies": [\
           ["is-docker", "npm:2.2.1"],\
           ["is-wsl", "npm:2.2.0"]\
@@ -9532,7 +9278,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["isarray", [\
       ["npm:2.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/isarray-npm-2.0.5-4ba522212d-10c0.zip/node_modules/isarray/",\
+        "packageLocation": "../../../../.yarn/berry/cache/isarray-npm-2.0.5-4ba522212d-10c0.zip/node_modules/isarray/",\
         "packageDependencies": [\
           ["isarray", "npm:2.0.5"]\
         ],\
@@ -9541,14 +9287,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["isexe", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/isexe-npm-2.0.0-b58870bd2e-10c0.zip/node_modules/isexe/",\
+        "packageLocation": "../../../../.yarn/berry/cache/isexe-npm-2.0.0-b58870bd2e-10c0.zip/node_modules/isexe/",\
         "packageDependencies": [\
           ["isexe", "npm:2.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/isexe-npm-4.0.0-588229ad74-10c0.zip/node_modules/isexe/",\
+        "packageLocation": "../../../../.yarn/berry/cache/isexe-npm-4.0.0-588229ad74-10c0.zip/node_modules/isexe/",\
         "packageDependencies": [\
           ["isexe", "npm:4.0.0"]\
         ],\
@@ -9557,7 +9303,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["istanbul-lib-coverage", [\
       ["npm:3.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/istanbul-lib-coverage-npm-3.2.2-5c0526e059-10c0.zip/node_modules/istanbul-lib-coverage/",\
+        "packageLocation": "../../../../.yarn/berry/cache/istanbul-lib-coverage-npm-3.2.2-5c0526e059-10c0.zip/node_modules/istanbul-lib-coverage/",\
         "packageDependencies": [\
           ["istanbul-lib-coverage", "npm:3.2.2"]\
         ],\
@@ -9566,7 +9312,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["istanbul-lib-instrument", [\
       ["npm:5.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/istanbul-lib-instrument-npm-5.2.1-1b3ad719a9-10c0.zip/node_modules/istanbul-lib-instrument/",\
+        "packageLocation": "../../../../.yarn/berry/cache/istanbul-lib-instrument-npm-5.2.1-1b3ad719a9-10c0.zip/node_modules/istanbul-lib-instrument/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/parser", "npm:7.29.7"],\
@@ -9580,7 +9326,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["iterator.prototype", [\
       ["npm:1.1.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/iterator.prototype-npm-1.1.5-923c4c9977-10c0.zip/node_modules/iterator.prototype/",\
+        "packageLocation": "../../../../.yarn/berry/cache/iterator.prototype-npm-1.1.5-923c4c9977-10c0.zip/node_modules/iterator.prototype/",\
         "packageDependencies": [\
           ["define-data-property", "npm:1.1.4"],\
           ["es-object-atoms", "npm:1.1.2"],\
@@ -9594,17 +9340,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["jackspeak", [\
-      ["npm:3.4.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jackspeak-npm-3.4.3-546bfad080-10c0.zip/node_modules/jackspeak/",\
-        "packageDependencies": [\
-          ["@isaacs/cliui", "npm:8.0.2"],\
-          ["@pkgjs/parseargs", "npm:0.11.0"],\
-          ["jackspeak", "npm:3.4.3"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:4.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jackspeak-npm-4.2.3-f109d7d54c-10c0.zip/node_modules/jackspeak/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jackspeak-npm-4.2.3-f109d7d54c-10c0.zip/node_modules/jackspeak/",\
         "packageDependencies": [\
           ["@isaacs/cliui", "npm:9.0.0"],\
           ["jackspeak", "npm:4.2.3"]\
@@ -9614,7 +9351,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-environment-node", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-environment-node-npm-29.7.0-860b5e25ec-10c0.zip/node_modules/jest-environment-node/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-environment-node-npm-29.7.0-860b5e25ec-10c0.zip/node_modules/jest-environment-node/",\
         "packageDependencies": [\
           ["@jest/environment", "npm:29.7.0"],\
           ["@jest/fake-timers", "npm:29.7.0"],\
@@ -9629,7 +9366,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-get-type", [\
       ["npm:29.6.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-get-type-npm-29.6.3-500477292e-10c0.zip/node_modules/jest-get-type/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-get-type-npm-29.6.3-500477292e-10c0.zip/node_modules/jest-get-type/",\
         "packageDependencies": [\
           ["jest-get-type", "npm:29.6.3"]\
         ],\
@@ -9638,7 +9375,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-haste-map", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-haste-map-npm-29.7.0-e3be419eff-10c0.zip/node_modules/jest-haste-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-haste-map-npm-29.7.0-e3be419eff-10c0.zip/node_modules/jest-haste-map/",\
         "packageDependencies": [\
           ["@jest/types", "npm:29.6.3"],\
           ["@types/graceful-fs", "npm:4.1.9"],\
@@ -9659,7 +9396,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-message-util", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-message-util-npm-29.7.0-7f88b6e8d1-10c0.zip/node_modules/jest-message-util/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-message-util-npm-29.7.0-7f88b6e8d1-10c0.zip/node_modules/jest-message-util/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@jest/types", "npm:29.6.3"],\
@@ -9677,7 +9414,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-mock", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-mock-npm-29.7.0-22c4769d06-10c0.zip/node_modules/jest-mock/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-mock-npm-29.7.0-22c4769d06-10c0.zip/node_modules/jest-mock/",\
         "packageDependencies": [\
           ["@jest/types", "npm:29.6.3"],\
           ["@types/node", "npm:26.0.1"],\
@@ -9689,7 +9426,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-regex-util", [\
       ["npm:29.6.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-regex-util-npm-29.6.3-568e0094e2-10c0.zip/node_modules/jest-regex-util/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-regex-util-npm-29.6.3-568e0094e2-10c0.zip/node_modules/jest-regex-util/",\
         "packageDependencies": [\
           ["jest-regex-util", "npm:29.6.3"]\
         ],\
@@ -9698,7 +9435,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-util", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-util-npm-29.7.0-ff1d59714b-10c0.zip/node_modules/jest-util/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-util-npm-29.7.0-ff1d59714b-10c0.zip/node_modules/jest-util/",\
         "packageDependencies": [\
           ["@jest/types", "npm:29.6.3"],\
           ["@types/node", "npm:26.0.1"],\
@@ -9713,7 +9450,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-validate", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-validate-npm-29.7.0-795ac5ede8-10c0.zip/node_modules/jest-validate/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-validate-npm-29.7.0-795ac5ede8-10c0.zip/node_modules/jest-validate/",\
         "packageDependencies": [\
           ["@jest/types", "npm:29.6.3"],\
           ["camelcase", "npm:6.3.0"],\
@@ -9728,7 +9465,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jest-worker", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jest-worker-npm-29.7.0-4d3567fed6-10c0.zip/node_modules/jest-worker/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jest-worker-npm-29.7.0-4d3567fed6-10c0.zip/node_modules/jest-worker/",\
         "packageDependencies": [\
           ["@types/node", "npm:26.0.1"],\
           ["jest-util", "npm:29.7.0"],\
@@ -9741,7 +9478,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jimp-compact", [\
       ["npm:0.16.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jimp-compact-npm-0.16.1-c267fe2ca9-10c0.zip/node_modules/jimp-compact/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jimp-compact-npm-0.16.1-c267fe2ca9-10c0.zip/node_modules/jimp-compact/",\
         "packageDependencies": [\
           ["jimp-compact", "npm:0.16.1"]\
         ],\
@@ -9750,7 +9487,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["js-tokens", [\
       ["npm:4.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/js-tokens-npm-4.0.0-0ac852e9e2-10c0.zip/node_modules/js-tokens/",\
+        "packageLocation": "../../../../.yarn/berry/cache/js-tokens-npm-4.0.0-0ac852e9e2-10c0.zip/node_modules/js-tokens/",\
         "packageDependencies": [\
           ["js-tokens", "npm:4.0.0"]\
         ],\
@@ -9759,7 +9496,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["js-yaml", [\
       ["npm:3.14.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/js-yaml-npm-3.14.2-debd9d20c3-10c0.zip/node_modules/js-yaml/",\
+        "packageLocation": "../../../../.yarn/berry/cache/js-yaml-npm-3.14.2-debd9d20c3-10c0.zip/node_modules/js-yaml/",\
         "packageDependencies": [\
           ["argparse", "npm:1.0.10"],\
           ["esprima", "npm:4.0.1"],\
@@ -9768,7 +9505,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:4.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/js-yaml-npm-4.2.0-0ab78512c1-10c0.zip/node_modules/js-yaml/",\
+        "packageLocation": "../../../../.yarn/berry/cache/js-yaml-npm-4.2.0-0ab78512c1-10c0.zip/node_modules/js-yaml/",\
         "packageDependencies": [\
           ["argparse", "npm:2.0.1"],\
           ["js-yaml", "npm:4.2.0"]\
@@ -9778,7 +9515,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jsc-safe-url", [\
       ["npm:0.2.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jsc-safe-url-npm-0.2.4-4c5f8d6d7b-10c0.zip/node_modules/jsc-safe-url/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jsc-safe-url-npm-0.2.4-4c5f8d6d7b-10c0.zip/node_modules/jsc-safe-url/",\
         "packageDependencies": [\
           ["jsc-safe-url", "npm:0.2.4"]\
         ],\
@@ -9787,7 +9524,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["jsesc", [\
       ["npm:3.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jsesc-npm-3.1.0-2f4f998cd7-10c0.zip/node_modules/jsesc/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jsesc-npm-3.1.0-2f4f998cd7-10c0.zip/node_modules/jsesc/",\
         "packageDependencies": [\
           ["jsesc", "npm:3.1.0"]\
         ],\
@@ -9796,7 +9533,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["json-buffer", [\
       ["npm:3.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/json-buffer-npm-3.0.1-f8f6d20603-10c0.zip/node_modules/json-buffer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/json-buffer-npm-3.0.1-f8f6d20603-10c0.zip/node_modules/json-buffer/",\
         "packageDependencies": [\
           ["json-buffer", "npm:3.0.1"]\
         ],\
@@ -9805,37 +9542,23 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["json-schema-traverse", [\
       ["npm:0.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/json-schema-traverse-npm-0.4.1-4759091693-10c0.zip/node_modules/json-schema-traverse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/json-schema-traverse-npm-0.4.1-4759091693-10c0.zip/node_modules/json-schema-traverse/",\
         "packageDependencies": [\
           ["json-schema-traverse", "npm:0.4.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/json-schema-traverse-npm-1.0.0-fb3684f4f0-10c0.zip/node_modules/json-schema-traverse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/json-schema-traverse-npm-1.0.0-fb3684f4f0-10c0.zip/node_modules/json-schema-traverse/",\
         "packageDependencies": [\
           ["json-schema-traverse", "npm:1.0.0"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["json-stable-stringify", [\
-      ["npm:1.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/json-stable-stringify-npm-1.3.0-c40d175094-10c0.zip/node_modules/json-stable-stringify/",\
-        "packageDependencies": [\
-          ["call-bind", "npm:1.0.9"],\
-          ["call-bound", "npm:1.0.4"],\
-          ["isarray", "npm:2.0.5"],\
-          ["json-stable-stringify", "npm:1.3.0"],\
-          ["jsonify", "npm:0.0.1"],\
-          ["object-keys", "npm:1.1.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["json-stable-stringify-without-jsonify", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/json-stable-stringify-without-jsonify-npm-1.0.1-b65772b28b-10c0.zip/node_modules/json-stable-stringify-without-jsonify/",\
+        "packageLocation": "../../../../.yarn/berry/cache/json-stable-stringify-without-jsonify-npm-1.0.1-b65772b28b-10c0.zip/node_modules/json-stable-stringify-without-jsonify/",\
         "packageDependencies": [\
           ["json-stable-stringify-without-jsonify", "npm:1.0.1"]\
         ],\
@@ -9844,7 +9567,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["json5", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/json5-npm-1.0.2-9607f93e30-10c0.zip/node_modules/json5/",\
+        "packageLocation": "../../../../.yarn/berry/cache/json5-npm-1.0.2-9607f93e30-10c0.zip/node_modules/json5/",\
         "packageDependencies": [\
           ["json5", "npm:1.0.2"],\
           ["minimist", "npm:1.2.8"]\
@@ -9852,36 +9575,16 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:2.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/json5-npm-2.2.3-9962c55073-10c0.zip/node_modules/json5/",\
+        "packageLocation": "../../../../.yarn/berry/cache/json5-npm-2.2.3-9962c55073-10c0.zip/node_modules/json5/",\
         "packageDependencies": [\
           ["json5", "npm:2.2.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["jsonfile", [\
-      ["npm:6.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jsonfile-npm-6.2.1-91573c043e-10c0.zip/node_modules/jsonfile/",\
-        "packageDependencies": [\
-          ["graceful-fs", "npm:4.2.11"],\
-          ["jsonfile", "npm:6.2.1"],\
-          ["universalify", "npm:2.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["jsonify", [\
-      ["npm:0.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jsonify-npm-0.0.1-22c28aed92-10c0.zip/node_modules/jsonify/",\
-        "packageDependencies": [\
-          ["jsonify", "npm:0.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["jsx-ast-utils", [\
       ["npm:3.3.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/jsx-ast-utils-npm-3.3.5-114c80f97a-10c0.zip/node_modules/jsx-ast-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/jsx-ast-utils-npm-3.3.5-114c80f97a-10c0.zip/node_modules/jsx-ast-utils/",\
         "packageDependencies": [\
           ["array-includes", "npm:3.1.9"],\
           ["array.prototype.flat", "npm:1.3.3"],\
@@ -9894,7 +9597,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["keyv", [\
       ["npm:4.5.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/keyv-npm-4.5.4-4c8e2cf7f7-10c0.zip/node_modules/keyv/",\
+        "packageLocation": "../../../../.yarn/berry/cache/keyv-npm-4.5.4-4c8e2cf7f7-10c0.zip/node_modules/keyv/",\
         "packageDependencies": [\
           ["json-buffer", "npm:3.0.1"],\
           ["keyv", "npm:4.5.4"]\
@@ -9902,19 +9605,9 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["klaw-sync", [\
-      ["npm:6.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/klaw-sync-npm-6.0.0-251c1a2fa5-10c0.zip/node_modules/klaw-sync/",\
-        "packageDependencies": [\
-          ["graceful-fs", "npm:4.2.11"],\
-          ["klaw-sync", "npm:6.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["kleur", [\
       ["npm:3.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/kleur-npm-3.0.3-f6f53649a4-10c0.zip/node_modules/kleur/",\
+        "packageLocation": "../../../../.yarn/berry/cache/kleur-npm-3.0.3-f6f53649a4-10c0.zip/node_modules/kleur/",\
         "packageDependencies": [\
           ["kleur", "npm:3.0.3"]\
         ],\
@@ -9923,7 +9616,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lan-network", [\
       ["npm:0.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lan-network-npm-0.2.1-4c81cf834e-10c0.zip/node_modules/lan-network/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lan-network-npm-0.2.1-4c81cf834e-10c0.zip/node_modules/lan-network/",\
         "packageDependencies": [\
           ["lan-network", "npm:0.2.1"]\
         ],\
@@ -9932,7 +9625,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["leven", [\
       ["npm:3.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/leven-npm-3.1.0-b7697736a3-10c0.zip/node_modules/leven/",\
+        "packageLocation": "../../../../.yarn/berry/cache/leven-npm-3.1.0-b7697736a3-10c0.zip/node_modules/leven/",\
         "packageDependencies": [\
           ["leven", "npm:3.1.0"]\
         ],\
@@ -9941,7 +9634,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["levn", [\
       ["npm:0.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/levn-npm-0.4.1-d183b2d7bb-10c0.zip/node_modules/levn/",\
+        "packageLocation": "../../../../.yarn/berry/cache/levn-npm-0.4.1-d183b2d7bb-10c0.zip/node_modules/levn/",\
         "packageDependencies": [\
           ["levn", "npm:0.4.1"],\
           ["prelude-ls", "npm:1.2.1"],\
@@ -9952,7 +9645,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lighthouse-logger", [\
       ["npm:1.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lighthouse-logger-npm-1.4.2-04e1728218-10c0.zip/node_modules/lighthouse-logger/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lighthouse-logger-npm-1.4.2-04e1728218-10c0.zip/node_modules/lighthouse-logger/",\
         "packageDependencies": [\
           ["debug", "virtual:55a75d6b53eecd7db4cd99f7cd21a62e8acccdc5f5ca6f93b58377ad5035bc5edd0b12c9d7bc7e9b2b35a852dfc912166d29b6102b57b60527bfcee563b1b4f6#npm:2.6.9"],\
           ["lighthouse-logger", "npm:1.4.2"],\
@@ -9963,7 +9656,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lightningcss", [\
       ["npm:1.32.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lightningcss-npm-1.32.0-9120a09118-10c0.zip/node_modules/lightningcss/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lightningcss-npm-1.32.0-9120a09118-10c0.zip/node_modules/lightningcss/",\
         "packageDependencies": [\
           ["detect-libc", "npm:2.1.2"],\
           ["lightningcss", "npm:1.32.0"],\
@@ -10083,7 +9776,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lines-and-columns", [\
       ["npm:1.2.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lines-and-columns-npm-1.2.4-d6c7cc5799-10c0.zip/node_modules/lines-and-columns/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lines-and-columns-npm-1.2.4-d6c7cc5799-10c0.zip/node_modules/lines-and-columns/",\
         "packageDependencies": [\
           ["lines-and-columns", "npm:1.2.4"]\
         ],\
@@ -10092,7 +9785,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["locate-path", [\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/locate-path-npm-5.0.0-46580c43e4-10c0.zip/node_modules/locate-path/",\
+        "packageLocation": "../../../../.yarn/berry/cache/locate-path-npm-5.0.0-46580c43e4-10c0.zip/node_modules/locate-path/",\
         "packageDependencies": [\
           ["locate-path", "npm:5.0.0"],\
           ["p-locate", "npm:4.1.0"]\
@@ -10100,7 +9793,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:6.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/locate-path-npm-6.0.0-06a1e4c528-10c0.zip/node_modules/locate-path/",\
+        "packageLocation": "../../../../.yarn/berry/cache/locate-path-npm-6.0.0-06a1e4c528-10c0.zip/node_modules/locate-path/",\
         "packageDependencies": [\
           ["locate-path", "npm:6.0.0"],\
           ["p-locate", "npm:5.0.0"]\
@@ -10110,7 +9803,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lodash.debounce", [\
       ["npm:4.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lodash.debounce-npm-4.0.8-f1d6e09799-10c0.zip/node_modules/lodash.debounce/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lodash.debounce-npm-4.0.8-f1d6e09799-10c0.zip/node_modules/lodash.debounce/",\
         "packageDependencies": [\
           ["lodash.debounce", "npm:4.0.8"]\
         ],\
@@ -10119,7 +9812,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lodash.merge", [\
       ["npm:4.6.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lodash.merge-npm-4.6.2-77cb4416bf-10c0.zip/node_modules/lodash.merge/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lodash.merge-npm-4.6.2-77cb4416bf-10c0.zip/node_modules/lodash.merge/",\
         "packageDependencies": [\
           ["lodash.merge", "npm:4.6.2"]\
         ],\
@@ -10128,7 +9821,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lodash.throttle", [\
       ["npm:4.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lodash.throttle-npm-4.1.1-856641af92-10c0.zip/node_modules/lodash.throttle/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lodash.throttle-npm-4.1.1-856641af92-10c0.zip/node_modules/lodash.throttle/",\
         "packageDependencies": [\
           ["lodash.throttle", "npm:4.1.1"]\
         ],\
@@ -10137,26 +9830,17 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["log-symbols", [\
       ["npm:2.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/log-symbols-npm-2.2.0-9541ad4da6-10c0.zip/node_modules/log-symbols/",\
+        "packageLocation": "../../../../.yarn/berry/cache/log-symbols-npm-2.2.0-9541ad4da6-10c0.zip/node_modules/log-symbols/",\
         "packageDependencies": [\
           ["chalk", "npm:2.4.2"],\
           ["log-symbols", "npm:2.2.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:4.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/log-symbols-npm-4.1.0-0a13492d8b-10c0.zip/node_modules/log-symbols/",\
-        "packageDependencies": [\
-          ["chalk", "npm:4.1.2"],\
-          ["is-unicode-supported", "npm:0.1.0"],\
-          ["log-symbols", "npm:4.1.0"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["loose-envify", [\
       ["npm:1.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/loose-envify-npm-1.4.0-6307b72ccf-10c0.zip/node_modules/loose-envify/",\
+        "packageLocation": "../../../../.yarn/berry/cache/loose-envify-npm-1.4.0-6307b72ccf-10c0.zip/node_modules/loose-envify/",\
         "packageDependencies": [\
           ["js-tokens", "npm:4.0.0"],\
           ["loose-envify", "npm:1.4.0"]\
@@ -10166,39 +9850,31 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["lru-cache", [\
       ["npm:10.4.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lru-cache-npm-10.4.3-30c10b861a-10c0.zip/node_modules/lru-cache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lru-cache-npm-10.4.3-30c10b861a-10c0.zip/node_modules/lru-cache/",\
         "packageDependencies": [\
           ["lru-cache", "npm:10.4.3"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:11.5.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lru-cache-npm-11.5.1-8679877966-10c0.zip/node_modules/lru-cache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lru-cache-npm-11.5.1-8679877966-10c0.zip/node_modules/lru-cache/",\
         "packageDependencies": [\
           ["lru-cache", "npm:11.5.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lru-cache-npm-5.1.1-f475882a51-10c0.zip/node_modules/lru-cache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/lru-cache-npm-5.1.1-f475882a51-10c0.zip/node_modules/lru-cache/",\
         "packageDependencies": [\
           ["lru-cache", "npm:5.1.1"],\
           ["yallist", "npm:3.1.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:6.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/lru-cache-npm-6.0.0-b4c8668fe1-10c0.zip/node_modules/lru-cache/",\
-        "packageDependencies": [\
-          ["lru-cache", "npm:6.0.0"],\
-          ["yallist", "npm:4.0.0"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["makeerror", [\
       ["npm:1.0.12", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/makeerror-npm-1.0.12-69abf085d7-10c0.zip/node_modules/makeerror/",\
+        "packageLocation": "../../../../.yarn/berry/cache/makeerror-npm-1.0.12-69abf085d7-10c0.zip/node_modules/makeerror/",\
         "packageDependencies": [\
           ["makeerror", "npm:1.0.12"],\
           ["tmpl", "npm:1.0.5"]\
@@ -10208,7 +9884,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["marky", [\
       ["npm:1.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/marky-npm-1.3.0-3c39b9d49c-10c0.zip/node_modules/marky/",\
+        "packageLocation": "../../../../.yarn/berry/cache/marky-npm-1.3.0-3c39b9d49c-10c0.zip/node_modules/marky/",\
         "packageDependencies": [\
           ["marky", "npm:1.3.0"]\
         ],\
@@ -10217,7 +9893,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["math-intrinsics", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/math-intrinsics-npm-1.1.0-9204d80e7d-10c0.zip/node_modules/math-intrinsics/",\
+        "packageLocation": "../../../../.yarn/berry/cache/math-intrinsics-npm-1.1.0-9204d80e7d-10c0.zip/node_modules/math-intrinsics/",\
         "packageDependencies": [\
           ["math-intrinsics", "npm:1.1.0"]\
         ],\
@@ -10226,7 +9902,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["mdn-data", [\
       ["npm:2.0.14", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mdn-data-npm-2.0.14-0acd669f0d-10c0.zip/node_modules/mdn-data/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mdn-data-npm-2.0.14-0acd669f0d-10c0.zip/node_modules/mdn-data/",\
         "packageDependencies": [\
           ["mdn-data", "npm:2.0.14"]\
         ],\
@@ -10235,7 +9911,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["memoize-one", [\
       ["npm:5.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/memoize-one-npm-5.2.1-ee0f8be979-10c0.zip/node_modules/memoize-one/",\
+        "packageLocation": "../../../../.yarn/berry/cache/memoize-one-npm-5.2.1-ee0f8be979-10c0.zip/node_modules/memoize-one/",\
         "packageDependencies": [\
           ["memoize-one", "npm:5.2.1"]\
         ],\
@@ -10244,7 +9920,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["merge-options", [\
       ["npm:3.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/merge-options-npm-3.0.4-f2ee6b8ea0-10c0.zip/node_modules/merge-options/",\
+        "packageLocation": "../../../../.yarn/berry/cache/merge-options-npm-3.0.4-f2ee6b8ea0-10c0.zip/node_modules/merge-options/",\
         "packageDependencies": [\
           ["is-plain-obj", "npm:2.1.0"],\
           ["merge-options", "npm:3.0.4"]\
@@ -10254,7 +9930,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["merge-stream", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/merge-stream-npm-2.0.0-2ac83efea5-10c0.zip/node_modules/merge-stream/",\
+        "packageLocation": "../../../../.yarn/berry/cache/merge-stream-npm-2.0.0-2ac83efea5-10c0.zip/node_modules/merge-stream/",\
         "packageDependencies": [\
           ["merge-stream", "npm:2.0.0"]\
         ],\
@@ -10263,7 +9939,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-npm-0.83.3-6f86736a59-10c0.zip/node_modules/metro/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-npm-0.83.3-6f86736a59-10c0.zip/node_modules/metro/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/core", "npm:7.29.7"],\
@@ -10310,7 +9986,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-npm-0.83.7-9c922fb950-10c0.zip/node_modules/metro/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-npm-0.83.7-9c922fb950-10c0.zip/node_modules/metro/",\
         "packageDependencies": [\
           ["@babel/code-frame", "npm:7.29.7"],\
           ["@babel/core", "npm:7.29.7"],\
@@ -10358,7 +10034,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-babel-transformer", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-babel-transformer-npm-0.83.3-90796e5b53-10c0.zip/node_modules/metro-babel-transformer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-babel-transformer-npm-0.83.3-90796e5b53-10c0.zip/node_modules/metro-babel-transformer/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10369,7 +10045,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-babel-transformer-npm-0.83.7-659d72a222-10c0.zip/node_modules/metro-babel-transformer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-babel-transformer-npm-0.83.7-659d72a222-10c0.zip/node_modules/metro-babel-transformer/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10383,7 +10059,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-cache", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-cache-npm-0.83.3-c41c81c9b0-10c0.zip/node_modules/metro-cache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-cache-npm-0.83.3-c41c81c9b0-10c0.zip/node_modules/metro-cache/",\
         "packageDependencies": [\
           ["exponential-backoff", "npm:3.1.3"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10394,7 +10070,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-cache-npm-0.83.7-f5363c87b4-10c0.zip/node_modules/metro-cache/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-cache-npm-0.83.7-f5363c87b4-10c0.zip/node_modules/metro-cache/",\
         "packageDependencies": [\
           ["exponential-backoff", "npm:3.1.3"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10407,7 +10083,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-cache-key", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-cache-key-npm-0.83.3-6a94062911-10c0.zip/node_modules/metro-cache-key/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-cache-key-npm-0.83.3-6a94062911-10c0.zip/node_modules/metro-cache-key/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["metro-cache-key", "npm:0.83.3"]\
@@ -10415,7 +10091,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-cache-key-npm-0.83.7-6a047c5b27-10c0.zip/node_modules/metro-cache-key/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-cache-key-npm-0.83.7-6a047c5b27-10c0.zip/node_modules/metro-cache-key/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["metro-cache-key", "npm:0.83.7"]\
@@ -10425,7 +10101,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-config", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-config-npm-0.83.3-4cfe8513b2-10c0.zip/node_modules/metro-config/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-config-npm-0.83.3-4cfe8513b2-10c0.zip/node_modules/metro-config/",\
         "packageDependencies": [\
           ["connect", "npm:3.7.0"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10440,7 +10116,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-config-npm-0.83.7-edd8ac145a-10c0.zip/node_modules/metro-config/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-config-npm-0.83.7-edd8ac145a-10c0.zip/node_modules/metro-config/",\
         "packageDependencies": [\
           ["connect", "npm:3.7.0"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10457,7 +10133,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-core", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-core-npm-0.83.3-126c9de184-10c0.zip/node_modules/metro-core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-core-npm-0.83.3-126c9de184-10c0.zip/node_modules/metro-core/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["lodash.throttle", "npm:4.1.1"],\
@@ -10467,7 +10143,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-core-npm-0.83.7-88fd90f84b-10c0.zip/node_modules/metro-core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-core-npm-0.83.7-88fd90f84b-10c0.zip/node_modules/metro-core/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["lodash.throttle", "npm:4.1.1"],\
@@ -10479,7 +10155,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-file-map", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-file-map-npm-0.83.3-19f8778469-10c0.zip/node_modules/metro-file-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-file-map-npm-0.83.3-19f8778469-10c0.zip/node_modules/metro-file-map/",\
         "packageDependencies": [\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
           ["fb-watchman", "npm:2.0.2"],\
@@ -10495,7 +10171,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-file-map-npm-0.83.7-61293ef06b-10c0.zip/node_modules/metro-file-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-file-map-npm-0.83.7-61293ef06b-10c0.zip/node_modules/metro-file-map/",\
         "packageDependencies": [\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
           ["fb-watchman", "npm:2.0.2"],\
@@ -10513,7 +10189,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-minify-terser", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-minify-terser-npm-0.83.3-35a48c8a7e-10c0.zip/node_modules/metro-minify-terser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-minify-terser-npm-0.83.3-35a48c8a7e-10c0.zip/node_modules/metro-minify-terser/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["metro-minify-terser", "npm:0.83.3"],\
@@ -10522,7 +10198,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-minify-terser-npm-0.83.7-f25baf7485-10c0.zip/node_modules/metro-minify-terser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-minify-terser-npm-0.83.7-f25baf7485-10c0.zip/node_modules/metro-minify-terser/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["metro-minify-terser", "npm:0.83.7"],\
@@ -10533,7 +10209,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-resolver", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-resolver-npm-0.83.3-20bdaf3930-10c0.zip/node_modules/metro-resolver/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-resolver-npm-0.83.3-20bdaf3930-10c0.zip/node_modules/metro-resolver/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["metro-resolver", "npm:0.83.3"]\
@@ -10541,7 +10217,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-resolver-npm-0.83.7-8a561f3987-10c0.zip/node_modules/metro-resolver/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-resolver-npm-0.83.7-8a561f3987-10c0.zip/node_modules/metro-resolver/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["metro-resolver", "npm:0.83.7"]\
@@ -10551,7 +10227,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-runtime", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-runtime-npm-0.83.3-55a7691c6c-10c0.zip/node_modules/metro-runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-runtime-npm-0.83.3-55a7691c6c-10c0.zip/node_modules/metro-runtime/",\
         "packageDependencies": [\
           ["@babel/runtime", "npm:7.29.7"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10560,7 +10236,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-runtime-npm-0.83.7-e247ee0dfe-10c0.zip/node_modules/metro-runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-runtime-npm-0.83.7-e247ee0dfe-10c0.zip/node_modules/metro-runtime/",\
         "packageDependencies": [\
           ["@babel/runtime", "npm:7.29.7"],\
           ["flow-enums-runtime", "npm:0.0.6"],\
@@ -10571,7 +10247,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-source-map", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-source-map-npm-0.83.3-ef51438b2d-10c0.zip/node_modules/metro-source-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-source-map-npm-0.83.3-ef51438b2d-10c0.zip/node_modules/metro-source-map/",\
         "packageDependencies": [\
           ["@babel/traverse", "npm:7.29.7"],\
           ["@babel/traverse--for-generate-function-map", [\
@@ -10591,7 +10267,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-source-map-npm-0.83.7-e30ffe2d3f-10c0.zip/node_modules/metro-source-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-source-map-npm-0.83.7-e30ffe2d3f-10c0.zip/node_modules/metro-source-map/",\
         "packageDependencies": [\
           ["@babel/traverse", "npm:7.29.7"],\
           ["@babel/types", "npm:7.29.7"],\
@@ -10609,7 +10285,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-symbolicate", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-symbolicate-npm-0.83.3-136a00592c-10c0.zip/node_modules/metro-symbolicate/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-symbolicate-npm-0.83.3-136a00592c-10c0.zip/node_modules/metro-symbolicate/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["invariant", "npm:2.2.4"],\
@@ -10622,7 +10298,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-symbolicate-npm-0.83.7-73589b1a19-10c0.zip/node_modules/metro-symbolicate/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-symbolicate-npm-0.83.7-73589b1a19-10c0.zip/node_modules/metro-symbolicate/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["invariant", "npm:2.2.4"],\
@@ -10637,7 +10313,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-transform-plugins", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-transform-plugins-npm-0.83.3-866e9853e9-10c0.zip/node_modules/metro-transform-plugins/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-transform-plugins-npm-0.83.3-866e9853e9-10c0.zip/node_modules/metro-transform-plugins/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/generator", "npm:7.29.7"],\
@@ -10650,7 +10326,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-transform-plugins-npm-0.83.7-8a5fdf3e1e-10c0.zip/node_modules/metro-transform-plugins/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-transform-plugins-npm-0.83.7-8a5fdf3e1e-10c0.zip/node_modules/metro-transform-plugins/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/generator", "npm:7.29.7"],\
@@ -10665,7 +10341,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["metro-transform-worker", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-transform-worker-npm-0.83.3-e46eb75b1f-10c0.zip/node_modules/metro-transform-worker/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-transform-worker-npm-0.83.3-e46eb75b1f-10c0.zip/node_modules/metro-transform-worker/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/generator", "npm:7.29.7"],\
@@ -10685,7 +10361,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/metro-transform-worker-npm-0.83.7-67ef951f65-10c0.zip/node_modules/metro-transform-worker/",\
+        "packageLocation": "../../../../.yarn/berry/cache/metro-transform-worker-npm-0.83.7-67ef951f65-10c0.zip/node_modules/metro-transform-worker/",\
         "packageDependencies": [\
           ["@babel/core", "npm:7.29.7"],\
           ["@babel/generator", "npm:7.29.7"],\
@@ -10707,7 +10383,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["micromatch", [\
       ["npm:4.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/micromatch-npm-4.0.8-c9570e4aca-10c0.zip/node_modules/micromatch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/micromatch-npm-4.0.8-c9570e4aca-10c0.zip/node_modules/micromatch/",\
         "packageDependencies": [\
           ["braces", "npm:3.0.3"],\
           ["micromatch", "npm:4.0.8"],\
@@ -10718,7 +10394,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["mime", [\
       ["npm:1.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mime-npm-1.6.0-60ae95038a-10c0.zip/node_modules/mime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mime-npm-1.6.0-60ae95038a-10c0.zip/node_modules/mime/",\
         "packageDependencies": [\
           ["mime", "npm:1.6.0"]\
         ],\
@@ -10727,14 +10403,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["mime-db", [\
       ["npm:1.52.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mime-db-npm-1.52.0-b5371d6fd2-10c0.zip/node_modules/mime-db/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mime-db-npm-1.52.0-b5371d6fd2-10c0.zip/node_modules/mime-db/",\
         "packageDependencies": [\
           ["mime-db", "npm:1.52.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:1.54.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mime-db-npm-1.54.0-82cccb9d70-10c0.zip/node_modules/mime-db/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mime-db-npm-1.54.0-82cccb9d70-10c0.zip/node_modules/mime-db/",\
         "packageDependencies": [\
           ["mime-db", "npm:1.54.0"]\
         ],\
@@ -10743,7 +10419,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["mime-types", [\
       ["npm:2.1.35", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mime-types-npm-2.1.35-dd9ea9f3e2-10c0.zip/node_modules/mime-types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mime-types-npm-2.1.35-dd9ea9f3e2-10c0.zip/node_modules/mime-types/",\
         "packageDependencies": [\
           ["mime-db", "npm:1.52.0"],\
           ["mime-types", "npm:2.1.35"]\
@@ -10751,7 +10427,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:3.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mime-types-npm-3.0.2-d6d24e27e8-10c0.zip/node_modules/mime-types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mime-types-npm-3.0.2-d6d24e27e8-10c0.zip/node_modules/mime-types/",\
         "packageDependencies": [\
           ["mime-db", "npm:1.54.0"],\
           ["mime-types", "npm:3.0.2"]\
@@ -10761,7 +10437,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["mimic-fn", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mimic-fn-npm-1.2.0-960bf15ab7-10c0.zip/node_modules/mimic-fn/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mimic-fn-npm-1.2.0-960bf15ab7-10c0.zip/node_modules/mimic-fn/",\
         "packageDependencies": [\
           ["mimic-fn", "npm:1.2.0"]\
         ],\
@@ -10770,7 +10446,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["minimatch", [\
       ["npm:10.2.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/minimatch-npm-10.2.5-f1c8297822-10c0.zip/node_modules/minimatch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/minimatch-npm-10.2.5-f1c8297822-10c0.zip/node_modules/minimatch/",\
         "packageDependencies": [\
           ["brace-expansion", "npm:5.0.6"],\
           ["minimatch", "npm:10.2.5"]\
@@ -10778,7 +10454,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:3.1.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/minimatch-npm-3.1.5-86958baf50-10c0.zip/node_modules/minimatch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/minimatch-npm-3.1.5-86958baf50-10c0.zip/node_modules/minimatch/",\
         "packageDependencies": [\
           ["brace-expansion", "npm:1.1.15"],\
           ["minimatch", "npm:3.1.5"]\
@@ -10786,7 +10462,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:9.0.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/minimatch-npm-9.0.9-3ee8f15008-10c0.zip/node_modules/minimatch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/minimatch-npm-9.0.9-3ee8f15008-10c0.zip/node_modules/minimatch/",\
         "packageDependencies": [\
           ["brace-expansion", "npm:2.1.1"],\
           ["minimatch", "npm:9.0.9"]\
@@ -10796,7 +10472,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["minimist", [\
       ["npm:1.2.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/minimist-npm-1.2.8-d7af7b1dce-10c0.zip/node_modules/minimist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/minimist-npm-1.2.8-d7af7b1dce-10c0.zip/node_modules/minimist/",\
         "packageDependencies": [\
           ["minimist", "npm:1.2.8"]\
         ],\
@@ -10805,7 +10481,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["minipass", [\
       ["npm:7.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/minipass-npm-7.1.3-b73a16498d-10c0.zip/node_modules/minipass/",\
+        "packageLocation": "../../../../.yarn/berry/cache/minipass-npm-7.1.3-b73a16498d-10c0.zip/node_modules/minipass/",\
         "packageDependencies": [\
           ["minipass", "npm:7.1.3"]\
         ],\
@@ -10814,7 +10490,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["minizlib", [\
       ["npm:3.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/minizlib-npm-3.1.0-6680befdba-10c0.zip/node_modules/minizlib/",\
+        "packageLocation": "../../../../.yarn/berry/cache/minizlib-npm-3.1.0-6680befdba-10c0.zip/node_modules/minizlib/",\
         "packageDependencies": [\
           ["minipass", "npm:7.1.3"],\
           ["minizlib", "npm:3.1.0"]\
@@ -10824,7 +10500,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["mkdirp", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mkdirp-npm-1.0.4-37f6ef56b9-10c0.zip/node_modules/mkdirp/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mkdirp-npm-1.0.4-37f6ef56b9-10c0.zip/node_modules/mkdirp/",\
         "packageDependencies": [\
           ["mkdirp", "npm:1.0.4"]\
         ],\
@@ -10833,34 +10509,23 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ms", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ms-npm-2.0.0-9e1101a471-10c0.zip/node_modules/ms/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ms-npm-2.0.0-9e1101a471-10c0.zip/node_modules/ms/",\
         "packageDependencies": [\
           ["ms", "npm:2.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:2.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ms-npm-2.1.3-81ff3cfac1-10c0.zip/node_modules/ms/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ms-npm-2.1.3-81ff3cfac1-10c0.zip/node_modules/ms/",\
         "packageDependencies": [\
           ["ms", "npm:2.1.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["multicast-dns", [\
-      ["npm:7.2.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/multicast-dns-npm-7.2.5-e1c9c3ec64-10c0.zip/node_modules/multicast-dns/",\
-        "packageDependencies": [\
-          ["dns-packet", "npm:5.6.1"],\
-          ["multicast-dns", "npm:7.2.5"],\
-          ["thunky", "npm:1.1.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["mz", [\
       ["npm:2.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/mz-npm-2.7.0-ec3cef4ec2-10c0.zip/node_modules/mz/",\
+        "packageLocation": "../../../../.yarn/berry/cache/mz-npm-2.7.0-ec3cef4ec2-10c0.zip/node_modules/mz/",\
         "packageDependencies": [\
           ["any-promise", "npm:1.3.0"],\
           ["mz", "npm:2.7.0"],\
@@ -10872,7 +10537,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["nanoid", [\
       ["npm:3.3.15", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/nanoid-npm-3.3.15-2658de05f8-10c0.zip/node_modules/nanoid/",\
+        "packageLocation": "../../../../.yarn/berry/cache/nanoid-npm-3.3.15-2658de05f8-10c0.zip/node_modules/nanoid/",\
         "packageDependencies": [\
           ["nanoid", "npm:3.3.15"]\
         ],\
@@ -10881,7 +10546,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["napi-postinstall", [\
       ["npm:0.3.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/napi-postinstall-npm-0.3.4-a58e1fcbc3-10c0.zip/node_modules/napi-postinstall/",\
+        "packageLocation": "../../../../.yarn/berry/cache/napi-postinstall-npm-0.3.4-a58e1fcbc3-10c0.zip/node_modules/napi-postinstall/",\
         "packageDependencies": [\
           ["napi-postinstall", "npm:0.3.4"]\
         ],\
@@ -10890,7 +10555,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["natural-compare", [\
       ["npm:1.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/natural-compare-npm-1.4.0-97b75b362d-10c0.zip/node_modules/natural-compare/",\
+        "packageLocation": "../../../../.yarn/berry/cache/natural-compare-npm-1.4.0-97b75b362d-10c0.zip/node_modules/natural-compare/",\
         "packageDependencies": [\
           ["natural-compare", "npm:1.4.0"]\
         ],\
@@ -10899,21 +10564,21 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["negotiator", [\
       ["npm:0.6.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/negotiator-npm-0.6.3-9d50e36171-10c0.zip/node_modules/negotiator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/negotiator-npm-0.6.3-9d50e36171-10c0.zip/node_modules/negotiator/",\
         "packageDependencies": [\
           ["negotiator", "npm:0.6.3"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:0.6.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/negotiator-npm-0.6.4-4a96086720-10c0.zip/node_modules/negotiator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/negotiator-npm-0.6.4-4a96086720-10c0.zip/node_modules/negotiator/",\
         "packageDependencies": [\
           ["negotiator", "npm:0.6.4"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/negotiator-npm-1.0.0-47d727e27e-10c0.zip/node_modules/negotiator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/negotiator-npm-1.0.0-47d727e27e-10c0.zip/node_modules/negotiator/",\
         "packageDependencies": [\
           ["negotiator", "npm:1.0.0"]\
         ],\
@@ -10922,7 +10587,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["nested-error-stacks", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/nested-error-stacks-npm-2.0.1-607e4c105e-10c0.zip/node_modules/nested-error-stacks/",\
+        "packageLocation": "../../../../.yarn/berry/cache/nested-error-stacks-npm-2.0.1-607e4c105e-10c0.zip/node_modules/nested-error-stacks/",\
         "packageDependencies": [\
           ["nested-error-stacks", "npm:2.0.1"]\
         ],\
@@ -10931,7 +10596,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["node-exports-info", [\
       ["npm:1.6.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/node-exports-info-npm-1.6.2-f2113f8b6b-10c0.zip/node_modules/node-exports-info/",\
+        "packageLocation": "../../../../.yarn/berry/cache/node-exports-info-npm-1.6.2-f2113f8b6b-10c0.zip/node_modules/node-exports-info/",\
         "packageDependencies": [\
           ["array.prototype.flatmap", "npm:1.3.3"],\
           ["es-errors", "npm:1.3.0"],\
@@ -10944,14 +10609,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["node-fetch", [\
       ["npm:2.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/node-fetch-npm-2.7.0-587d57004e-10c0.zip/node_modules/node-fetch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/node-fetch-npm-2.7.0-587d57004e-10c0.zip/node_modules/node-fetch/",\
         "packageDependencies": [\
           ["node-fetch", "npm:2.7.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:9c599beaea7c893a173cbd5db9d7248729674ddad1df773bb8327c774b19087ca9e639948ddd924ab13eadaead304a8729dc26d3ada37688c6ef2c253a305be9#npm:2.7.0", {\
-        "packageLocation": "./.yarn/__virtual__/node-fetch-virtual-25a456c632/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/node-fetch-npm-2.7.0-587d57004e-10c0.zip/node_modules/node-fetch/",\
+        "packageLocation": "./.yarn/__virtual__/node-fetch-virtual-25a456c632/5/.yarn/berry/cache/node-fetch-npm-2.7.0-587d57004e-10c0.zip/node_modules/node-fetch/",\
         "packageDependencies": [\
           ["@types/encoding", null],\
           ["encoding", null],\
@@ -10967,7 +10632,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["node-forge", [\
       ["npm:1.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/node-forge-npm-1.4.0-646822c506-10c0.zip/node_modules/node-forge/",\
+        "packageLocation": "../../../../.yarn/berry/cache/node-forge-npm-1.4.0-646822c506-10c0.zip/node_modules/node-forge/",\
         "packageDependencies": [\
           ["node-forge", "npm:1.4.0"]\
         ],\
@@ -10995,7 +10660,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["node-int64", [\
       ["npm:0.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/node-int64-npm-0.4.0-0dc04ec3b2-10c0.zip/node_modules/node-int64/",\
+        "packageLocation": "../../../../.yarn/berry/cache/node-int64-npm-0.4.0-0dc04ec3b2-10c0.zip/node_modules/node-int64/",\
         "packageDependencies": [\
           ["node-int64", "npm:0.4.0"]\
         ],\
@@ -11004,7 +10669,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["node-releases", [\
       ["npm:2.0.50", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/node-releases-npm-2.0.50-936eb81fdb-10c0.zip/node_modules/node-releases/",\
+        "packageLocation": "../../../../.yarn/berry/cache/node-releases-npm-2.0.50-936eb81fdb-10c0.zip/node_modules/node-releases/",\
         "packageDependencies": [\
           ["node-releases", "npm:2.0.50"]\
         ],\
@@ -11013,7 +10678,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["nopt", [\
       ["npm:10.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/nopt-npm-10.0.1-c09d426c63-10c0.zip/node_modules/nopt/",\
+        "packageLocation": "../../../../.yarn/berry/cache/nopt-npm-10.0.1-c09d426c63-10c0.zip/node_modules/nopt/",\
         "packageDependencies": [\
           ["abbrev", "npm:5.0.0"],\
           ["nopt", "npm:10.0.1"]\
@@ -11023,7 +10688,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["normalize-path", [\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/normalize-path-npm-3.0.0-658ba7d77f-10c0.zip/node_modules/normalize-path/",\
+        "packageLocation": "../../../../.yarn/berry/cache/normalize-path-npm-3.0.0-658ba7d77f-10c0.zip/node_modules/normalize-path/",\
         "packageDependencies": [\
           ["normalize-path", "npm:3.0.0"]\
         ],\
@@ -11032,7 +10697,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["npm-package-arg", [\
       ["npm:11.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/npm-package-arg-npm-11.0.3-7ba5df96a1-10c0.zip/node_modules/npm-package-arg/",\
+        "packageLocation": "../../../../.yarn/berry/cache/npm-package-arg-npm-11.0.3-7ba5df96a1-10c0.zip/node_modules/npm-package-arg/",\
         "packageDependencies": [\
           ["hosted-git-info", "npm:7.0.2"],\
           ["npm-package-arg", "npm:11.0.3"],\
@@ -11045,7 +10710,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["nth-check", [\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/nth-check-npm-2.1.1-f97afc8169-10c0.zip/node_modules/nth-check/",\
+        "packageLocation": "../../../../.yarn/berry/cache/nth-check-npm-2.1.1-f97afc8169-10c0.zip/node_modules/nth-check/",\
         "packageDependencies": [\
           ["boolbase", "npm:1.0.0"],\
           ["nth-check", "npm:2.1.1"]\
@@ -11055,7 +10720,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["nullthrows", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/nullthrows-npm-1.1.1-3d1f817134-10c0.zip/node_modules/nullthrows/",\
+        "packageLocation": "../../../../.yarn/berry/cache/nullthrows-npm-1.1.1-3d1f817134-10c0.zip/node_modules/nullthrows/",\
         "packageDependencies": [\
           ["nullthrows", "npm:1.1.1"]\
         ],\
@@ -11064,7 +10729,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ob1", [\
       ["npm:0.83.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ob1-npm-0.83.3-c0521700d2-10c0.zip/node_modules/ob1/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ob1-npm-0.83.3-c0521700d2-10c0.zip/node_modules/ob1/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["ob1", "npm:0.83.3"]\
@@ -11072,7 +10737,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:0.83.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ob1-npm-0.83.7-4dd3157311-10c0.zip/node_modules/ob1/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ob1-npm-0.83.7-4dd3157311-10c0.zip/node_modules/ob1/",\
         "packageDependencies": [\
           ["flow-enums-runtime", "npm:0.0.6"],\
           ["ob1", "npm:0.83.7"]\
@@ -11082,7 +10747,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object-assign", [\
       ["npm:4.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object-assign-npm-4.1.1-1004ad6dec-10c0.zip/node_modules/object-assign/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object-assign-npm-4.1.1-1004ad6dec-10c0.zip/node_modules/object-assign/",\
         "packageDependencies": [\
           ["object-assign", "npm:4.1.1"]\
         ],\
@@ -11091,7 +10756,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object-inspect", [\
       ["npm:1.13.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object-inspect-npm-1.13.4-4e741f9806-10c0.zip/node_modules/object-inspect/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object-inspect-npm-1.13.4-4e741f9806-10c0.zip/node_modules/object-inspect/",\
         "packageDependencies": [\
           ["object-inspect", "npm:1.13.4"]\
         ],\
@@ -11100,7 +10765,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object-keys", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object-keys-npm-1.1.1-1bf2f1be93-10c0.zip/node_modules/object-keys/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object-keys-npm-1.1.1-1bf2f1be93-10c0.zip/node_modules/object-keys/",\
         "packageDependencies": [\
           ["object-keys", "npm:1.1.1"]\
         ],\
@@ -11109,7 +10774,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object.assign", [\
       ["npm:4.1.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object.assign-npm-4.1.7-a3464be41b-10c0.zip/node_modules/object.assign/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object.assign-npm-4.1.7-a3464be41b-10c0.zip/node_modules/object.assign/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -11124,7 +10789,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object.entries", [\
       ["npm:1.1.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object.entries-npm-1.1.9-32f1b371e0-10c0.zip/node_modules/object.entries/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object.entries-npm-1.1.9-32f1b371e0-10c0.zip/node_modules/object.entries/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -11137,7 +10802,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object.fromentries", [\
       ["npm:2.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object.fromentries-npm-2.0.8-8f6e2db04a-10c0.zip/node_modules/object.fromentries/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object.fromentries-npm-2.0.8-8f6e2db04a-10c0.zip/node_modules/object.fromentries/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["define-properties", "npm:1.2.1"],\
@@ -11150,7 +10815,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object.groupby", [\
       ["npm:1.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object.groupby-npm-1.0.3-d5feb41454-10c0.zip/node_modules/object.groupby/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object.groupby-npm-1.0.3-d5feb41454-10c0.zip/node_modules/object.groupby/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["define-properties", "npm:1.2.1"],\
@@ -11162,7 +10827,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["object.values", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/object.values-npm-1.2.1-cd21c82f2d-10c0.zip/node_modules/object.values/",\
+        "packageLocation": "../../../../.yarn/berry/cache/object.values-npm-1.2.1-cd21c82f2d-10c0.zip/node_modules/object.values/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -11175,7 +10840,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["on-finished", [\
       ["npm:2.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/on-finished-npm-2.3.0-4ce92f72c6-10c0.zip/node_modules/on-finished/",\
+        "packageLocation": "../../../../.yarn/berry/cache/on-finished-npm-2.3.0-4ce92f72c6-10c0.zip/node_modules/on-finished/",\
         "packageDependencies": [\
           ["ee-first", "npm:1.1.1"],\
           ["on-finished", "npm:2.3.0"]\
@@ -11183,7 +10848,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:2.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/on-finished-npm-2.4.1-907af70f88-10c0.zip/node_modules/on-finished/",\
+        "packageLocation": "../../../../.yarn/berry/cache/on-finished-npm-2.4.1-907af70f88-10c0.zip/node_modules/on-finished/",\
         "packageDependencies": [\
           ["ee-first", "npm:1.1.1"],\
           ["on-finished", "npm:2.4.1"]\
@@ -11193,7 +10858,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["on-headers", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/on-headers-npm-1.1.0-7d18779060-10c0.zip/node_modules/on-headers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/on-headers-npm-1.1.0-7d18779060-10c0.zip/node_modules/on-headers/",\
         "packageDependencies": [\
           ["on-headers", "npm:1.1.0"]\
         ],\
@@ -11202,7 +10867,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["once", [\
       ["npm:1.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/once-npm-1.4.0-ccf03ef07a-10c0.zip/node_modules/once/",\
+        "packageLocation": "../../../../.yarn/berry/cache/once-npm-1.4.0-ccf03ef07a-10c0.zip/node_modules/once/",\
         "packageDependencies": [\
           ["once", "npm:1.4.0"],\
           ["wrappy", "npm:1.0.2"]\
@@ -11212,7 +10877,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["onetime", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/onetime-npm-2.0.1-6c39ecc911-10c0.zip/node_modules/onetime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/onetime-npm-2.0.1-6c39ecc911-10c0.zip/node_modules/onetime/",\
         "packageDependencies": [\
           ["mimic-fn", "npm:1.2.0"],\
           ["onetime", "npm:2.0.1"]\
@@ -11243,7 +10908,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["optionator", [\
       ["npm:0.9.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/optionator-npm-0.9.4-1f114b00e8-10c0.zip/node_modules/optionator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/optionator-npm-0.9.4-1f114b00e8-10c0.zip/node_modules/optionator/",\
         "packageDependencies": [\
           ["deep-is", "npm:0.1.4"],\
           ["fast-levenshtein", "npm:2.0.6"],\
@@ -11258,7 +10923,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ora", [\
       ["npm:3.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ora-npm-3.4.0-1c83c64050-10c0.zip/node_modules/ora/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ora-npm-3.4.0-1c83c64050-10c0.zip/node_modules/ora/",\
         "packageDependencies": [\
           ["chalk", "npm:2.4.2"],\
           ["cli-cursor", "npm:2.1.0"],\
@@ -11273,7 +10938,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["own-keys", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/own-keys-npm-1.0.1-1253f9b344-10c0.zip/node_modules/own-keys/",\
+        "packageLocation": "../../../../.yarn/berry/cache/own-keys-npm-1.0.1-1253f9b344-10c0.zip/node_modules/own-keys/",\
         "packageDependencies": [\
           ["get-intrinsic", "npm:1.3.1"],\
           ["object-keys", "npm:1.1.1"],\
@@ -11285,7 +10950,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["p-limit", [\
       ["npm:2.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/p-limit-npm-2.3.0-94a0310039-10c0.zip/node_modules/p-limit/",\
+        "packageLocation": "../../../../.yarn/berry/cache/p-limit-npm-2.3.0-94a0310039-10c0.zip/node_modules/p-limit/",\
         "packageDependencies": [\
           ["p-limit", "npm:2.3.0"],\
           ["p-try", "npm:2.2.0"]\
@@ -11293,7 +10958,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:3.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/p-limit-npm-3.1.0-05d2ede37f-10c0.zip/node_modules/p-limit/",\
+        "packageLocation": "../../../../.yarn/berry/cache/p-limit-npm-3.1.0-05d2ede37f-10c0.zip/node_modules/p-limit/",\
         "packageDependencies": [\
           ["p-limit", "npm:3.1.0"],\
           ["yocto-queue", "npm:0.1.0"]\
@@ -11303,7 +10968,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["p-locate", [\
       ["npm:4.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/p-locate-npm-4.1.0-eec6872537-10c0.zip/node_modules/p-locate/",\
+        "packageLocation": "../../../../.yarn/berry/cache/p-locate-npm-4.1.0-eec6872537-10c0.zip/node_modules/p-locate/",\
         "packageDependencies": [\
           ["p-limit", "npm:2.3.0"],\
           ["p-locate", "npm:4.1.0"]\
@@ -11311,7 +10976,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/p-locate-npm-5.0.0-92cc7c7a3e-10c0.zip/node_modules/p-locate/",\
+        "packageLocation": "../../../../.yarn/berry/cache/p-locate-npm-5.0.0-92cc7c7a3e-10c0.zip/node_modules/p-locate/",\
         "packageDependencies": [\
           ["p-limit", "npm:3.1.0"],\
           ["p-locate", "npm:5.0.0"]\
@@ -11321,7 +10986,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["p-try", [\
       ["npm:2.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/p-try-npm-2.2.0-e0390dbaf8-10c0.zip/node_modules/p-try/",\
+        "packageLocation": "../../../../.yarn/berry/cache/p-try-npm-2.2.0-e0390dbaf8-10c0.zip/node_modules/p-try/",\
         "packageDependencies": [\
           ["p-try", "npm:2.2.0"]\
         ],\
@@ -11330,7 +10995,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["package-json-from-dist", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/package-json-from-dist-npm-1.0.1-4631a88465-10c0.zip/node_modules/package-json-from-dist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/package-json-from-dist-npm-1.0.1-4631a88465-10c0.zip/node_modules/package-json-from-dist/",\
         "packageDependencies": [\
           ["package-json-from-dist", "npm:1.0.1"]\
         ],\
@@ -11339,7 +11004,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["parent-module", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/parent-module-npm-1.0.1-1fae11b095-10c0.zip/node_modules/parent-module/",\
+        "packageLocation": "../../../../.yarn/berry/cache/parent-module-npm-1.0.1-1fae11b095-10c0.zip/node_modules/parent-module/",\
         "packageDependencies": [\
           ["callsites", "npm:3.1.0"],\
           ["parent-module", "npm:1.0.1"]\
@@ -11349,7 +11014,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["parse-png", [\
       ["npm:2.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/parse-png-npm-2.1.0-9976ae4dbf-10c0.zip/node_modules/parse-png/",\
+        "packageLocation": "../../../../.yarn/berry/cache/parse-png-npm-2.1.0-9976ae4dbf-10c0.zip/node_modules/parse-png/",\
         "packageDependencies": [\
           ["parse-png", "npm:2.1.0"],\
           ["pngjs", "npm:3.4.0"]\
@@ -11359,39 +11024,16 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["parseurl", [\
       ["npm:1.3.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/parseurl-npm-1.3.3-1542397e00-10c0.zip/node_modules/parseurl/",\
+        "packageLocation": "../../../../.yarn/berry/cache/parseurl-npm-1.3.3-1542397e00-10c0.zip/node_modules/parseurl/",\
         "packageDependencies": [\
           ["parseurl", "npm:1.3.3"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["patch-package", [\
-      ["npm:8.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/patch-package-npm-8.0.1-462ff22ece-10c0.zip/node_modules/patch-package/",\
-        "packageDependencies": [\
-          ["@yarnpkg/lockfile", "npm:1.1.0"],\
-          ["chalk", "npm:4.1.2"],\
-          ["ci-info", "npm:3.9.0"],\
-          ["cross-spawn", "npm:7.0.6"],\
-          ["find-yarn-workspace-root", "npm:2.0.0"],\
-          ["fs-extra", "npm:10.1.0"],\
-          ["json-stable-stringify", "npm:1.3.0"],\
-          ["klaw-sync", "npm:6.0.0"],\
-          ["minimist", "npm:1.2.8"],\
-          ["open", "npm:7.4.2"],\
-          ["patch-package", "npm:8.0.1"],\
-          ["semver", "npm:7.8.5"],\
-          ["slash", "npm:2.0.0"],\
-          ["tmp", "npm:0.2.7"],\
-          ["yaml", "npm:2.9.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["path-exists", [\
       ["npm:4.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/path-exists-npm-4.0.0-e9e4f63eb0-10c0.zip/node_modules/path-exists/",\
+        "packageLocation": "../../../../.yarn/berry/cache/path-exists-npm-4.0.0-e9e4f63eb0-10c0.zip/node_modules/path-exists/",\
         "packageDependencies": [\
           ["path-exists", "npm:4.0.0"]\
         ],\
@@ -11400,7 +11042,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["path-is-absolute", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/path-is-absolute-npm-1.0.1-31bc695ffd-10c0.zip/node_modules/path-is-absolute/",\
+        "packageLocation": "../../../../.yarn/berry/cache/path-is-absolute-npm-1.0.1-31bc695ffd-10c0.zip/node_modules/path-is-absolute/",\
         "packageDependencies": [\
           ["path-is-absolute", "npm:1.0.1"]\
         ],\
@@ -11409,7 +11051,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["path-key", [\
       ["npm:3.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/path-key-npm-3.1.1-0e66ea8321-10c0.zip/node_modules/path-key/",\
+        "packageLocation": "../../../../.yarn/berry/cache/path-key-npm-3.1.1-0e66ea8321-10c0.zip/node_modules/path-key/",\
         "packageDependencies": [\
           ["path-key", "npm:3.1.1"]\
         ],\
@@ -11418,7 +11060,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["path-parse", [\
       ["npm:1.0.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/path-parse-npm-1.0.7-09564527b7-10c0.zip/node_modules/path-parse/",\
+        "packageLocation": "../../../../.yarn/berry/cache/path-parse-npm-1.0.7-09564527b7-10c0.zip/node_modules/path-parse/",\
         "packageDependencies": [\
           ["path-parse", "npm:1.0.7"]\
         ],\
@@ -11426,17 +11068,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["path-scurry", [\
-      ["npm:1.11.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/path-scurry-npm-1.11.1-aaf8c339af-10c0.zip/node_modules/path-scurry/",\
-        "packageDependencies": [\
-          ["lru-cache", "npm:10.4.3"],\
-          ["minipass", "npm:7.1.3"],\
-          ["path-scurry", "npm:1.11.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:2.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/path-scurry-npm-2.0.2-f10aa6a77e-10c0.zip/node_modules/path-scurry/",\
+        "packageLocation": "../../../../.yarn/berry/cache/path-scurry-npm-2.0.2-f10aa6a77e-10c0.zip/node_modules/path-scurry/",\
         "packageDependencies": [\
           ["lru-cache", "npm:11.5.1"],\
           ["minipass", "npm:7.1.3"],\
@@ -11445,9 +11078,42 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["phosphor-react-native", [\
+      ["npm:3.0.6", {\
+        "packageLocation": "../../../../.yarn/berry/cache/phosphor-react-native-npm-3.0.6-4b5b996993-10c0.zip/node_modules/phosphor-react-native/",\
+        "packageDependencies": [\
+          ["phosphor-react-native", "npm:3.0.6"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:3.0.6", {\
+        "packageLocation": "./.yarn/__virtual__/phosphor-react-native-virtual-75d8fea65c/5/.yarn/berry/cache/phosphor-react-native-npm-3.0.6-4b5b996993-10c0.zip/node_modules/phosphor-react-native/",\
+        "packageDependencies": [\
+          ["@types/react", "npm:19.1.17"],\
+          ["@types/react-native", null],\
+          ["@types/react-native-svg", null],\
+          ["phosphor-react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:3.0.6"],\
+          ["react", "npm:19.1.0"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
+          ["react-native-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.12.1"]\
+        ],\
+        "packagePeers": [\
+          "@types/react-native-svg",\
+          "@types/react-native",\
+          "@types/react",\
+          "react-native-svg",\
+          "react-native",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["picocolors", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/picocolors-npm-1.1.1-4fede47cf1-10c0.zip/node_modules/picocolors/",\
+        "packageLocation": "../../../../.yarn/berry/cache/picocolors-npm-1.1.1-4fede47cf1-10c0.zip/node_modules/picocolors/",\
         "packageDependencies": [\
           ["picocolors", "npm:1.1.1"]\
         ],\
@@ -11456,14 +11122,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["picomatch", [\
       ["npm:2.3.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/picomatch-npm-2.3.2-4d85543a37-10c0.zip/node_modules/picomatch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/picomatch-npm-2.3.2-4d85543a37-10c0.zip/node_modules/picomatch/",\
         "packageDependencies": [\
           ["picomatch", "npm:2.3.2"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/picomatch-npm-4.0.4-e82d450244-10c0.zip/node_modules/picomatch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/picomatch-npm-4.0.4-e82d450244-10c0.zip/node_modules/picomatch/",\
         "packageDependencies": [\
           ["picomatch", "npm:4.0.4"]\
         ],\
@@ -11472,7 +11138,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["pirates", [\
       ["npm:4.0.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/pirates-npm-4.0.7-5e4ee2f078-10c0.zip/node_modules/pirates/",\
+        "packageLocation": "../../../../.yarn/berry/cache/pirates-npm-4.0.7-5e4ee2f078-10c0.zip/node_modules/pirates/",\
         "packageDependencies": [\
           ["pirates", "npm:4.0.7"]\
         ],\
@@ -11481,7 +11147,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["plist", [\
       ["npm:3.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/plist-npm-3.1.1-5d562f69ce-10c0.zip/node_modules/plist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/plist-npm-3.1.1-5d562f69ce-10c0.zip/node_modules/plist/",\
         "packageDependencies": [\
           ["@xmldom/xmldom", "npm:0.9.10"],\
           ["base64-js", "npm:1.5.1"],\
@@ -11493,14 +11159,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["pngjs", [\
       ["npm:3.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/pngjs-npm-3.4.0-4e495c1dad-10c0.zip/node_modules/pngjs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/pngjs-npm-3.4.0-4e495c1dad-10c0.zip/node_modules/pngjs/",\
         "packageDependencies": [\
           ["pngjs", "npm:3.4.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/pngjs-npm-5.0.0-e8ba79f838-10c0.zip/node_modules/pngjs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/pngjs-npm-5.0.0-e8ba79f838-10c0.zip/node_modules/pngjs/",\
         "packageDependencies": [\
           ["pngjs", "npm:5.0.0"]\
         ],\
@@ -11509,7 +11175,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["possible-typed-array-names", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/possible-typed-array-names-npm-1.1.0-ce60ca4401-10c0.zip/node_modules/possible-typed-array-names/",\
+        "packageLocation": "../../../../.yarn/berry/cache/possible-typed-array-names-npm-1.1.0-ce60ca4401-10c0.zip/node_modules/possible-typed-array-names/",\
         "packageDependencies": [\
           ["possible-typed-array-names", "npm:1.1.0"]\
         ],\
@@ -11518,7 +11184,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["postcss", [\
       ["npm:8.4.49", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/postcss-npm-8.4.49-1c13833dd1-10c0.zip/node_modules/postcss/",\
+        "packageLocation": "../../../../.yarn/berry/cache/postcss-npm-8.4.49-1c13833dd1-10c0.zip/node_modules/postcss/",\
         "packageDependencies": [\
           ["nanoid", "npm:3.3.15"],\
           ["picocolors", "npm:1.1.1"],\
@@ -11530,7 +11196,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["prelude-ls", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/prelude-ls-npm-1.2.1-3e4d272a55-10c0.zip/node_modules/prelude-ls/",\
+        "packageLocation": "../../../../.yarn/berry/cache/prelude-ls-npm-1.2.1-3e4d272a55-10c0.zip/node_modules/prelude-ls/",\
         "packageDependencies": [\
           ["prelude-ls", "npm:1.2.1"]\
         ],\
@@ -11548,7 +11214,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["pretty-bytes", [\
       ["npm:5.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/pretty-bytes-npm-5.6.0-0061079c9f-10c0.zip/node_modules/pretty-bytes/",\
+        "packageLocation": "../../../../.yarn/berry/cache/pretty-bytes-npm-5.6.0-0061079c9f-10c0.zip/node_modules/pretty-bytes/",\
         "packageDependencies": [\
           ["pretty-bytes", "npm:5.6.0"]\
         ],\
@@ -11557,7 +11223,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["pretty-format", [\
       ["npm:29.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/pretty-format-npm-29.7.0-7d330b2ea2-10c0.zip/node_modules/pretty-format/",\
+        "packageLocation": "../../../../.yarn/berry/cache/pretty-format-npm-29.7.0-7d330b2ea2-10c0.zip/node_modules/pretty-format/",\
         "packageDependencies": [\
           ["@jest/schemas", "npm:29.6.3"],\
           ["ansi-styles", "npm:5.2.0"],\
@@ -11569,14 +11235,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["proc-log", [\
       ["npm:4.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/proc-log-npm-4.2.0-4d65296a9d-10c0.zip/node_modules/proc-log/",\
+        "packageLocation": "../../../../.yarn/berry/cache/proc-log-npm-4.2.0-4d65296a9d-10c0.zip/node_modules/proc-log/",\
         "packageDependencies": [\
           ["proc-log", "npm:4.2.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:7.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/proc-log-npm-7.0.0-d836af0493-10c0.zip/node_modules/proc-log/",\
+        "packageLocation": "../../../../.yarn/berry/cache/proc-log-npm-7.0.0-d836af0493-10c0.zip/node_modules/proc-log/",\
         "packageDependencies": [\
           ["proc-log", "npm:7.0.0"]\
         ],\
@@ -11585,7 +11251,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["progress", [\
       ["npm:2.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/progress-npm-2.0.3-d1f87e2ac6-10c0.zip/node_modules/progress/",\
+        "packageLocation": "../../../../.yarn/berry/cache/progress-npm-2.0.3-d1f87e2ac6-10c0.zip/node_modules/progress/",\
         "packageDependencies": [\
           ["progress", "npm:2.0.3"]\
         ],\
@@ -11594,7 +11260,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["promise", [\
       ["npm:8.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/promise-npm-8.3.0-fbfb957417-10c0.zip/node_modules/promise/",\
+        "packageLocation": "../../../../.yarn/berry/cache/promise-npm-8.3.0-fbfb957417-10c0.zip/node_modules/promise/",\
         "packageDependencies": [\
           ["asap", "npm:2.0.6"],\
           ["promise", "npm:8.3.0"]\
@@ -11604,7 +11270,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["prompts", [\
       ["npm:2.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/prompts-npm-2.4.2-f5d25d5eea-10c0.zip/node_modules/prompts/",\
+        "packageLocation": "../../../../.yarn/berry/cache/prompts-npm-2.4.2-f5d25d5eea-10c0.zip/node_modules/prompts/",\
         "packageDependencies": [\
           ["kleur", "npm:3.0.3"],\
           ["prompts", "npm:2.4.2"],\
@@ -11615,7 +11281,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["prop-types", [\
       ["npm:15.8.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/prop-types-npm-15.8.1-17c71ee7ee-10c0.zip/node_modules/prop-types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/prop-types-npm-15.8.1-17c71ee7ee-10c0.zip/node_modules/prop-types/",\
         "packageDependencies": [\
           ["loose-envify", "npm:1.4.0"],\
           ["object-assign", "npm:4.1.1"],\
@@ -11627,7 +11293,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["proxy-from-env", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/proxy-from-env-npm-1.1.0-c13d07f26b-10c0.zip/node_modules/proxy-from-env/",\
+        "packageLocation": "../../../../.yarn/berry/cache/proxy-from-env-npm-1.1.0-c13d07f26b-10c0.zip/node_modules/proxy-from-env/",\
         "packageDependencies": [\
           ["proxy-from-env", "npm:1.1.0"]\
         ],\
@@ -11636,7 +11302,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["punycode", [\
       ["npm:2.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/punycode-npm-2.3.1-97543c420d-10c0.zip/node_modules/punycode/",\
+        "packageLocation": "../../../../.yarn/berry/cache/punycode-npm-2.3.1-97543c420d-10c0.zip/node_modules/punycode/",\
         "packageDependencies": [\
           ["punycode", "npm:2.3.1"]\
         ],\
@@ -11645,7 +11311,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["qrcode", [\
       ["npm:1.5.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/qrcode-npm-1.5.4-7eaef32d9f-10c0.zip/node_modules/qrcode/",\
+        "packageLocation": "../../../../.yarn/berry/cache/qrcode-npm-1.5.4-7eaef32d9f-10c0.zip/node_modules/qrcode/",\
         "packageDependencies": [\
           ["dijkstrajs", "npm:1.0.3"],\
           ["pngjs", "npm:5.0.0"],\
@@ -11657,7 +11323,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["qrcode-terminal", [\
       ["npm:0.11.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/qrcode-terminal-npm-0.11.0-2316800d5e-10c0.zip/node_modules/qrcode-terminal/",\
+        "packageLocation": "../../../../.yarn/berry/cache/qrcode-terminal-npm-0.11.0-2316800d5e-10c0.zip/node_modules/qrcode-terminal/",\
         "packageDependencies": [\
           ["qrcode-terminal", "npm:0.11.0"]\
         ],\
@@ -11666,7 +11332,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["query-string", [\
       ["npm:7.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/query-string-npm-7.1.3-4e8804142a-10c0.zip/node_modules/query-string/",\
+        "packageLocation": "../../../../.yarn/berry/cache/query-string-npm-7.1.3-4e8804142a-10c0.zip/node_modules/query-string/",\
         "packageDependencies": [\
           ["decode-uri-component", "npm:0.2.2"],\
           ["filter-obj", "npm:1.1.0"],\
@@ -11679,7 +11345,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["queue", [\
       ["npm:6.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/queue-npm-6.0.2-ebbcf599cf-10c0.zip/node_modules/queue/",\
+        "packageLocation": "../../../../.yarn/berry/cache/queue-npm-6.0.2-ebbcf599cf-10c0.zip/node_modules/queue/",\
         "packageDependencies": [\
           ["inherits", "npm:2.0.4"],\
           ["queue", "npm:6.0.2"]\
@@ -11689,7 +11355,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["range-parser", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/range-parser-npm-1.2.1-1a470fa390-10c0.zip/node_modules/range-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/range-parser-npm-1.2.1-1a470fa390-10c0.zip/node_modules/range-parser/",\
         "packageDependencies": [\
           ["range-parser", "npm:1.2.1"]\
         ],\
@@ -11698,7 +11364,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["rc", [\
       ["npm:1.2.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/rc-npm-1.2.8-d6768ac936-10c0.zip/node_modules/rc/",\
+        "packageLocation": "../../../../.yarn/berry/cache/rc-npm-1.2.8-d6768ac936-10c0.zip/node_modules/rc/",\
         "packageDependencies": [\
           ["deep-extend", "npm:0.6.0"],\
           ["ini", "npm:1.3.8"],\
@@ -11711,7 +11377,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react", [\
       ["npm:19.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-npm-19.1.0-9804a7da5b-10c0.zip/node_modules/react/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-npm-19.1.0-9804a7da5b-10c0.zip/node_modules/react/",\
         "packageDependencies": [\
           ["react", "npm:19.1.0"]\
         ],\
@@ -11720,7 +11386,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-devtools-core", [\
       ["npm:6.1.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-devtools-core-npm-6.1.5-b0ab3c4460-10c0.zip/node_modules/react-devtools-core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-devtools-core-npm-6.1.5-b0ab3c4460-10c0.zip/node_modules/react-devtools-core/",\
         "packageDependencies": [\
           ["react-devtools-core", "npm:6.1.5"],\
           ["shell-quote", "npm:1.9.0"],\
@@ -11731,14 +11397,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-freeze", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-freeze-npm-1.0.4-001e2f0cf7-10c0.zip/node_modules/react-freeze/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-freeze-npm-1.0.4-001e2f0cf7-10c0.zip/node_modules/react-freeze/",\
         "packageDependencies": [\
           ["react-freeze", "npm:1.0.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:3dbcbbbde1df4a068f1a463215f8d8b9499420feeb71cedc07578efa1084485f43a4aaac1fd691896d32caad5ce2c68a952d6296eb0229bfe2f28c155074e092#npm:1.0.4", {\
-        "packageLocation": "./.yarn/__virtual__/react-freeze-virtual-0e113bcddd/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-freeze-npm-1.0.4-001e2f0cf7-10c0.zip/node_modules/react-freeze/",\
+        "packageLocation": "./.yarn/__virtual__/react-freeze-virtual-0e113bcddd/5/.yarn/berry/cache/react-freeze-npm-1.0.4-001e2f0cf7-10c0.zip/node_modules/react-freeze/",\
         "packageDependencies": [\
           ["@types/react", "npm:19.1.17"],\
           ["react", "npm:19.1.0"],\
@@ -11753,14 +11419,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-i18next", [\
       ["npm:16.6.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-i18next-npm-16.6.6-705d98c2da-10c0.zip/node_modules/react-i18next/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-i18next-npm-16.6.6-705d98c2da-10c0.zip/node_modules/react-i18next/",\
         "packageDependencies": [\
           ["react-i18next", "npm:16.6.6"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:16.6.6", {\
-        "packageLocation": "./.yarn/__virtual__/react-i18next-virtual-f7a038869b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-i18next-npm-16.6.6-705d98c2da-10c0.zip/node_modules/react-i18next/",\
+        "packageLocation": "./.yarn/__virtual__/react-i18next-virtual-f7a038869b/5/.yarn/berry/cache/react-i18next-npm-16.6.6-705d98c2da-10c0.zip/node_modules/react-i18next/",\
         "packageDependencies": [\
           ["@babel/runtime", "npm:7.29.7"],\
           ["@types/i18next", null],\
@@ -11773,7 +11439,10 @@ const RAW_RUNTIME_STATE =
           ["react", "npm:19.1.0"],\
           ["react-dom", null],\
           ["react-i18next", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:16.6.6"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"],\
           ["use-sync-external-store", "virtual:a6a38cfa2ea49fa56d0bddea6a27347d4d3701f3728666722560f6be1b7b9c02d754a4ff8b72b919c8b587593a03b9437b71d5e966dcf2c5c40e398382c0b9ce#npm:1.6.0"]\
         ],\
@@ -11794,79 +11463,23 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-is", [\
       ["npm:16.13.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-is-npm-16.13.1-a9b9382b4f-10c0.zip/node_modules/react-is/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-is-npm-16.13.1-a9b9382b4f-10c0.zip/node_modules/react-is/",\
         "packageDependencies": [\
           ["react-is", "npm:16.13.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:18.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-is-npm-18.3.1-370a81e1e9-10c0.zip/node_modules/react-is/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-is-npm-18.3.1-370a81e1e9-10c0.zip/node_modules/react-is/",\
         "packageDependencies": [\
           ["react-is", "npm:18.3.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:19.2.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-is-npm-19.2.7-75ccc3915b-10c0.zip/node_modules/react-is/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-is-npm-19.2.7-75ccc3915b-10c0.zip/node_modules/react-is/",\
         "packageDependencies": [\
           ["react-is", "npm:19.2.7"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
-    ["react-native", [\
-      ["npm:0.81.4", {\
-        "packageLocation": "./.yarn/unplugged/react-native-virtual-fc79446ceb/node_modules/react-native/",\
-        "packageDependencies": [\
-          ["react-native", "npm:0.81.4"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4", {\
-        "packageLocation": "./.yarn/unplugged/react-native-virtual-fc79446ceb/node_modules/react-native/",\
-        "packageDependencies": [\
-          ["@jest/create-cache-key-function", "npm:29.7.0"],\
-          ["@react-native/assets-registry", "npm:0.81.4"],\
-          ["@react-native/codegen", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4"],\
-          ["@react-native/community-cli-plugin", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4"],\
-          ["@react-native/gradle-plugin", "npm:0.81.4"],\
-          ["@react-native/js-polyfills", "npm:0.81.4"],\
-          ["@react-native/normalize-colors", "npm:0.81.4"],\
-          ["@react-native/virtualized-lists", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:0.81.4"],\
-          ["@types/react", "npm:19.1.17"],\
-          ["abort-controller", "npm:3.0.0"],\
-          ["anser", "npm:1.4.10"],\
-          ["ansi-regex", "npm:5.0.1"],\
-          ["babel-jest", "virtual:fc79446ceb4d52de85b05d82c925c7a3542ddb6c8eb2294470c171252136491461d0e9bd1d0f50dc1afc72f16f494772d2d864ae6d522fb63357a3f4ab59a97c#npm:29.7.0"],\
-          ["babel-plugin-syntax-hermes-parser", "npm:0.29.1"],\
-          ["base64-js", "npm:1.5.1"],\
-          ["commander", "npm:12.1.0"],\
-          ["flow-enums-runtime", "npm:0.0.6"],\
-          ["glob", "npm:7.2.3"],\
-          ["invariant", "npm:2.2.4"],\
-          ["jest-environment-node", "npm:29.7.0"],\
-          ["memoize-one", "npm:5.2.1"],\
-          ["metro-runtime", "npm:0.83.7"],\
-          ["metro-source-map", "npm:0.83.7"],\
-          ["nullthrows", "npm:1.1.1"],\
-          ["pretty-format", "npm:29.7.0"],\
-          ["promise", "npm:8.3.0"],\
-          ["react", "npm:19.1.0"],\
-          ["react-devtools-core", "npm:6.1.5"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
-          ["react-refresh", "npm:0.14.2"],\
-          ["regenerator-runtime", "npm:0.13.11"],\
-          ["scheduler", "npm:0.26.0"],\
-          ["semver", "npm:7.8.5"],\
-          ["stacktrace-parser", "npm:0.1.11"],\
-          ["whatwg-fetch", "npm:3.6.20"],\
-          ["ws", "virtual:c02760b4a9ea136ce4791c882da78b0343140ab90d88277f373b72f4ff5a5c9d3caa4a13985a39d31b702b71434b1409b6a34a7b1767d100c260b27fc40e6111#npm:6.2.4"],\
-          ["yargs", "npm:17.7.3"]\
-        ],\
-        "packagePeers": [\
-          "@types/react",\
-          "react"\
         ],\
         "linkType": "HARD"\
       }]\
@@ -11888,7 +11501,10 @@ const RAW_RUNTIME_STATE =
           ["hoist-non-react-statics", "npm:3.3.2"],\
           ["invariant", "npm:2.2.4"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-gesture-handler", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:2.28.0"]\
         ],\
         "packagePeers": [\
@@ -11902,19 +11518,22 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["react-native-is-edge-to-edge", [\
       ["npm:1.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-native-is-edge-to-edge-npm-1.3.1-d08758c585-10c0.zip/node_modules/react-native-is-edge-to-edge/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-native-is-edge-to-edge-npm-1.3.1-d08758c585-10c0.zip/node_modules/react-native-is-edge-to-edge/",\
         "packageDependencies": [\
           ["react-native-is-edge-to-edge", "npm:1.3.1"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:6377b6f3a6e13d9ad15be9dc4d9607a2ed15867e7a221f4aef3bb363fe8716158b817ade35fd39831faa0864bf351e44b16f44cc11e37f4f114ce0a53d1d5cc8#npm:1.3.1", {\
-        "packageLocation": "./.yarn/__virtual__/react-native-is-edge-to-edge-virtual-a648bf5f5f/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-native-is-edge-to-edge-npm-1.3.1-d08758c585-10c0.zip/node_modules/react-native-is-edge-to-edge/",\
+        "packageLocation": "./.yarn/__virtual__/react-native-is-edge-to-edge-virtual-a648bf5f5f/5/.yarn/berry/cache/react-native-is-edge-to-edge-npm-1.3.1-d08758c585-10c0.zip/node_modules/react-native-is-edge-to-edge/",\
         "packageDependencies": [\
           ["@types/react", "npm:19.1.17"],\
           ["@types/react-native", null],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-is-edge-to-edge", "virtual:6377b6f3a6e13d9ad15be9dc4d9607a2ed15867e7a221f4aef3bb363fe8716158b817ade35fd39831faa0864bf351e44b16f44cc11e37f4f114ce0a53d1d5cc8#npm:1.3.1"]\
         ],\
         "packagePeers": [\
@@ -11943,7 +11562,10 @@ const RAW_RUNTIME_STATE =
           ["prop-types", "npm:15.8.1"],\
           ["qrcode", "npm:1.5.4"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-qrcode-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:6.3.21"],\
           ["react-native-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.12.1"],\
           ["text-encoding", "npm:0.7.0"]\
@@ -11973,7 +11595,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react", "npm:19.1.17"],\
           ["@types/react-native", null],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-safe-area-context", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:5.6.2"]\
         ],\
         "packagePeers": [\
@@ -12000,7 +11625,10 @@ const RAW_RUNTIME_STATE =
           ["@types/react-native", null],\
           ["react", "npm:19.1.0"],\
           ["react-freeze", "virtual:3dbcbbbde1df4a068f1a463215f8d8b9499420feeb71cedc07578efa1084485f43a4aaac1fd691896d32caad5ce2c68a952d6296eb0229bfe2f28c155074e092#npm:1.0.4"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-is-edge-to-edge", "virtual:6377b6f3a6e13d9ad15be9dc4d9607a2ed15867e7a221f4aef3bb363fe8716158b817ade35fd39831faa0864bf351e44b16f44cc11e37f4f114ce0a53d1d5cc8#npm:1.3.1"],\
           ["react-native-screens", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:4.16.0"],\
           ["warn-once", "npm:0.1.1"]\
@@ -12030,7 +11658,10 @@ const RAW_RUNTIME_STATE =
           ["css-select", "npm:5.2.2"],\
           ["css-tree", "npm:1.1.3"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-svg", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:15.12.1"],\
           ["warn-once", "npm:0.1.1"]\
         ],\
@@ -12038,6 +11669,62 @@ const RAW_RUNTIME_STATE =
           "@types/react-native",\
           "@types/react",\
           "react-native",\
+          "react"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["react-native-tvos", [\
+      ["npm:0.81.5-2", {\
+        "packageLocation": "./.yarn/unplugged/react-native-tvos-virtual-3fff5b2cd6/node_modules/react-native-tvos/",\
+        "packageDependencies": [\
+          ["react-native-tvos", "npm:0.81.5-2"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2", {\
+        "packageLocation": "./.yarn/unplugged/react-native-tvos-virtual-3fff5b2cd6/node_modules/react-native-tvos/",\
+        "packageDependencies": [\
+          ["@jest/create-cache-key-function", "npm:29.7.0"],\
+          ["@react-native-tvos/virtualized-lists", "virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:0.81.5-2"],\
+          ["@react-native/assets-registry", "npm:0.81.5"],\
+          ["@react-native/codegen", "virtual:4231ea152ff30d0486da6a69e27b3523cc5d3add5f72c03c6c2b7805cb098e1e104957d57665ec0514bc2acb4332872b363c12b9b4e6012e81d6d1e351c3b5dc#npm:0.81.5"],\
+          ["@react-native/community-cli-plugin", "virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:0.81.5"],\
+          ["@react-native/gradle-plugin", "npm:0.81.5"],\
+          ["@react-native/js-polyfills", "npm:0.81.5"],\
+          ["@react-native/normalize-colors", "npm:0.81.5"],\
+          ["@types/react", "npm:19.1.17"],\
+          ["abort-controller", "npm:3.0.0"],\
+          ["anser", "npm:1.4.10"],\
+          ["ansi-regex", "npm:5.0.1"],\
+          ["babel-jest", "virtual:3fff5b2cd6ae29a8bab6e1a5ad1a51010384ae3ab059a60d2fef9b28c3536430643d3b705b581e766a5394e74d4d9c2496bed807ba1376c63de853e413ecd7b1#npm:29.7.0"],\
+          ["babel-plugin-syntax-hermes-parser", "npm:0.29.1"],\
+          ["base64-js", "npm:1.5.1"],\
+          ["commander", "npm:12.1.0"],\
+          ["flow-enums-runtime", "npm:0.0.6"],\
+          ["glob", "npm:7.2.3"],\
+          ["invariant", "npm:2.2.4"],\
+          ["jest-environment-node", "npm:29.7.0"],\
+          ["memoize-one", "npm:5.2.1"],\
+          ["metro-runtime", "npm:0.83.7"],\
+          ["metro-source-map", "npm:0.83.7"],\
+          ["nullthrows", "npm:1.1.1"],\
+          ["pretty-format", "npm:29.7.0"],\
+          ["promise", "npm:8.3.0"],\
+          ["react", "npm:19.1.0"],\
+          ["react-devtools-core", "npm:6.1.5"],\
+          ["react-native-tvos", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"],\
+          ["react-refresh", "npm:0.14.2"],\
+          ["regenerator-runtime", "npm:0.13.11"],\
+          ["scheduler", "npm:0.26.0"],\
+          ["semver", "npm:7.8.5"],\
+          ["stacktrace-parser", "npm:0.1.11"],\
+          ["whatwg-fetch", "npm:3.6.20"],\
+          ["ws", "virtual:c02760b4a9ea136ce4791c882da78b0343140ab90d88277f373b72f4ff5a5c9d3caa4a13985a39d31b702b71434b1409b6a34a7b1767d100c260b27fc40e6111#npm:6.2.4"],\
+          ["yargs", "npm:17.7.3"]\
+        ],\
+        "packagePeers": [\
+          "@types/react",\
           "react"\
         ],\
         "linkType": "HARD"\
@@ -12059,7 +11746,10 @@ const RAW_RUNTIME_STATE =
           ["escape-string-regexp", "npm:4.0.0"],\
           ["invariant", "npm:2.2.4"],\
           ["react", "npm:19.1.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
+          ["react-native", [\
+            "react-native-tvos",\
+            "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.5-2"\
+          ]],\
           ["react-native-webview", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:13.15.0"]\
         ],\
         "packagePeers": [\
@@ -12071,32 +11761,9 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["react-native-zeroconf", [\
-      ["npm:0.13.8", {\
-        "packageLocation": "./.yarn/unplugged/react-native-zeroconf-virtual-68dc502f95/node_modules/react-native-zeroconf/",\
-        "packageDependencies": [\
-          ["react-native-zeroconf", "npm:0.13.8"]\
-        ],\
-        "linkType": "SOFT"\
-      }],\
-      ["virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.13.8", {\
-        "packageLocation": "./.yarn/unplugged/react-native-zeroconf-virtual-68dc502f95/node_modules/react-native-zeroconf/",\
-        "packageDependencies": [\
-          ["@types/react-native", null],\
-          ["events", "npm:3.3.0"],\
-          ["react-native", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.81.4"],\
-          ["react-native-zeroconf", "virtual:cd8bddec5c25d89eaf88b27c6940d7f6ab7c996d39b5246a5203d6e22ee36813fe730a1a780e4db98ea5c98d75d832de100f6ddc59563d99005b029b6ccc35e8#npm:0.13.8"]\
-        ],\
-        "packagePeers": [\
-          "@types/react-native",\
-          "react-native"\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["react-refresh", [\
       ["npm:0.14.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/react-refresh-npm-0.14.2-95df341b4d-10c0.zip/node_modules/react-refresh/",\
+        "packageLocation": "../../../../.yarn/berry/cache/react-refresh-npm-0.14.2-95df341b4d-10c0.zip/node_modules/react-refresh/",\
         "packageDependencies": [\
           ["react-refresh", "npm:0.14.2"]\
         ],\
@@ -12105,7 +11772,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["reflect.getprototypeof", [\
       ["npm:1.0.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/reflect.getprototypeof-npm-1.0.10-8c3ce862a2-10c0.zip/node_modules/reflect.getprototypeof/",\
+        "packageLocation": "../../../../.yarn/berry/cache/reflect.getprototypeof-npm-1.0.10-8c3ce862a2-10c0.zip/node_modules/reflect.getprototypeof/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["define-properties", "npm:1.2.1"],\
@@ -12122,7 +11789,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["regenerate", [\
       ["npm:1.4.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/regenerate-npm-1.4.2-b296c5b63a-10c0.zip/node_modules/regenerate/",\
+        "packageLocation": "../../../../.yarn/berry/cache/regenerate-npm-1.4.2-b296c5b63a-10c0.zip/node_modules/regenerate/",\
         "packageDependencies": [\
           ["regenerate", "npm:1.4.2"]\
         ],\
@@ -12131,7 +11798,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["regenerate-unicode-properties", [\
       ["npm:10.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/regenerate-unicode-properties-npm-10.2.2-7d116b2ed9-10c0.zip/node_modules/regenerate-unicode-properties/",\
+        "packageLocation": "../../../../.yarn/berry/cache/regenerate-unicode-properties-npm-10.2.2-7d116b2ed9-10c0.zip/node_modules/regenerate-unicode-properties/",\
         "packageDependencies": [\
           ["regenerate", "npm:1.4.2"],\
           ["regenerate-unicode-properties", "npm:10.2.2"]\
@@ -12141,7 +11808,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["regenerator-runtime", [\
       ["npm:0.13.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/regenerator-runtime-npm-0.13.11-90bf536060-10c0.zip/node_modules/regenerator-runtime/",\
+        "packageLocation": "../../../../.yarn/berry/cache/regenerator-runtime-npm-0.13.11-90bf536060-10c0.zip/node_modules/regenerator-runtime/",\
         "packageDependencies": [\
           ["regenerator-runtime", "npm:0.13.11"]\
         ],\
@@ -12150,7 +11817,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["regexp.prototype.flags", [\
       ["npm:1.5.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/regexp.prototype.flags-npm-1.5.4-39008ab64c-10c0.zip/node_modules/regexp.prototype.flags/",\
+        "packageLocation": "../../../../.yarn/berry/cache/regexp.prototype.flags-npm-1.5.4-39008ab64c-10c0.zip/node_modules/regexp.prototype.flags/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["define-properties", "npm:1.2.1"],\
@@ -12165,7 +11832,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["regexpu-core", [\
       ["npm:6.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/regexpu-core-npm-6.4.0-8966e0bc82-10c0.zip/node_modules/regexpu-core/",\
+        "packageLocation": "../../../../.yarn/berry/cache/regexpu-core-npm-6.4.0-8966e0bc82-10c0.zip/node_modules/regexpu-core/",\
         "packageDependencies": [\
           ["regenerate", "npm:1.4.2"],\
           ["regenerate-unicode-properties", "npm:10.2.2"],\
@@ -12180,7 +11847,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["regjsgen", [\
       ["npm:0.8.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/regjsgen-npm-0.8.0-146d7cf052-10c0.zip/node_modules/regjsgen/",\
+        "packageLocation": "../../../../.yarn/berry/cache/regjsgen-npm-0.8.0-146d7cf052-10c0.zip/node_modules/regjsgen/",\
         "packageDependencies": [\
           ["regjsgen", "npm:0.8.0"]\
         ],\
@@ -12189,7 +11856,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["regjsparser", [\
       ["npm:0.13.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/regjsparser-npm-0.13.2-65efa7ba27-10c0.zip/node_modules/regjsparser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/regjsparser-npm-0.13.2-65efa7ba27-10c0.zip/node_modules/regjsparser/",\
         "packageDependencies": [\
           ["jsesc", "npm:3.1.0"],\
           ["regjsparser", "npm:0.13.2"]\
@@ -12199,7 +11866,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["require-directory", [\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/require-directory-npm-2.1.1-8608aee50b-10c0.zip/node_modules/require-directory/",\
+        "packageLocation": "../../../../.yarn/berry/cache/require-directory-npm-2.1.1-8608aee50b-10c0.zip/node_modules/require-directory/",\
         "packageDependencies": [\
           ["require-directory", "npm:2.1.1"]\
         ],\
@@ -12208,7 +11875,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["require-from-string", [\
       ["npm:2.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/require-from-string-npm-2.0.2-8557e0db12-10c0.zip/node_modules/require-from-string/",\
+        "packageLocation": "../../../../.yarn/berry/cache/require-from-string-npm-2.0.2-8557e0db12-10c0.zip/node_modules/require-from-string/",\
         "packageDependencies": [\
           ["require-from-string", "npm:2.0.2"]\
         ],\
@@ -12217,7 +11884,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["require-main-filename", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/require-main-filename-npm-2.0.0-03eef65c84-10c0.zip/node_modules/require-main-filename/",\
+        "packageLocation": "../../../../.yarn/berry/cache/require-main-filename-npm-2.0.0-03eef65c84-10c0.zip/node_modules/require-main-filename/",\
         "packageDependencies": [\
           ["require-main-filename", "npm:2.0.0"]\
         ],\
@@ -12226,7 +11893,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["requireg", [\
       ["npm:0.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/requireg-npm-0.2.2-1eed0f2e13-10c0.zip/node_modules/requireg/",\
+        "packageLocation": "../../../../.yarn/berry/cache/requireg-npm-0.2.2-1eed0f2e13-10c0.zip/node_modules/requireg/",\
         "packageDependencies": [\
           ["nested-error-stacks", "npm:2.0.1"],\
           ["rc", "npm:1.2.8"],\
@@ -12237,34 +11904,34 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["resolve", [\
-      ["patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=c3c19d", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve-patch-2234730f98-10c0.zip/node_modules/resolve/",\
+      ["patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=9bd1a5", {\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve-patch-46fcdcd77a-10c0.zip/node_modules/resolve/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["is-core-module", "npm:2.16.2"],\
           ["path-parse", "npm:1.0.7"],\
-          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=c3c19d"],\
+          ["resolve", "patch:resolve@npm%3A1.22.12#optional!builtin<compat/resolve>::version=1.22.12&hash=9bd1a5"],\
           ["supports-preserve-symlinks-flag", "npm:1.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["patch:resolve@npm%3A1.7.1#optional!builtin<compat/resolve>::version=1.7.1&hash=3bafbf", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve-patch-cdf2b994f8-10c0.zip/node_modules/resolve/",\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve-patch-cdf2b994f8-10c0.zip/node_modules/resolve/",\
         "packageDependencies": [\
           ["path-parse", "npm:1.0.7"],\
           ["resolve", "patch:resolve@npm%3A1.7.1#optional!builtin<compat/resolve>::version=1.7.1&hash=3bafbf"]\
         ],\
         "linkType": "HARD"\
       }],\
-      ["patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=c3c19d", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve-patch-6da7209cef-10c0.zip/node_modules/resolve/",\
+      ["patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=9bd1a5", {\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve-patch-21866f7849-10c0.zip/node_modules/resolve/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["is-core-module", "npm:2.16.2"],\
           ["node-exports-info", "npm:1.6.2"],\
           ["object-keys", "npm:1.1.1"],\
           ["path-parse", "npm:1.0.7"],\
-          ["resolve", "patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=c3c19d"],\
+          ["resolve", "patch:resolve@npm%3A2.0.0-next.7#optional!builtin<compat/resolve>::version=2.0.0-next.7&hash=9bd1a5"],\
           ["supports-preserve-symlinks-flag", "npm:1.0.0"]\
         ],\
         "linkType": "HARD"\
@@ -12272,14 +11939,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["resolve-from", [\
       ["npm:4.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve-from-npm-4.0.0-f758ec21bf-10c0.zip/node_modules/resolve-from/",\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve-from-npm-4.0.0-f758ec21bf-10c0.zip/node_modules/resolve-from/",\
         "packageDependencies": [\
           ["resolve-from", "npm:4.0.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve-from-npm-5.0.0-15c9db4d33-10c0.zip/node_modules/resolve-from/",\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve-from-npm-5.0.0-15c9db4d33-10c0.zip/node_modules/resolve-from/",\
         "packageDependencies": [\
           ["resolve-from", "npm:5.0.0"]\
         ],\
@@ -12288,7 +11955,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["resolve-pkg-maps", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve-pkg-maps-npm-1.0.0-135b70c854-10c0.zip/node_modules/resolve-pkg-maps/",\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve-pkg-maps-npm-1.0.0-135b70c854-10c0.zip/node_modules/resolve-pkg-maps/",\
         "packageDependencies": [\
           ["resolve-pkg-maps", "npm:1.0.0"]\
         ],\
@@ -12297,7 +11964,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["resolve-workspace-root", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve-workspace-root-npm-2.0.1-bdd7143561-10c0.zip/node_modules/resolve-workspace-root/",\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve-workspace-root-npm-2.0.1-bdd7143561-10c0.zip/node_modules/resolve-workspace-root/",\
         "packageDependencies": [\
           ["resolve-workspace-root", "npm:2.0.1"]\
         ],\
@@ -12306,7 +11973,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["resolve.exports", [\
       ["npm:2.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/resolve.exports-npm-2.0.3-eb33ea72e9-10c0.zip/node_modules/resolve.exports/",\
+        "packageLocation": "../../../../.yarn/berry/cache/resolve.exports-npm-2.0.3-eb33ea72e9-10c0.zip/node_modules/resolve.exports/",\
         "packageDependencies": [\
           ["resolve.exports", "npm:2.0.3"]\
         ],\
@@ -12315,7 +11982,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["restore-cursor", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/restore-cursor-npm-2.0.0-80278eb6b7-10c0.zip/node_modules/restore-cursor/",\
+        "packageLocation": "../../../../.yarn/berry/cache/restore-cursor-npm-2.0.0-80278eb6b7-10c0.zip/node_modules/restore-cursor/",\
         "packageDependencies": [\
           ["onetime", "npm:2.0.1"],\
           ["restore-cursor", "npm:2.0.0"],\
@@ -12326,7 +11993,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["rimraf", [\
       ["npm:3.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/rimraf-npm-3.0.2-2cb7dac69a-10c0.zip/node_modules/rimraf/",\
+        "packageLocation": "../../../../.yarn/berry/cache/rimraf-npm-3.0.2-2cb7dac69a-10c0.zip/node_modules/rimraf/",\
         "packageDependencies": [\
           ["glob", "npm:7.2.3"],\
           ["rimraf", "npm:3.0.2"]\
@@ -12336,7 +12003,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["rtl-detect", [\
       ["npm:1.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/rtl-detect-npm-1.1.2-9393f00861-10c0.zip/node_modules/rtl-detect/",\
+        "packageLocation": "../../../../.yarn/berry/cache/rtl-detect-npm-1.1.2-9393f00861-10c0.zip/node_modules/rtl-detect/",\
         "packageDependencies": [\
           ["rtl-detect", "npm:1.1.2"]\
         ],\
@@ -12345,7 +12012,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["safe-array-concat", [\
       ["npm:1.1.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/safe-array-concat-npm-1.1.4-3be407113e-10c0.zip/node_modules/safe-array-concat/",\
+        "packageLocation": "../../../../.yarn/berry/cache/safe-array-concat-npm-1.1.4-3be407113e-10c0.zip/node_modules/safe-array-concat/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -12359,7 +12026,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["safe-buffer", [\
       ["npm:5.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/safe-buffer-npm-5.2.1-3481c8aa9b-10c0.zip/node_modules/safe-buffer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/safe-buffer-npm-5.2.1-3481c8aa9b-10c0.zip/node_modules/safe-buffer/",\
         "packageDependencies": [\
           ["safe-buffer", "npm:5.2.1"]\
         ],\
@@ -12368,7 +12035,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["safe-push-apply", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/safe-push-apply-npm-1.0.0-51a0a42944-10c0.zip/node_modules/safe-push-apply/",\
+        "packageLocation": "../../../../.yarn/berry/cache/safe-push-apply-npm-1.0.0-51a0a42944-10c0.zip/node_modules/safe-push-apply/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["isarray", "npm:2.0.5"],\
@@ -12379,7 +12046,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["safe-regex-test", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/safe-regex-test-npm-1.1.0-453eb81b83-10c0.zip/node_modules/safe-regex-test/",\
+        "packageLocation": "../../../../.yarn/berry/cache/safe-regex-test-npm-1.1.0-453eb81b83-10c0.zip/node_modules/safe-regex-test/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["es-errors", "npm:1.3.0"],\
@@ -12391,7 +12058,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["sax", [\
       ["npm:1.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/sax-npm-1.6.0-39dc3ef158-10c0.zip/node_modules/sax/",\
+        "packageLocation": "../../../../.yarn/berry/cache/sax-npm-1.6.0-39dc3ef158-10c0.zip/node_modules/sax/",\
         "packageDependencies": [\
           ["sax", "npm:1.6.0"]\
         ],\
@@ -12400,7 +12067,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["scheduler", [\
       ["npm:0.26.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/scheduler-npm-0.26.0-980301a213-10c0.zip/node_modules/scheduler/",\
+        "packageLocation": "../../../../.yarn/berry/cache/scheduler-npm-0.26.0-980301a213-10c0.zip/node_modules/scheduler/",\
         "packageDependencies": [\
           ["scheduler", "npm:0.26.0"]\
         ],\
@@ -12409,7 +12076,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["schema-utils", [\
       ["npm:4.3.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/schema-utils-npm-4.3.3-4954c4a72e-10c0.zip/node_modules/schema-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/schema-utils-npm-4.3.3-4954c4a72e-10c0.zip/node_modules/schema-utils/",\
         "packageDependencies": [\
           ["@types/json-schema", "npm:7.0.15"],\
           ["ajv", "npm:8.20.0"],\
@@ -12422,22 +12089,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["semver", [\
       ["npm:6.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/semver-npm-6.3.1-bcba31fdbe-10c0.zip/node_modules/semver/",\
+        "packageLocation": "../../../../.yarn/berry/cache/semver-npm-6.3.1-bcba31fdbe-10c0.zip/node_modules/semver/",\
         "packageDependencies": [\
           ["semver", "npm:6.3.1"]\
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:7.5.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/semver-npm-7.5.2-28fb0fd2d6-10c0.zip/node_modules/semver/",\
-        "packageDependencies": [\
-          ["lru-cache", "npm:6.0.0"],\
-          ["semver", "npm:7.5.2"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:7.8.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/semver-npm-7.8.5-785968bbf9-10c0.zip/node_modules/semver/",\
+        "packageLocation": "../../../../.yarn/berry/cache/semver-npm-7.8.5-785968bbf9-10c0.zip/node_modules/semver/",\
         "packageDependencies": [\
           ["semver", "npm:7.8.5"]\
         ],\
@@ -12446,7 +12105,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["send", [\
       ["npm:0.19.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/send-npm-0.19.2-470d2a82d1-10c0.zip/node_modules/send/",\
+        "packageLocation": "../../../../.yarn/berry/cache/send-npm-0.19.2-470d2a82d1-10c0.zip/node_modules/send/",\
         "packageDependencies": [\
           ["debug", "virtual:55a75d6b53eecd7db4cd99f7cd21a62e8acccdc5f5ca6f93b58377ad5035bc5edd0b12c9d7bc7e9b2b35a852dfc912166d29b6102b57b60527bfcee563b1b4f6#npm:2.6.9"],\
           ["depd", "npm:2.0.0"],\
@@ -12468,7 +12127,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["serialize-error", [\
       ["npm:2.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/serialize-error-npm-2.1.0-51bc0e0932-10c0.zip/node_modules/serialize-error/",\
+        "packageLocation": "../../../../.yarn/berry/cache/serialize-error-npm-2.1.0-51bc0e0932-10c0.zip/node_modules/serialize-error/",\
         "packageDependencies": [\
           ["serialize-error", "npm:2.1.0"]\
         ],\
@@ -12477,7 +12136,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["serve-static", [\
       ["npm:1.16.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/serve-static-npm-1.16.3-2659034c54-10c0.zip/node_modules/serve-static/",\
+        "packageLocation": "../../../../.yarn/berry/cache/serve-static-npm-1.16.3-2659034c54-10c0.zip/node_modules/serve-static/",\
         "packageDependencies": [\
           ["encodeurl", "npm:2.0.0"],\
           ["escape-html", "npm:1.0.3"],\
@@ -12490,7 +12149,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["set-blocking", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/set-blocking-npm-2.0.0-49e2cffa24-10c0.zip/node_modules/set-blocking/",\
+        "packageLocation": "../../../../.yarn/berry/cache/set-blocking-npm-2.0.0-49e2cffa24-10c0.zip/node_modules/set-blocking/",\
         "packageDependencies": [\
           ["set-blocking", "npm:2.0.0"]\
         ],\
@@ -12499,7 +12158,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["set-function-length", [\
       ["npm:1.2.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/set-function-length-npm-1.2.2-243073748b-10c0.zip/node_modules/set-function-length/",\
+        "packageLocation": "../../../../.yarn/berry/cache/set-function-length-npm-1.2.2-243073748b-10c0.zip/node_modules/set-function-length/",\
         "packageDependencies": [\
           ["define-data-property", "npm:1.1.4"],\
           ["es-errors", "npm:1.3.0"],\
@@ -12514,7 +12173,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["set-function-name", [\
       ["npm:2.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/set-function-name-npm-2.0.2-3d9a2d8899-10c0.zip/node_modules/set-function-name/",\
+        "packageLocation": "../../../../.yarn/berry/cache/set-function-name-npm-2.0.2-3d9a2d8899-10c0.zip/node_modules/set-function-name/",\
         "packageDependencies": [\
           ["define-data-property", "npm:1.1.4"],\
           ["es-errors", "npm:1.3.0"],\
@@ -12527,7 +12186,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["set-proto", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/set-proto-npm-1.0.0-68d7485485-10c0.zip/node_modules/set-proto/",\
+        "packageLocation": "../../../../.yarn/berry/cache/set-proto-npm-1.0.0-68d7485485-10c0.zip/node_modules/set-proto/",\
         "packageDependencies": [\
           ["dunder-proto", "npm:1.0.1"],\
           ["es-errors", "npm:1.3.0"],\
@@ -12539,7 +12198,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["setprototypeof", [\
       ["npm:1.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/setprototypeof-npm-1.2.0-0fedbdcd3a-10c0.zip/node_modules/setprototypeof/",\
+        "packageLocation": "../../../../.yarn/berry/cache/setprototypeof-npm-1.2.0-0fedbdcd3a-10c0.zip/node_modules/setprototypeof/",\
         "packageDependencies": [\
           ["setprototypeof", "npm:1.2.0"]\
         ],\
@@ -12548,7 +12207,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["sf-symbols-typescript", [\
       ["npm:2.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/sf-symbols-typescript-npm-2.2.0-d130f9f6f1-10c0.zip/node_modules/sf-symbols-typescript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/sf-symbols-typescript-npm-2.2.0-d130f9f6f1-10c0.zip/node_modules/sf-symbols-typescript/",\
         "packageDependencies": [\
           ["sf-symbols-typescript", "npm:2.2.0"]\
         ],\
@@ -12557,7 +12216,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["shebang-command", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/shebang-command-npm-2.0.0-eb2b01921d-10c0.zip/node_modules/shebang-command/",\
+        "packageLocation": "../../../../.yarn/berry/cache/shebang-command-npm-2.0.0-eb2b01921d-10c0.zip/node_modules/shebang-command/",\
         "packageDependencies": [\
           ["shebang-command", "npm:2.0.0"],\
           ["shebang-regex", "npm:3.0.0"]\
@@ -12567,7 +12226,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["shebang-regex", [\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/shebang-regex-npm-3.0.0-899a0cd65e-10c0.zip/node_modules/shebang-regex/",\
+        "packageLocation": "../../../../.yarn/berry/cache/shebang-regex-npm-3.0.0-899a0cd65e-10c0.zip/node_modules/shebang-regex/",\
         "packageDependencies": [\
           ["shebang-regex", "npm:3.0.0"]\
         ],\
@@ -12576,7 +12235,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["shell-quote", [\
       ["npm:1.9.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/shell-quote-npm-1.9.0-50e37d57df-10c0.zip/node_modules/shell-quote/",\
+        "packageLocation": "../../../../.yarn/berry/cache/shell-quote-npm-1.9.0-50e37d57df-10c0.zip/node_modules/shell-quote/",\
         "packageDependencies": [\
           ["shell-quote", "npm:1.9.0"]\
         ],\
@@ -12585,7 +12244,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["side-channel", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/side-channel-npm-1.1.1-3d97a5a6fb-10c0.zip/node_modules/side-channel/",\
+        "packageLocation": "../../../../.yarn/berry/cache/side-channel-npm-1.1.1-3d97a5a6fb-10c0.zip/node_modules/side-channel/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["object-inspect", "npm:1.13.4"],\
@@ -12599,7 +12258,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["side-channel-list", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/side-channel-list-npm-1.0.1-7a0802d399-10c0.zip/node_modules/side-channel-list/",\
+        "packageLocation": "../../../../.yarn/berry/cache/side-channel-list-npm-1.0.1-7a0802d399-10c0.zip/node_modules/side-channel-list/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["object-inspect", "npm:1.13.4"],\
@@ -12610,7 +12269,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["side-channel-map", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/side-channel-map-npm-1.0.1-5903573b3c-10c0.zip/node_modules/side-channel-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/side-channel-map-npm-1.0.1-5903573b3c-10c0.zip/node_modules/side-channel-map/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["es-errors", "npm:1.3.0"],\
@@ -12623,7 +12282,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["side-channel-weakmap", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/side-channel-weakmap-npm-1.0.2-027acaf499-10c0.zip/node_modules/side-channel-weakmap/",\
+        "packageLocation": "../../../../.yarn/berry/cache/side-channel-weakmap-npm-1.0.2-027acaf499-10c0.zip/node_modules/side-channel-weakmap/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["es-errors", "npm:1.3.0"],\
@@ -12637,14 +12296,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["signal-exit", [\
       ["npm:3.0.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/signal-exit-npm-3.0.7-bd270458a3-10c0.zip/node_modules/signal-exit/",\
+        "packageLocation": "../../../../.yarn/berry/cache/signal-exit-npm-3.0.7-bd270458a3-10c0.zip/node_modules/signal-exit/",\
         "packageDependencies": [\
           ["signal-exit", "npm:3.0.7"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:4.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/signal-exit-npm-4.1.0-61fb957687-10c0.zip/node_modules/signal-exit/",\
+        "packageLocation": "../../../../.yarn/berry/cache/signal-exit-npm-4.1.0-61fb957687-10c0.zip/node_modules/signal-exit/",\
         "packageDependencies": [\
           ["signal-exit", "npm:4.1.0"]\
         ],\
@@ -12653,7 +12312,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["simple-plist", [\
       ["npm:1.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/simple-plist-npm-1.4.0-e7f7c6ecb2-10c0.zip/node_modules/simple-plist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/simple-plist-npm-1.4.0-e7f7c6ecb2-10c0.zip/node_modules/simple-plist/",\
         "packageDependencies": [\
           ["bplist-creator", "npm:0.1.1"],\
           ["bplist-parser", "npm:0.3.2"],\
@@ -12665,7 +12324,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["simple-swizzle", [\
       ["npm:0.2.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/simple-swizzle-npm-0.2.4-ae31325c80-10c0.zip/node_modules/simple-swizzle/",\
+        "packageLocation": "../../../../.yarn/berry/cache/simple-swizzle-npm-0.2.4-ae31325c80-10c0.zip/node_modules/simple-swizzle/",\
         "packageDependencies": [\
           ["is-arrayish", "npm:0.3.4"],\
           ["simple-swizzle", "npm:0.2.4"]\
@@ -12675,7 +12334,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["sisteransi", [\
       ["npm:1.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/sisteransi-npm-1.0.5-af60cc0cfa-10c0.zip/node_modules/sisteransi/",\
+        "packageLocation": "../../../../.yarn/berry/cache/sisteransi-npm-1.0.5-af60cc0cfa-10c0.zip/node_modules/sisteransi/",\
         "packageDependencies": [\
           ["sisteransi", "npm:1.0.5"]\
         ],\
@@ -12683,15 +12342,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["slash", [\
-      ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/slash-npm-2.0.0-69009eac54-10c0.zip/node_modules/slash/",\
-        "packageDependencies": [\
-          ["slash", "npm:2.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/slash-npm-3.0.0-b87de2279a-10c0.zip/node_modules/slash/",\
+        "packageLocation": "../../../../.yarn/berry/cache/slash-npm-3.0.0-b87de2279a-10c0.zip/node_modules/slash/",\
         "packageDependencies": [\
           ["slash", "npm:3.0.0"]\
         ],\
@@ -12700,7 +12352,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["slugify", [\
       ["npm:1.6.9", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/slugify-npm-1.6.9-bd90d2dc41-10c0.zip/node_modules/slugify/",\
+        "packageLocation": "../../../../.yarn/berry/cache/slugify-npm-1.6.9-bd90d2dc41-10c0.zip/node_modules/slugify/",\
         "packageDependencies": [\
           ["slugify", "npm:1.6.9"]\
         ],\
@@ -12709,7 +12361,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["socket.io-client", [\
       ["npm:4.8.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/socket.io-client-npm-4.8.3-6800638250-10c0.zip/node_modules/socket.io-client/",\
+        "packageLocation": "../../../../.yarn/berry/cache/socket.io-client-npm-4.8.3-6800638250-10c0.zip/node_modules/socket.io-client/",\
         "packageDependencies": [\
           ["@socket.io/component-emitter", "npm:3.1.2"],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
@@ -12722,7 +12374,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["socket.io-parser", [\
       ["npm:4.2.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/socket.io-parser-npm-4.2.6-35d9c58722-10c0.zip/node_modules/socket.io-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/socket.io-parser-npm-4.2.6-35d9c58722-10c0.zip/node_modules/socket.io-parser/",\
         "packageDependencies": [\
           ["@socket.io/component-emitter", "npm:3.1.2"],\
           ["debug", "virtual:3d605855b6d3d7eafd6eb5da331a216b7cc7ce7f73ae41f045460c895430bc3047336a53df4f4b3df05785b1b909917bd50bab97736ed695443f6fb65c923513#npm:4.4.3"],\
@@ -12733,14 +12385,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["source-map", [\
       ["npm:0.5.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/source-map-npm-0.5.7-7c3f035429-10c0.zip/node_modules/source-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/source-map-npm-0.5.7-7c3f035429-10c0.zip/node_modules/source-map/",\
         "packageDependencies": [\
           ["source-map", "npm:0.5.7"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:0.6.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/source-map-npm-0.6.1-1a3621db16-10c0.zip/node_modules/source-map/",\
+        "packageLocation": "../../../../.yarn/berry/cache/source-map-npm-0.6.1-1a3621db16-10c0.zip/node_modules/source-map/",\
         "packageDependencies": [\
           ["source-map", "npm:0.6.1"]\
         ],\
@@ -12749,7 +12401,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["source-map-js", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/source-map-js-npm-1.2.1-b9a47d7e1a-10c0.zip/node_modules/source-map-js/",\
+        "packageLocation": "../../../../.yarn/berry/cache/source-map-js-npm-1.2.1-b9a47d7e1a-10c0.zip/node_modules/source-map-js/",\
         "packageDependencies": [\
           ["source-map-js", "npm:1.2.1"]\
         ],\
@@ -12758,7 +12410,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["source-map-support", [\
       ["npm:0.5.21", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/source-map-support-npm-0.5.21-09ca99e250-10c0.zip/node_modules/source-map-support/",\
+        "packageLocation": "../../../../.yarn/berry/cache/source-map-support-npm-0.5.21-09ca99e250-10c0.zip/node_modules/source-map-support/",\
         "packageDependencies": [\
           ["buffer-from", "npm:1.1.2"],\
           ["source-map", "npm:0.6.1"],\
@@ -12769,7 +12421,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["split-on-first", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/split-on-first-npm-1.1.0-e2f3ab5e4e-10c0.zip/node_modules/split-on-first/",\
+        "packageLocation": "../../../../.yarn/berry/cache/split-on-first-npm-1.1.0-e2f3ab5e4e-10c0.zip/node_modules/split-on-first/",\
         "packageDependencies": [\
           ["split-on-first", "npm:1.1.0"]\
         ],\
@@ -12778,7 +12430,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["sprintf-js", [\
       ["npm:1.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/sprintf-js-npm-1.0.3-73f0a322fa-10c0.zip/node_modules/sprintf-js/",\
+        "packageLocation": "../../../../.yarn/berry/cache/sprintf-js-npm-1.0.3-73f0a322fa-10c0.zip/node_modules/sprintf-js/",\
         "packageDependencies": [\
           ["sprintf-js", "npm:1.0.3"]\
         ],\
@@ -12787,7 +12439,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["stable-hash", [\
       ["npm:0.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/stable-hash-npm-0.0.5-40ee00d7c5-10c0.zip/node_modules/stable-hash/",\
+        "packageLocation": "../../../../.yarn/berry/cache/stable-hash-npm-0.0.5-40ee00d7c5-10c0.zip/node_modules/stable-hash/",\
         "packageDependencies": [\
           ["stable-hash", "npm:0.0.5"]\
         ],\
@@ -12796,7 +12448,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["stack-utils", [\
       ["npm:2.0.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/stack-utils-npm-2.0.6-2be1099696-10c0.zip/node_modules/stack-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/stack-utils-npm-2.0.6-2be1099696-10c0.zip/node_modules/stack-utils/",\
         "packageDependencies": [\
           ["escape-string-regexp", "npm:2.0.0"],\
           ["stack-utils", "npm:2.0.6"]\
@@ -12806,7 +12458,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["stackframe", [\
       ["npm:1.3.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/stackframe-npm-1.3.4-bf4b7cc8fd-10c0.zip/node_modules/stackframe/",\
+        "packageLocation": "../../../../.yarn/berry/cache/stackframe-npm-1.3.4-bf4b7cc8fd-10c0.zip/node_modules/stackframe/",\
         "packageDependencies": [\
           ["stackframe", "npm:1.3.4"]\
         ],\
@@ -12815,7 +12467,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["stacktrace-parser", [\
       ["npm:0.1.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/stacktrace-parser-npm-0.1.11-2d5238cd3f-10c0.zip/node_modules/stacktrace-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/stacktrace-parser-npm-0.1.11-2d5238cd3f-10c0.zip/node_modules/stacktrace-parser/",\
         "packageDependencies": [\
           ["stacktrace-parser", "npm:0.1.11"],\
           ["type-fest", "npm:0.7.1"]\
@@ -12825,7 +12477,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["standard-navigation", [\
       ["npm:0.0.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/standard-navigation-npm-0.0.7-fcc90bbe35-10c0.zip/node_modules/standard-navigation/",\
+        "packageLocation": "../../../../.yarn/berry/cache/standard-navigation-npm-0.0.7-fcc90bbe35-10c0.zip/node_modules/standard-navigation/",\
         "packageDependencies": [\
           ["standard-navigation", "npm:0.0.7"]\
         ],\
@@ -12834,14 +12486,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["statuses", [\
       ["npm:1.5.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/statuses-npm-1.5.0-f88f91b2e9-10c0.zip/node_modules/statuses/",\
+        "packageLocation": "../../../../.yarn/berry/cache/statuses-npm-1.5.0-f88f91b2e9-10c0.zip/node_modules/statuses/",\
         "packageDependencies": [\
           ["statuses", "npm:1.5.0"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:2.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/statuses-npm-2.0.2-2d84c63b8c-10c0.zip/node_modules/statuses/",\
+        "packageLocation": "../../../../.yarn/berry/cache/statuses-npm-2.0.2-2d84c63b8c-10c0.zip/node_modules/statuses/",\
         "packageDependencies": [\
           ["statuses", "npm:2.0.2"]\
         ],\
@@ -12850,7 +12502,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["stop-iteration-iterator", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/stop-iteration-iterator-npm-1.1.0-057344287e-10c0.zip/node_modules/stop-iteration-iterator/",\
+        "packageLocation": "../../../../.yarn/berry/cache/stop-iteration-iterator-npm-1.1.0-057344287e-10c0.zip/node_modules/stop-iteration-iterator/",\
         "packageDependencies": [\
           ["es-errors", "npm:1.3.0"],\
           ["internal-slot", "npm:1.1.0"],\
@@ -12861,7 +12513,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["stream-buffers", [\
       ["npm:2.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/stream-buffers-npm-2.2.0-4d954acabc-10c0.zip/node_modules/stream-buffers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/stream-buffers-npm-2.2.0-4d954acabc-10c0.zip/node_modules/stream-buffers/",\
         "packageDependencies": [\
           ["stream-buffers", "npm:2.2.0"]\
         ],\
@@ -12870,7 +12522,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["strict-uri-encode", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/strict-uri-encode-npm-2.0.0-1ec3189376-10c0.zip/node_modules/strict-uri-encode/",\
+        "packageLocation": "../../../../.yarn/berry/cache/strict-uri-encode-npm-2.0.0-1ec3189376-10c0.zip/node_modules/strict-uri-encode/",\
         "packageDependencies": [\
           ["strict-uri-encode", "npm:2.0.0"]\
         ],\
@@ -12879,7 +12531,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["string-width", [\
       ["npm:4.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/string-width-npm-4.2.3-2c27177bae-10c0.zip/node_modules/string-width/",\
+        "packageLocation": "../../../../.yarn/berry/cache/string-width-npm-4.2.3-2c27177bae-10c0.zip/node_modules/string-width/",\
         "packageDependencies": [\
           ["emoji-regex", "npm:8.0.0"],\
           ["is-fullwidth-code-point", "npm:3.0.0"],\
@@ -12887,21 +12539,11 @@ const RAW_RUNTIME_STATE =
           ["strip-ansi", "npm:6.0.1"]\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["npm:5.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/string-width-npm-5.1.2-bf60531341-10c0.zip/node_modules/string-width/",\
-        "packageDependencies": [\
-          ["eastasianwidth", "npm:0.2.0"],\
-          ["emoji-regex", "npm:9.2.2"],\
-          ["string-width", "npm:5.1.2"],\
-          ["strip-ansi", "npm:7.2.0"]\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["string.prototype.matchall", [\
       ["npm:4.0.12", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/string.prototype.matchall-npm-4.0.12-0bc859367d-10c0.zip/node_modules/string.prototype.matchall/",\
+        "packageLocation": "../../../../.yarn/berry/cache/string.prototype.matchall-npm-4.0.12-0bc859367d-10c0.zip/node_modules/string.prototype.matchall/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -12923,7 +12565,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["string.prototype.repeat", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/string.prototype.repeat-npm-1.0.0-3f87f5fd9e-10c0.zip/node_modules/string.prototype.repeat/",\
+        "packageLocation": "../../../../.yarn/berry/cache/string.prototype.repeat-npm-1.0.0-3f87f5fd9e-10c0.zip/node_modules/string.prototype.repeat/",\
         "packageDependencies": [\
           ["define-properties", "npm:1.2.1"],\
           ["es-abstract", "npm:1.24.2"],\
@@ -12934,7 +12576,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["string.prototype.trim", [\
       ["npm:1.2.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/string.prototype.trim-npm-1.2.11-f7bd30557e-10c0.zip/node_modules/string.prototype.trim/",\
+        "packageLocation": "../../../../.yarn/berry/cache/string.prototype.trim-npm-1.2.11-f7bd30557e-10c0.zip/node_modules/string.prototype.trim/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -12951,7 +12593,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["string.prototype.trimend", [\
       ["npm:1.0.10", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/string.prototype.trimend-npm-1.0.10-a104f79765-10c0.zip/node_modules/string.prototype.trimend/",\
+        "packageLocation": "../../../../.yarn/berry/cache/string.prototype.trimend-npm-1.0.10-a104f79765-10c0.zip/node_modules/string.prototype.trimend/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["call-bound", "npm:1.0.4"],\
@@ -12964,7 +12606,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["string.prototype.trimstart", [\
       ["npm:1.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/string.prototype.trimstart-npm-1.0.8-8c6b16ba6e-10c0.zip/node_modules/string.prototype.trimstart/",\
+        "packageLocation": "../../../../.yarn/berry/cache/string.prototype.trimstart-npm-1.0.8-8c6b16ba6e-10c0.zip/node_modules/string.prototype.trimstart/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["define-properties", "npm:1.2.1"],\
@@ -12976,7 +12618,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["strip-ansi", [\
       ["npm:5.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/strip-ansi-npm-5.2.0-275214c316-10c0.zip/node_modules/strip-ansi/",\
+        "packageLocation": "../../../../.yarn/berry/cache/strip-ansi-npm-5.2.0-275214c316-10c0.zip/node_modules/strip-ansi/",\
         "packageDependencies": [\
           ["ansi-regex", "npm:4.1.1"],\
           ["strip-ansi", "npm:5.2.0"]\
@@ -12984,25 +12626,17 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:6.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/strip-ansi-npm-6.0.1-caddc7cb40-10c0.zip/node_modules/strip-ansi/",\
+        "packageLocation": "../../../../.yarn/berry/cache/strip-ansi-npm-6.0.1-caddc7cb40-10c0.zip/node_modules/strip-ansi/",\
         "packageDependencies": [\
           ["ansi-regex", "npm:5.0.1"],\
           ["strip-ansi", "npm:6.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
-      ["npm:7.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/strip-ansi-npm-7.2.0-f2a3a63299-10c0.zip/node_modules/strip-ansi/",\
-        "packageDependencies": [\
-          ["ansi-regex", "npm:6.2.2"],\
-          ["strip-ansi", "npm:7.2.0"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
     ["strip-bom", [\
       ["npm:3.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/strip-bom-npm-3.0.0-71e8f81ff9-10c0.zip/node_modules/strip-bom/",\
+        "packageLocation": "../../../../.yarn/berry/cache/strip-bom-npm-3.0.0-71e8f81ff9-10c0.zip/node_modules/strip-bom/",\
         "packageDependencies": [\
           ["strip-bom", "npm:3.0.0"]\
         ],\
@@ -13011,14 +12645,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["strip-json-comments", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/strip-json-comments-npm-2.0.1-e7883b2d04-10c0.zip/node_modules/strip-json-comments/",\
+        "packageLocation": "../../../../.yarn/berry/cache/strip-json-comments-npm-2.0.1-e7883b2d04-10c0.zip/node_modules/strip-json-comments/",\
         "packageDependencies": [\
           ["strip-json-comments", "npm:2.0.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:3.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/strip-json-comments-npm-3.1.1-dcb2324823-10c0.zip/node_modules/strip-json-comments/",\
+        "packageLocation": "../../../../.yarn/berry/cache/strip-json-comments-npm-3.1.1-dcb2324823-10c0.zip/node_modules/strip-json-comments/",\
         "packageDependencies": [\
           ["strip-json-comments", "npm:3.1.1"]\
         ],\
@@ -13027,7 +12661,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["structured-headers", [\
       ["npm:0.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/structured-headers-npm-0.4.1-b3cb4afac0-10c0.zip/node_modules/structured-headers/",\
+        "packageLocation": "../../../../.yarn/berry/cache/structured-headers-npm-0.4.1-b3cb4afac0-10c0.zip/node_modules/structured-headers/",\
         "packageDependencies": [\
           ["structured-headers", "npm:0.4.1"]\
         ],\
@@ -13035,22 +12669,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["sucrase", [\
-      ["npm:3.35.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/sucrase-npm-3.35.0-60ad876a0c-10c0.zip/node_modules/sucrase/",\
-        "packageDependencies": [\
-          ["@jridgewell/gen-mapping", "npm:0.3.13"],\
-          ["commander", "npm:4.1.1"],\
-          ["glob", "npm:10.5.0"],\
-          ["lines-and-columns", "npm:1.2.4"],\
-          ["mz", "npm:2.7.0"],\
-          ["pirates", "npm:4.0.7"],\
-          ["sucrase", "npm:3.35.0"],\
-          ["ts-interface-checker", "npm:0.1.13"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:3.35.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/sucrase-npm-3.35.1-9a5f68e2af-10c0.zip/node_modules/sucrase/",\
+        "packageLocation": "../../../../.yarn/berry/cache/sucrase-npm-3.35.1-9a5f68e2af-10c0.zip/node_modules/sucrase/",\
         "packageDependencies": [\
           ["@jridgewell/gen-mapping", "npm:0.3.13"],\
           ["commander", "npm:4.1.1"],\
@@ -13066,7 +12686,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["supports-color", [\
       ["npm:5.5.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/supports-color-npm-5.5.0-183ac537bc-10c0.zip/node_modules/supports-color/",\
+        "packageLocation": "../../../../.yarn/berry/cache/supports-color-npm-5.5.0-183ac537bc-10c0.zip/node_modules/supports-color/",\
         "packageDependencies": [\
           ["has-flag", "npm:3.0.0"],\
           ["supports-color", "npm:5.5.0"]\
@@ -13074,7 +12694,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:7.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/supports-color-npm-7.2.0-606bfcf7da-10c0.zip/node_modules/supports-color/",\
+        "packageLocation": "../../../../.yarn/berry/cache/supports-color-npm-7.2.0-606bfcf7da-10c0.zip/node_modules/supports-color/",\
         "packageDependencies": [\
           ["has-flag", "npm:4.0.0"],\
           ["supports-color", "npm:7.2.0"]\
@@ -13082,7 +12702,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:8.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/supports-color-npm-8.1.1-289e937149-10c0.zip/node_modules/supports-color/",\
+        "packageLocation": "../../../../.yarn/berry/cache/supports-color-npm-8.1.1-289e937149-10c0.zip/node_modules/supports-color/",\
         "packageDependencies": [\
           ["has-flag", "npm:4.0.0"],\
           ["supports-color", "npm:8.1.1"]\
@@ -13092,7 +12712,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["supports-hyperlinks", [\
       ["npm:2.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/supports-hyperlinks-npm-2.3.0-d19176eba2-10c0.zip/node_modules/supports-hyperlinks/",\
+        "packageLocation": "../../../../.yarn/berry/cache/supports-hyperlinks-npm-2.3.0-d19176eba2-10c0.zip/node_modules/supports-hyperlinks/",\
         "packageDependencies": [\
           ["has-flag", "npm:4.0.0"],\
           ["supports-color", "npm:7.2.0"],\
@@ -13103,7 +12723,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["supports-preserve-symlinks-flag", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/supports-preserve-symlinks-flag-npm-1.0.0-f17c4d0028-10c0.zip/node_modules/supports-preserve-symlinks-flag/",\
+        "packageLocation": "../../../../.yarn/berry/cache/supports-preserve-symlinks-flag-npm-1.0.0-f17c4d0028-10c0.zip/node_modules/supports-preserve-symlinks-flag/",\
         "packageDependencies": [\
           ["supports-preserve-symlinks-flag", "npm:1.0.0"]\
         ],\
@@ -13112,7 +12732,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["tar", [\
       ["npm:7.5.17", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tar-npm-7.5.17-79ca5f3084-10c0.zip/node_modules/tar/",\
+        "packageLocation": "../../../../.yarn/berry/cache/tar-npm-7.5.17-79ca5f3084-10c0.zip/node_modules/tar/",\
         "packageDependencies": [\
           ["@isaacs/fs-minipass", "npm:4.0.1"],\
           ["chownr", "npm:3.0.0"],\
@@ -13126,7 +12746,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["terminal-link", [\
       ["npm:2.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/terminal-link-npm-2.1.1-de80341758-10c0.zip/node_modules/terminal-link/",\
+        "packageLocation": "../../../../.yarn/berry/cache/terminal-link-npm-2.1.1-de80341758-10c0.zip/node_modules/terminal-link/",\
         "packageDependencies": [\
           ["ansi-escapes", "npm:4.3.2"],\
           ["supports-hyperlinks", "npm:2.3.0"],\
@@ -13137,7 +12757,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["terser", [\
       ["npm:5.48.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/terser-npm-5.48.0-b1e59f1d4a-10c0.zip/node_modules/terser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/terser-npm-5.48.0-b1e59f1d4a-10c0.zip/node_modules/terser/",\
         "packageDependencies": [\
           ["@jridgewell/source-map", "npm:0.3.11"],\
           ["acorn", "npm:8.17.0"],\
@@ -13150,7 +12770,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["test-exclude", [\
       ["npm:6.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/test-exclude-npm-6.0.0-3fb03d69df-10c0.zip/node_modules/test-exclude/",\
+        "packageLocation": "../../../../.yarn/berry/cache/test-exclude-npm-6.0.0-3fb03d69df-10c0.zip/node_modules/test-exclude/",\
         "packageDependencies": [\
           ["@istanbuljs/schema", "npm:0.1.6"],\
           ["glob", "npm:7.2.3"],\
@@ -13162,7 +12782,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["text-encoding", [\
       ["npm:0.7.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/text-encoding-npm-0.7.0-ff0c4af052-10c0.zip/node_modules/text-encoding/",\
+        "packageLocation": "../../../../.yarn/berry/cache/text-encoding-npm-0.7.0-ff0c4af052-10c0.zip/node_modules/text-encoding/",\
         "packageDependencies": [\
           ["text-encoding", "npm:0.7.0"]\
         ],\
@@ -13171,7 +12791,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["thenify", [\
       ["npm:3.3.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/thenify-npm-3.3.1-030bedb22c-10c0.zip/node_modules/thenify/",\
+        "packageLocation": "../../../../.yarn/berry/cache/thenify-npm-3.3.1-030bedb22c-10c0.zip/node_modules/thenify/",\
         "packageDependencies": [\
           ["any-promise", "npm:1.3.0"],\
           ["thenify", "npm:3.3.1"]\
@@ -13181,7 +12801,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["thenify-all", [\
       ["npm:1.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/thenify-all-npm-1.6.0-96309bbc8b-10c0.zip/node_modules/thenify-all/",\
+        "packageLocation": "../../../../.yarn/berry/cache/thenify-all-npm-1.6.0-96309bbc8b-10c0.zip/node_modules/thenify-all/",\
         "packageDependencies": [\
           ["thenify", "npm:3.3.1"],\
           ["thenify-all", "npm:1.6.0"]\
@@ -13191,25 +12811,16 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["throat", [\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/throat-npm-5.0.0-288ce6540a-10c0.zip/node_modules/throat/",\
+        "packageLocation": "../../../../.yarn/berry/cache/throat-npm-5.0.0-288ce6540a-10c0.zip/node_modules/throat/",\
         "packageDependencies": [\
           ["throat", "npm:5.0.0"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["thunky", [\
-      ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/thunky-npm-1.1.0-2d25531f44-10c0.zip/node_modules/thunky/",\
-        "packageDependencies": [\
-          ["thunky", "npm:1.1.0"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["tinyglobby", [\
       ["npm:0.2.17", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tinyglobby-npm-0.2.17-f2c3ddb917-10c0.zip/node_modules/tinyglobby/",\
+        "packageLocation": "../../../../.yarn/berry/cache/tinyglobby-npm-0.2.17-f2c3ddb917-10c0.zip/node_modules/tinyglobby/",\
         "packageDependencies": [\
           ["fdir", "virtual:f2c3ddb9177a69fd371e15c77b73bfaf3f96b278d9e45c2d22b493c8bc3e58f571555e32a44df0c8c1a132e08889c6c9fdf9f21791163f07c9a5aef76fddb09f#npm:6.5.0"],\
           ["picomatch", "npm:4.0.4"],\
@@ -13218,18 +12829,9 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
-    ["tmp", [\
-      ["npm:0.2.7", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tmp-npm-0.2.7-a6fd3441a0-10c0.zip/node_modules/tmp/",\
-        "packageDependencies": [\
-          ["tmp", "npm:0.2.7"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["tmpl", [\
       ["npm:1.0.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tmpl-npm-1.0.5-d399ba37e2-10c0.zip/node_modules/tmpl/",\
+        "packageLocation": "../../../../.yarn/berry/cache/tmpl-npm-1.0.5-d399ba37e2-10c0.zip/node_modules/tmpl/",\
         "packageDependencies": [\
           ["tmpl", "npm:1.0.5"]\
         ],\
@@ -13238,7 +12840,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["to-regex-range", [\
       ["npm:5.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/to-regex-range-npm-5.0.1-f1e8263b00-10c0.zip/node_modules/to-regex-range/",\
+        "packageLocation": "../../../../.yarn/berry/cache/to-regex-range-npm-5.0.1-f1e8263b00-10c0.zip/node_modules/to-regex-range/",\
         "packageDependencies": [\
           ["is-number", "npm:7.0.0"],\
           ["to-regex-range", "npm:5.0.1"]\
@@ -13248,7 +12850,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["toidentifier", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/toidentifier-npm-1.0.1-f759712599-10c0.zip/node_modules/toidentifier/",\
+        "packageLocation": "../../../../.yarn/berry/cache/toidentifier-npm-1.0.1-f759712599-10c0.zip/node_modules/toidentifier/",\
         "packageDependencies": [\
           ["toidentifier", "npm:1.0.1"]\
         ],\
@@ -13257,7 +12859,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["tr46", [\
       ["npm:0.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tr46-npm-0.0.3-de53018915-10c0.zip/node_modules/tr46/",\
+        "packageLocation": "../../../../.yarn/berry/cache/tr46-npm-0.0.3-de53018915-10c0.zip/node_modules/tr46/",\
         "packageDependencies": [\
           ["tr46", "npm:0.0.3"]\
         ],\
@@ -13266,14 +12868,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ts-api-utils", [\
       ["npm:2.5.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ts-api-utils-npm-2.5.0-6bde2b2eb9-10c0.zip/node_modules/ts-api-utils/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ts-api-utils-npm-2.5.0-6bde2b2eb9-10c0.zip/node_modules/ts-api-utils/",\
         "packageDependencies": [\
           ["ts-api-utils", "npm:2.5.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:8ee75c07543c3bd59bccb18d733b3539a947d6a6775e9de56074ca5c966da47cf9808b0b6390ce8278f85c75ccac457137e206d932f23d2cf89472e5dc91c401#npm:2.5.0", {\
-        "packageLocation": "./.yarn/__virtual__/ts-api-utils-virtual-5d07caea2b/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ts-api-utils-npm-2.5.0-6bde2b2eb9-10c0.zip/node_modules/ts-api-utils/",\
+        "packageLocation": "./.yarn/__virtual__/ts-api-utils-virtual-5d07caea2b/5/.yarn/berry/cache/ts-api-utils-npm-2.5.0-6bde2b2eb9-10c0.zip/node_modules/ts-api-utils/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["ts-api-utils", "virtual:8ee75c07543c3bd59bccb18d733b3539a947d6a6775e9de56074ca5c966da47cf9808b0b6390ce8278f85c75ccac457137e206d932f23d2cf89472e5dc91c401#npm:2.5.0"],\
@@ -13286,7 +12888,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:e2d75bf60237fa5424c2489a4b3987d41ef1db272ad0d3f1033cda9e32a10ff0a72ea23e86abec4aec53f00b993898ac06bebcd628a221cf4d4e8ae05a100fc3#npm:2.5.0", {\
-        "packageLocation": "./.yarn/__virtual__/ts-api-utils-virtual-0bf8b3593d/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ts-api-utils-npm-2.5.0-6bde2b2eb9-10c0.zip/node_modules/ts-api-utils/",\
+        "packageLocation": "./.yarn/__virtual__/ts-api-utils-virtual-0bf8b3593d/5/.yarn/berry/cache/ts-api-utils-npm-2.5.0-6bde2b2eb9-10c0.zip/node_modules/ts-api-utils/",\
         "packageDependencies": [\
           ["@types/typescript", null],\
           ["ts-api-utils", "virtual:e2d75bf60237fa5424c2489a4b3987d41ef1db272ad0d3f1033cda9e32a10ff0a72ea23e86abec4aec53f00b993898ac06bebcd628a221cf4d4e8ae05a100fc3#npm:2.5.0"],\
@@ -13301,7 +12903,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ts-interface-checker", [\
       ["npm:0.1.13", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ts-interface-checker-npm-0.1.13-0c7b064494-10c0.zip/node_modules/ts-interface-checker/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ts-interface-checker-npm-0.1.13-0c7b064494-10c0.zip/node_modules/ts-interface-checker/",\
         "packageDependencies": [\
           ["ts-interface-checker", "npm:0.1.13"]\
         ],\
@@ -13310,7 +12912,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["tsconfig-paths", [\
       ["npm:3.15.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tsconfig-paths-npm-3.15.0-ff68930e0e-10c0.zip/node_modules/tsconfig-paths/",\
+        "packageLocation": "../../../../.yarn/berry/cache/tsconfig-paths-npm-3.15.0-ff68930e0e-10c0.zip/node_modules/tsconfig-paths/",\
         "packageDependencies": [\
           ["@types/json5", "npm:0.0.29"],\
           ["json5", "npm:1.0.2"],\
@@ -13322,15 +12924,8 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["tslib", [\
-      ["npm:2.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tslib-npm-2.4.1-36f0ed04db-10c0.zip/node_modules/tslib/",\
-        "packageDependencies": [\
-          ["tslib", "npm:2.4.1"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:2.8.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/tslib-npm-2.8.1-66590b21b8-10c0.zip/node_modules/tslib/",\
+        "packageLocation": "../../../../.yarn/berry/cache/tslib-npm-2.8.1-66590b21b8-10c0.zip/node_modules/tslib/",\
         "packageDependencies": [\
           ["tslib", "npm:2.8.1"]\
         ],\
@@ -13339,7 +12934,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["type-check", [\
       ["npm:0.4.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/type-check-npm-0.4.0-60565800ce-10c0.zip/node_modules/type-check/",\
+        "packageLocation": "../../../../.yarn/berry/cache/type-check-npm-0.4.0-60565800ce-10c0.zip/node_modules/type-check/",\
         "packageDependencies": [\
           ["prelude-ls", "npm:1.2.1"],\
           ["type-check", "npm:0.4.0"]\
@@ -13349,7 +12944,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["type-detect", [\
       ["npm:4.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/type-detect-npm-4.0.8-8d8127b901-10c0.zip/node_modules/type-detect/",\
+        "packageLocation": "../../../../.yarn/berry/cache/type-detect-npm-4.0.8-8d8127b901-10c0.zip/node_modules/type-detect/",\
         "packageDependencies": [\
           ["type-detect", "npm:4.0.8"]\
         ],\
@@ -13358,14 +12953,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["type-fest", [\
       ["npm:0.21.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/type-fest-npm-0.21.3-5ff2a9c6fd-10c0.zip/node_modules/type-fest/",\
+        "packageLocation": "../../../../.yarn/berry/cache/type-fest-npm-0.21.3-5ff2a9c6fd-10c0.zip/node_modules/type-fest/",\
         "packageDependencies": [\
           ["type-fest", "npm:0.21.3"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:0.7.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/type-fest-npm-0.7.1-7b37912923-10c0.zip/node_modules/type-fest/",\
+        "packageLocation": "../../../../.yarn/berry/cache/type-fest-npm-0.7.1-7b37912923-10c0.zip/node_modules/type-fest/",\
         "packageDependencies": [\
           ["type-fest", "npm:0.7.1"]\
         ],\
@@ -13374,7 +12969,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["typed-array-buffer", [\
       ["npm:1.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/typed-array-buffer-npm-1.0.3-bddcba0c25-10c0.zip/node_modules/typed-array-buffer/",\
+        "packageLocation": "../../../../.yarn/berry/cache/typed-array-buffer-npm-1.0.3-bddcba0c25-10c0.zip/node_modules/typed-array-buffer/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["es-errors", "npm:1.3.0"],\
@@ -13386,7 +12981,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["typed-array-byte-length", [\
       ["npm:1.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/typed-array-byte-length-npm-1.0.3-0769937080-10c0.zip/node_modules/typed-array-byte-length/",\
+        "packageLocation": "../../../../.yarn/berry/cache/typed-array-byte-length-npm-1.0.3-0769937080-10c0.zip/node_modules/typed-array-byte-length/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["for-each", "npm:0.3.5"],\
@@ -13400,7 +12995,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["typed-array-byte-offset", [\
       ["npm:1.0.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/typed-array-byte-offset-npm-1.0.4-12f60e4553-10c0.zip/node_modules/typed-array-byte-offset/",\
+        "packageLocation": "../../../../.yarn/berry/cache/typed-array-byte-offset-npm-1.0.4-12f60e4553-10c0.zip/node_modules/typed-array-byte-offset/",\
         "packageDependencies": [\
           ["available-typed-arrays", "npm:1.0.7"],\
           ["call-bind", "npm:1.0.9"],\
@@ -13416,7 +13011,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["typed-array-length", [\
       ["npm:1.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/typed-array-length-npm-1.0.8-4201527991-10c0.zip/node_modules/typed-array-length/",\
+        "packageLocation": "../../../../.yarn/berry/cache/typed-array-length-npm-1.0.8-4201527991-10c0.zip/node_modules/typed-array-length/",\
         "packageDependencies": [\
           ["call-bind", "npm:1.0.9"],\
           ["for-each", "npm:0.3.5"],\
@@ -13431,7 +13026,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["typescript", [\
       ["patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/typescript-patch-6fda4d02cf-10c0.zip/node_modules/typescript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/typescript-patch-6fda4d02cf-10c0.zip/node_modules/typescript/",\
         "packageDependencies": [\
           ["typescript", "patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"]\
         ],\
@@ -13440,7 +13035,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["unbox-primitive", [\
       ["npm:1.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/unbox-primitive-npm-1.1.0-269638c590-10c0.zip/node_modules/unbox-primitive/",\
+        "packageLocation": "../../../../.yarn/berry/cache/unbox-primitive-npm-1.1.0-269638c590-10c0.zip/node_modules/unbox-primitive/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["has-bigints", "npm:1.1.0"],\
@@ -13453,7 +13048,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["undici", [\
       ["npm:6.27.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/undici-npm-6.27.0-00a86409ac-10c0.zip/node_modules/undici/",\
+        "packageLocation": "../../../../.yarn/berry/cache/undici-npm-6.27.0-00a86409ac-10c0.zip/node_modules/undici/",\
         "packageDependencies": [\
           ["undici", "npm:6.27.0"]\
         ],\
@@ -13462,7 +13057,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["undici-types", [\
       ["npm:8.3.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/undici-types-npm-8.3.0-d34470de3e-10c0.zip/node_modules/undici-types/",\
+        "packageLocation": "../../../../.yarn/berry/cache/undici-types-npm-8.3.0-d34470de3e-10c0.zip/node_modules/undici-types/",\
         "packageDependencies": [\
           ["undici-types", "npm:8.3.0"]\
         ],\
@@ -13471,7 +13066,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["unicode-canonical-property-names-ecmascript", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/unicode-canonical-property-names-ecmascript-npm-2.0.1-80cef17f3b-10c0.zip/node_modules/unicode-canonical-property-names-ecmascript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/unicode-canonical-property-names-ecmascript-npm-2.0.1-80cef17f3b-10c0.zip/node_modules/unicode-canonical-property-names-ecmascript/",\
         "packageDependencies": [\
           ["unicode-canonical-property-names-ecmascript", "npm:2.0.1"]\
         ],\
@@ -13480,7 +13075,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["unicode-match-property-ecmascript", [\
       ["npm:2.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/unicode-match-property-ecmascript-npm-2.0.0-97a00fd52c-10c0.zip/node_modules/unicode-match-property-ecmascript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/unicode-match-property-ecmascript-npm-2.0.0-97a00fd52c-10c0.zip/node_modules/unicode-match-property-ecmascript/",\
         "packageDependencies": [\
           ["unicode-canonical-property-names-ecmascript", "npm:2.0.1"],\
           ["unicode-match-property-ecmascript", "npm:2.0.0"],\
@@ -13491,7 +13086,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["unicode-match-property-value-ecmascript", [\
       ["npm:2.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/unicode-match-property-value-ecmascript-npm-2.2.1-0b3c4504a2-10c0.zip/node_modules/unicode-match-property-value-ecmascript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/unicode-match-property-value-ecmascript-npm-2.2.1-0b3c4504a2-10c0.zip/node_modules/unicode-match-property-value-ecmascript/",\
         "packageDependencies": [\
           ["unicode-match-property-value-ecmascript", "npm:2.2.1"]\
         ],\
@@ -13500,25 +13095,16 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["unicode-property-aliases-ecmascript", [\
       ["npm:2.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/unicode-property-aliases-ecmascript-npm-2.2.0-55d7728914-10c0.zip/node_modules/unicode-property-aliases-ecmascript/",\
+        "packageLocation": "../../../../.yarn/berry/cache/unicode-property-aliases-ecmascript-npm-2.2.0-55d7728914-10c0.zip/node_modules/unicode-property-aliases-ecmascript/",\
         "packageDependencies": [\
           ["unicode-property-aliases-ecmascript", "npm:2.2.0"]\
         ],\
         "linkType": "HARD"\
       }]\
     ]],\
-    ["universalify", [\
-      ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/universalify-npm-2.0.1-040ba5a21e-10c0.zip/node_modules/universalify/",\
-        "packageDependencies": [\
-          ["universalify", "npm:2.0.1"]\
-        ],\
-        "linkType": "HARD"\
-      }]\
-    ]],\
     ["unpipe", [\
       ["npm:1.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/unpipe-npm-1.0.0-2ed2a3c2bf-10c0.zip/node_modules/unpipe/",\
+        "packageLocation": "../../../../.yarn/berry/cache/unpipe-npm-1.0.0-2ed2a3c2bf-10c0.zip/node_modules/unpipe/",\
         "packageDependencies": [\
           ["unpipe", "npm:1.0.0"]\
         ],\
@@ -13527,7 +13113,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["unrs-resolver", [\
       ["npm:1.12.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/unrs-resolver-npm-1.12.2-a3173dab05-10c0.zip/node_modules/unrs-resolver/",\
+        "packageLocation": "../../../../.yarn/berry/cache/unrs-resolver-npm-1.12.2-a3173dab05-10c0.zip/node_modules/unrs-resolver/",\
         "packageDependencies": [\
           ["@unrs/resolver-binding-android-arm-eabi", "npm:1.12.2"],\
           ["@unrs/resolver-binding-android-arm64", "npm:1.12.2"],\
@@ -13559,14 +13145,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["update-browserslist-db", [\
       ["npm:1.2.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/update-browserslist-db-npm-1.2.3-de1d320326-10c0.zip/node_modules/update-browserslist-db/",\
+        "packageLocation": "../../../../.yarn/berry/cache/update-browserslist-db-npm-1.2.3-de1d320326-10c0.zip/node_modules/update-browserslist-db/",\
         "packageDependencies": [\
           ["update-browserslist-db", "npm:1.2.3"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:d2a4019f9c6ce23cf08162b5103c0a2164f761c5736c2d84fbf40d856bd9c3cee70d654a97eecf0adc6d8d842920fa2a9d38193a58fa79ef2bdd67d18553a24c#npm:1.2.3", {\
-        "packageLocation": "./.yarn/__virtual__/update-browserslist-db-virtual-abfe30e534/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/update-browserslist-db-npm-1.2.3-de1d320326-10c0.zip/node_modules/update-browserslist-db/",\
+        "packageLocation": "./.yarn/__virtual__/update-browserslist-db-virtual-abfe30e534/5/.yarn/berry/cache/update-browserslist-db-npm-1.2.3-de1d320326-10c0.zip/node_modules/update-browserslist-db/",\
         "packageDependencies": [\
           ["@types/browserslist", null],\
           ["browserslist", "npm:4.28.4"],\
@@ -13583,7 +13169,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["uri-js", [\
       ["npm:4.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/uri-js-npm-4.4.1-66d11cbcaf-10c0.zip/node_modules/uri-js/",\
+        "packageLocation": "../../../../.yarn/berry/cache/uri-js-npm-4.4.1-66d11cbcaf-10c0.zip/node_modules/uri-js/",\
         "packageDependencies": [\
           ["punycode", "npm:2.3.1"],\
           ["uri-js", "npm:4.4.1"]\
@@ -13593,14 +13179,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["use-latest-callback", [\
       ["npm:0.2.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/use-latest-callback-npm-0.2.6-ec7ef997e8-10c0.zip/node_modules/use-latest-callback/",\
+        "packageLocation": "../../../../.yarn/berry/cache/use-latest-callback-npm-0.2.6-ec7ef997e8-10c0.zip/node_modules/use-latest-callback/",\
         "packageDependencies": [\
           ["use-latest-callback", "npm:0.2.6"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a6a38cfa2ea49fa56d0bddea6a27347d4d3701f3728666722560f6be1b7b9c02d754a4ff8b72b919c8b587593a03b9437b71d5e966dcf2c5c40e398382c0b9ce#npm:0.2.6", {\
-        "packageLocation": "./.yarn/__virtual__/use-latest-callback-virtual-7be21aed8e/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/use-latest-callback-npm-0.2.6-ec7ef997e8-10c0.zip/node_modules/use-latest-callback/",\
+        "packageLocation": "./.yarn/__virtual__/use-latest-callback-virtual-7be21aed8e/5/.yarn/berry/cache/use-latest-callback-npm-0.2.6-ec7ef997e8-10c0.zip/node_modules/use-latest-callback/",\
         "packageDependencies": [\
           ["@types/react", "npm:19.1.17"],\
           ["react", "npm:19.1.0"],\
@@ -13615,14 +13201,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["use-sync-external-store", [\
       ["npm:1.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/use-sync-external-store-npm-1.6.0-2db2af616d-10c0.zip/node_modules/use-sync-external-store/",\
+        "packageLocation": "../../../../.yarn/berry/cache/use-sync-external-store-npm-1.6.0-2db2af616d-10c0.zip/node_modules/use-sync-external-store/",\
         "packageDependencies": [\
           ["use-sync-external-store", "npm:1.6.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:a6a38cfa2ea49fa56d0bddea6a27347d4d3701f3728666722560f6be1b7b9c02d754a4ff8b72b919c8b587593a03b9437b71d5e966dcf2c5c40e398382c0b9ce#npm:1.6.0", {\
-        "packageLocation": "./.yarn/__virtual__/use-sync-external-store-virtual-35a08f07f8/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/use-sync-external-store-npm-1.6.0-2db2af616d-10c0.zip/node_modules/use-sync-external-store/",\
+        "packageLocation": "./.yarn/__virtual__/use-sync-external-store-virtual-35a08f07f8/5/.yarn/berry/cache/use-sync-external-store-npm-1.6.0-2db2af616d-10c0.zip/node_modules/use-sync-external-store/",\
         "packageDependencies": [\
           ["@types/react", "npm:19.1.17"],\
           ["react", "npm:19.1.0"],\
@@ -13637,7 +13223,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["utils-merge", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/utils-merge-npm-1.0.1-363bbdfbca-10c0.zip/node_modules/utils-merge/",\
+        "packageLocation": "../../../../.yarn/berry/cache/utils-merge-npm-1.0.1-363bbdfbca-10c0.zip/node_modules/utils-merge/",\
         "packageDependencies": [\
           ["utils-merge", "npm:1.0.1"]\
         ],\
@@ -13646,7 +13232,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["uuid", [\
       ["npm:7.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/uuid-npm-7.0.3-2b088bd924-10c0.zip/node_modules/uuid/",\
+        "packageLocation": "../../../../.yarn/berry/cache/uuid-npm-7.0.3-2b088bd924-10c0.zip/node_modules/uuid/",\
         "packageDependencies": [\
           ["uuid", "npm:7.0.3"]\
         ],\
@@ -13655,7 +13241,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["validate-npm-package-name", [\
       ["npm:5.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/validate-npm-package-name-npm-5.0.1-5af9a082cd-10c0.zip/node_modules/validate-npm-package-name/",\
+        "packageLocation": "../../../../.yarn/berry/cache/validate-npm-package-name-npm-5.0.1-5af9a082cd-10c0.zip/node_modules/validate-npm-package-name/",\
         "packageDependencies": [\
           ["validate-npm-package-name", "npm:5.0.1"]\
         ],\
@@ -13664,7 +13250,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["vary", [\
       ["npm:1.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/vary-npm-1.1.2-b49f70ae63-10c0.zip/node_modules/vary/",\
+        "packageLocation": "../../../../.yarn/berry/cache/vary-npm-1.1.2-b49f70ae63-10c0.zip/node_modules/vary/",\
         "packageDependencies": [\
           ["vary", "npm:1.1.2"]\
         ],\
@@ -13673,7 +13259,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["vlq", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/vlq-npm-1.0.1-2ab4a14841-10c0.zip/node_modules/vlq/",\
+        "packageLocation": "../../../../.yarn/berry/cache/vlq-npm-1.0.1-2ab4a14841-10c0.zip/node_modules/vlq/",\
         "packageDependencies": [\
           ["vlq", "npm:1.0.1"]\
         ],\
@@ -13682,7 +13268,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["void-elements", [\
       ["npm:3.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/void-elements-npm-3.1.0-4f43780839-10c0.zip/node_modules/void-elements/",\
+        "packageLocation": "../../../../.yarn/berry/cache/void-elements-npm-3.1.0-4f43780839-10c0.zip/node_modules/void-elements/",\
         "packageDependencies": [\
           ["void-elements", "npm:3.1.0"]\
         ],\
@@ -13691,7 +13277,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["walker", [\
       ["npm:1.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/walker-npm-1.0.8-b0a05b9478-10c0.zip/node_modules/walker/",\
+        "packageLocation": "../../../../.yarn/berry/cache/walker-npm-1.0.8-b0a05b9478-10c0.zip/node_modules/walker/",\
         "packageDependencies": [\
           ["makeerror", "npm:1.0.12"],\
           ["walker", "npm:1.0.8"]\
@@ -13701,7 +13287,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["warn-once", [\
       ["npm:0.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/warn-once-npm-0.1.1-ff48e354a4-10c0.zip/node_modules/warn-once/",\
+        "packageLocation": "../../../../.yarn/berry/cache/warn-once-npm-0.1.1-ff48e354a4-10c0.zip/node_modules/warn-once/",\
         "packageDependencies": [\
           ["warn-once", "npm:0.1.1"]\
         ],\
@@ -13710,7 +13296,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["wcwidth", [\
       ["npm:1.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/wcwidth-npm-1.0.1-05fa596453-10c0.zip/node_modules/wcwidth/",\
+        "packageLocation": "../../../../.yarn/berry/cache/wcwidth-npm-1.0.1-05fa596453-10c0.zip/node_modules/wcwidth/",\
         "packageDependencies": [\
           ["defaults", "npm:1.0.4"],\
           ["wcwidth", "npm:1.0.1"]\
@@ -13720,14 +13306,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["webidl-conversions", [\
       ["npm:3.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/webidl-conversions-npm-3.0.1-60310f6a2b-10c0.zip/node_modules/webidl-conversions/",\
+        "packageLocation": "../../../../.yarn/berry/cache/webidl-conversions-npm-3.0.1-60310f6a2b-10c0.zip/node_modules/webidl-conversions/",\
         "packageDependencies": [\
           ["webidl-conversions", "npm:3.0.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/webidl-conversions-npm-5.0.0-9649787484-10c0.zip/node_modules/webidl-conversions/",\
+        "packageLocation": "../../../../.yarn/berry/cache/webidl-conversions-npm-5.0.0-9649787484-10c0.zip/node_modules/webidl-conversions/",\
         "packageDependencies": [\
           ["webidl-conversions", "npm:5.0.0"]\
         ],\
@@ -13736,7 +13322,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["whatwg-fetch", [\
       ["npm:3.6.20", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/whatwg-fetch-npm-3.6.20-a6f79b98c4-10c0.zip/node_modules/whatwg-fetch/",\
+        "packageLocation": "../../../../.yarn/berry/cache/whatwg-fetch-npm-3.6.20-a6f79b98c4-10c0.zip/node_modules/whatwg-fetch/",\
         "packageDependencies": [\
           ["whatwg-fetch", "npm:3.6.20"]\
         ],\
@@ -13745,7 +13331,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["whatwg-url", [\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/whatwg-url-npm-5.0.0-374fb45e60-10c0.zip/node_modules/whatwg-url/",\
+        "packageLocation": "../../../../.yarn/berry/cache/whatwg-url-npm-5.0.0-374fb45e60-10c0.zip/node_modules/whatwg-url/",\
         "packageDependencies": [\
           ["tr46", "npm:0.0.3"],\
           ["webidl-conversions", "npm:3.0.1"],\
@@ -13756,7 +13342,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["whatwg-url-without-unicode", [\
       ["npm:8.0.0-3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/whatwg-url-without-unicode-npm-8.0.0-3-d98937d586-10c0.zip/node_modules/whatwg-url-without-unicode/",\
+        "packageLocation": "../../../../.yarn/berry/cache/whatwg-url-without-unicode-npm-8.0.0-3-d98937d586-10c0.zip/node_modules/whatwg-url-without-unicode/",\
         "packageDependencies": [\
           ["buffer", "npm:5.7.1"],\
           ["punycode", "npm:2.3.1"],\
@@ -13768,7 +13354,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["which", [\
       ["npm:2.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/which-npm-2.0.2-320ddf72f7-10c0.zip/node_modules/which/",\
+        "packageLocation": "../../../../.yarn/berry/cache/which-npm-2.0.2-320ddf72f7-10c0.zip/node_modules/which/",\
         "packageDependencies": [\
           ["isexe", "npm:2.0.0"],\
           ["which", "npm:2.0.2"]\
@@ -13776,7 +13362,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:7.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/which-npm-7.0.0-638dd00e77-10c0.zip/node_modules/which/",\
+        "packageLocation": "../../../../.yarn/berry/cache/which-npm-7.0.0-638dd00e77-10c0.zip/node_modules/which/",\
         "packageDependencies": [\
           ["isexe", "npm:4.0.0"],\
           ["which", "npm:7.0.0"]\
@@ -13786,7 +13372,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["which-boxed-primitive", [\
       ["npm:1.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/which-boxed-primitive-npm-1.1.1-80ca20c912-10c0.zip/node_modules/which-boxed-primitive/",\
+        "packageLocation": "../../../../.yarn/berry/cache/which-boxed-primitive-npm-1.1.1-80ca20c912-10c0.zip/node_modules/which-boxed-primitive/",\
         "packageDependencies": [\
           ["is-bigint", "npm:1.1.0"],\
           ["is-boolean-object", "npm:1.2.2"],\
@@ -13800,7 +13386,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["which-builtin-type", [\
       ["npm:1.2.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/which-builtin-type-npm-1.2.1-bbbdf9137f-10c0.zip/node_modules/which-builtin-type/",\
+        "packageLocation": "../../../../.yarn/berry/cache/which-builtin-type-npm-1.2.1-bbbdf9137f-10c0.zip/node_modules/which-builtin-type/",\
         "packageDependencies": [\
           ["call-bound", "npm:1.0.4"],\
           ["function.prototype.name", "npm:1.2.0"],\
@@ -13822,7 +13408,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["which-collection", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/which-collection-npm-1.0.2-0d6277e921-10c0.zip/node_modules/which-collection/",\
+        "packageLocation": "../../../../.yarn/berry/cache/which-collection-npm-1.0.2-0d6277e921-10c0.zip/node_modules/which-collection/",\
         "packageDependencies": [\
           ["is-map", "npm:2.0.3"],\
           ["is-set", "npm:2.0.3"],\
@@ -13835,7 +13421,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["which-module", [\
       ["npm:2.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/which-module-npm-2.0.1-90f889f6f6-10c0.zip/node_modules/which-module/",\
+        "packageLocation": "../../../../.yarn/berry/cache/which-module-npm-2.0.1-90f889f6f6-10c0.zip/node_modules/which-module/",\
         "packageDependencies": [\
           ["which-module", "npm:2.0.1"]\
         ],\
@@ -13844,7 +13430,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["which-typed-array", [\
       ["npm:1.1.22", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/which-typed-array-npm-1.1.22-733fcd6ee8-10c0.zip/node_modules/which-typed-array/",\
+        "packageLocation": "../../../../.yarn/berry/cache/which-typed-array-npm-1.1.22-733fcd6ee8-10c0.zip/node_modules/which-typed-array/",\
         "packageDependencies": [\
           ["available-typed-arrays", "npm:1.0.7"],\
           ["call-bind", "npm:1.0.9"],\
@@ -13860,7 +13446,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["wonka", [\
       ["npm:6.3.6", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/wonka-npm-6.3.6-7177d8025e-10c0.zip/node_modules/wonka/",\
+        "packageLocation": "../../../../.yarn/berry/cache/wonka-npm-6.3.6-7177d8025e-10c0.zip/node_modules/wonka/",\
         "packageDependencies": [\
           ["wonka", "npm:6.3.6"]\
         ],\
@@ -13869,7 +13455,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["word-wrap", [\
       ["npm:1.2.5", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/word-wrap-npm-1.2.5-42d00c4b09-10c0.zip/node_modules/word-wrap/",\
+        "packageLocation": "../../../../.yarn/berry/cache/word-wrap-npm-1.2.5-42d00c4b09-10c0.zip/node_modules/word-wrap/",\
         "packageDependencies": [\
           ["word-wrap", "npm:1.2.5"]\
         ],\
@@ -13878,7 +13464,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["wrap-ansi", [\
       ["npm:6.2.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/wrap-ansi-npm-6.2.0-439a7246d8-10c0.zip/node_modules/wrap-ansi/",\
+        "packageLocation": "../../../../.yarn/berry/cache/wrap-ansi-npm-6.2.0-439a7246d8-10c0.zip/node_modules/wrap-ansi/",\
         "packageDependencies": [\
           ["ansi-styles", "npm:4.3.0"],\
           ["string-width", "npm:4.2.3"],\
@@ -13888,7 +13474,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:7.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/wrap-ansi-npm-7.0.0-ad6e1a0554-10c0.zip/node_modules/wrap-ansi/",\
+        "packageLocation": "../../../../.yarn/berry/cache/wrap-ansi-npm-7.0.0-ad6e1a0554-10c0.zip/node_modules/wrap-ansi/",\
         "packageDependencies": [\
           ["ansi-styles", "npm:4.3.0"],\
           ["string-width", "npm:4.2.3"],\
@@ -13896,21 +13482,11 @@ const RAW_RUNTIME_STATE =
           ["wrap-ansi", "npm:7.0.0"]\
         ],\
         "linkType": "HARD"\
-      }],\
-      ["npm:8.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/wrap-ansi-npm-8.1.0-26a4e6ae28-10c0.zip/node_modules/wrap-ansi/",\
-        "packageDependencies": [\
-          ["ansi-styles", "npm:6.2.3"],\
-          ["string-width", "npm:5.1.2"],\
-          ["strip-ansi", "npm:7.2.0"],\
-          ["wrap-ansi", "npm:8.1.0"]\
-        ],\
-        "linkType": "HARD"\
       }]\
     ]],\
     ["wrappy", [\
       ["npm:1.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/wrappy-npm-1.0.2-916de4d4b3-10c0.zip/node_modules/wrappy/",\
+        "packageLocation": "../../../../.yarn/berry/cache/wrappy-npm-1.0.2-916de4d4b3-10c0.zip/node_modules/wrappy/",\
         "packageDependencies": [\
           ["wrappy", "npm:1.0.2"]\
         ],\
@@ -13919,7 +13495,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["write-file-atomic", [\
       ["npm:4.0.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/write-file-atomic-npm-4.0.2-661baae4aa-10c0.zip/node_modules/write-file-atomic/",\
+        "packageLocation": "../../../../.yarn/berry/cache/write-file-atomic-npm-4.0.2-661baae4aa-10c0.zip/node_modules/write-file-atomic/",\
         "packageDependencies": [\
           ["imurmurhash", "npm:0.1.4"],\
           ["signal-exit", "npm:3.0.7"],\
@@ -13930,28 +13506,28 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["ws", [\
       ["npm:6.2.4", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ws-npm-6.2.4-d551dba271-10c0.zip/node_modules/ws/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ws-npm-6.2.4-d551dba271-10c0.zip/node_modules/ws/",\
         "packageDependencies": [\
           ["ws", "npm:6.2.4"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["npm:7.5.11", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ws-npm-7.5.11-420a347b21-10c0.zip/node_modules/ws/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ws-npm-7.5.11-420a347b21-10c0.zip/node_modules/ws/",\
         "packageDependencies": [\
           ["ws", "npm:7.5.11"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["npm:8.21.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ws-npm-8.21.0-7629fe02dd-10c0.zip/node_modules/ws/",\
+        "packageLocation": "../../../../.yarn/berry/cache/ws-npm-8.21.0-7629fe02dd-10c0.zip/node_modules/ws/",\
         "packageDependencies": [\
           ["ws", "npm:8.21.0"]\
         ],\
         "linkType": "SOFT"\
       }],\
       ["virtual:6f86736a59219ef3b7041c6c376384aa4cb0f5fbd937ce20af550ba0b8db8123eb87cd6fdd9b8a9baee558a2c19225cff0f878f8329dcb3a9ccdd04c821d79a4#npm:7.5.11", {\
-        "packageLocation": "./.yarn/__virtual__/ws-virtual-37fd0429d9/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ws-npm-7.5.11-420a347b21-10c0.zip/node_modules/ws/",\
+        "packageLocation": "./.yarn/__virtual__/ws-virtual-37fd0429d9/5/.yarn/berry/cache/ws-npm-7.5.11-420a347b21-10c0.zip/node_modules/ws/",\
         "packageDependencies": [\
           ["@types/bufferutil", null],\
           ["@types/utf-8-validate", null],\
@@ -13968,7 +13544,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:c02760b4a9ea136ce4791c882da78b0343140ab90d88277f373b72f4ff5a5c9d3caa4a13985a39d31b702b71434b1409b6a34a7b1767d100c260b27fc40e6111#npm:6.2.4", {\
-        "packageLocation": "./.yarn/__virtual__/ws-virtual-9aeed5bca4/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ws-npm-6.2.4-d551dba271-10c0.zip/node_modules/ws/",\
+        "packageLocation": "./.yarn/__virtual__/ws-virtual-9aeed5bca4/5/.yarn/berry/cache/ws-npm-6.2.4-d551dba271-10c0.zip/node_modules/ws/",\
         "packageDependencies": [\
           ["@types/bufferutil", null],\
           ["@types/utf-8-validate", null],\
@@ -13986,7 +13562,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["virtual:fd14f4b531a5a95a85dc33ff712d35b53c356fa12f6734083978806651903eae60196105e71a7d037cf3aeffe0d9c55861ee577971d38735aba6ad2f7a34a45a#npm:8.21.0", {\
-        "packageLocation": "./.yarn/__virtual__/ws-virtual-0c34f47c79/5/C:/Users/jerem/AppData/Local/Yarn/Berry/cache/ws-npm-8.21.0-7629fe02dd-10c0.zip/node_modules/ws/",\
+        "packageLocation": "./.yarn/__virtual__/ws-virtual-0c34f47c79/5/.yarn/berry/cache/ws-npm-8.21.0-7629fe02dd-10c0.zip/node_modules/ws/",\
         "packageDependencies": [\
           ["@types/bufferutil", null],\
           ["@types/utf-8-validate", null],\
@@ -14005,7 +13581,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["xcode", [\
       ["npm:3.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/xcode-npm-3.0.1-97989f05ef-10c0.zip/node_modules/xcode/",\
+        "packageLocation": "../../../../.yarn/berry/cache/xcode-npm-3.0.1-97989f05ef-10c0.zip/node_modules/xcode/",\
         "packageDependencies": [\
           ["simple-plist", "npm:1.4.0"],\
           ["uuid", "npm:7.0.3"],\
@@ -14016,7 +13592,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["xml2js", [\
       ["npm:0.6.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/xml2js-npm-0.6.0-78de489f80-10c0.zip/node_modules/xml2js/",\
+        "packageLocation": "../../../../.yarn/berry/cache/xml2js-npm-0.6.0-78de489f80-10c0.zip/node_modules/xml2js/",\
         "packageDependencies": [\
           ["sax", "npm:1.6.0"],\
           ["xml2js", "npm:0.6.0"],\
@@ -14027,14 +13603,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["xmlbuilder", [\
       ["npm:11.0.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/xmlbuilder-npm-11.0.1-b8b04dc929-10c0.zip/node_modules/xmlbuilder/",\
+        "packageLocation": "../../../../.yarn/berry/cache/xmlbuilder-npm-11.0.1-b8b04dc929-10c0.zip/node_modules/xmlbuilder/",\
         "packageDependencies": [\
           ["xmlbuilder", "npm:11.0.1"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:15.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/xmlbuilder-npm-15.1.1-becc60bf4e-10c0.zip/node_modules/xmlbuilder/",\
+        "packageLocation": "../../../../.yarn/berry/cache/xmlbuilder-npm-15.1.1-becc60bf4e-10c0.zip/node_modules/xmlbuilder/",\
         "packageDependencies": [\
           ["xmlbuilder", "npm:15.1.1"]\
         ],\
@@ -14043,7 +13619,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["xmlhttprequest-ssl", [\
       ["npm:2.1.2", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/xmlhttprequest-ssl-npm-2.1.2-7d8e3817bc-10c0.zip/node_modules/xmlhttprequest-ssl/",\
+        "packageLocation": "../../../../.yarn/berry/cache/xmlhttprequest-ssl-npm-2.1.2-7d8e3817bc-10c0.zip/node_modules/xmlhttprequest-ssl/",\
         "packageDependencies": [\
           ["xmlhttprequest-ssl", "npm:2.1.2"]\
         ],\
@@ -14052,14 +13628,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["y18n", [\
       ["npm:4.0.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/y18n-npm-4.0.3-ced95acdbc-10c0.zip/node_modules/y18n/",\
+        "packageLocation": "../../../../.yarn/berry/cache/y18n-npm-4.0.3-ced95acdbc-10c0.zip/node_modules/y18n/",\
         "packageDependencies": [\
           ["y18n", "npm:4.0.3"]\
         ],\
         "linkType": "HARD"\
       }],\
       ["npm:5.0.8", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/y18n-npm-5.0.8-5f3a0a7e62-10c0.zip/node_modules/y18n/",\
+        "packageLocation": "../../../../.yarn/berry/cache/y18n-npm-5.0.8-5f3a0a7e62-10c0.zip/node_modules/y18n/",\
         "packageDependencies": [\
           ["y18n", "npm:5.0.8"]\
         ],\
@@ -14068,21 +13644,14 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["yallist", [\
       ["npm:3.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yallist-npm-3.1.1-a568a556b4-10c0.zip/node_modules/yallist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yallist-npm-3.1.1-a568a556b4-10c0.zip/node_modules/yallist/",\
         "packageDependencies": [\
           ["yallist", "npm:3.1.1"]\
         ],\
         "linkType": "HARD"\
       }],\
-      ["npm:4.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yallist-npm-4.0.0-b493d9e907-10c0.zip/node_modules/yallist/",\
-        "packageDependencies": [\
-          ["yallist", "npm:4.0.0"]\
-        ],\
-        "linkType": "HARD"\
-      }],\
       ["npm:5.0.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yallist-npm-5.0.0-8732dd9f1c-10c0.zip/node_modules/yallist/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yallist-npm-5.0.0-8732dd9f1c-10c0.zip/node_modules/yallist/",\
         "packageDependencies": [\
           ["yallist", "npm:5.0.0"]\
         ],\
@@ -14091,7 +13660,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["yaml", [\
       ["npm:2.9.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yaml-npm-2.9.0-0cdd9bc0bc-10c0.zip/node_modules/yaml/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yaml-npm-2.9.0-0cdd9bc0bc-10c0.zip/node_modules/yaml/",\
         "packageDependencies": [\
           ["yaml", "npm:2.9.0"]\
         ],\
@@ -14100,7 +13669,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["yargs", [\
       ["npm:15.4.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yargs-npm-15.4.1-ca1c444de1-10c0.zip/node_modules/yargs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yargs-npm-15.4.1-ca1c444de1-10c0.zip/node_modules/yargs/",\
         "packageDependencies": [\
           ["cliui", "npm:6.0.0"],\
           ["decamelize", "npm:1.2.0"],\
@@ -14118,7 +13687,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:17.7.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yargs-npm-17.7.3-01dd9c59ec-10c0.zip/node_modules/yargs/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yargs-npm-17.7.3-01dd9c59ec-10c0.zip/node_modules/yargs/",\
         "packageDependencies": [\
           ["cliui", "npm:8.0.1"],\
           ["escalade", "npm:3.2.0"],\
@@ -14134,7 +13703,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["yargs-parser", [\
       ["npm:18.1.3", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yargs-parser-npm-18.1.3-0ba9c4f088-10c0.zip/node_modules/yargs-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yargs-parser-npm-18.1.3-0ba9c4f088-10c0.zip/node_modules/yargs-parser/",\
         "packageDependencies": [\
           ["camelcase", "npm:5.3.1"],\
           ["decamelize", "npm:1.2.0"],\
@@ -14143,7 +13712,7 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }],\
       ["npm:21.1.1", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yargs-parser-npm-21.1.1-8fdc003314-10c0.zip/node_modules/yargs-parser/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yargs-parser-npm-21.1.1-8fdc003314-10c0.zip/node_modules/yargs-parser/",\
         "packageDependencies": [\
           ["yargs-parser", "npm:21.1.1"]\
         ],\
@@ -14152,7 +13721,7 @@ const RAW_RUNTIME_STATE =
     ]],\
     ["yocto-queue", [\
       ["npm:0.1.0", {\
-        "packageLocation": "../../../../C:/Users/jerem/AppData/Local/Yarn/Berry/cache/yocto-queue-npm-0.1.0-c6c9a7db29-10c0.zip/node_modules/yocto-queue/",\
+        "packageLocation": "../../../../.yarn/berry/cache/yocto-queue-npm-0.1.0-c6c9a7db29-10c0.zip/node_modules/yocto-queue/",\
         "packageDependencies": [\
           ["yocto-queue", "npm:0.1.0"]\
         ],\
@@ -19864,7 +19433,7 @@ function getPathForDisplay(p) {
   return npath.normalize(npath.fromPortablePath(p));
 }
 
-const [major, minor] = process.versions.node.split(`.`).map((value) => parseInt(value, 10));
+const [major, minor, patch] = process.versions.node.split(`.`).map((value) => parseInt(value, 10));
 const WATCH_MODE_MESSAGE_USES_ARRAYS = major > 19 || major === 19 && minor >= 2 || major === 18 && minor >= 13;
 
 function readPackageScope(checkPath) {
