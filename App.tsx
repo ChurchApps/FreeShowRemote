@@ -8,7 +8,7 @@ import { StatusBar } from 'expo-status-bar'
 import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Image, InteractionManager, StyleSheet, View } from 'react-native'
+import { Animated, Image, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
 import APIScreen from './src/screens/APIScreen'
@@ -359,13 +359,13 @@ export default Sentry.wrap(function App() {
           ErrorLogger.info('App is up to date', 'App');
         }
       } catch (error) {
-        ErrorLogger.error('Error checking for updates', 'App', error instanceof Error ? error : new Error(String(error)));
+        ErrorLogger.info('Update check skipped', 'App', { reason: String(error) });
       }
     };
 
     // Off the startup path: the update check is network work nobody is waiting on.
-    const task = InteractionManager.runAfterInteractions(checkForUpdates);
-    return () => task.cancel();
+    const timer = setTimeout(checkForUpdates, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const quickActionRef = React.useRef<any>(null);
@@ -478,10 +478,7 @@ export default Sentry.wrap(function App() {
                 )}
               </Stack.Screen>
             </Stack.Navigator>
-            <StatusBar
-              style="light"
-              translucent={true}
-            />
+            <StatusBar style="light" />
           </NavigationContainer>
         </AppContextProvider>
       </SafeAreaProvider>

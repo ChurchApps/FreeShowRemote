@@ -37,7 +37,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
   }, [categoryId])
   const activeCommand = useMemo(() => category?.commands.find(c => c.id === activeCommandId) || null, [category, activeCommandId])
 
-  const scrollRef = React.useRef<ScrollView>(null)
+  const scrollRef = React.useRef<React.ComponentRef<typeof ScrollView>>(null)
   const [blinkOn, setBlinkOn] = useState(false)
   React.useEffect(() => {
     if (!category || !highlightCommandId) return

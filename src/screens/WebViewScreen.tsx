@@ -531,7 +531,7 @@ const styles = StyleSheet.create({
   webViewContainer: { flex: 1, backgroundColor: tokens.color.ground },
   webView: { flex: 1, backgroundColor: tokens.color.ground },
   overlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 32,

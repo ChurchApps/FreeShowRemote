@@ -355,7 +355,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   if (isPhone) {
     return (
       <View style={styles.phoneContainer}>
-        <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+        <StatusBar barStyle="light-content" />
 
         <ScrollView
           contentContainerStyle={[styles.phoneContent, { paddingBottom: insets.bottom + 108 }]}
@@ -404,7 +404,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
 
   const redesignedHome = (
     <View style={styles.redesignedContainer}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      <StatusBar barStyle="light-content" />
 
       <ScrollView
         style={{ flex: 1 }}

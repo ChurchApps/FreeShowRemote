@@ -1,12 +1,12 @@
 import React, { useRef, useState } from 'react';
-import { Animated, Pressable, ViewStyle } from 'react-native';
+import { Animated, Pressable, StyleProp, ViewStyle } from 'react-native';
 
 import { tokens } from '../theme/tokens';
 import { getDeviceType } from '../utils/navigationUtils';
 
 interface TVFocusableProps {
   children: React.ReactNode;
-  style?: ViewStyle | ViewStyle[];
+  style?: StyleProp<ViewStyle>;
   onPress?: () => void;
   onLongPress?: () => void;
   onFocus?: () => void;

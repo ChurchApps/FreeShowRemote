@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.color.wallSlate,
   },
   dim: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(5,2,13,0.8)',
   },
   row: {

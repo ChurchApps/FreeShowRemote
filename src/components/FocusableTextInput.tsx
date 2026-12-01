@@ -10,10 +10,10 @@ type FocusableTextInputProps = TextInputProps & {
   autoFocus?: boolean;
 };
 
-const FocusableTextInput = forwardRef<TextInput, FocusableTextInputProps>(
+const FocusableTextInput = forwardRef<React.ComponentRef<typeof TextInput>, FocusableTextInputProps>(
   ({ style, autoFocus, onFocus, onBlur, ...props }, ref) => {
     const [focused, setFocused] = useState(false);
-    const inputRef = useRef<TextInput>(null);
+    const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
     useEffect(() => {
       if (autoFocus && inputRef.current) {
@@ -36,10 +36,10 @@ const FocusableTextInput = forwardRef<TextInput, FocusableTextInputProps>(
 
     return (
       <TextInput
-        ref={(node: TextInput | null) => {
+        ref={(node: React.ComponentRef<typeof TextInput> | null) => {
           inputRef.current = node;
           if (typeof ref === 'function') ref(node);
-          else if (ref) (ref as React.MutableRefObject<TextInput | null>).current = node;
+          else if (ref) (ref as React.RefObject<React.ComponentRef<typeof TextInput> | null>).current = node;
         }}
         {...props}
         focusable={true}

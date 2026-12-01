@@ -31,7 +31,7 @@ interface ShowSwitcherProps {
 const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId, showPorts, onShowSelect }) => {
   const [sheetVisible, setSheetVisible] = useState(false);
   const [anchor, setAnchor] = useState({ x: 12, y: 96, h: 36 });
-  const slotRef = useRef<View>(null);
+  const slotRef = useRef<React.ComponentRef<typeof View>>(null);
   const openMenu = () =>
     slotRef.current?.measure((_x, _y, _w, h, pageX, pageY) => {
       setAnchor({ x: pageX, y: pageY, h });

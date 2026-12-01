@@ -533,7 +533,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
 
     const handleAppStateChange = async (nextAppState: AppStateStatus) => {
       // If app is coming to foreground, attempt reconnection
-      if (previousAppState.match(/inactive|background/) && nextAppState === 'active') {
+      if (previousAppState?.match(/inactive|background/) && nextAppState === 'active') {
         try {
           const appSettings = await settingsRepository.getAppSettings();
           if (!appSettings.autoReconnect) {
