@@ -124,7 +124,7 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
         </PressScale>
       )}
 
-      <Modal transparent statusBarTranslucent animationType="fade" visible={sheetVisible} onRequestClose={() => setSheetVisible(false)}>
+      <Modal transparent statusBarTranslucent animationType="none" visible={sheetVisible} onRequestClose={() => setSheetVisible(false)}>
         <View style={styles.backdrop}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setSheetVisible(false)} accessibilityLabel="Close" />
           <View style={[styles.menu, { top: anchor.y + anchor.h + 6, left: anchor.x }]}>

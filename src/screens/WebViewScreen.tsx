@@ -365,7 +365,7 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
             <WebView
               key={`${pageUrl}-${pageUrl === url ? attempt : 0}`}
               source={{ uri: pageUrl }}
-              style={[styles.webView, pageUrl !== url && { display: 'none' }]}
+              style={[styles.webView, pageUrl !== url && styles.webViewHidden]}
               onLoadProgress={e => {
                 if (pageUrl === url) progressRef.current = e.nativeEvent.progress;
                 if (e.nativeEvent.progress >= 0.9) handleReady(pageUrl);
@@ -529,7 +529,8 @@ const styles = StyleSheet.create({
   titleSlot: { flex: 1, minWidth: 0, paddingHorizontal: 8 },
   title: { fontSize: 16, fontWeight: '800', color: tokens.color.ink },
   webViewContainer: { flex: 1, backgroundColor: tokens.color.ground },
-  webView: { flex: 1, backgroundColor: tokens.color.ground },
+  webView: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: tokens.color.ground },
+  webViewHidden: { opacity: 0, zIndex: -1 },
   overlay: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',
