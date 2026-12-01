@@ -1,8 +1,12 @@
 import React, { useMemo, useState } from 'react'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { Ionicons } from '@expo/vector-icons'
-import { FreeShowTheme } from '../theme/FreeShowTheme'
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
+import { ScrollView, StyleSheet, View } from 'react-native'
+import { CaretLeft } from 'phosphor-react-native'
+import { tokens } from '../theme/tokens'
+import PressScale from '../components/PressScale'
+import ScreenTitle from '../components/ScreenTitle'
+import TVFocusable from '../components/TVFocusable'
+import { getWideLayout, isPhoneLayout } from '../utils/navigationUtils'
 import { apiCategories, ApiCategoryDef } from '../services/api/apiSchema'
 import { useApiFavorites } from '../hooks/useApiFavorites'
 import CommandCard from '../components/api/CommandCard'
@@ -17,10 +21,15 @@ interface Props {
 
 const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
   const { categoryId, highlightCommandId } = route.params || {}
+  const topInset = useSafeAreaInsets().top
+  const { scale, tv, padH, padTop } = isPhoneLayout() ? { scale: 1, tv: false, padH: 16, padTop: topInset + 12 } : getWideLayout()
   const { favorites, toggleActionId } = useApiFavorites()
   const { send } = useFreeShowApi()
   const [activeCommandId, setActiveCommandId] = useState<string | null>(null)
   const [confirmCommandId, setConfirmCommandId] = useState<string | null>(null)
+  const [doneId, setDoneId] = useState<string | null>(null)
+  const doneTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+  React.useEffect(() => () => { if (doneTimer.current) clearTimeout(doneTimer.current) }, [])
 
   const category: ApiCategoryDef | undefined = useMemo(() => {
     const id = categoryId || apiCategories[0]?.id
@@ -34,7 +43,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
     if (!category || !highlightCommandId) return
     const index = category.commands.findIndex(c => c.id === highlightCommandId)
     if (index < 0) return
-    const approxItemHeight = 64
+    const approxItemHeight = 65
     setTimeout(() => {
       scrollRef.current?.scrollTo({ y: Math.max(0, index * approxItemHeight - 40), animated: true })
     }, 50)
@@ -54,67 +63,66 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   }, [highlightCommandId])
 
-  return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: FreeShowTheme.colors.primary }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: FreeShowTheme.spacing.md, paddingVertical: FreeShowTheme.spacing.md, backgroundColor: FreeShowTheme.colors.primaryDarker, borderBottomWidth: 1, borderBottomColor: FreeShowTheme.colors.primaryLighter }}>
-        <TouchableOpacity style={{ padding: FreeShowTheme.spacing.sm }} onPress={() => navigation.goBack()}>
-          <Ionicons name="close" size={22} color={FreeShowTheme.colors.text} />
-        </TouchableOpacity>
-        <View style={{ marginLeft: FreeShowTheme.spacing.md }}>
-          <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '700', fontSize: FreeShowTheme.fontSize.md }}>{category?.label || 'API'}</Text>
-        </View>
-      </View>
+  const backStyle = { width: 44, height: 44, borderRadius: 22, backgroundColor: tokens.color.surface2, alignItems: 'center' as const, justifyContent: 'center' as const }
+  const commands = category?.commands || []
 
-      <ScrollView ref={scrollRef} style={{ flex: 1, padding: FreeShowTheme.spacing.lg }}>
-        {category?.commands.map(cmd => {
-          const isHighlighted = highlightCommandId === cmd.id
-          return (
-          <View
-            key={cmd.id}
-            style={{
-              marginBottom: FreeShowTheme.spacing.md,
-              borderRadius: FreeShowTheme.borderRadius.lg,
-              position: 'relative',
-            }}
-          >
-            <CommandCard
-              command={cmd}
-              isFavorite={!!favorites.find(f => f.type === 'action' && f.actionId === cmd.id && (!cmd.params || Object.keys(cmd.params).length === 0))}
-              onToggleFavorite={() => {
-                const hasParams = !!cmd.params && Object.keys(cmd.params).length > 0
-                if (hasParams) {
-                  setActiveCommandId(cmd.id)
-                } else {
-                  toggleActionId(cmd.id)
-                }
-              }}
-              onPress={(id) => {
-                const hasParams = !!cmd.params && Object.keys(cmd.params).length > 0
-                if (hasParams) {
-                  setActiveCommandId(id)
-                } else {
-                  // For GET commands without params, open modal to show response and allow copy
-                  if (cmd.id.startsWith('get_')) {
-                    setActiveCommandId(id)
-                  } else {
-                    setConfirmCommandId(id)
-                  }
-                }
-              }}
-            />
-            {isHighlighted && blinkOn && (
-              <View style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                backgroundColor: FreeShowTheme.colors.secondary + '55',
-                borderRadius: FreeShowTheme.borderRadius.lg,
-              }} />
-            )}
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.ground }} edges={['left', 'right']}>
+      <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: padH, paddingTop: padTop, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          {tv ? (
+            <TVFocusable onPress={() => navigation.goBack()} focusRadius={22} style={backStyle}>
+              <CaretLeft size={22} color={tokens.color.ink} weight="bold" />
+            </TVFocusable>
+          ) : (
+            <PressScale style={backStyle} onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Back">
+              <CaretLeft size={22} color={tokens.color.ink} weight="bold" />
+            </PressScale>
+          )}
+          <View style={{ flex: 1 }}>
+            <ScreenTitle title={category?.label || 'API'} scale={scale} tv={tv} />
           </View>
-        )})}
+        </View>
+
+        <View style={tv ? { gap: 10 } : { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, overflow: 'hidden' }}>
+          {commands.map((cmd, index) => {
+            const isHighlighted = highlightCommandId === cmd.id
+            return (
+              <View key={cmd.id}>
+                {!tv && index > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: tokens.color.line, marginHorizontal: 16 }} />}
+                <CommandCard
+                  command={cmd}
+                  done={doneId === cmd.id}
+                  isFavorite={!!favorites.find(f => f.type === 'action' && f.actionId === cmd.id && (!cmd.params || Object.keys(cmd.params).length === 0))}
+                  onToggleFavorite={() => {
+                    const hasParams = !!cmd.params && Object.keys(cmd.params).length > 0
+                    if (hasParams) {
+                      setActiveCommandId(cmd.id)
+                    } else {
+                      toggleActionId(cmd.id)
+                    }
+                  }}
+                  onPress={(id) => {
+                    const hasParams = !!cmd.params && Object.keys(cmd.params).length > 0
+                    if (hasParams) {
+                      setActiveCommandId(id)
+                    } else {
+                      // For GET commands without params, open modal to show response and allow copy
+                      if (cmd.id.startsWith('get_')) {
+                        setActiveCommandId(id)
+                      } else {
+                        setConfirmCommandId(id)
+                      }
+                    }
+                  }}
+                />
+                {isHighlighted && blinkOn && (
+                  <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: tokens.color.accent + '55' }} />
+                )}
+              </View>
+            )
+          })}
+        </View>
       </ScrollView>
 
       {activeCommand && (
@@ -136,8 +144,12 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
         onCancel={() => setConfirmCommandId(null)}
         onConfirm={async () => {
           if (confirmCommandId) {
-            await send(confirmCommandId)
+            const id = confirmCommandId
+            await send(id)
             setConfirmCommandId(null)
+            setDoneId(id)
+            if (doneTimer.current) clearTimeout(doneTimer.current)
+            doneTimer.current = setTimeout(() => setDoneId(null), 900)
           }
         }}
       />

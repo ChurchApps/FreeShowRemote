@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Image, Text, View } from 'react-native';
 
+import { motion } from '../theme/motion';
 import { tokens } from '../theme/tokens';
 import TVFocusable from './TVFocusable';
 import WifiGlyph from './WifiGlyph';
@@ -24,7 +25,8 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
   useEffect(() => {
     Animated.timing(widthAnim, {
       toValue: expandedRoute ? TV_RAIL_EXPANDED : TV_RAIL_WIDTH,
-      duration: 160,
+      duration: motion.duration.fast,
+      easing: motion.easing.out,
       useNativeDriver: false,
     }).start();
   }, [expandedRoute, widthAnim]);
@@ -65,7 +67,7 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
         }}
       >
         <View style={{ height: 80, alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
-          <Image source={require('../../assets/app-icon.png')} style={{ width: 72, height: 72, borderRadius: 20 }} resizeMode="cover" />
+          <Image source={require('../../assets/logo.png')} style={{ width: 96, height: 72 }} resizeMode="contain" />
         </View>
 
         <View style={{ gap: 10 }}>

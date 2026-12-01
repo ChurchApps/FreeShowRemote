@@ -1,20 +1,30 @@
-import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { CaretRight } from 'phosphor-react-native';
+import { CaretRight, Check, Code, Desktop, Play, Prohibit, Sliders, Television } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Platform, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { Modal, Platform, ScrollView, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import ConfirmationModal from '../components/ConfirmationModal';
+import FadeIn from '../components/FadeIn';
+import PillButton from '../components/PillButton';
+import PressScale from '../components/PressScale';
 import TVFocusable from '../components/TVFocusable';
 import { configService } from '../config/AppConfig';
 import { useSettings } from '../contexts';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
 import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
 import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
 import ScreenTitle from '../components/ScreenTitle';
+
+const LAUNCH_ICONS: Record<string, React.ComponentType<any>> = {
+  none: Prohibit,
+  remote: Play,
+  stage: Desktop,
+  control: Sliders,
+  output: Television,
+  api: Code,
+};
 
 interface SettingsScreenProps {
   navigation: any;
@@ -89,22 +99,23 @@ const Row: React.FC<RowProps> = ({
     );
   }
 
+  if (!onPress) return <View style={rowStyle}>{content}</View>;
+
   return (
-    <TouchableOpacity
+    <PressScale
       style={rowStyle}
       onPress={onPress}
-      disabled={!onPress}
-      activeOpacity={onPress ? 0.7 : 1}
-      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityRole="button"
       accessibilityLabel={title}
       accessibilityHint={accessibilityHint}
     >
       {content}
-    </TouchableOpacity>
+    </PressScale>
   );
 };
 
-const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: number; tv?: boolean }> = ({
+const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: number; tv?: boolean; index?: number }> = ({
+  index = 0,
   label,
   children,
   scale = 1,
@@ -114,7 +125,7 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
   const radius = Math.round(tokens.radius.card * scale);
 
   return (
-    <View style={{ marginTop: Math.round(22 * scale) }}>
+    <FadeIn index={index} style={{ marginTop: Math.round(22 * scale) }}>
       <Text
         style={{
           fontSize: Math.round(15 * scale),
@@ -136,7 +147,7 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
           </React.Fragment>
         ))}
       </View>
-    </View>
+    </FadeIn>
   );
 };
 
@@ -157,7 +168,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
       title: t('settingsScreen.none'),
       description: t('settingsScreen.noneDescription'),
       icon: 'close-circle',
-      color: FreeShowTheme.colors.textSecondary,
+      color: tokens.color.inkFaint,
       port: 0,
     },
     ...configService.getInterfaceConfigs().map(config => ({
@@ -291,7 +302,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
             {t('settingsScreen.subtitle')}
           </Text>
 
-          <Group tv={tv} label={t('settingsScreen.groupScreen')} scale={scale}>
+          <Group index={0} tv={tv} label={t('settingsScreen.groupScreen')} scale={scale}>
             <Row
               title={t('settingsScreen.keepScreenAwake')}
               description={t('settingsScreen.keepAwakeDescription')}
@@ -315,7 +326,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
           </Group>
 
           {autoReconnect && (
-            <Group tv={tv} label={t('settingsScreen.groupWhenYouConnect')} scale={scale}>
+            <Group index={1} tv={tv} label={t('settingsScreen.groupWhenYouConnect')} scale={scale}>
               <Row
                 title={t('settingsScreen.openScreenAutomatically')}
                 description={t('settingsScreen.autoLaunchInterfaceDescription')}
@@ -346,7 +357,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
             </Group>
           )}
 
-          <Group tv={tv} label={t('settingsScreen.groupComputers')} scale={scale}>
+          <Group index={2} tv={tv} label={t('settingsScreen.groupComputers')} scale={scale}>
             <Row
               title={t('settingsScreen.savedComputers')}
               description={t('settingsScreen.connectionHistoryDescription', { count: history.length })}
@@ -385,79 +396,46 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
         : renderContent(getWideLayout())}
 
       <Modal visible={showLaunchPicker} transparent={true} animationType="fade" onRequestClose={() => setShowLaunchPicker(false)}>
-        <View style={styles.modalOverlay}>
+        <View style={[styles.modalOverlay, isPhone ? styles.modalOverlayPhone : styles.modalOverlayCentered]}>
           <View
             style={[
               styles.modalContent,
-              isTV && { maxWidth: 820, borderRadius: Math.round(tokens.radius.panel * 1.5) },
+              isPhone
+                ? { borderTopLeftRadius: tokens.radius.panel, borderTopRightRadius: tokens.radius.panel }
+                : { borderRadius: tokens.radius.panel, maxWidth: isTV ? 820 : 560 },
             ]}
           >
-            <View style={[styles.modalHeader, isTV && { padding: 26, paddingBottom: 18 }]}>
-              <Text style={[styles.modalTitle, isTV && { fontSize: 27 }]} numberOfLines={1}>
-                {t('settingsScreen.autoLaunchInterface')}
-              </Text>
+            <Text style={[styles.modalTitle, isTV && { fontSize: 30 }]}>{t('settingsScreen.autoLaunchInterface')}</Text>
 
-              {isTV ? (
-                <TVFocusable
-                  onPress={() => setShowLaunchPicker(false)}
-                  focusRadius={27}
-                  style={[styles.modalCloseButton, { width: 54, height: 54, borderRadius: 27 }]}
-                >
-                  <Ionicons name="close" size={28} color={tokens.color.inkDim} />
-                </TVFocusable>
-              ) : (
-                <TouchableOpacity style={styles.modalCloseButton} onPress={() => setShowLaunchPicker(false)} activeOpacity={0.8}>
-                  <Ionicons name="close" size={20} color={tokens.color.inkDim} />
-                </TouchableOpacity>
-              )}
-            </View>
-
-            <ScrollView style={[styles.modalList, isTV && { maxHeight: 560 }]} showsVerticalScrollIndicator={false}>
+            <ScrollView style={styles.modalList} showsVerticalScrollIndicator={false}>
               {showOptions.map((option, index) => {
                 const selected = autoLaunchInterface === option.id;
-                const optionBody = (
+                const tile = isTV ? 56 : 44;
+                const Icon = LAUNCH_ICONS[option.id] || Prohibit;
+                const rowRadius = isTV ? Math.round(tokens.radius.card * 1.25) : tokens.radius.card;
+                const rowStyle = [styles.modalOption, { borderRadius: rowRadius }, isTV && { padding: 18 }] as ViewStyle[];
+                const rowBody = (
                   <>
-                    <View style={{ marginRight: isTV ? 18 : 12 }}>
-                      <View
-                        style={[
-                          styles.optionIconBg,
-                          isTV && { width: 54, height: 54, borderRadius: 16 },
-                        ]}
-                      >
-                        <Ionicons name={option.icon as any} size={isTV ? 30 : 20} color={option.color} />
-                      </View>
+                    <View
+                      style={{
+                        width: tile,
+                        height: tile,
+                        borderRadius: tile / 2,
+                        backgroundColor: option.id === 'none' ? tokens.color.surface2 : option.color,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        marginRight: isTV ? 18 : 14,
+                      }}
+                    >
+                      <Icon size={isTV ? 30 : 24} color={option.id === 'none' ? tokens.color.inkDim : tokens.color.ground} weight="bold" />
                     </View>
                     <View style={{ flex: 1 }}>
-                      <Text
-                        style={[
-                          styles.modalOptionTitle,
-                          isTV && { fontSize: 24, marginBottom: 3 },
-                        ]}
-                      >
-                        {option.title}
-                      </Text>
-                      <Text
-                        style={[
-                          styles.modalOptionDescription,
-                          isTV && { fontSize: 20, lineHeight: 26 },
-                        ]}
-                      >
-                        {option.description}
-                      </Text>
+                      <Text style={[styles.modalOptionTitle, isTV && { fontSize: 24 }]}>{option.title}</Text>
+                      <Text style={[styles.modalOptionDescription, isTV && { fontSize: 20, lineHeight: 26 }]}>{option.description}</Text>
                     </View>
-                    {selected && (
-                      <View style={styles.checkmarkContainer}>
-                        <Ionicons name="checkmark" size={isTV ? 28 : 20} color={tokens.color.accent} />
-                      </View>
-                    )}
+                    {selected && <Check size={isTV ? 30 : 24} color={tokens.color.accent} weight="bold" />}
                   </>
                 );
-
-                const optionStyle = [
-                  styles.modalOption,
-                  isTV && { padding: 16, marginVertical: 6, borderRadius: 20 },
-                  selected && styles.modalOptionSelected,
-                ].filter(Boolean) as ViewStyle[];
 
                 if (isTV) {
                   return (
@@ -465,26 +443,25 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
                       key={option.id}
                       onPress={() => handleAutoLaunchSelect(option.id)}
                       hasTVPreferredFocus={index === 0}
-                      focusRadius={20}
-                      style={optionStyle}
+                      focusRadius={rowRadius}
+                      style={rowStyle}
                     >
-                      {optionBody}
+                      {rowBody}
                     </TVFocusable>
                   );
                 }
 
                 return (
-                  <TouchableOpacity
-                    key={option.id}
-                    style={optionStyle}
-                    onPress={() => handleAutoLaunchSelect(option.id)}
-                    activeOpacity={0.7}
-                  >
-                    {optionBody}
-                  </TouchableOpacity>
+                  <PressScale key={option.id} style={rowStyle} onPress={() => handleAutoLaunchSelect(option.id)}>
+                    {rowBody}
+                  </PressScale>
                 );
               })}
             </ScrollView>
+
+            <View style={styles.modalClose}>
+              <PillButton label={t('common.cancel')} onPress={() => setShowLaunchPicker(false)} />
+            </View>
           </View>
         </View>
       </Modal>
@@ -505,390 +482,65 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  safeAreaContainer: {
-    flex: 1,
-    backgroundColor: 'transparent',
-  },
-  animatedContainer: {
-    flex: 1,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: FreeShowTheme.colors.primary,
-  },
   scrollView: {
     flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingTop: FreeShowTheme.spacing.md,
-    paddingBottom: FreeShowTheme.spacing.xxxl,
-    flexGrow: 1,
-  },
-  scrollContentWithFloatingNav: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingTop: FreeShowTheme.spacing.md,
-    paddingBottom: 120,
-    flexGrow: 1,
-  },
-  header: {
-    paddingHorizontal: 0,
-    paddingBottom: 20,
-    gap: 16,
-  },
-  brandCard: {
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  brandGradient: {
-    padding: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderWidth: 1,
-    borderColor: 'rgba(240, 0, 140, 0.15)',
-    borderRadius: 16,
-    gap: 16,
-  },
-  titleSection: {
-    flex: 1,
-    gap: 4,
-  },
-  logoContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  logo: {
-    width: 40,
-    height: 40,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: 'white',
-    letterSpacing: -0.5,
-  },
-  titleTablet: {
-    fontSize: 28,
-  },
-  subtitle: {
-    fontSize: 13,
-    fontWeight: '500',
-    color: 'rgba(255, 255, 255, 0.6)',
-    letterSpacing: 0.2,
-  },
-  subtitleTablet: {
-    fontSize: 15,
-  },
-
-  spacer: {
-    height: FreeShowTheme.spacing.md + 4,
-  },
-
-  settingsCard: {
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderRadius: 16,
-    padding: FreeShowTheme.spacing.md + 4,
-    // marginBottom: FreeShowTheme.spacing.sm,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter + '40',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 8,
-      },
-      android: {
-        elevation: 4,
-      },
-    }),
-  },
-  sectionSeparator: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: FreeShowTheme.spacing.md,
-    paddingHorizontal: FreeShowTheme.spacing.md,
-  },
-  separatorLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: FreeShowTheme.colors.primaryLighter,
-    opacity: 0.3,
-  },
-  separatorText: {
-    fontSize: FreeShowTheme.fontSize.xs,
-    fontWeight: '800',
-    color: FreeShowTheme.colors.textSecondary,
-    letterSpacing: 2,
-    marginHorizontal: FreeShowTheme.spacing.lg,
-    textTransform: 'uppercase',
-  },
-  settingItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: FreeShowTheme.spacing.md + 2,
-    paddingHorizontal: FreeShowTheme.spacing.sm,
-    marginHorizontal: -FreeShowTheme.spacing.sm,
-    borderRadius: 12,
-    minHeight: 56,
-  },
-  settingInfo: {
-    flex: 1,
-    marginRight: FreeShowTheme.spacing.lg,
   },
   settingSwitch: {
     ...Platform.select({ ios: { width: 51, height: 31 } }), // iOS old arch release: pin Switch footprint (see #11)
   },
-  iconContainer: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: FreeShowTheme.colors.secondary + '15',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: FreeShowTheme.spacing.md,
-  },
-  settingTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: FreeShowTheme.spacing.xs,
-  },
-  settingTitle: {
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
-    letterSpacing: -0.2,
-  },
-  settingDescription: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    color: FreeShowTheme.colors.textSecondary,
-    lineHeight: 20,
-    opacity: 0.8,
-  },
-  pickerButton: {
-    backgroundColor: FreeShowTheme.colors.primaryLighter + '20',
-    borderRadius: 12,
-    paddingVertical: FreeShowTheme.spacing.sm,
-    paddingHorizontal: FreeShowTheme.spacing.md,
-    minWidth: 120,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter + '40',
-  },
-  pickerButtonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  pickerIcon: {
-    width: 20,
-    height: 20,
-    borderRadius: 6,
-    backgroundColor: FreeShowTheme.colors.primaryLighter + '30',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: FreeShowTheme.spacing.sm,
-  },
-  pickerButtonText: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
-    flex: 1,
-  },
-  actionIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    backgroundColor: FreeShowTheme.colors.secondary + '15',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
+  },
+  modalOverlayPhone: {
+    justifyContent: 'flex-end',
+  },
+  modalOverlayCentered: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 16,
+    paddingHorizontal: 24,
   },
   modalContent: {
     backgroundColor: tokens.color.surface,
-    borderRadius: tokens.radius.card,
     width: '100%',
-    maxHeight: '65%',
-    borderWidth: 1,
-    borderColor: tokens.color.line,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 18,
-    paddingBottom: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: tokens.color.line,
+    maxHeight: '85%',
+    padding: 20,
+    paddingBottom: 28,
   },
   modalTitle: {
-    fontSize: 18,
+    fontSize: 22,
     fontWeight: 'bold',
     color: tokens.color.ink,
-  },
-  modalCloseButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: tokens.color.surface2,
-    justifyContent: 'center',
-    alignItems: 'center',
+    marginBottom: 14,
+    marginHorizontal: 4,
   },
   modalList: {
-    maxHeight: 350,
-    paddingHorizontal: 8,
+    flexGrow: 0,
   },
   modalOption: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 12,
-    marginVertical: 4,
-    borderRadius: 16,
-    backgroundColor: 'transparent',
-    borderWidth: 1,
-    borderColor: 'transparent',
-  },
-  modalOptionSelected: {
+    padding: 14,
+    marginBottom: 8,
     backgroundColor: tokens.color.surface2,
-    borderColor: tokens.color.accent,
-  },
-  modalOptionIcon: {
-    marginRight: 12,
-  },
-  optionIconBg: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
-    backgroundColor: tokens.color.surface2,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalOptionInfo: {
-    flex: 1,
   },
   modalOptionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
     color: tokens.color.ink,
-    marginBottom: 2,
   },
   modalOptionDescription: {
-    fontSize: 13,
-    color: tokens.color.inkDim,
-    lineHeight: 18,
-  },
-  checkmarkContainer: {
-    width: 24,
-    height: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  // Phone layout
-  phoneContainer: {
-    flex: 1,
-    backgroundColor: 'transparent',
-  },
-  phoneScrollContent: {
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 120,
-  },
-  phoneTitle: {
-    fontSize: 34,
-    fontWeight: 'bold',
-    color: tokens.color.ink,
-    marginHorizontal: 4,
-  },
-  phoneSubtitle: {
-    fontSize: 14,
-    color: tokens.color.inkDim,
-    marginHorizontal: 4,
-    marginTop: 4,
-    marginBottom: 6,
-  },
-  group: {
-    marginTop: 22,
-  },
-  groupLabel: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: tokens.color.inkDim,
-    marginHorizontal: 4,
-    marginBottom: 10,
-  },
-  groupCard: {
-    borderRadius: tokens.radius.card,
-    backgroundColor: tokens.color.surface,
-    overflow: 'hidden',
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    minHeight: 64,
-  },
-  rowText: {
-    flex: 1,
-    paddingRight: 12,
-  },
-  rowTitle: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: tokens.color.ink,
-  },
-  rowTitleDanger: {
-    color: tokens.color.danger,
-  },
-  rowDescription: {
     fontSize: 13,
     lineHeight: 18,
     color: tokens.color.inkDim,
     marginTop: 2,
   },
-  rowControl: {
-    alignItems: 'flex-end',
-    justifyContent: 'center',
+  modalClose: {
+    marginTop: 8,
   },
-  rowValue: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    maxWidth: 150,
-  },
-  rowValueText: {
-    fontSize: 15,
-    color: tokens.color.inkDim,
-  },
-  rowDivider: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: tokens.color.line,
-    marginLeft: 16,
-    marginRight: 16,
-  },
-  footer: {
-    marginTop: 28,
-    textAlign: 'center',
-    fontSize: 13,
-    color: tokens.color.inkFaint,
+  phoneContainer: {
+    flex: 1,
+    backgroundColor: 'transparent',
   },
 });
 

@@ -1,11 +1,15 @@
-import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
+import { CaretLeft, ClockCounterClockwise, PencilSimple, Trash } from 'phosphor-react-native';
 import React, { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Image, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ActivityIndicator, LayoutAnimation, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import ConfirmationModal from '../components/ConfirmationModal';
 import EditNicknameModal from '../components/EditNicknameModal';
+import { DeviceIcon } from '../components/DeviceIcon';
 import ErrorModal from '../components/ErrorModal';
+import PillButton from '../components/PillButton';
+import PressScale from '../components/PressScale';
+import ScreenTitle from '../components/ScreenTitle';
+import StateView from '../components/StateView';
 import TVFocusable from '../components/TVFocusable';
 import { configService } from '../config/AppConfig';
 import { useConnection, useSettings } from '../contexts';
@@ -13,13 +17,37 @@ import { ConnectionHistory } from '../repositories';
 import { ErrorLogger } from '../services/ErrorLogger';
 import { ValidationService } from '../services/InputValidationService';
 import { interfacePingService } from '../services/InterfacePingService';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
+import { tokens } from '../theme/tokens';
+import { deviceKind } from '../utils/deviceKind';
+import { getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
 
 interface ConnectionHistoryScreenProps {
   navigation: any;
 }
 
+const IconButton: React.FC<{ onPress: () => void; label: string; tv: boolean; scale: number; children: React.ReactNode }> = ({ onPress, label, tv, scale, children }) => {
+  const size = Math.round(44 * scale);
+  const style = { width: size, height: size, borderRadius: size / 2, backgroundColor: tokens.color.surface2, alignItems: 'center' as const, justifyContent: 'center' as const };
+  if (tv) {
+    return (
+      <TVFocusable onPress={onPress} focusRadius={size / 2} style={style}>
+        {children}
+      </TVFocusable>
+    );
+  }
+  return (
+    <PressScale onPress={onPress} style={style} accessibilityRole="button" accessibilityLabel={label}>
+      {children}
+    </PressScale>
+  );
+};
+
+const portsLine = (p: NonNullable<ConnectionHistory['showPorts']>) => `Remote ${p.remote}, Stage ${p.stage}, Control ${p.control}, Output ${p.output}`;
+
 const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.memo(({ navigation }) => {
+  const topInset = useSafeAreaInsets().top;
+  const { scale, tv, padH, padTop, padBottom } = isPhoneLayout() ? { scale: 1, tv: false, padH: 16, padTop: topInset + 12, padBottom: 40 } : getWideLayout();
+  const px = (value: number) => Math.round(value * scale);
   const { history, actions } = useSettings();
   const connection = useConnection();
   const { connect, updateShowPorts } = connection.actions;
@@ -30,6 +58,7 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
   const [showClearAllConfirm, setShowClearAllConfirm] = useState(false);
   const [connectionToRemove, setConnectionToRemove] = useState<string | null>(null);
   const [isPingingHost, setIsPingingHost] = useState<string | null>(null);
+  const [rowError, setRowError] = useState<{ id: string; message: string } | null>(null);
   const [errorModal, setErrorModal] = useState<{
     visible: boolean;
     title: string;
@@ -53,6 +82,7 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
     if (!connectionToRemove) return;
 
     try {
+      LayoutAnimation.configureNext(LayoutAnimation.create(220, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity));
       await actions.removeFromHistory(connectionToRemove);
       setShowRemoveConfirm(false);
       setConnectionToRemove(null);
@@ -107,437 +137,220 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
     setEditingConnection(null);
   };
 
+  const handleConnect = async (item: ConnectionHistory) => {
+    setRowError(null);
+    try {
+      // Validate host from history
+      const hostValidation = ValidationService.validateHost(item.host);
+      if (!hostValidation.isValid) {
+        ErrorLogger.warn('Invalid host in history item', 'ConnectionHistoryScreen', new Error(hostValidation.error || 'Unknown validation error'));
+        setRowError({ id: item.id, message: 'This saved address is not valid anymore.' });
+        return;
+      }
+
+      // Update UI with history item data
+      const sanitizedHost = hostValidation.sanitizedValue as string;
+
+      // Validate and update interface ports from stored history
+      let validatedShowPorts;
+
+      if (item.showPorts) {
+        const showPortsValidation = ValidationService.validateShowPorts(item.showPorts);
+        if (!showPortsValidation.isValid) {
+          ErrorLogger.warn('History item has invalid show ports, using defaults', 'ConnectionHistoryScreen', new Error(`Invalid ports: ${JSON.stringify(item.showPorts)}`));
+          validatedShowPorts = configService.getDefaultShowPorts();
+        } else {
+          validatedShowPorts = showPortsValidation.sanitizedValue;
+        }
+      } else {
+        // Use default ports if none stored
+        validatedShowPorts = configService.getDefaultShowPorts();
+      }
+
+      // Ping host to check if it's reachable
+      setIsPingingHost(item.id);
+      try {
+        const pingResult = await interfacePingService.pingHost(sanitizedHost);
+
+        if (!pingResult.isReachable) {
+          setIsPingingHost(null);
+          setRowError({ id: item.id, message: "Can't reach this computer. Make sure FreeShow is open and you're on the same Wi-Fi." });
+          return;
+        }
+      } catch (error) {
+        setIsPingingHost(null);
+        throw error;
+      }
+
+      ErrorLogger.info('Attempting connection from history with validated inputs', 'ConnectionHistoryScreen', new Error(`Host: ${sanitizedHost}, Ports: ${JSON.stringify(validatedShowPorts)}`));
+
+      const defaultPort = configService.getNetworkConfig().defaultPort;
+      const connected = await connect(sanitizedHost, defaultPort, item.nickname);
+      setIsPingingHost(null);
+      if (!connected) setRowError({ id: item.id, message: "Couldn't connect. Check that FreeShow is open on that computer." });
+
+      if (connected) {
+        // Update show ports after successful connection
+        try {
+          await updateShowPorts(validatedShowPorts);
+          // Navigate to Interface screen using the correct nested navigation
+          navigation.navigate('Main', { screen: 'Interface' });
+        } catch (error) {
+          ErrorLogger.error('Failed to update show ports after connection', 'ConnectionHistoryScreen', error instanceof Error ? error : new Error(String(error)));
+          // Still navigate even if port update fails
+          navigation.navigate('Main', { screen: 'Interface' });
+        }
+      }
+    } catch (error) {
+      setIsPingingHost(null);
+      ErrorLogger.error('History connection failed', 'ConnectionHistoryScreen', error instanceof Error ? error : new Error(String(error)));
+      setRowError({ id: item.id, message: "Couldn't connect. Try again in a moment." });
+    }
+  };
+
+  const renderRow = (item: ConnectionHistory) => {
+    const pinging = isPingingHost === item.id;
+    const error = rowError?.id === item.id ? rowError.message : null;
+    const name = item.nickname || item.host;
+    const lastUsed = new Date(item.lastUsed);
+    const main = (
+      <>
+        <View style={{ width: px(56), alignItems: 'flex-start', justifyContent: 'center' }}>
+          <DeviceIcon kind={deviceKind(name)} size={px(44)} />
+        </View>
+        <View style={{ flex: 1, marginRight: 8 }}>
+          <Text style={{ fontSize: px(17), fontWeight: 'bold', color: tokens.color.ink }}>{name}</Text>
+          {!!item.nickname && item.nickname !== item.host && <Text style={{ fontSize: px(13), color: tokens.color.inkDim, marginTop: 2 }}>{item.host}</Text>}
+          <Text style={{ fontSize: px(13), color: tokens.color.inkDim, marginTop: 2 }}>
+            {lastUsed.toLocaleDateString()} {lastUsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+          </Text>
+          {!!item.showPorts && <Text style={{ fontSize: px(12), color: tokens.color.inkFaint, marginTop: 2 }}>{portsLine(item.showPorts)}</Text>}
+          {!!error && <Text style={{ fontSize: px(13), color: tokens.color.danger, marginTop: 4 }}>{error}</Text>}
+        </View>
+      </>
+    );
+    const mainStyle = {
+      flex: 1,
+      flexDirection: 'row' as const,
+      alignItems: 'center' as const,
+      minHeight: px(72),
+      paddingVertical: px(12),
+      paddingHorizontal: tv ? px(16) : 0,
+      ...(tv && { borderRadius: px(tokens.radius.card), backgroundColor: tokens.color.surface }),
+    };
+    const actions = pinging ? (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <ActivityIndicator size="small" color={tokens.color.accent} />
+        <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>Connecting</Text>
+      </View>
+    ) : error ? (
+      <PillButton label="Try again" kind="primary" onPress={() => handleConnect(item)} />
+    ) : (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <IconButton onPress={() => handleEditNickname(item)} label="Rename" tv={tv} scale={scale}>
+          <PencilSimple size={px(20)} color={tokens.color.ink} weight="bold" />
+        </IconButton>
+        <IconButton onPress={() => handleRemoveFromHistory(item.id)} label="Remove" tv={tv} scale={scale}>
+          <Trash size={px(20)} color={tokens.color.danger} weight="bold" />
+        </IconButton>
+      </View>
+    );
+    return (
+      <View key={item.id} style={{ flexDirection: 'row', alignItems: 'center', gap: tv ? 10 : 0, paddingHorizontal: tv ? 0 : px(16), opacity: pinging ? 0.6 : 1 }}>
+        {tv ? (
+          <TVFocusable onPress={() => handleConnect(item)} disabled={pinging} focusRadius={px(tokens.radius.card)} style={mainStyle} containerStyle={{ flex: 1 }}>
+            {main}
+          </TVFocusable>
+        ) : (
+          <PressScale style={mainStyle} onPress={() => handleConnect(item)} disabled={pinging} accessibilityRole="button" accessibilityLabel={name}>
+            {main}
+          </PressScale>
+        )}
+        {actions}
+      </View>
+    );
+  };
+
+  const group = (children: React.ReactNode[]) => (
+    <View style={tv ? { gap: 10 } : { borderRadius: px(tokens.radius.card), backgroundColor: tokens.color.surface, overflow: 'hidden' }}>
+      {children.map((child, index) => (
+        <React.Fragment key={index}>
+          {!tv && index > 0 && <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: tokens.color.line, marginHorizontal: 16 }} />}
+          {child}
+        </React.Fragment>
+      ))}
+    </View>
+  );
+
+  const clearAllLabel = 'Clear all history';
+  const clearAll = tv ? (
+    <TVFocusable onPress={handleClearAllHistory} focusRadius={px(tokens.radius.card)} style={{ minHeight: px(64), borderRadius: px(tokens.radius.card), backgroundColor: tokens.color.surface, justifyContent: 'center', paddingHorizontal: px(16) }}>
+      <Text style={{ fontSize: px(16), fontWeight: 'bold', color: tokens.color.danger }}>{clearAllLabel}</Text>
+    </TVFocusable>
+  ) : (
+    <PressScale onPress={handleClearAllHistory} style={{ minHeight: px(64), justifyContent: 'center', paddingHorizontal: px(16) }} accessibilityRole="button">
+      <Text style={{ fontSize: px(16), fontWeight: 'bold', color: tokens.color.danger }}>{clearAllLabel}</Text>
+    </PressScale>
+  );
+
   return (
-    <LinearGradient colors={FreeShowTheme.gradients.appBackground} style={styles.container}>
-      <SafeAreaView style={[styles.safeArea, { backgroundColor: 'transparent' }]}>
-        <View style={styles.header}>
-          <View style={styles.brandCard}>
-            <LinearGradient colors={['rgba(240, 0, 140, 0.12)', 'rgba(240, 0, 140, 0.04)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.brandGradient}>
-              <TVFocusable onPress={() => navigation.goBack()}>
-                <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-                  <Ionicons name="arrow-back" size={24} color={FreeShowTheme.colors.text} />
-                </TouchableOpacity>
-              </TVFocusable>
-
-              <View style={styles.titleSection}>
-                <Text style={styles.title}>Connection History</Text>
-                <Text style={styles.subtitle}>
-                  {history.length} {history.length === 1 ? 'connection' : 'connections'}
-                </Text>
-              </View>
-
-              {history.length > 0 ? (
-                <TVFocusable onPress={handleClearAllHistory}>
-                  <TouchableOpacity style={styles.clearAllButton} onPress={handleClearAllHistory}>
-                    <Ionicons name="trash-outline" size={22} color="rgba(239, 83, 80, 0.9)" />
-                  </TouchableOpacity>
-                </TVFocusable>
-              ) : (
-                <View style={styles.logoContainer}>
-                  <Image source={require('../../assets/app-icon.png')} style={styles.logo} resizeMode="contain" />
-                </View>
-              )}
-            </LinearGradient>
+    <SafeAreaView style={styles.container} edges={['left', 'right']}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: padH, paddingTop: padTop, paddingBottom: padBottom, flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <IconButton onPress={() => navigation.goBack()} label="Back" tv={tv} scale={scale}>
+            <CaretLeft size={px(22)} color={tokens.color.ink} weight="bold" />
+          </IconButton>
+          <View style={{ flex: 1 }}>
+            <ScreenTitle title="Saved computers" scale={scale} tv={tv} />
           </View>
         </View>
 
         {history.length > 0 ? (
-          <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-            {sortedHistory.map((item: ConnectionHistory, _index: number) => (
-              <TouchableOpacity
-                key={item.id}
-                style={styles.historyItem}
-                onPress={async () => {
-                  try {
-                    // Validate host from history
-                    const hostValidation = ValidationService.validateHost(item.host);
-                    if (!hostValidation.isValid) {
-                      ErrorLogger.warn('Invalid host in history item', 'ConnectionHistoryScreen', new Error(hostValidation.error || 'Unknown validation error'));
-                      return;
-                    }
-
-                    // Update UI with history item data
-                    const sanitizedHost = hostValidation.sanitizedValue as string;
-
-                    // Validate and update interface ports from stored history
-                    let validatedShowPorts;
-
-                    if (item.showPorts) {
-                      const showPortsValidation = ValidationService.validateShowPorts(item.showPorts);
-                      if (!showPortsValidation.isValid) {
-                        ErrorLogger.warn('History item has invalid show ports, using defaults', 'ConnectionHistoryScreen', new Error(`Invalid ports: ${JSON.stringify(item.showPorts)}`));
-                        validatedShowPorts = configService.getDefaultShowPorts();
-                      } else {
-                        validatedShowPorts = showPortsValidation.sanitizedValue;
-                      }
-                    } else {
-                      // Use default ports if none stored
-                      validatedShowPorts = configService.getDefaultShowPorts();
-                    }
-
-                    // Ping host to check if it's reachable
-                    setIsPingingHost(item.id);
-                    try {
-                      const pingResult = await interfacePingService.pingHost(sanitizedHost);
-
-                      if (!pingResult.isReachable) {
-                        setErrorModal({
-                          visible: true,
-                          title: 'Host Not Reachable',
-                          message: `Cannot reach ${sanitizedHost}. Please check that the host is online and accessible from your network.`,
-                        });
-                        return;
-                      }
-                    } finally {
-                      setIsPingingHost(null);
-                    }
-
-                    ErrorLogger.info('Attempting connection from history with validated inputs', 'ConnectionHistoryScreen', new Error(`Host: ${sanitizedHost}, Ports: ${JSON.stringify(validatedShowPorts)}`));
-
-                    const defaultPort = configService.getNetworkConfig().defaultPort;
-                    const connected = await connect(sanitizedHost, defaultPort, item.nickname);
-
-                    if (connected) {
-                      // Update show ports after successful connection
-                      try {
-                        await updateShowPorts(validatedShowPorts);
-                        // Navigate to Interface screen using the correct nested navigation
-                        navigation.navigate('Main', { screen: 'Interface' });
-                      } catch (error) {
-                        ErrorLogger.error('Failed to update show ports after connection', 'ConnectionHistoryScreen', error instanceof Error ? error : new Error(String(error)));
-                        // Still navigate even if port update fails
-                        navigation.navigate('Main', { screen: 'Interface' });
-                      }
-                    }
-                  } catch (error) {
-                    setIsPingingHost(null);
-                    ErrorLogger.error('History connection failed', 'ConnectionHistoryScreen', error instanceof Error ? error : new Error(String(error)));
-                    setErrorModal({
-                      visible: true,
-                      title: 'Connection Error',
-                      message: 'Failed to connect to this server. Please try again.',
-                    });
-                  }
-                }}
-                disabled={isPingingHost === item.id}
-              >
-                <View style={styles.historyItemHeader}>
-                  <View style={styles.historyItemIcon}>
-                    <Ionicons name="desktop" size={20} color={FreeShowTheme.colors.secondary} />
-                  </View>
-                  <View style={styles.historyItemInfo}>
-                    <Text style={styles.historyItemHost}>{item.nickname || item.host}</Text>
-                    {item.nickname && item.nickname !== item.host && <Text style={styles.historyItemIP}>{item.host}</Text>}
-                    <Text style={styles.historyItemTime}>
-                      Last used: {new Date(item.lastUsed).toLocaleDateString()} at{' '}
-                      {new Date(item.lastUsed).toLocaleTimeString([], {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </Text>
-                  </View>
-                  <View style={styles.historyItemActions}>
-                    {isPingingHost === item.id ? (
-                      <ActivityIndicator size="small" color={FreeShowTheme.colors.secondary} />
-                    ) : (
-                      <>
-                        <TVFocusable
-                          onPress={() => {
-                            handleEditNickname(item);
-                          }}
-                        >
-                          <TouchableOpacity
-                            style={styles.editButton}
-                            onPress={e => {
-                              e.stopPropagation();
-                              handleEditNickname(item);
-                            }}
-                          >
-                            <Ionicons name="create-outline" size={20} color={FreeShowTheme.colors.textSecondary} />
-                          </TouchableOpacity>
-                        </TVFocusable>
-
-                        <TVFocusable
-                          onPress={() => {
-                            handleRemoveFromHistory(item.id);
-                          }}
-                        >
-                          <TouchableOpacity
-                            style={styles.deleteButton}
-                            onPress={e => {
-                              e.stopPropagation();
-                              handleRemoveFromHistory(item.id);
-                            }}
-                          >
-                            <Ionicons name="trash-outline" size={18} color={FreeShowTheme.colors.textSecondary} />
-                          </TouchableOpacity>
-                        </TVFocusable>
-                      </>
-                    )}
-                  </View>
-                </View>
-
-                {!!item.showPorts && (
-                  <View style={styles.portsContainer}>
-                    <Text style={styles.portsLabel}>Port Configuration:</Text>
-                    <View style={styles.portsGrid}>
-                      <View style={styles.portItem}>
-                        <Text style={styles.portLabel}>Remote</Text>
-                        <Text style={styles.portValue}>{item.showPorts.remote}</Text>
-                      </View>
-                      <View style={styles.portItem}>
-                        <Text style={styles.portLabel}>Stage</Text>
-                        <Text style={styles.portValue}>{item.showPorts.stage}</Text>
-                      </View>
-                      <View style={styles.portItem}>
-                        <Text style={styles.portLabel}>Control</Text>
-                        <Text style={styles.portValue}>{item.showPorts.control}</Text>
-                      </View>
-                      <View style={styles.portItem}>
-                        <Text style={styles.portLabel}>Output</Text>
-                        <Text style={styles.portValue}>{item.showPorts.output}</Text>
-                      </View>
-                    </View>
-                  </View>
-                )}
-              </TouchableOpacity>
-            ))}
-          </ScrollView>
+          <View style={{ gap: px(22) }}>
+            {group(sortedHistory.map(renderRow))}
+            {group([clearAll])}
+          </View>
         ) : (
           <View style={styles.emptyState}>
-            <Ionicons name="time-outline" size={64} color={FreeShowTheme.colors.textSecondary} />
-            <Text style={styles.emptyTitle}>No Connection History</Text>
-            <Text style={styles.emptySubtitle}>Connections you make will appear here for quick access</Text>
+            <StateView icon={ClockCounterClockwise} title="No saved computers yet" body="Computers you connect to will show up here." />
           </View>
         )}
+      </ScrollView>
 
-        <EditNicknameModal connection={editingConnection} visible={showEditNickname} onClose={handleCloseEditModal} onSaved={handleNicknameSaved} onError={handleEditError} />
+      <EditNicknameModal connection={editingConnection} visible={showEditNickname} onClose={handleCloseEditModal} onSaved={handleNicknameSaved} onError={handleEditError} />
 
-        <ConfirmationModal
-          visible={showRemoveConfirm}
-          title="Remove Connection"
-          message="Are you sure you want to remove this connection from history?"
-          confirmText="Remove"
-          cancelText="Cancel"
-          confirmStyle="destructive"
-          icon="trash-outline"
-          onConfirm={confirmRemoveFromHistory}
-          onCancel={cancelRemoveFromHistory}
-        />
+      <ConfirmationModal
+        visible={showRemoveConfirm}
+        title="Remove computer"
+        message="Remove this computer from your saved list?"
+        confirmText="Remove"
+        cancelText="Cancel"
+        confirmStyle="destructive"
+        icon="trash-outline"
+        onConfirm={confirmRemoveFromHistory}
+        onCancel={cancelRemoveFromHistory}
+      />
 
-        <ConfirmationModal
-          visible={showClearAllConfirm}
-          title="Clear All History"
-          message="Are you sure you want to clear all connection history? This cannot be undone."
-          confirmText="Clear All"
-          cancelText="Cancel"
-          confirmStyle="destructive"
-          icon="warning-outline"
-          onConfirm={confirmClearAllHistory}
-          onCancel={cancelClearAllHistory}
-        />
+      <ConfirmationModal
+        visible={showClearAllConfirm}
+        title="Clear all history"
+        message="Remove every saved computer? This cannot be undone."
+        confirmText="Clear all"
+        cancelText="Cancel"
+        confirmStyle="destructive"
+        icon="warning-outline"
+        onConfirm={confirmClearAllHistory}
+        onCancel={cancelClearAllHistory}
+      />
 
-        <ErrorModal visible={errorModal.visible} title={errorModal.title} message={errorModal.message} onClose={() => setErrorModal({ visible: false, title: '', message: '' })} />
-      </SafeAreaView>
-    </LinearGradient>
+      <ErrorModal visible={errorModal.visible} title={errorModal.title} message={errorModal.message} onClose={() => setErrorModal({ visible: false, title: '', message: '' })} />
+    </SafeAreaView>
   );
 });
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-  },
-  header: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingTop: Platform.OS === 'ios' ? 10 : 20,
-    paddingBottom: FreeShowTheme.spacing.md,
-  },
-  brandCard: {
-    borderRadius: 16,
-    overflow: 'hidden',
-  },
-  brandGradient: {
-    padding: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(240, 0, 140, 0.15)',
-    borderRadius: 16,
-    gap: 12,
-  },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  titleSection: {
-    flex: 1,
-    gap: 2,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: FreeShowTheme.colors.text,
-    letterSpacing: -0.3,
-  },
-  subtitle: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: 'rgba(255, 255, 255, 0.6)',
-    letterSpacing: 0.2,
-  },
-  clearAllButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: 'rgba(239, 83, 80, 0.15)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  logoContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  logo: {
-    width: 32,
-    height: 32,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: FreeShowTheme.spacing.lg,
-  },
-  historyItem: {
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    marginBottom: FreeShowTheme.spacing.lg,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-    overflow: 'hidden',
-  },
-  historyItemHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: FreeShowTheme.spacing.lg,
-  },
-  historyItemIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: FreeShowTheme.colors.secondary + '20',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: FreeShowTheme.spacing.md,
-  },
-  historyItemInfo: {
-    flex: 1,
-    gap: 3,
-  },
-  historyItemHost: {
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
-  },
-  historyItemIP: {
-    fontSize: FreeShowTheme.fontSize.xs,
-    color: FreeShowTheme.colors.textSecondary + 'DD',
-  },
-  historyItemTime: {
-    fontSize: FreeShowTheme.fontSize.xs,
-    color: FreeShowTheme.colors.textSecondary + 'CC',
-  },
-  historyItemActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: FreeShowTheme.spacing.sm,
-  },
-  editButton: {
-    padding: FreeShowTheme.spacing.md,
-    borderRadius: FreeShowTheme.borderRadius.sm,
-    backgroundColor: FreeShowTheme.colors.primary,
-    width: 44,
-    height: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  deleteButton: {
-    padding: FreeShowTheme.spacing.md,
-    borderRadius: FreeShowTheme.borderRadius.sm,
-    backgroundColor: FreeShowTheme.colors.primary,
-    width: 44,
-    height: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  portsContainer: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingBottom: FreeShowTheme.spacing.lg,
-    borderTopWidth: 1,
-    borderTopColor: FreeShowTheme.colors.primaryLighter,
-  },
-  portsLabel: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.textSecondary,
-    marginBottom: FreeShowTheme.spacing.sm,
-    marginTop: FreeShowTheme.spacing.sm,
-  },
-  portsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: FreeShowTheme.spacing.sm,
-  },
-  portItem: {
-    flex: 1,
-    minWidth: '22%',
-    backgroundColor: FreeShowTheme.colors.primary,
-    borderRadius: FreeShowTheme.borderRadius.sm,
-    padding: FreeShowTheme.spacing.sm,
-    alignItems: 'center',
-  },
-  portLabel: {
-    fontSize: FreeShowTheme.fontSize.xs,
-    color: FreeShowTheme.colors.textSecondary,
-    marginBottom: 2,
-  },
-  portValue: {
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text + 'DD',
-    fontFamily: FreeShowTheme.fonts.system,
-    lineHeight: 20,
-  },
-  emptyState: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: FreeShowTheme.spacing.xl,
-  },
-  emptyTitle: {
-    fontSize: FreeShowTheme.fontSize.xl,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
-    marginTop: FreeShowTheme.spacing.lg,
-    marginBottom: FreeShowTheme.spacing.sm,
-  },
-  emptySubtitle: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.textSecondary,
-    textAlign: 'center',
-    lineHeight: 22,
-  },
+  container: { flex: 1, backgroundColor: tokens.color.ground },
+  emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 80 },
 });
 
 export default ConnectionHistoryScreen;

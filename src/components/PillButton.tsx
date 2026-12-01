@@ -1,0 +1,72 @@
+import React from 'react';
+import { StyleSheet, Text } from 'react-native';
+
+import { tokens } from '../theme/tokens';
+import { getDeviceType } from '../utils/navigationUtils';
+import PressScale from './PressScale';
+import TVFocusable from './TVFocusable';
+
+export type PillKind = 'primary' | 'danger' | 'quiet';
+
+/** The one pill button: accent for the main action, danger for destructive, quiet for the rest. */
+const PillButton: React.FC<{
+  label: string;
+  onPress: () => void;
+  kind?: PillKind;
+  disabled?: boolean;
+  /** Share the row equally with sibling buttons. */
+  row?: boolean;
+}> = ({ label, onPress, kind = 'quiet', disabled = false, row = false }) => {
+  const background = kind === 'primary' ? tokens.color.accent : kind === 'danger' ? tokens.color.danger : tokens.color.surface2;
+  const style = [styles.button, { backgroundColor: background }, disabled && { opacity: 0.5 }];
+  const grow = row ? { flex: 1 } : undefined;
+  const text = (
+    <Text
+      style={[styles.text, kind === 'quiet' && { color: tokens.color.ink }]}
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      minimumFontScale={0.8}
+    >
+      {label}
+    </Text>
+  );
+
+  if (getDeviceType().isTV) {
+    return (
+      <TVFocusable
+        onPress={onPress}
+        disabled={disabled}
+        focusRadius={tokens.radius.pill}
+        containerStyle={grow}
+        style={StyleSheet.flatten(style)}
+      >
+        {text}
+      </TVFocusable>
+    );
+  }
+
+  return (
+    <PressScale
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      style={[style, grow]}
+    >
+      {text}
+    </PressScale>
+  );
+};
+
+const styles = StyleSheet.create({
+  button: {
+    minHeight: 48,
+    borderRadius: tokens.radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+  },
+  text: { fontSize: 16, fontWeight: '700', color: '#ffffff' },
+});
+
+export default PillButton;

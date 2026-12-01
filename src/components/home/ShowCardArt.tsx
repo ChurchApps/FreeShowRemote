@@ -20,12 +20,7 @@ interface ShowCardArtProps {
   width: number;
 }
 
-const GEL: Record<string, string> = {
-  remote: tokens.color.gel.remote,
-  stage: tokens.color.gel.stage,
-  control: tokens.color.gel.control,
-  output: tokens.color.gel.output,
-};
+const GEL: Record<string, string> = tokens.color.gel;
 
 const SLIDES = [
   {
@@ -270,6 +265,27 @@ const OutputArt: React.FC = () => (
   </>
 );
 
+const ApiArt: React.FC<{ gel: string }> = ({ gel }) => (
+  <>
+    <Rect x={4} y={14} width={112} height={72} rx={12} fill="#0a0a0c" stroke="#3a3a42" strokeWidth={0.8} />
+    <Rect x={4} y={14} width={112} height={14} rx={12} fill="#16161b" />
+    <Rect x={4} y={22} width={112} height={6} fill="#16161b" />
+    <Circle cx={15} cy={21} r={2.2} fill="#3a3a42" />
+    <Circle cx={23} cy={21} r={2.2} fill="#3a3a42" />
+    <Circle cx={31} cy={21} r={2.2} fill="#3a3a42" />
+    <Path d="M16 40 L26 47 L16 54" stroke={gel} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    <Rect x={32} y={52} width={16} height={4} rx={2} fill="#ffffff" />
+    <Rect x={16} y={66} width={46} height={4} rx={2} fill="rgba(240,240,255,0.28)" />
+    <Rect x={16} y={74} width={30} height={4} rx={2} fill="rgba(240,240,255,0.16)" />
+    <Rect x={72} y={38} width={34} height={8} rx={4} fill="#1d1c28" />
+    <Circle cx={96} cy={42} r={6} fill={gel} />
+    <Rect x={72} y={54} width={34} height={8} rx={4} fill="#1d1c28" />
+    <Circle cx={80} cy={58} r={6} fill="#ffffff" />
+    <Rect x={72} y={70} width={34} height={8} rx={4} fill="#1d1c28" />
+    <Circle cx={88} cy={74} r={6} fill={gel} />
+  </>
+);
+
 /** Flat illustration for an interface card, drawn in a 120x100 box. */
 const ShowCardArt: React.FC<ShowCardArtProps> = ({ id, width }) => {
   const gel = GEL[id] ?? tokens.color.accent;
@@ -280,6 +296,7 @@ const ShowCardArt: React.FC<ShowCardArtProps> = ({ id, width }) => {
   else if (id === 'stage') art = <StageArt gel={gel} />;
   else if (id === 'control') art = <ControlArt gel={gel} />;
   else if (id === 'output') art = <OutputArt />;
+  else if (id === 'api') art = <ApiArt gel={gel} />;
 
   return (
     <Svg width={width} height={height} viewBox="0 0 120 100">

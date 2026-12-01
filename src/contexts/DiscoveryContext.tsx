@@ -4,7 +4,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, Rea
 import { AppState, AppStateStatus } from 'react-native';
 import { autoDiscoveryService, DiscoveredFreeShowInstance } from '../services/AutoDiscoveryService';
 import { ErrorLogger } from '../services/ErrorLogger';
-import { connectionRepository, settingsRepository } from '../repositories';
+import { connectionRepository } from '../repositories';
 
 export interface DiscoveryState {
   discoveredServices: DiscoveredFreeShowInstance[];
@@ -98,7 +98,7 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     };
   }, [logContext]);
 
-  // Load cached discovery results on mount and run auto-discovery if storage is blank and no connection history
+  // Load cached discovery results on mount (the Connect screen starts the automatic scan)
   useEffect(() => {
     const loadCachedResults = async () => {
       try {
@@ -122,40 +122,9 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
           }));
 
           ErrorLogger.debug(`Loaded ${cachedResults.length} cached discovery results`, logContext);
-        } else {
-          // Discovery cache is blank, check connection history before running auto-discovery
-          const connectionHistory = await settingsRepository.getConnectionHistory();
-          
-          if (connectionHistory.length === 0) {
-            // Both discovery cache and connection history are empty, run auto-discovery scan if available
-            if (autoDiscoveryService.isAvailable() && !autoDiscoveryService.isActive()) {
-              ErrorLogger.info('No cached discovery results and no connection history found, starting auto-discovery scan', logContext);
-              try {
-                autoDiscoveryService.startDiscovery();
-              } catch (error) {
-                ErrorLogger.error('Failed to start discovery on blank storage', logContext, error instanceof Error ? error : new Error(String(error)));
-              }
-            }
-          } else {
-            ErrorLogger.debug(`Skipping auto-discovery: found ${connectionHistory.length} connection history entries`, logContext);
-          }
         }
       } catch (error) {
         ErrorLogger.warn('Failed to load cached discovery results', logContext, error instanceof Error ? error : new Error(String(error)));
-        // If error loading cache, check connection history before trying auto-discovery
-        try {
-          const connectionHistory = await settingsRepository.getConnectionHistory();
-          if (connectionHistory.length === 0 && autoDiscoveryService.isAvailable() && !autoDiscoveryService.isActive()) {
-            ErrorLogger.info('Error loading cached results but no connection history, starting auto-discovery scan', logContext);
-            try {
-              autoDiscoveryService.startDiscovery();
-            } catch (error) {
-              ErrorLogger.error('Failed to start discovery after cache error', logContext, error instanceof Error ? error : new Error(String(error)));
-            }
-          }
-        } catch (historyError) {
-          ErrorLogger.warn('Failed to check connection history after cache error', logContext, historyError instanceof Error ? historyError : new Error(String(historyError)));
-        }
       }
     };
 

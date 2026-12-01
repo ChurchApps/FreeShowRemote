@@ -1,10 +1,13 @@
-import { CaretRight, Check, Play, Sliders, Television, Users } from 'phosphor-react-native';
+import { CaretRight, Check, PlugsConnected, Play, Sliders, Television, Users } from 'phosphor-react-native';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Text, View } from 'react-native';
 import { deviceKind, DeviceMeta } from '../../utils/deviceKind';
 import { getDeviceType } from '../../utils/navigationUtils';
 import { tokens } from '../../theme/tokens';
 import { DeviceIcon } from '../DeviceIcon';
+import FadeIn from '../FadeIn';
+import PressScale from '../PressScale';
 import TVFocusable from '../TVFocusable';
 
 const CAPABILITY_GLYPHS = [
@@ -20,6 +23,8 @@ export interface ComputerRowProps {
   meta?: DeviceMeta;
   capabilities?: string[] | null;
   connected?: boolean;
+  /** Shows a small inline Connecting state in place of the trailing glyphs. */
+  connecting?: boolean;
   disabled?: boolean;
   onPress?: () => void;
   trailing?: React.ReactNode;
@@ -29,6 +34,8 @@ export interface ComputerRowProps {
   /** Layout scale; TV uses ~1.5 so text reads at ten feet. */
   scale?: number;
   hasTVPreferredFocus?: boolean;
+  /** Sits inside a card: no fill, no radius, no outline. */
+  flat?: boolean;
 }
 
 const ComputerRow: React.FC<ComputerRowProps> = ({
@@ -37,6 +44,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
   meta,
   capabilities,
   connected = false,
+  connecting = false,
   disabled = false,
   onPress,
   trailing,
@@ -45,7 +53,9 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
   accessibilityHint,
   scale = 1,
   hasTVPreferredFocus = false,
+  flat = false,
 }) => {
+  const { t } = useTranslation();
   const isTV = getDeviceType().isTV;
   const px = (value: number) => Math.round(value * scale);
   const hasCapabilities = !!capabilities && capabilities.length > 0;
@@ -56,28 +66,31 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
         <DeviceIcon kind={deviceKind(name, meta)} size={px(44)} />
       </View>
 
-      <View style={{ flex: 1, marginRight: 8 }}>
+      <View style={{ flex: 1, marginRight: 8, flexShrink: 1 }}>
         <Text
           style={{ fontSize: px(17), fontWeight: 'bold', color: tokens.color.ink }}
-          numberOfLines={1}
-          ellipsizeMode="tail"
         >
           {name}
         </Text>
         {!!subtitle && (
           <Text
             style={{ fontSize: px(13), color: tokens.color.inkDim, marginTop: 2 }}
-            numberOfLines={1}
-            ellipsizeMode="tail"
           >
             {subtitle}
           </Text>
         )}
       </View>
 
-      {connected && <Check size={px(22)} color={tokens.color.accent} weight="bold" />}
+      {connecting && (
+        <FadeIn style={{ flexDirection: 'row', alignItems: 'center', gap: px(6) }}>
+          <PlugsConnected size={px(18)} color={tokens.color.accent} weight="bold" />
+          <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('scanCard.connecting')}</Text>
+        </FadeIn>
+      )}
 
-      {!connected && hasCapabilities && (
+      {connected && !connecting && <Check size={px(22)} color={tokens.color.accent} weight="bold" />}
+
+      {!connected && !connecting && hasCapabilities && (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(7) }}>
           {CAPABILITY_GLYPHS.map(({ key, Icon, color }) => {
             const available = (capabilities as string[]).includes(key);
@@ -94,7 +107,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
         </View>
       )}
 
-      {!connected && !hasCapabilities && showChevron && !trailing && (
+      {!connected && !connecting && !hasCapabilities && showChevron && !trailing && (
         <CaretRight size={px(18)} color={tokens.color.inkFaint} weight="bold" />
       )}
 
@@ -102,14 +115,16 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
     </>
   );
 
+  const radius = flat ? 0 : Math.round(tokens.radius.card * scale);
   const rowStyle = {
-    height: px(72),
-    borderRadius: Math.round(tokens.radius.card * scale),
-    backgroundColor: tokens.color.surface,
-    paddingHorizontal: px(16),
+    minHeight: px(72),
+    paddingVertical: px(8),
+    borderRadius: radius,
+    backgroundColor: flat ? 'transparent' : tokens.color.surface,
+    paddingHorizontal: px(flat ? 20 : 16),
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
-    borderWidth: connected ? 2 : 0,
+    borderWidth: connected && !flat ? 2 : 0,
     borderColor: connected ? tokens.color.accent : 'transparent',
     opacity: disabled ? 0.45 : 1,
   };
@@ -120,7 +135,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
         onPress={onPress}
         disabled={disabled || !onPress}
         hasTVPreferredFocus={hasTVPreferredFocus}
-        focusRadius={Math.round(tokens.radius.card * scale)}
+        focusRadius={radius}
         style={rowStyle}
       >
         {body}
@@ -129,28 +144,17 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
   }
 
   return (
-    <TouchableOpacity
+    <PressScale
       style={rowStyle}
       onPress={onPress}
       disabled={disabled || !onPress}
-      activeOpacity={0.85}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || name}
       accessibilityHint={accessibilityHint}
     >
       {body}
-    </TouchableOpacity>
+    </PressScale>
   );
 };
-
-export const ComputerRowSkeleton: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
-  <View
-    style={{
-      height: Math.round(72 * scale),
-      borderRadius: Math.round(tokens.radius.card * scale),
-      backgroundColor: tokens.color.surface2,
-    }}
-  />
-);
 
 export default ComputerRow;

@@ -1,13 +1,17 @@
 import { ErrorLogger } from './ErrorLogger';
 import { configService } from '../config/AppConfig';
 
+export type PingFailureReason = 'timeout' | 'unreachable' | 'http';
+
 export interface PingResult {
+  reason?: PingFailureReason;
   isReachable: boolean;
   responseTime?: number;
   error?: string;
 }
 
 export interface PortPingResult {
+  reason?: PingFailureReason;
   port: number;
   isReachable: boolean;
   responseTime?: number;
@@ -23,6 +27,9 @@ export interface InterfaceValidationResult {
   validatedPorts: PortPingResult[];
   hasEnabledInterfaces: boolean;
 }
+
+const pingReason = (error: unknown): PingFailureReason =>
+  error instanceof Error && error.name === 'AbortError' ? 'timeout' : 'unreachable';
 
 /**
  * Service for validating FreeShow interface ports and host connectivity
@@ -62,6 +69,7 @@ export class InterfacePingService {
         port,
         isReachable: false,
         responseTime,
+        reason: pingReason(error),
         error: error instanceof Error ? error.message : String(error)
       };
     }
@@ -121,6 +129,7 @@ export class InterfacePingService {
     try {
       const defaultPort = configService.getNetworkConfig().defaultPort;
       const testPorts = [defaultPort, 80, 443];
+      let lastReason: PingFailureReason = 'unreachable';
       
       // Try ports sequentially with short timeout
       for (const port of testPorts) {
@@ -143,7 +152,8 @@ export class InterfacePingService {
           
           return { isReachable: true, responseTime };
 
-        } catch {
+        } catch (e) {
+          lastReason = pingReason(e);
           continue;
         }
       }
@@ -152,6 +162,7 @@ export class InterfacePingService {
       return {
         isReachable: false,
         responseTime,
+        reason: lastReason,
         error: 'Host not reachable on tested ports'
       };
       
@@ -164,6 +175,7 @@ export class InterfacePingService {
       return {
         isReachable: false,
         responseTime,
+        reason: pingReason(error),
         error: error instanceof Error ? error.message : String(error)
       };
     }

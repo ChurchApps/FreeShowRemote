@@ -6,7 +6,8 @@
     "share": "Share",
     "disconnect": "Disconnect",
     "connect": "Connect",
-    "gotIt": "Got it"
+    "gotIt": "Got it",
+    "tryAgain": "Try again"
   },
   "app": {
     "name": "FreeShow Remote",
@@ -38,7 +39,11 @@
     "onYourNetwork": "On your network",
     "foundSoFar": "Found so far",
     "recent": "Recent",
-    "lastConnected": "Last connected {{date}}"
+    "lastConnected": "Last connected {{date}}",
+    "invalidAddress": "Enter a valid address, like 192.168.1.20",
+    "invalidPort": "Check the interface ports and try again",
+    "noInterfaces": "Turn on at least one interface port",
+    "connectFailed": "Couldn't connect. Check the address and that FreeShow is open."
   },
   "connectStatus": {
     "connected": "Connected",
@@ -169,7 +174,10 @@
   "home": {
     "notConnected": "Not connected",
     "connecting": "Connecting…",
-    "connectingTo": "Connecting to {{name}}…"
+    "connectingTo": "Connecting to {{name}}…",
+    "unnamedComputer": "FreeShow computer",
+    "connectionLost": "Connection lost",
+    "renameComputer": "Rename computer"
   },
   "scanCard": {
     "searchingTitle": "Searching your network",
@@ -183,6 +191,12 @@
     "stopSearching": "Stop searching",
     "idleTitle": "Find computers on your Wi-Fi",
     "idleSubtitle": "Search for FreeShow on this Wi-Fi",
-    "search": "Search"
+    "search": "Search",
+    "connecting": "Connecting",
+    "connectFailed": "Couldn't reach {{name}}. Check that FreeShow is open, then try again.",
+    "tryAgain": "Try again",
+    "emptyBody": "Check that FreeShow is open on the same Wi-Fi, or enter the address yourself.",
+    "offlineTitle": "Search isn't available",
+    "offlineBody": "Connect to a Wi-Fi network, then search again, or enter the address yourself."
   }
 }

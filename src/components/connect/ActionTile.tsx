@@ -1,7 +1,8 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { tokens } from '../../theme/tokens';
 import { getDeviceType } from '../../utils/navigationUtils';
+import PressScale from '../PressScale';
 import TVFocusable from '../TVFocusable';
 
 interface ActionTileProps {
@@ -30,19 +31,25 @@ const ActionTile: React.FC<ActionTileProps> = ({
   const body = (
     <>
       <View style={{ height: px(24), alignItems: 'flex-start', justifyContent: 'center' }}>{icon}</View>
-      <Text style={{ fontSize: px(16), fontWeight: 'bold', color: tokens.color.ink }} numberOfLines={1}>
+      <Text
+        style={{ fontSize: px(16), fontWeight: 'bold', color: tokens.color.ink }}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
+      >
         {label}
       </Text>
     </>
   );
 
   const tileStyle = {
-    height: px(92),
+    minHeight: px(92),
     flex: 1,
     borderRadius: Math.round(tokens.radius.card * scale),
     backgroundColor: tokens.color.surface,
     padding: px(16),
     justifyContent: 'space-between' as const,
+    gap: px(8),
     borderWidth: 1,
     borderColor: active ? tokens.color.accent : 'transparent',
   };
@@ -62,16 +69,15 @@ const ActionTile: React.FC<ActionTileProps> = ({
   }
 
   return (
-    <TouchableOpacity
+    <PressScale
       style={tileStyle}
       onPress={onPress}
-      activeOpacity={0.85}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
     >
       {body}
-    </TouchableOpacity>
+    </PressScale>
   );
 };
 

@@ -1,29 +1,35 @@
-import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { motion, useReducedMotion } from '../../theme/motion';
 import { tokens } from '../../theme/tokens';
 import { ShowOption } from '../../types';
 import { getDeviceType } from '../../utils/navigationUtils';
+import FadeIn from '../FadeIn';
+import PressScale from '../PressScale';
 import TVFocusable from '../TVFocusable';
 import ShowCardArt from './ShowCardArt';
 
 interface ShowCardProps {
   show: ShowOption;
   width: number;
+  /** Card height; defaults to 228 at scale 1. */
+  height?: number;
+  /** Full-width, skinny layout: art on the left, name centred. */
+  wide?: boolean;
+  /** Greyed out: not connected, or this interface is disabled. */
+  inactive?: boolean;
   onPress: () => void;
   onLongPress: () => void;
   /** Layout scale; TV uses ~1.5 so text reads at ten feet. */
   scale?: number;
   hasTVPreferredFocus?: boolean;
+  /** Entrance stagger position. */
+  index?: number;
 }
 
-const GEL: Record<string, string> = {
-  remote: tokens.color.gel.remote,
-  stage: tokens.color.gel.stage,
-  control: tokens.color.gel.control,
-  output: tokens.color.gel.output,
-};
+const GEL: Record<string, string> = tokens.color.gel;
 
 const parseHex = (hex: string): [number, number, number] => [
   parseInt(hex.slice(1, 3), 16),
@@ -47,51 +53,92 @@ const cardBackground = (id: string): string => {
 const ShowCard: React.FC<ShowCardProps> = ({
   show,
   width,
+  height,
+  wide = false,
+  inactive = false,
   onPress,
   onLongPress,
   scale = 1,
   hasTVPreferredFocus = false,
+  index = 0,
 }) => {
   const { t } = useTranslation();
   const isTV = getDeviceType().isTV;
-  const isDisabled = !show.port || show.port === 0;
   const px = (value: number) => Math.round(value * scale);
 
-  const artWidth = Math.round((width - px(24)) * 0.88);
+  const reduced = useReducedMotion();
+  const active = useRef(new Animated.Value(inactive ? 0 : 1)).current;
+  useEffect(() => {
+    if (reduced) {
+      active.setValue(inactive ? 0 : 1);
+      return;
+    }
+    Animated.timing(active, {
+      toValue: inactive ? 0 : 1,
+      duration: motion.duration.base,
+      easing: motion.easing.inOut,
+      useNativeDriver: true,
+    }).start();
+  }, [inactive, reduced, active]);
+
+  const cardHeight = height ?? px(228);
+  const labelSpace = px(34 + 28);
+  const artWidth = wide
+    ? Math.round((cardHeight - px(14)) * 1.2)
+    : Math.round(Math.min((width - px(24)) * 0.88, (cardHeight - labelSpace) * 1.2));
   const radius = Math.round(tokens.radius.card * scale);
 
   const body = (
     <>
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} pointerEvents="none">
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          StyleSheet.absoluteFill,
+          { borderRadius: radius, backgroundColor: cardBackground(show.id), opacity: active },
+        ]}
+      />
+      <Animated.View
+        style={{
+          flex: wide ? 0 : 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity: active.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }),
+        }}
+        pointerEvents="none"
+      >
         <ShowCardArt id={show.id} width={artWidth} />
-      </View>
-      <Text
+      </Animated.View>
+      <Animated.Text
         style={{
           fontSize: px(18),
           fontWeight: '700',
           color: tokens.color.ink,
           textAlign: 'center',
+          ...(wide && { flex: 1, paddingRight: artWidth }),
+          opacity: active.interpolate({ inputRange: [0, 1], outputRange: [0.45, 1] }),
         }}
         numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}
       >
         {t(`interfaces.${show.id}.title`, { defaultValue: show.title })}
-      </Text>
+      </Animated.Text>
     </>
   );
 
   const shellStyle = {
     width,
-    height: px(228),
+    height: cardHeight,
     borderRadius: radius,
-    paddingHorizontal: px(12),
-    paddingTop: px(16),
-    paddingBottom: px(18),
-    backgroundColor: cardBackground(show.id),
-    opacity: isDisabled ? 0.45 : 1,
+    backgroundColor: tokens.color.surface,
+    ...(wide
+      ? { flexDirection: 'row' as const, alignItems: 'center' as const, paddingHorizontal: px(10) }
+      : { paddingHorizontal: px(12), paddingTop: px(16), paddingBottom: px(18) }),
   };
 
   if (isTV) {
     return (
+      <FadeIn index={index}>
       <TVFocusable
         onPress={onPress}
         onLongPress={onLongPress}
@@ -102,20 +149,23 @@ const ShowCard: React.FC<ShowCardProps> = ({
       >
         {body}
       </TVFocusable>
+      </FadeIn>
     );
   }
 
   return (
-    <Pressable
-      onPress={onPress}
-      onLongPress={onLongPress}
-      delayLongPress={300}
-      accessibilityRole="button"
-      accessibilityLabel={t(`interfaces.${show.id}.title`, { defaultValue: show.title })}
-      style={({ pressed }) => [shellStyle, pressed && { transform: [{ scale: 0.98 }] }]}
-    >
-      {body}
-    </Pressable>
+    <FadeIn index={index}>
+      <PressScale
+        onPress={onPress}
+        onLongPress={onLongPress}
+        delayLongPress={300}
+        accessibilityRole="button"
+        accessibilityLabel={t(`interfaces.${show.id}.title`, { defaultValue: show.title })}
+        style={shellStyle}
+      >
+        {body}
+      </PressScale>
+    </FadeIn>
   );
 };
 

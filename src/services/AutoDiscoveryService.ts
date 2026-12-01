@@ -45,6 +45,7 @@ interface PendingService {
   capability: string;
   portKey: string;
   isApi: boolean;
+  computerName: string;
   meta?: {
     platform?: string;
     device?: string;
@@ -71,19 +72,8 @@ function parseServiceCapability(serviceName: string): {
   };
 }
 
-function getDisplayName(_serviceName: string, hostName: string, ip: string): string {
-  if (hostName) {
-    const cleaned = hostName
-      .replace(/\.local\.?$/, '')
-      .replace(/-/g, ' ')
-      .trim();
-
-    if (cleaned && cleaned !== ip) {
-      return cleaned;
-    }
-  }
-
-  return ip;
+function cleanHostname(raw?: string): string {
+  return String(raw || '').replace(/\.local\.?$/i, '').trim();
 }
 
 class AutoDiscoveryService {
@@ -141,7 +131,7 @@ class AutoDiscoveryService {
         host = service.host;
       }
 
-      displayName = getDisplayName(service.name, service.host, ip);
+      if (service.computerName) displayName = service.computerName;
 
       allIps = Array.from(new Set([...allIps, ...service.ips]));
     });
@@ -187,6 +177,7 @@ class AutoDiscoveryService {
       capability,
       portKey,
       isApi,
+      computerName: cleanHostname(txt.name),
       meta: txt.platform || txt.device ? { platform: txt.platform, device: txt.device } : undefined,
     });
     this.pendingServices.set(primaryIP, ipServices);

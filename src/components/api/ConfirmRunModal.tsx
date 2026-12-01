@@ -1,6 +1,7 @@
 import React from 'react'
-import { Modal, View, Text, TouchableOpacity } from 'react-native'
-import { FreeShowTheme } from '../../theme/FreeShowTheme'
+import { Modal, View, Text } from 'react-native'
+import { tokens } from '../../theme/tokens'
+import PillButton from '../PillButton'
 
 interface Props {
   visible: boolean
@@ -10,53 +11,20 @@ interface Props {
   onConfirm: () => void
 }
 
-const ConfirmRunModal: React.FC<Props> = ({ visible, title = 'Run Command', message = 'Are you sure you want to run this command?', onCancel, onConfirm }) => {
-  return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', alignItems: 'center' }}>
-        <View style={{
-          width: '85%',
-          backgroundColor: FreeShowTheme.colors.primaryDarker,
-          borderRadius: FreeShowTheme.borderRadius.lg,
-          borderWidth: 1,
-          borderColor: FreeShowTheme.colors.primaryLighter,
-          padding: FreeShowTheme.spacing.lg,
-        }}>
-          <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '700', fontSize: FreeShowTheme.fontSize.md }}>{title}</Text>
-          <Text style={{ color: FreeShowTheme.colors.textSecondary, marginTop: 8 }}>{message}</Text>
+const ConfirmRunModal: React.FC<Props> = ({ visible, title = 'Run Command', message = 'Are you sure you want to run this command?', onCancel, onConfirm }) => (
+  <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+    <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
+      <View style={{ width: '100%', maxWidth: 420, backgroundColor: tokens.color.surface, borderRadius: tokens.radius.panel, padding: 24 }}>
+        <Text style={{ color: tokens.color.ink, fontWeight: 'bold', fontSize: 20 }}>{title}</Text>
+        <Text style={{ color: tokens.color.inkDim, fontSize: 15, lineHeight: 21, marginTop: 8 }}>{message}</Text>
 
-          <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginTop: FreeShowTheme.spacing.lg, gap: FreeShowTheme.spacing.md }}>
-            <TouchableOpacity
-              onPress={onCancel}
-              style={{
-                paddingVertical: FreeShowTheme.spacing.md,
-                paddingHorizontal: FreeShowTheme.spacing.lg,
-                borderRadius: FreeShowTheme.borderRadius.md,
-                backgroundColor: FreeShowTheme.colors.primary,
-                borderWidth: 1,
-                borderColor: FreeShowTheme.colors.primaryLighter,
-              }}
-            >
-              <Text style={{ color: FreeShowTheme.colors.text }}>Cancel</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={onConfirm}
-              style={{
-                paddingVertical: FreeShowTheme.spacing.md,
-                paddingHorizontal: FreeShowTheme.spacing.lg,
-                borderRadius: FreeShowTheme.borderRadius.md,
-                backgroundColor: FreeShowTheme.colors.secondary,
-              }}
-            >
-              <Text style={{ color: 'white', fontWeight: '700' }}>Run</Text>
-            </TouchableOpacity>
-          </View>
+        <View style={{ flexDirection: 'row', marginTop: 24, gap: 12 }}>
+          <PillButton row label="Cancel" onPress={onCancel} />
+          <PillButton row label="Run" kind="primary" onPress={onConfirm} />
         </View>
       </View>
-    </Modal>
-  )
-}
+    </View>
+  </Modal>
+)
 
 export default ConfirmRunModal
-
-

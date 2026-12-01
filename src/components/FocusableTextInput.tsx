@@ -1,12 +1,16 @@
-import React, { useState, useRef, useEffect, forwardRef } from 'react';
+import React, { useRef, useEffect, forwardRef } from 'react';
 import {
+  Animated,
   TextInput,
   TextInputProps,
   StyleSheet,
   NativeSyntheticEvent,
   TextInputFocusEventData,
 } from 'react-native';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
+import { motion } from '../theme/motion';
+import { tokens } from '../theme/tokens';
+
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput) as React.ComponentType<any>;
 
 type FocusableTextInputProps = TextInputProps & {
   autoFocus?: boolean;
@@ -14,7 +18,11 @@ type FocusableTextInputProps = TextInputProps & {
 
 const FocusableTextInput = forwardRef<TextInput, FocusableTextInputProps>(
   ({ style, autoFocus, onFocus, onBlur, ...props }, ref) => {
-    const [isFocused, setIsFocused] = useState(false);
+    const focus = useRef(new Animated.Value(0)).current;
+    const borderColor = focus.interpolate({ inputRange: [0, 1], outputRange: [tokens.color.line, tokens.color.accent] });
+    const animateTo = (toValue: number) =>
+      // Colour is not supported by the native driver.
+      Animated.timing(focus, { toValue, duration: motion.duration.fast, easing: motion.easing.out, useNativeDriver: false }).start();
     const inputRef = useRef<TextInput>(null);
 
     useEffect(() => {
@@ -27,19 +35,18 @@ const FocusableTextInput = forwardRef<TextInput, FocusableTextInputProps>(
     }, [autoFocus]);
 
     const handleFocus = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
-      setIsFocused(true);
+      animateTo(1);
       onFocus?.(e);
     };
 
     const handleBlur = (e: NativeSyntheticEvent<TextInputFocusEventData>) => {
-      setIsFocused(false);
+      animateTo(0);
       onBlur?.(e);
     };
 
     return (
-    // @ts-ignore
-      <TextInput
-        ref={(node) => {
+      <AnimatedTextInput
+        ref={(node: TextInput | null) => {
           inputRef.current = node;
           if (typeof ref === 'function') ref(node);
           else if (ref) (ref as React.MutableRefObject<TextInput | null>).current = node;
@@ -51,7 +58,7 @@ const FocusableTextInput = forwardRef<TextInput, FocusableTextInputProps>(
         style={[
           styles.input,
           style,
-          isFocused && styles.focusedInput,
+          { borderColor },
         ]}
       />
     );
@@ -61,16 +68,13 @@ const FocusableTextInput = forwardRef<TextInput, FocusableTextInputProps>(
 const styles = StyleSheet.create({
   input: {
     height: 48,
-    borderRadius: FreeShowTheme.borderRadius.md,
-    backgroundColor: FreeShowTheme.colors.primary,
+    borderRadius: tokens.radius.pill,
+    backgroundColor: tokens.color.surface2,
     borderWidth: 2,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-    color: FreeShowTheme.colors.text,
-    fontSize: FreeShowTheme.fontSize.md,
-    paddingHorizontal: FreeShowTheme.spacing.md,
-  },
-  focusedInput: {
-    borderColor: '#FFFFFF',
+    borderColor: tokens.color.line,
+    color: tokens.color.ink,
+    fontSize: 16,
+    paddingHorizontal: 18,
   },
 });
 

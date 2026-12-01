@@ -1,11 +1,10 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, Text, TouchableOpacity, Modal, StyleSheet, Animated, PanResponder } from 'react-native';
+import { View, Text, Pressable, Modal, StyleSheet, Animated, PanResponder } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
-import { Ionicons } from '@expo/vector-icons';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
+import { Copy, GlobeSimple, MinusCircle, PlusCircle } from 'phosphor-react-native';
+import PressScale from './PressScale';
+import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
 
 interface CompactPopupProps {
@@ -92,200 +91,105 @@ const CompactPopup: React.FC<CompactPopupProps> = ({
     })
   );
   
-  const iconTile = (
-    <LinearGradient
-      colors={[`${show?.color || '#8B5CF6'}20`, `${show?.color || '#8B5CF6'}10`]}
-      style={styles.compactIconContainer}
-    >
-      <Ionicons
-        name={(show?.icon as any) || 'apps'}
-        size={28}
-        color={show?.color || '#8B5CF6'}
-      />
-    </LinearGradient>
-  );
-
   const modalTranslateY = slideAnim.interpolate({
     inputRange: [0, 1],
-    outputRange: [400, 0], // Reduced from 600 to prevent cutting off
+    outputRange: [400, 0],
   });
 
-  return (
-    <Modal
-      visible={visible}
-      animationType="none"
-      onRequestClose={onClose}
-      transparent={true}
+  const openShow = () => {
+    if (show) {
+      onOpenShow(show);
+      onClose();
+    }
+  };
+
+  const actionRow = (label: string, Icon: typeof PlusCircle, onPress: () => void) => (
+    <PressScale
+      style={styles.actionRow}
+      onPress={onPress}
+      accessibilityRole="button"
     >
-      <SafeAreaView style={styles.compactBackdrop} edges={['bottom']}>
-        <Animated.View
-          style={[
-            styles.compactBackdropTouchable,
-            { opacity: slideAnim.interpolate({ inputRange: [0, 1], outputRange: [0, 1] }) }
-          ]}
-        >
-          <TouchableOpacity
-            style={StyleSheet.absoluteFill}
-            activeOpacity={1}
-            onPress={onClose}
-          />
+      <Icon size={26} color={tokens.color.ink} weight="bold" />
+      <View style={styles.actionText}>
+        <Text style={styles.actionLabel}>{label}</Text>
+        <Text style={styles.actionHint}>{t('compactPopup.port')}</Text>
+      </View>
+    </PressScale>
+  );
+
+  return (
+    <Modal visible={visible} animationType="none" onRequestClose={onClose} transparent>
+      <SafeAreaView style={styles.backdrop} edges={['bottom']}>
+        <Animated.View style={[styles.backdropTouchable, { opacity: slideAnim }]}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" />
         </Animated.View>
         <Animated.View
           style={[
-            styles.compactPopupContainer,
-            { 
-              transform: [{ translateY: modalTranslateY }],
-              marginBottom: 0 // Ensure no extra margin
-            }
+            styles.sheet,
+            { transform: [{ translateY: modalTranslateY }], paddingBottom: Math.max(24, insets.bottom + 16) },
           ]}
           {...panResponder.current.panHandlers}
         >
-          <LinearGradient
-            colors={['#0a0a0f', '#0d0d15', '#0f0f18']}
-            style={[styles.compactPopupGradient, { paddingBottom: Math.max(24, insets.bottom + 16) }]}
-          >
-            <View style={styles.compactHandle} />
+          <View style={styles.handle} />
 
-            <View>
-              <View style={styles.compactHeader}>
-                <BlurView intensity={20} style={styles.compactHeaderBlur}>
-                  <View style={styles.compactHeaderContent}>
-                    {isDisabled ? (
-                      <View style={styles.compactIconWrapper}>
-                        {iconTile}
-                        <View style={styles.disabledOverlay} />
-                      </View>
-                    ) : (
-                      <TouchableOpacity
-                        style={styles.compactIconWrapper}
-                        activeOpacity={0.8}
-                        accessibilityRole="button"
-                        accessibilityLabel="Open interface"
-                        onPress={() => {
-                          if (show) {
-                            onOpenShow(show);
-                            onClose();
-                          }
-                        }}
-                      >
-                        {iconTile}
-                      </TouchableOpacity>
-                    )}
-                    {isDisabled ? (
-                      <View style={styles.compactTitleContainer}>
-                        <Text style={styles.compactTitle}>{show?.title || 'Interface'}</Text>
-                        <Text style={styles.compactSubtitle}>{show?.description || 'No description'}</Text>
-                        <Text style={styles.disabledText}>{t('compactPopup.interfaceDisabled')}</Text>
-                      </View>
-                    ) : (
-                      <TouchableOpacity
-                        style={styles.compactTitleContainer}
-                        activeOpacity={0.7}
-                        accessibilityRole="button"
-                        accessibilityLabel="Open interface"
-                        onPress={() => {
-                          if (show) {
-                            onOpenShow(show);
-                            onClose();
-                          }
-                        }}
-                      >
-                        <Text style={styles.compactTitle}>{show?.title || 'Interface'}</Text>
-                        {!!(show?.port) && (
-                          <Text
-                            style={styles.compactUrlText}
-                            numberOfLines={1}
-                            ellipsizeMode="middle"
-                          >
-                            {connectionHost}:{show?.port}
-                          </Text>
-                        )}
-                      </TouchableOpacity>
-                    )}
-                    {!isDisabled && !!(show?.port) && (
-                      <View style={styles.compactHeaderActions}>
-                        <TouchableOpacity
-                          style={styles.compactIconButton}
-                          onPress={() => show && onCopyToClipboard(show)}
-                          accessibilityRole="button"
-                          accessibilityLabel="Copy URL to clipboard"
-                          activeOpacity={0.7}
-                        >
-                          <Ionicons name="copy-outline" size={18} color="#A855F7" />
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                          style={styles.compactIconButton}
-                          onPress={() => show && onOpenInBrowser(show)}
-                          accessibilityRole="button"
-                          accessibilityLabel="Open in browser"
-                          activeOpacity={0.7}
-                        >
-                          <Ionicons name="globe-outline" size={18} color="#A855F7" />
-                        </TouchableOpacity>
-                      </View>
-                    )}
-                    {isDisabled && (
-                      <View style={styles.disabledStatusDot} />
-                    )}
-                  </View>
-                </BlurView>
+          <View style={styles.header}>
+            {isDisabled ? (
+              <View style={styles.titleBox}>
+                <Text style={styles.title}>{show?.title || 'Interface'}</Text>
+                <Text style={styles.subtitle}>{show?.description || 'No description'}</Text>
+                <Text style={styles.disabledText}>{t('compactPopup.interfaceDisabled')}</Text>
               </View>
-
-              <View style={styles.compactActions}>
-                {isDisabled ? (
-                  <TouchableOpacity
-                    style={styles.compactActionButton}
-                    onPress={() => {
-                      if (show && onEnableInterface) {
-                        onClose();
-                        onEnableInterface(show);
-                      }
-                    }}
-                    accessibilityRole="button"
-                    activeOpacity={0.7}
-                  >
-                    <View style={styles.compactSecondaryButton}>
-                      <View style={styles.compactButtonContent}>
-                        <View style={styles.compactButtonIconContainer}>
-                          <Ionicons name="add-circle-outline" size={24} color="rgba(255,255,255,0.8)" />
-                        </View>
-                        <View style={styles.compactButtonTextContainer}>
-                          <Text style={styles.compactSecondaryButtonText}>{t('compactPopup.enableInterface')}</Text>
-                          <Text style={styles.compactSecondaryButtonSubtext}>{t('compactPopup.port')}</Text>
-                        </View>
-                      </View>
-                    </View>
-                  </TouchableOpacity>
-                ) : (
-                  onDisableInterface && (
-                    <TouchableOpacity
-                      style={styles.compactActionButton}
-                      onPress={() => {
-                        if (show && onDisableInterface) {
-                          onClose();
-                          onDisableInterface(show);
-                        }
-                      }}
-                      accessibilityRole="button"
-                      activeOpacity={0.7}
-                    >
-                      <View style={styles.compactSecondaryButton}>
-                        <View style={styles.compactButtonContent}>
-                          <View style={styles.compactButtonIconContainer}>
-                            <Ionicons name="close-circle-outline" size={24} color="rgba(255,255,255,0.8)" />
-                          </View>
-                          <View style={styles.compactButtonTextContainer}>
-                            <Text style={styles.compactSecondaryButtonText}>{t('compactPopup.disableInterface')}</Text>
-                            <Text style={styles.compactSecondaryButtonSubtext}>{t('compactPopup.port')}</Text>
-                          </View>
-                        </View>
-                      </View>
-                    </TouchableOpacity>
-                  )
+            ) : (
+              <PressScale
+                style={styles.titleBox}
+                          accessibilityRole="button"
+                accessibilityLabel="Open interface"
+                onPress={openShow}
+              >
+                <Text style={styles.title}>{show?.title || 'Interface'}</Text>
+                {!!show?.port && (
+                  <Text style={styles.subtitle} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                    {connectionHost}:{show.port}
+                  </Text>
                 )}
+              </PressScale>
+            )}
+            {!isDisabled && !!show?.port && (
+              <View style={styles.headerActions}>
+                <PressScale
+                  style={styles.iconButton}
+                  onPress={() => show && onCopyToClipboard(show)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Copy URL to clipboard"
+                            >
+                  <Copy size={20} color={tokens.color.ink} weight="bold" />
+                </PressScale>
+                <PressScale
+                  style={styles.iconButton}
+                  onPress={() => show && onOpenInBrowser(show)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Open in browser"
+                            >
+                  <GlobeSimple size={20} color={tokens.color.ink} weight="bold" />
+                </PressScale>
               </View>
-            </View>
-          </LinearGradient>
+            )}
+          </View>
+
+          {isDisabled
+            ? actionRow(t('compactPopup.enableInterface'), PlusCircle, () => {
+                if (show && onEnableInterface) {
+                  onClose();
+                  onEnableInterface(show);
+                }
+              })
+            : onDisableInterface &&
+              actionRow(t('compactPopup.disableInterface'), MinusCircle, () => {
+                if (show) {
+                  onClose();
+                  onDisableInterface(show);
+                }
+              })}
         </Animated.View>
       </SafeAreaView>
     </Modal>
@@ -293,214 +197,87 @@ const CompactPopup: React.FC<CompactPopupProps> = ({
 };
 
 const styles = StyleSheet.create({
-  compactBackdrop: {
+  backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.6)',
     justifyContent: 'flex-end',
   },
-  compactBackdropTouchable: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+  backdropTouchable: {
+    ...StyleSheet.absoluteFillObject,
   },
-  compactPopupContainer: {
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: -8,
-    },
-    shadowOpacity: 0.4,
-    shadowRadius: 24,
-    elevation: 24,
-    maxHeight: '70%',
-    minHeight: 320,
-  },
-  compactPopupGradient: {
-    flex: 1,
+  sheet: {
+    backgroundColor: tokens.color.surface2,
+    borderTopLeftRadius: tokens.radius.panel,
+    borderTopRightRadius: tokens.radius.panel,
     paddingHorizontal: 24,
-    paddingBottom: 40,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
   },
-  compactHandle: {
+  handle: {
     width: 40,
     height: 4,
     borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: tokens.color.line,
     alignSelf: 'center',
-    marginTop: 16,
-    marginBottom: 24,
-  },
-  compactHeader: {
+    marginTop: 12,
     marginBottom: 20,
-    borderRadius: 16,
-    overflow: 'hidden',
   },
-  compactHeaderBlur: {
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
-    overflow: 'hidden',
-  },
-  compactHeaderContent: {
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 20,
-    backgroundColor: 'transparent',
-  },
-  compactIconWrapper: {
-    position: 'relative',
-    marginRight: 16,
-  },
-  compactIconContainer: {
-    width: 56,
-    height: 56,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
-  },
-  disabledOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: '#00000040',
-    borderRadius: 16,
-  },
-  compactTitleContainer: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  compactTitle: {
-    fontSize: FreeShowTheme.fontSize.xl + 2,
-    fontWeight: '700',
-    color: '#ffffff',
-    fontFamily: FreeShowTheme.fonts.system,
-    marginBottom: 4,
-    lineHeight: 28,
-  },
-  compactSubtitle: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: '#ffffffDD',
-    fontFamily: FreeShowTheme.fonts.system,
-    fontWeight: '500',
-    lineHeight: 20,
-  },
-  compactUrlText: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text + 'DD',
-    fontFamily: FreeShowTheme.fonts.system,
-    fontWeight: '600',
-    lineHeight: 20,
-    marginTop: 2,
-    flexShrink: 1,
-  },
-  compactHeaderActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  disabledText: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    color: '#ffffff',
-    fontFamily: FreeShowTheme.fonts.system,
-    fontWeight: '500',
-    marginTop: 4,
-  },
-  disabledStatusDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#F44336',
-    marginTop: FreeShowTheme.spacing.sm,
-    alignSelf: 'center',
-  },
-  compactIconButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(168,85,247,0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(168,85,247,0.3)',
-  },
-  compactActions: {
-    flexDirection: 'column',
     gap: 12,
+    marginBottom: 16,
   },
-  compactActionButton: {
-    borderRadius: 16,
-    overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 8,
-  },
-  compactButtonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 20,
-  },
-  compactButtonIconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 16,
-    backgroundColor: 'rgba(255,255,255,0.1)',
-  },
-  compactButtonTextContainer: {
+  titleBox: {
     flex: 1,
   },
-  compactPrimaryButton: {
-    borderRadius: 16,
-  },
-  compactEnableButton: {
-    borderRadius: 16,
-  },
-  compactSecondaryButton: {
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
-    backgroundColor: 'rgba(20,20,30,0.6)',
-  },
-  compactActionButtonText: {
-    fontSize: FreeShowTheme.fontSize.lg,
+  title: {
+    fontSize: 24,
     fontWeight: '700',
-    fontFamily: FreeShowTheme.fonts.system,
-    color: 'white',
-    marginBottom: 2,
+    color: tokens.color.ink,
   },
-  compactActionButtonSubtext: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    fontWeight: '500',
-    fontFamily: FreeShowTheme.fonts.system,
-    color: 'rgba(255, 255, 255, 0.8)',
-  },
-  compactSecondaryButtonText: {
+  subtitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: 'rgba(255,255,255,0.9)',
-    marginBottom: 2,
+    color: tokens.color.inkDim,
+    marginTop: 2,
   },
-  compactSecondaryButtonSubtext: {
+  disabledText: {
     fontSize: 14,
-    fontWeight: '500',
-    color: 'rgba(255,255,255,0.6)',
+    fontWeight: '700',
+    color: tokens.color.inkFaint,
+    marginTop: 4,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  iconButton: {
+    width: 44,
+    height: 44,
+    borderRadius: tokens.radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: tokens.color.surface,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    minHeight: 64,
+    paddingHorizontal: 20,
+    borderRadius: tokens.radius.pill,
+    backgroundColor: tokens.color.surface,
+  },
+  actionText: {
+    flex: 1,
+  },
+  actionLabel: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: tokens.color.ink,
+  },
+  actionHint: {
+    fontSize: 14,
+    color: tokens.color.inkDim,
   },
 });
 

@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { CameraView, useCameraPermissions, BarcodeScanningResult } from 'expo-camera';
 import { Ionicons } from '@expo/vector-icons';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
+import { tokens } from '../theme/tokens';
 import { ValidationService } from '../services/InputValidationService';
 import { ErrorLogger } from '../services/ErrorLogger';
 import ErrorModal from './ErrorModal';
@@ -98,7 +98,7 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
     return (
       <Modal visible={visible} animationType="slide">
         <View style={styles.container}>
-          <Text style={styles.text}>Requesting camera permission...</Text>
+          <Text style={styles.text}>Requesting camera permission</Text>
         </View>
       </Modal>
     );
@@ -109,7 +109,7 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
       <Modal visible={visible} animationType="slide">
         <View style={styles.container}>
           <View style={styles.permissionContainer}>
-            <Ionicons name="camera-outline" size={64} color={FreeShowTheme.colors.text + '66'} />
+            <Ionicons name="camera-outline" size={64} color={tokens.color.inkFaint} />
             <Text style={styles.permissionTitle}>Camera Permission Required</Text>
             <Text style={styles.permissionText}>
               Please allow camera access to scan QR codes for FreeShow connections.
@@ -139,7 +139,7 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
               <Ionicons 
                 name={torchEnabled ? "flashlight" : "flashlight-outline"} 
                 size={24} 
-                color="white" 
+                color={tokens.color.ink} 
               />
             </TouchableOpacity>
             <TouchableOpacity 
@@ -149,7 +149,7 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
               accessibilityLabel="Close scanner"
               accessibilityHint="Close the QR code scanner"
             >
-              <Ionicons name="close" size={24} color="white" />
+              <Ionicons name="close" size={24} color={tokens.color.ink} />
             </TouchableOpacity>
           </View>
         </View>
@@ -224,33 +224,43 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: FreeShowTheme.colors.primary,
+    backgroundColor: tokens.color.ground,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingVertical: FreeShowTheme.spacing.md,
+    paddingHorizontal: 20,
+    paddingBottom: 12,
     paddingTop: 60, // Account for status bar
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
+    backgroundColor: tokens.color.surface,
   },
   title: {
-    fontSize: FreeShowTheme.fontSize.lg,
+    flex: 1,
+    fontSize: 22,
     fontWeight: 'bold',
-    color: 'white',
-    fontFamily: FreeShowTheme.fonts.system,
+    color: tokens.color.ink,
   },
   closeButton: {
-    padding: FreeShowTheme.spacing.sm,
+    width: 44,
+    height: 44,
+    borderRadius: tokens.radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: tokens.color.surface2,
   },
   headerButtons: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: 8,
   },
   torchButton: {
-    padding: FreeShowTheme.spacing.sm,
-    marginRight: FreeShowTheme.spacing.xs,
+    width: 44,
+    height: 44,
+    borderRadius: tokens.radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: tokens.color.surface2,
   },
   scannerContainer: {
     flex: 1,
@@ -269,69 +279,65 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   scanFrame: {
-    borderWidth: 2,
-    borderColor: FreeShowTheme.colors.secondary,
+    borderWidth: 3,
+    borderColor: tokens.color.accent,
     backgroundColor: 'transparent',
-    borderRadius: FreeShowTheme.borderRadius.lg,
+    borderRadius: tokens.radius.card,
   },
   scanLine: {
     position: 'absolute',
     height: 2,
-    backgroundColor: FreeShowTheme.colors.secondary,
+    backgroundColor: tokens.color.accent,
     top: '50%',
     marginTop: -1,
   },
   instructions: {
-    padding: FreeShowTheme.spacing.xl,
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
+    padding: 24,
+    backgroundColor: tokens.color.surface,
     alignItems: 'center',
   },
   instructionText: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: 'white',
+    fontSize: 16,
+    color: tokens.color.ink,
     textAlign: 'center',
-    marginBottom: FreeShowTheme.spacing.lg,
-    fontFamily: FreeShowTheme.fonts.system,
+    marginBottom: 16,
   },
   text: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text,
+    fontSize: 16,
+    color: tokens.color.ink,
     textAlign: 'center',
-    fontFamily: FreeShowTheme.fonts.system,
   },
   permissionContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: FreeShowTheme.spacing.xl,
+    padding: 24,
   },
   permissionTitle: {
-    fontSize: FreeShowTheme.fontSize.xl,
+    fontSize: 22,
     fontWeight: 'bold',
-    color: FreeShowTheme.colors.text,
-    marginTop: FreeShowTheme.spacing.lg,
-    marginBottom: FreeShowTheme.spacing.md,
+    color: tokens.color.ink,
+    marginTop: 16,
+    marginBottom: 12,
     textAlign: 'center',
-    fontFamily: FreeShowTheme.fonts.system,
   },
   permissionText: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text + '99',
+    fontSize: 16,
+    color: tokens.color.inkDim,
     textAlign: 'center',
-    marginBottom: FreeShowTheme.spacing.xl,
-    fontFamily: FreeShowTheme.fonts.system,
+    marginBottom: 24,
   },
   button: {
-    backgroundColor: FreeShowTheme.colors.secondary,
-    paddingVertical: FreeShowTheme.spacing.md,
-    paddingHorizontal: FreeShowTheme.spacing.xl,
-    borderRadius: FreeShowTheme.borderRadius.lg,
+    backgroundColor: tokens.color.accent,
+    paddingVertical: 14,
+    paddingHorizontal: 28,
+    borderRadius: tokens.radius.pill,
   },
   buttonText: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-    fontFamily: FreeShowTheme.fonts.system,
+    color: '#ffffff',
+    fontSize: 16,
+    fontWeight: 'bold',
+    textAlign: 'center',
   },
 });
 

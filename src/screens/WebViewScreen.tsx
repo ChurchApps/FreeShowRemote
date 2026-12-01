@@ -1,17 +1,27 @@
-import { Ionicons } from '@expo/vector-icons'
 import * as Clipboard from 'expo-clipboard'
 import * as ScreenOrientation from 'expo-screen-orientation'
+import {
+  ArrowClockwise,
+  ArrowsIn,
+  ArrowsOut,
+  ArrowSquareOut,
+  DeviceMobile,
+  Info,
+  MagnifyingGlass,
+  WifiSlash,
+  X
+} from 'phosphor-react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import {
-  ActivityIndicator,
-  Dimensions,
+  Animated,
+  Image,
   Linking,
   Modal,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   TouchableWithoutFeedback,
   View
 } from 'react-native'
@@ -21,10 +31,13 @@ import ErrorModal from '../components/ErrorModal'
 import APIScreen from './APIScreen'
 import ShowSwitcher from '../components/ShowSwitcher'
 import TVFocusable from '../components/TVFocusable'
+import PressScale from '../components/PressScale'
+import StateView from '../components/StateView'
+import { motion, useReducedMotion } from '../theme/motion'
 import { configService } from '../config/AppConfig'
 import { useConnection } from '../contexts'
 import { ErrorLogger } from '../services/ErrorLogger'
-import { FreeShowTheme } from '../theme/FreeShowTheme'
+import { tokens } from '../theme/tokens'
 import { ShowOption } from '../types'
 import { getDeviceType } from "../utils/navigationUtils"
 import { apiCategories } from '../services/api/apiSchema'
@@ -34,31 +47,60 @@ interface WebViewScreenProps {
   route: any;
 }
 
+type LoadStatus = 'loading' | 'ready' | 'error'
+
+// A page that has not reached 50% after this long is treated as unreachable.
+const LOAD_TIMEOUT_MS = 20000
+
+const stripSlash = (u?: string) => (u || '').replace(/\/+$/, '')
+
+const IconButton: React.FC<{ onPress: () => void; onLongPress?: () => void; label: string; children: React.ReactNode }> = ({
+  onPress,
+  onLongPress,
+  label,
+  children
+}) => {
+  const button = (
+    <PressScale
+      style={styles.iconButton}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={300}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
+      {children}
+    </PressScale>
+  )
+  if (getDeviceType().isTV) {
+    return (
+      <TVFocusable onPress={onPress} onLongPress={onLongPress} focusRadius={tokens.radius.pill}>
+        <Pressable style={styles.iconButton} onPress={onPress} onLongPress={onLongPress} accessibilityRole="button" accessibilityLabel={label}>
+          {children}
+        </Pressable>
+      </TVFocusable>
+    )
+  }
+  return button
+}
+
 const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
   const { url, title, showId, initialFullscreen = false } = route.params || {};
   const { state } = useConnection();
   const { connectionHost, currentShowPorts } = state;
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<LoadStatus>('loading');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const progressRef = useRef(0);
   const [isFullScreen, setIsFullScreen] = useState(initialFullscreen);
   const [currentOrientation, setCurrentOrientation] = useState<ScreenOrientation.Orientation>(ScreenOrientation.Orientation.PORTRAIT_UP);
   const isTV = getDeviceType().isTV;
-  const webViewRef = useRef<WebView>(null);
   const [showSearch, setShowSearch] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [errorModal, setErrorModal] = useState<{ visible: boolean, title: string, message: string }>({
     visible: false,
     title: '',
     message: ''
-  });
-
-  const [deviceDimensions, setDeviceDimensions] = useState(() => {
-    const { width, height } = Dimensions.get('window');
-    return {
-      isTablet: Math.min(width, height) > 600,
-      screenWidth: width,
-      screenHeight: height,
-    };
   });
 
   const [lastTap, setLastTap] = useState<number | null>(null);
@@ -73,18 +115,8 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
       setCurrentOrientation(event.orientationInfo.orientation);
     });
 
-    const dimensionSubscription = Dimensions.addEventListener('change', () => {
-      const { width, height } = Dimensions.get('window');
-      setDeviceDimensions({
-        isTablet: Math.min(width, height) > 600,
-        screenWidth: width,
-        screenHeight: height,
-      });
-    });
-
     return () => {
       subscription?.remove();
-      dimensionSubscription?.remove();
     };
   }, []);
 
@@ -99,11 +131,48 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
     }
   }, [isFullScreen]);
 
-  const handleRefresh = () => {
-    if (webViewRef.current) {
-      webViewRef.current.reload();
+  // Every new page or retry starts a fresh load, and a watchdog guarantees the overlay goes away.
+  useEffect(() => {
+    if (showId === 'api') return;
+    progressRef.current = 0;
+    setStatus('loading');
+    setErrorMessage('');
+    const timer = setTimeout(() => {
+      setStatus(prev => {
+        if (prev !== 'loading') return prev;
+        if (progressRef.current >= 0.5) return 'ready';
+        setErrorMessage('FreeShow is taking too long to answer. It may be busy or on another network.');
+        return 'error';
+      });
+    }, LOAD_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [url, showId, attempt]);
+
+  // Overlay: fades in only if loading takes a moment, fades out when the page is ready.
+  const reduced = useReducedMotion();
+  const overlay = useRef(new Animated.Value(0)).current;
+  const [overlayMounted, setOverlayMounted] = useState(true);
+  const screenFade = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(screenFade, { toValue: 1, duration: reduced ? 0 : motion.duration.base, easing: motion.easing.out, useNativeDriver: true }).start();
+  }, [screenFade, reduced]);
+
+  useEffect(() => {
+    if (status === 'loading') {
+      overlay.setValue(0);
+      setOverlayMounted(true);
+      const timer = setTimeout(() => {
+        Animated.timing(overlay, { toValue: 1, duration: reduced ? 0 : motion.duration.fast, easing: motion.easing.out, useNativeDriver: true }).start();
+      }, 250);
+      return () => clearTimeout(timer);
     }
-  };
+    Animated.timing(overlay, { toValue: 0, duration: reduced ? 0 : 200, easing: motion.easing.in, useNativeDriver: true }).start(({ finished }) => {
+      if (finished) setOverlayMounted(false);
+    });
+  }, [status, overlay, reduced]);
+
+  const handleRetry = () => setAttempt(a => a + 1);
 
   const handleToggleFullScreen = () => {
     setIsFullScreen(!isFullScreen);
@@ -113,14 +182,13 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
     navigation.goBack();
   };
 
-  const handleError = () => {
-    setError('Failed to load the interface. Please check your connection and try again.');
-    setLoading(false);
+  const fail = (message: string) => {
+    setErrorMessage(message);
+    setStatus('error');
   };
 
-  const handleLoad = () => {
-    setLoading(false);
-    setError(null);
+  const handleReady = () => {
+    setStatus(prev => (prev === 'error' ? prev : 'ready'));
   };
 
   const handleRotateScreen = async () => {
@@ -195,10 +263,6 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
   const handleShowSelect = (show: ShowOption) => {
     if (show.id === 'api') {
       navigation.setParams({ url: undefined, title: 'API', showId: 'api' });
-      if (webViewRef.current) {
-        setLoading(false);
-        setError(null);
-      }
       return;
     }
 
@@ -211,341 +275,153 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
       return;
     }
 
-    const newUrl = `http://${connectionHost}:${show.port}`;
-
     navigation.setParams({
-      url: newUrl,
+      url: `http://${connectionHost}:${show.port}`,
       title: show.title,
       showId: show.id,
     });
-
-    if (webViewRef.current) {
-      setLoading(true);
-      setError(null);
-    }
   };
 
-  const handleQuickSwitch = (showId: string) => {
-    if (!connectionHost || !currentShowPorts) return;
-
-    const portMap = {
-      'remote': currentShowPorts.remote,
-      'stage': currentShowPorts.stage,
-      'control': currentShowPorts.control,
-      'output': currentShowPorts.output,
-    };
-
-    if (showId === 'api') {
-      navigation.setParams({ url: undefined, title: 'API', showId: 'api' });
-      if (webViewRef.current) {
-        setLoading(false);
-        setError(null);
-      }
-      return;
-    }
-
-    const port = portMap[showId as keyof typeof portMap];
-    if (!port) return;
-
-    const showTitles = configService.getInterfaceConfigs().reduce((acc, config) => {
-      acc[config.id] = config.title;
-      return acc;
-    }, {} as Record<string, string>);
-
-    const title = showTitles[showId as keyof typeof showTitles];
-    const newUrl = `http://${connectionHost}:${port}`;
-
-    navigation.setParams({
-      url: newUrl,
-      title: title,
-      showId: showId,
-    });
-
-    if (webViewRef.current) {
-      setLoading(true);
-      setError(null);
-    }
-  };
-
-  const getRotationIcon = () => {
-    const isLandscape = currentOrientation === ScreenOrientation.Orientation.LANDSCAPE_LEFT ||
-      currentOrientation === ScreenOrientation.Orientation.LANDSCAPE_RIGHT;
-    return isLandscape ? 'phone-portrait' : 'phone-landscape';
-  };
-
-  if (error) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <TVFocusable onPress={handleClose}>
-          <View style={styles.header}>
-            <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
-              <Ionicons name="close" size={24} color={FreeShowTheme.colors.text} />
-            </TouchableOpacity>
-            <Text style={styles.title}>{title}</Text>
-            <View style={styles.placeholder} />
-          </View>
-        </TVFocusable>
-
-        <View style={styles.errorContainer}>
-          <Ionicons name="alert-circle" size={64} color={FreeShowTheme.colors.text + '66'} />
-          <Text style={styles.errorTitle}>Connection Error</Text>
-          <Text style={styles.errorText}>{error}</Text>
-          <TouchableOpacity style={styles.retryButton} onPress={() => {
-            setError(null);
-            setLoading(true);
-          }}>
-            <Ionicons name="refresh" size={20} color="white" />
-            <Text style={styles.buttonText}>Try Again</Text>
-          </TouchableOpacity>
-        </View>
-      </SafeAreaView>
-    );
-  }
+  const isLandscape = currentOrientation === ScreenOrientation.Orientation.LANDSCAPE_LEFT ||
+    currentOrientation === ScreenOrientation.Orientation.LANDSCAPE_RIGHT;
+  const isApi = showId === 'api';
 
   return (
     <SafeAreaView style={styles.container}>
+      <Animated.View style={{ flex: 1, opacity: screenFade }}>
       {!isFullScreen && (
         <View style={styles.header}>
-          <TVFocusable onPress={handleClose}>
-            <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
-              <Ionicons name="close" size={24} color={FreeShowTheme.colors.text} />
-            </TouchableOpacity>
-          </TVFocusable>
+          <IconButton onPress={handleClose} label="Close">
+            <X size={20} weight="bold" color={tokens.color.ink} />
+          </IconButton>
 
           {connectionHost && showId ? (
-            deviceDimensions.isTablet ? (
-              <>
-                <ShowSwitcher
-                  currentTitle={title}
-                  currentShowId={showId}
-                  connectionHost={connectionHost}
-                  showPorts={currentShowPorts || undefined}
-                  onShowSelect={handleShowSelect}
-                />
-              <View style={styles.centerOverlay} pointerEvents="box-none">
-                <View style={styles.quickButtonsContainer}>
-                    <TouchableOpacity
-                      style={[
-                        styles.quickButton,
-                        showId === 'remote' && styles.quickButtonActive,
-                        !currentShowPorts?.remote && styles.quickButtonDisabled
-                      ]}
-                      onPress={() => currentShowPorts?.remote && handleQuickSwitch('remote')}
-                      disabled={!currentShowPorts?.remote}
-                    >
-                      <Ionicons
-                        name="play-circle"
-                        size={20}
-                        color={
-                          showId === 'remote' ? 'white' :
-                            !currentShowPorts?.remote ? FreeShowTheme.colors.text + '40' :
-                              FreeShowTheme.colors.text
-                        }
-                      />
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={[
-                        styles.quickButton,
-                        showId === 'stage' && styles.quickButtonActive,
-                        !currentShowPorts?.stage && styles.quickButtonDisabled
-                      ]}
-                      onPress={() => currentShowPorts?.stage && handleQuickSwitch('stage')}
-                      disabled={!currentShowPorts?.stage}
-                    >
-                      <Ionicons
-                        name="desktop"
-                        size={20}
-                        color={
-                          showId === 'stage' ? 'white' :
-                            !currentShowPorts?.stage ? FreeShowTheme.colors.text + '40' :
-                              FreeShowTheme.colors.text
-                        }
-                      />
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={[
-                        styles.quickButton,
-                        showId === 'control' && styles.quickButtonActive,
-                        !currentShowPorts?.control && styles.quickButtonDisabled
-                      ]}
-                      onPress={() => currentShowPorts?.control && handleQuickSwitch('control')}
-                      disabled={!currentShowPorts?.control}
-                    >
-                      <Ionicons
-                        name="settings"
-                        size={20}
-                        color={
-                          showId === 'control' ? 'white' :
-                            !currentShowPorts?.control ? FreeShowTheme.colors.text + '40' :
-                              FreeShowTheme.colors.text
-                        }
-                      />
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={[
-                        styles.quickButton,
-                        showId === 'output' && styles.quickButtonActive,
-                        !currentShowPorts?.output && styles.quickButtonDisabled
-                      ]}
-                      onPress={() => currentShowPorts?.output && handleQuickSwitch('output')}
-                      disabled={!currentShowPorts?.output}
-                    >
-                      <Ionicons
-                        name="tv"
-                        size={20}
-                        color={
-                          showId === 'output' ? 'white' :
-                            !currentShowPorts?.output ? FreeShowTheme.colors.text + '40' :
-                              FreeShowTheme.colors.text
-                        }
-                      />
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={[
-                        styles.quickButton,
-                        showId === 'api' && styles.quickButtonActive,
-                      ]}
-                      onPress={() => handleQuickSwitch('api')}
-                    >
-                      <Ionicons
-                        name="code-slash"
-                        size={20}
-                        color={
-                          showId === 'api' ? 'white' : FreeShowTheme.colors.text
-                        }
-                      />
-                    </TouchableOpacity>
-                  </View>
-                </View>
-              </>
-            ) : (
-              <ShowSwitcher
-                currentTitle={title}
-                currentShowId={showId}
-                connectionHost={connectionHost}
-                showPorts={currentShowPorts || undefined}
-                onShowSelect={handleShowSelect}
-              />
-            )
+            <ShowSwitcher
+              currentTitle={title}
+              currentShowId={showId}
+              connectionHost={connectionHost}
+              showPorts={currentShowPorts || undefined}
+              onShowSelect={handleShowSelect}
+            />
           ) : (
-            <View style={styles.titleContainer}>
-              <Text style={styles.title}>{title}</Text>
+            <View style={styles.titleSlot}>
+              <Text style={styles.title} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{title}</Text>
             </View>
           )}
 
-          {showId !== 'api' && (
-            <TVFocusable onPress={handleRefresh}>
-              <TouchableOpacity style={styles.refreshButton} onPress={handleRefresh}>
-                <Ionicons name="refresh" size={20} color={FreeShowTheme.colors.text} />
-              </TouchableOpacity>
-            </TVFocusable>
+          {!isApi && (
+            <IconButton onPress={handleRetry} label="Reload">
+              <ArrowClockwise size={20} weight="bold" color={tokens.color.ink} />
+            </IconButton>
           )}
 
-          {showId !== 'api' && !isTV && (
-            <TouchableOpacity
-              style={styles.openBrowserButton}
-              onPress={handleOpenInBrowser}
-              onLongPress={handleCopyUrl}
-              delayLongPress={300}
-            >
-              <Ionicons name="open-outline" size={20} color={FreeShowTheme.colors.text} />
-            </TouchableOpacity>
+          {!isApi && !isTV && (
+            <IconButton onPress={handleOpenInBrowser} onLongPress={handleCopyUrl} label="Open in browser">
+              <ArrowSquareOut size={20} weight="bold" color={tokens.color.ink} />
+            </IconButton>
           )}
 
           {showId === 'output' && (
-            <TVFocusable onPress={handleRotateScreen}>
-              <TouchableOpacity style={styles.rotationButton} onPress={handleRotateScreen}>
-                <Ionicons name={getRotationIcon()} size={20} color={FreeShowTheme.colors.text} />
-              </TouchableOpacity>
-            </TVFocusable>
+            <IconButton onPress={handleRotateScreen} label="Rotate screen">
+              <DeviceMobile size={20} weight="bold" color={tokens.color.ink} style={isLandscape ? undefined : { transform: [{ rotate: '90deg' }] }} />
+            </IconButton>
           )}
 
-          {showId === 'api' && (
-            <TouchableOpacity style={styles.fullScreenButton} onPress={() => setShowSearch(true)}>
-              <Ionicons name="search" size={20} color={FreeShowTheme.colors.text} />
-            </TouchableOpacity>
+          {isApi && (
+            <IconButton onPress={() => setShowSearch(true)} label="Search commands">
+              <MagnifyingGlass size={20} weight="bold" color={tokens.color.ink} />
+            </IconButton>
           )}
+
           {!isTV && (
-            <TouchableOpacity style={styles.fullScreenButton} onPress={handleToggleFullScreen}>
-              <Ionicons
-                name={isFullScreen ? "contract" : "expand"}
-                size={20}
-                color={FreeShowTheme.colors.text}
-              />
-            </TouchableOpacity>
+            <IconButton onPress={handleToggleFullScreen} label="Fullscreen">
+              {isFullScreen
+                ? <ArrowsIn size={20} weight="bold" color={tokens.color.ink} />
+                : <ArrowsOut size={20} weight="bold" color={tokens.color.ink} />}
+            </IconButton>
           )}
         </View>
       )}
 
       <View style={styles.webViewContainer}>
-        {showId === 'api' ? (
+        {isApi ? (
           <APIScreen navigation={navigation} route={{ params: { title: 'API', showId: 'api' } }} embedded />
         ) : (
-        <>
-          {loading && (
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={FreeShowTheme.colors.secondary} />
-            <Text style={styles.loadingText}>Loading {title}...</Text>
-          </View>
-        )}
+          <>
+            <WebView
+              key={`${url}-${attempt}`}
+              source={{ uri: url as string }}
+              style={styles.webView}
+              onLoadProgress={e => {
+                progressRef.current = e.nativeEvent.progress;
+                if (e.nativeEvent.progress >= 0.9) handleReady();
+              }}
+              onLoadEnd={handleReady}
+              onError={e => {
+                const d = (e.nativeEvent.description || '').toLowerCase();
+                fail(/timed out|timeout/.test(d)
+                  ? 'FreeShow is taking too long to answer. It may be busy or on another network.'
+                  : "Make sure FreeShow is open on your computer and you're on the same Wi-Fi.");
+              }}
+              onHttpError={e => {
+                if (stripSlash(e.nativeEvent.url) === stripSlash(url)) {
+                  fail(e.nativeEvent.statusCode === 404
+                    ? 'This page is not available. Check that the interface is turned on in FreeShow.'
+                    : 'FreeShow ran into a problem loading this page. Try again in a moment.');
+                }
+              }}
+              startInLoadingState={false}
+              javaScriptEnabled={true}
+              domStorageEnabled={true}
+              allowsInlineMediaPlayback={true}
+              mediaPlaybackRequiresUserAction={false}
+              mixedContentMode="always"
+              allowsFullscreenVideo={true}
+            />
 
-        <WebView
-          ref={webViewRef}
-          source={{ uri: url as string }}
-          style={styles.webView}
-          onLoad={handleLoad}
-          onError={handleError}
-          startInLoadingState={false}
-          javaScriptEnabled={true}
-          domStorageEnabled={true}
-          allowsInlineMediaPlayback={true}
-          mediaPlaybackRequiresUserAction={false}
-          mixedContentMode="compatibility"
-          allowsFullscreenVideo={true}
-          key={url}
-        />
-        </>
+            {overlayMounted && status !== 'error' && (
+              <Animated.View style={[styles.overlay, { opacity: overlay }]} pointerEvents="none">
+                <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
+                <Text style={styles.overlayText}>Loading {title}</Text>
+              </Animated.View>
+            )}
+
+            {status === 'error' && (
+              <View style={styles.overlay}>
+                <StateView
+                  icon={WifiSlash}
+                  title={`Can't reach ${title}`}
+                  body={errorMessage || "Make sure FreeShow is open on your computer and you're on the same Wi-Fi."}
+                  actionLabel="Try again"
+                  onAction={handleRetry}
+                  secondaryLabel="Back"
+                  onSecondary={handleClose}
+                />
+              </View>
+            )}
+          </>
         )}
       </View>
 
-      {showId === 'api' && (
+      {isApi && (
         <Modal
           visible={showSearch}
           animationType="fade"
           transparent
           onRequestClose={() => setShowSearch(false)}
         >
-          <TouchableOpacity style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' }} activeOpacity={1} onPress={() => setShowSearch(false)}>
-            <View style={{
-              marginTop: 80,
-              marginHorizontal: 16,
-              backgroundColor: FreeShowTheme.colors.primaryDarker,
-              borderRadius: FreeShowTheme.borderRadius.lg,
-              borderWidth: 1,
-              borderColor: FreeShowTheme.colors.primaryLighter,
-              padding: FreeShowTheme.spacing.md,
-            }}>
-              <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '700', marginBottom: 8 }}>Search Commands</Text>
+          <Pressable style={styles.searchBackdrop} onPress={() => setShowSearch(false)}>
+            <Pressable style={styles.searchPanel}>
+              <Text style={styles.searchTitle}>Search commands</Text>
               <TextInput
                 value={searchQuery}
                 onChangeText={setSearchQuery}
-                placeholder="Search by name or id..."
-                placeholderTextColor={FreeShowTheme.colors.textSecondary}
-                style={{
-                  borderWidth: 1,
-                  borderColor: FreeShowTheme.colors.primaryLighter,
-                  backgroundColor: FreeShowTheme.colors.primary,
-                  borderRadius: FreeShowTheme.borderRadius.md,
-                  padding: FreeShowTheme.spacing.md,
-                  color: FreeShowTheme.colors.text,
-                }}
+                placeholder="Search by name or id"
+                placeholderTextColor={tokens.color.inkFaint}
+                style={styles.searchInput}
                 autoFocus
               />
-              <ScrollView style={{ maxHeight: 320, marginTop: FreeShowTheme.spacing.md }}>
+              <ScrollView style={styles.searchResults}>
                 {apiCategories.flatMap(cat => (
                   cat.commands
                     .filter(cmd =>
@@ -556,33 +432,25 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
                     )
                     .map(cmd => ({ cat, cmd }))
                 )).slice(0, 30).map(({ cat, cmd }) => (
-                  <TouchableOpacity
+                  <Pressable
                     key={`${cat.id}-${cmd.id}`}
-                    style={{
-                      paddingVertical: FreeShowTheme.spacing.md,
-                      paddingHorizontal: FreeShowTheme.spacing.md,
-                      backgroundColor: FreeShowTheme.colors.primary,
-                      borderRadius: FreeShowTheme.borderRadius.md,
-                      borderWidth: 1,
-                      borderColor: FreeShowTheme.colors.primaryLighter,
-                      marginBottom: FreeShowTheme.spacing.sm,
-                    }}
+                    style={styles.searchRow}
                     onPress={() => {
                       setShowSearch(false)
                       setSearchQuery('')
                       navigation.navigate('APICategory', { categoryId: cat.id, highlightCommandId: cmd.id })
                     }}
                   >
-                    <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '600' }}>{cmd.label}</Text>
-                    <Text style={{ color: FreeShowTheme.colors.textSecondary, fontSize: FreeShowTheme.fontSize.sm }}>{cat.label} • {cmd.id}</Text>
-                  </TouchableOpacity>
+                    <Text style={styles.searchRowTitle}>{cmd.label}</Text>
+                    <Text style={styles.searchRowSub}>{cat.label} - {cmd.id}</Text>
+                  </Pressable>
                 ))}
                 {searchQuery.trim().length > 0 && apiCategories.every(cat => cat.commands.every(cmd => !cmd.label.toLowerCase().includes(searchQuery.toLowerCase()) && !cmd.id.toLowerCase().includes(searchQuery.toLowerCase()))) && (
-                  <Text style={{ color: FreeShowTheme.colors.textSecondary, textAlign: 'center', paddingVertical: 12 }}>No results</Text>
+                  <Text style={styles.searchEmpty}>No results</Text>
                 )}
               </ScrollView>
-            </View>
-          </TouchableOpacity>
+            </Pressable>
+          </Pressable>
         </Modal>
       )}
 
@@ -594,16 +462,12 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
       />
 
       {isFullScreen && showFullscreenHint && (
-        <TouchableOpacity
-          style={styles.fullscreenHint}
-          activeOpacity={0.85}
-          onPress={() => setShowFullscreenHint(false)}
-        >
+        <Pressable style={styles.fullscreenHint} onPress={() => setShowFullscreenHint(false)}>
           <View style={styles.hintContainer}>
-            <Ionicons name="information-circle" size={20} color={FreeShowTheme.colors.text} />
+            <Info size={20} weight="fill" color={tokens.color.ink} />
             <Text style={styles.hintText}>Double-tap any corner to exit fullscreen</Text>
           </View>
-        </TouchableOpacity>
+        </Pressable>
       )}
 
       {isFullScreen && (
@@ -625,163 +489,74 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
           </TouchableWithoutFeedback>
         </>
       )}
+      </Animated.View>
     </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: FreeShowTheme.colors.primary,
-  },
+  container: { flex: 1, backgroundColor: tokens.color.ground },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: FreeShowTheme.spacing.md,
-    paddingVertical: FreeShowTheme.spacing.md,
-    paddingTop: 10,
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderBottomWidth: 1,
-    borderBottomColor: FreeShowTheme.colors.primaryLighter,
-    position: 'relative',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: tokens.color.ground,
   },
-  closeButton: {
-    padding: FreeShowTheme.spacing.sm,
-  },
-  titleContainer: {
-    flex: 1,
-    marginHorizontal: FreeShowTheme.spacing.md,
-  },
-  title: {
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: 'bold',
-    color: FreeShowTheme.colors.text,
-    fontFamily: FreeShowTheme.fonts.system,
-  },
-  refreshButton: {
-    padding: FreeShowTheme.spacing.sm,
-  },
-  openBrowserButton: {
-    padding: FreeShowTheme.spacing.sm,
-  },
-  rotationButton: {
-    padding: FreeShowTheme.spacing.sm,
-  },
-  fullScreenButton: {
-    padding: FreeShowTheme.spacing.sm,
-  },
-  placeholder: {
-    width: 40,
-  },
-  headerSpacer: {
-    flex: 1,
-  },
-  centerContainer: {
+  iconButton: {
+    width: 36,
+    height: 36,
+    borderRadius: tokens.radius.pill,
+    backgroundColor: tokens.color.surface2,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  centerOverlay: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
+  titleSlot: { flex: 1, minWidth: 0, paddingHorizontal: 8 },
+  title: { fontSize: 16, fontWeight: '800', color: tokens.color.ink },
+  webViewContainer: { flex: 1, backgroundColor: tokens.color.ground },
+  webView: { flex: 1, backgroundColor: tokens.color.ground },
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  centerTitle: {
-    fontSize: FreeShowTheme.fontSize.sm,
-    color: FreeShowTheme.colors.text + '80',
-    fontFamily: FreeShowTheme.fonts.system,
-    marginBottom: FreeShowTheme.spacing.xs,
-    textAlign: 'center',
-  },
-  quickButtonsContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: FreeShowTheme.spacing.xs,
-  },
-  quickButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: FreeShowTheme.colors.primary + '20',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primary + '40',
-  },
-  quickButtonActive: {
-    backgroundColor: FreeShowTheme.colors.secondary,
-    borderColor: FreeShowTheme.colors.secondary,
-  },
-  quickButtonDisabled: {
-    backgroundColor: FreeShowTheme.colors.primary + '10',
-    borderColor: FreeShowTheme.colors.primary + '20',
-    opacity: 0.5,
-  },
-  webViewContainer: {
-    flex: 1,
-    position: 'relative',
-  },
-
-  webView: {
-    flex: 1,
-    backgroundColor: FreeShowTheme.colors.primary,
-  },
-  loadingContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: FreeShowTheme.colors.primary,
+    padding: 32,
+    backgroundColor: tokens.color.ground,
     zIndex: 1,
   },
-  loadingText: {
-    marginTop: FreeShowTheme.spacing.md,
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text,
-    fontFamily: FreeShowTheme.fonts.system,
+  logo: { width: 72, height: 72, marginBottom: 16 },
+  overlayText: { fontSize: 16, color: tokens.color.inkDim, textAlign: 'center', maxWidth: 360 },
+  searchBackdrop: { flex: 1, backgroundColor: 'rgba(5,2,13,0.7)' },
+  searchPanel: {
+    marginTop: 80,
+    marginHorizontal: 16,
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: 520,
+    padding: 16,
+    borderRadius: tokens.radius.panel,
+    backgroundColor: tokens.color.surface,
   },
-  errorContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: FreeShowTheme.spacing.xl,
+  searchTitle: { fontSize: 18, fontWeight: '800', color: tokens.color.ink, marginBottom: 12, paddingHorizontal: 4 },
+  searchInput: {
+    height: 48,
+    paddingHorizontal: 18,
+    borderRadius: tokens.radius.pill,
+    backgroundColor: tokens.color.surface2,
+    color: tokens.color.ink,
+    fontSize: 16,
   },
-  errorTitle: {
-    fontSize: FreeShowTheme.fontSize.xl,
-    fontWeight: 'bold',
-    color: FreeShowTheme.colors.text,
-    marginTop: FreeShowTheme.spacing.lg,
-    marginBottom: FreeShowTheme.spacing.sm,
-    fontFamily: FreeShowTheme.fonts.system,
+  searchResults: { maxHeight: 320, marginTop: 12 },
+  searchRow: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: tokens.radius.card,
+    backgroundColor: tokens.color.surface2,
+    marginBottom: 8,
   },
-  errorText: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text + '99',
-    textAlign: 'center',
-    marginBottom: FreeShowTheme.spacing.xl,
-    fontFamily: FreeShowTheme.fonts.system,
-  },
-  retryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: FreeShowTheme.colors.secondary,
-    paddingVertical: FreeShowTheme.spacing.md,
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    gap: FreeShowTheme.spacing.sm,
-  },
-  buttonText: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-    fontFamily: FreeShowTheme.fonts.system,
-  },
+  searchRowTitle: { color: tokens.color.ink, fontWeight: '700', fontSize: 15 },
+  searchRowSub: { color: tokens.color.inkDim, fontSize: 13, marginTop: 2 },
+  searchEmpty: { color: tokens.color.inkDim, textAlign: 'center', paddingVertical: 12 },
   cornerTapArea: {
     position: 'absolute',
     width: 60,
@@ -791,26 +566,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
     zIndex: 9999,
   },
-  cornerTapAreaTopRight: {
-    top: 0,
-    right: 0,
-    left: 'auto',
-  },
-  cornerTapAreaBottomLeft: {
-    bottom: 0,
-    top: 'auto',
-    left: 0,
-  },
-  cornerTapAreaBottomRight: {
-    bottom: 0,
-    right: 0,
-    top: 'auto',
-    left: 'auto',
-  },
-  cornerTapAreaActive: {
-    backgroundColor: FreeShowTheme.colors.secondary + '30',
-    borderRadius: 8,
-  },
+  cornerTapAreaTopRight: { top: 0, right: 0, left: 'auto' },
+  cornerTapAreaBottomLeft: { bottom: 0, top: 'auto', left: 0 },
+  cornerTapAreaBottomRight: { bottom: 0, right: 0, top: 'auto', left: 'auto' },
+  cornerTapAreaActive: { backgroundColor: tokens.color.surface2, borderRadius: 8 },
   fullscreenHint: {
     position: 'absolute',
     top: 40,
@@ -822,27 +581,13 @@ const styles = StyleSheet.create({
   hintContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    paddingHorizontal: FreeShowTheme.spacing.md,
-    paddingVertical: FreeShowTheme.spacing.sm,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
+    gap: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: tokens.radius.pill,
+    backgroundColor: tokens.color.surface2,
   },
-  hintText: {
-    color: FreeShowTheme.colors.text,
-    fontSize: FreeShowTheme.fontSize.sm,
-    fontFamily: FreeShowTheme.fonts.system,
-    marginLeft: FreeShowTheme.spacing.sm,
-  },
+  hintText: { color: tokens.color.ink, fontSize: 14, fontWeight: '700', flexShrink: 1 },
 });
 
 export default WebViewScreen;

@@ -3,9 +3,11 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { tokens } from '../../theme/tokens';
+import FadeIn from '../FadeIn';
 
-const BAND_BODY = 116;
-export const BAND_OVERLAP = 46;
+export const BAND_BODY = 60;
+/** How far the computer card sits over the band's bottom edge. */
+export const BAND_OVERLAP = 42;
 
 interface HomeBandProps {
   title: string;
@@ -16,7 +18,7 @@ const HomeBand: React.FC<HomeBandProps> = ({ title }) => {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.band, { height: insets.top + BAND_BODY }]}>
+    <View style={[styles.band, { height: insets.top + BAND_BODY + BAND_OVERLAP }]}>
       <Image
         source={require('../../../assets/worship-band.jpg')}
         style={StyleSheet.absoluteFill}
@@ -24,12 +26,12 @@ const HomeBand: React.FC<HomeBandProps> = ({ title }) => {
         accessibilityIgnoresInvertColors
       />
       <View style={styles.dim} />
-      <View style={[styles.row, { paddingTop: insets.top + 10 }]}>
-        <Image source={require('../../../assets/app-icon.png')} style={styles.logo} resizeMode="cover" />
+      <FadeIn style={[styles.row, { paddingTop: insets.top + 8 }]}>
+        <Image source={require('../../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
         <Text style={styles.title} accessibilityRole="header">
           {title}
         </Text>
-      </View>
+      </FadeIn>
     </View>
   );
 };
@@ -49,13 +51,12 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
     paddingHorizontal: 20,
   },
   logo: {
-    width: 36,
+    width: 48,
     height: 36,
-    borderRadius: 10,
   },
   title: {
     fontSize: 26,

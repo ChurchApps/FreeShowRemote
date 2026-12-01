@@ -4,24 +4,24 @@
     "slug": "freeshow-remote",
     "version": "1.1.0",
     "orientation": "default",
-    "icon": "./assets/icon-bg.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "scheme": "freeshowremote",
     "platforms": ["ios", "android"],
     "splash": {
-      "image": "./assets/app-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#191923"
+      "backgroundColor": "#05020d"
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
       "requireFullScreen": false,
       "splash": {
-        "image": "./assets/app-icon.png",
+        "image": "./assets/splash.png",
         "resizeMode": "contain",
-        "backgroundColor": "#191923"
+        "backgroundColor": "#05020d"
       },
       "infoPlist": {
         "NSAppTransportSecurity": {
@@ -57,13 +57,13 @@
       }
     },
     "android": {
-      "icon": "./assets/icon-bg.png",
+      "icon": "./assets/icon.png",
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": true,
       "splash": {
-        "image": "./assets/app-icon.png",
+        "image": "./assets/splash.png",
         "resizeMode": "contain",
-        "backgroundColor": "#191923"
+        "backgroundColor": "#05020d"
       },
       "permissions": [
         "android.permission.CAMERA",
@@ -78,8 +78,9 @@
       "allowBackup": false,
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/app-icon.png",
-        "backgroundColor": "#191923"
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "backgroundImage": "./assets/adaptive-background.png",
+        "monochromeImage": "./assets/adaptive-monochrome.png"
       }
     },
     "plugins": [
@@ -94,9 +95,9 @@
       [
         "@react-native-tvos/config-tv",
         {
-          "androidTVBanner": "./assets/app-icon.png",
+          "androidTVBanner": "./assets/tv-banner.png",
           "removeFlipperOnAndroid": true,
-          "androidTVIcon": "./assets/app-icon.png"
+          "androidTVIcon": "./assets/icon.png"
         }
       ],
       [
@@ -158,9 +159,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#191923",
-          "image": "./assets/app-icon.png",
-          "imageWidth": 250,
+          "backgroundColor": "#05020d",
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
           "resizeMode": "contain"
         }
       ],
@@ -169,8 +170,8 @@
         {
           "androidIcons": {
             "wifi_shortcut": {
-              "foregroundImage": "./assets/icon-bg.png",
-              "backgroundColor": "#191923"
+              "foregroundImage": "./assets/adaptive-foreground.png",
+              "backgroundColor": "#05020d"
             }
           }
         }

@@ -1,13 +1,16 @@
 import { Ionicons } from '@expo/vector-icons'
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Animated, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Animated, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import FadeIn from '../../components/FadeIn'
 import FocusableTextInput from '../../components/FocusableTextInput'
+import PressScale from '../../components/PressScale'
 import TVFocusable from '../../components/TVFocusable'
 import { configService } from '../../config/AppConfig'
 import { useConnection } from '../../contexts'
 import { ErrorLogger } from '../../services/ErrorLogger'
 import { ValidationService } from '../../services/InputValidationService'
+import { motion, useReducedMotion } from '../../theme/motion'
 import { tokens } from '../../theme/tokens'
 import { getDeviceType } from "../../utils/navigationUtils"
 
@@ -35,6 +38,8 @@ interface ConnectionFormProps {
   onShowShareQR: () => void;
   navigation: any;
   scale?: number;
+  /** One-line failure from the last connect attempt (already human copy). */
+  error?: string | null;
 }
 
 const ConnectionForm: React.FC<ConnectionFormProps> = ({
@@ -56,11 +61,11 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
   isConnecting,
   onConnect,
   onDisconnect,
-  onCancelConnection,
   onShowQRScanner,
   onShowShareQR,
   navigation: _navigation,
   scale = 1,
+  error,
 }) => {
   const { t } = useTranslation();
   const connection = useConnection();
@@ -93,83 +98,61 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
     }
   }, [isConnected, remotePort, stagePort, controlPort, outputPort, apiPort, updateShowPorts, getShowPorts]);
 
-  const spinAnimRef = useRef(new Animated.Value(0));
-  const animRef = useRef<Animated.CompositeAnimation | null>(null);
+  const reduced = useReducedMotion();
+  const shake = useRef(new Animated.Value(0)).current;
+  const [localError, setLocalError] = useState<string | null>(null);
+  const message = localError ?? error ?? null;
 
-  const spinInterpolation = spinAnimRef.current.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
-  });
+  const shakeField = useCallback(() => {
+    if (reduced) return;
+    Animated.sequence(
+      [3, -3, 3, -3, 0].map(toValue =>
+        Animated.timing(shake, { toValue, duration: 50, easing: motion.easing.inOut, useNativeDriver: true })
+      )
+    ).start();
+  }, [reduced, shake]);
 
   useEffect(() => {
-    if (isConnecting) {
-      spinAnimRef.current.setValue(0);
-      animRef.current = Animated.loop(
-        Animated.timing(spinAnimRef.current, {
-          toValue: 1,
-          duration: 800,
-          easing: undefined as any,
-          useNativeDriver: true,
-        })
-      );
-      animRef.current.start();
-    } else {
-      if (animRef.current) {
-        animRef.current.stop();
-        animRef.current = null;
-      }
-      spinAnimRef.current.stopAnimation(() => {
-        spinAnimRef.current.setValue(0);
-      });
+    if (error) shakeField();
+  }, [error, shakeField]);
+
+  const fail = (text: string) => {
+    setLocalError(text);
+    shakeField();
+  };
+
+  const handleConnect = () => {
+    setLocalError(null);
+    const hostValidation = ValidationService.validateHost(host.trim());
+    if (!hostValidation.isValid) {
+      fail(t('connectScreen.invalidAddress'));
+      return;
     }
-    return () => {
-      if (animRef.current) {
-        animRef.current.stop();
-        animRef.current = null;
+
+    // Blank ports are treated as disabled (port = 0)
+    const validatedPorts: Record<string, number> = {};
+    const portValues = { remote: remotePort, stage: stagePort, control: controlPort, output: outputPort, api: apiPort };
+    for (const [portName, portValue] of Object.entries(portValues)) {
+      if (portValue.trim() === '') {
+        validatedPorts[portName] = 0;
+        continue;
       }
-    };
-  }, [isConnecting]);
-
-  const handleConnect = async () => {
-    try {
-      const hostValidation = ValidationService.validateHost(host.trim());
-      if (!hostValidation.isValid) {
-        // Parent handles error display
-        throw new Error(hostValidation.error || 'Please enter a valid host address');
+      const portValidation = ValidationService.validatePort(portValue);
+      if (!portValidation.isValid) {
+        setShowAdvanced(true);
+        fail(t('connectScreen.invalidPort'));
+        return;
       }
-
-      // Blank ports treated as disabled (port = 0)
-      const portsToValidate = {
-        remote: remotePort,
-        stage: stagePort,
-        control: controlPort,
-        output: outputPort,
-        api: apiPort,
-      };
-
-      const validatedPorts: any = {};
-      for (const [portName, portValue] of Object.entries(portsToValidate)) {
-        if (portValue.trim() === '') {
-          validatedPorts[portName] = 0;
-        } else {
-          const portValidation = ValidationService.validatePort(portValue);
-          if (!portValidation.isValid) {
-            throw new Error(`${portName.charAt(0).toUpperCase() + portName.slice(1)} port: ${portValidation.error}`);
-          }
-          validatedPorts[portName] = portValidation.sanitizedValue;
-        }
-      }
-
-      const showPortsValidation = ValidationService.validateShowPorts(validatedPorts);
-      if (!showPortsValidation.isValid) {
-        throw new Error(showPortsValidation.error || 'Invalid port configuration');
-      }
-
-      onConnect();
-    } catch (error) {
-      ErrorLogger.error('Manual connection failed', 'ConnectionForm', error instanceof Error ? error : new Error(String(error)));
-      throw error;
+      validatedPorts[portName] = portValidation.sanitizedValue as number;
     }
+
+    if (!ValidationService.validateShowPorts(validatedPorts as any).isValid) {
+      setShowAdvanced(true);
+      fail(t('connectScreen.invalidPort'));
+      return;
+    }
+
+    onConnect();
   };
 
   const handleRestoreDefaults = () => {
@@ -208,11 +191,18 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
 
       <View style={styles.inputContainer}>
         <Text style={[styles.inputLabel, { fontSize: px(13), marginBottom: px(8) }]}>{t('connectScreen.serverAddress')}</Text>
-        <View style={styles.inputRow}>
+        <Animated.View style={[styles.inputRow, { transform: [{ translateX: shake }] }]}>
           <FocusableTextInput
-            style={[styles.textInput, { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) }]}
+            style={[
+              styles.textInput,
+              { height: px(46), fontSize: px(15), borderRadius: px(14), paddingHorizontal: px(14) },
+              !!message && { borderColor: tokens.color.danger },
+            ]}
             value={host}
-            onChangeText={setHost}
+            onChangeText={text => {
+              setLocalError(null);
+              setHost(text);
+            }}
             placeholder={configService.getNetworkConfig().hostPlaceholder}
             placeholderTextColor={tokens.color.inkFaint}
             autoCapitalize="none"
@@ -233,7 +223,12 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
               <Ionicons name="qr-code-outline" size={px(22)} color={tokens.color.accent} />
             </TouchableOpacity>
           )}
-        </View>
+        </Animated.View>
+        {!!message && (
+          <FadeIn>
+            <Text style={{ fontSize: px(13), lineHeight: px(18), color: tokens.color.danger, marginTop: px(8) }}>{message}</Text>
+          </FadeIn>
+        )}
       </View>
 
       <TVFocusable onPress={() => setShowAdvanced(!showAdvanced)}>
@@ -434,37 +429,37 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
             </TVFocusable>
           </View>
         ) : (
-          isConnecting ? (
-            <TVFocusable onPress={onCancelConnection}>
-              <TouchableOpacity
-                style={styles.actionButton}
-                onPress={onCancelConnection}
-                accessibilityRole="button"
-                accessibilityLabel="Cancel connection attempt"
-                accessibilityHint="Stop the current connection attempt"
-              >
-                <View style={styles.buttonContent}>
-                  <Animated.View style={[styles.spinner, { width: px(18), height: px(18), borderRadius: px(9) }, { transform: [{ rotate: spinInterpolation }] }]} />
-                  <Text style={[styles.buttonText, { fontSize: px(15) }]}>{t('connectScreen.connectingToInterface')}</Text>
-                </View>
-              </TouchableOpacity>
-            </TVFocusable>
-          ) : (
-            <TVFocusable onPress={handleConnect}>
-              <TouchableOpacity
-                style={styles.actionButton}
+          (() => {
+            const content = (
+              <View style={styles.buttonContent}>
+                {isConnecting ? (
+                  <ActivityIndicator size="small" color="#ffffff" />
+                ) : (
+                  <Ionicons name="wifi" size={px(20)} color="#ffffff" />
+                )}
+                <Text style={[styles.buttonText, { fontSize: px(15) }]}>
+                  {isConnecting ? t('scanCard.connecting') : t('common.connect')}
+                </Text>
+              </View>
+            );
+            const style = [styles.actionButton, isConnecting && { opacity: 0.6 }];
+            return isTV ? (
+              <TVFocusable onPress={handleConnect} disabled={isConnecting} style={StyleSheet.flatten(style)}>
+                {content}
+              </TVFocusable>
+            ) : (
+              <PressScale
+                style={style}
                 onPress={handleConnect}
+                disabled={isConnecting}
                 accessibilityRole="button"
-                accessibilityLabel="Connect to FreeShow server"
+                accessibilityLabel={isConnecting ? t('scanCard.connecting') : 'Connect to FreeShow server'}
                 accessibilityHint="Attempt to connect to the FreeShow server with the entered details"
               >
-                <View style={styles.buttonContent}>
-                  <Ionicons name="wifi" size={px(20)} color="#ffffff" />
-                  <Text style={[styles.buttonText, { fontSize: px(15) }]}>{t('common.connect')}</Text>
-                </View>
-              </TouchableOpacity>
-            </TVFocusable>
-          )
+                {content}
+              </PressScale>
+            );
+          })()
         )}
       </View>
     </View>
@@ -519,8 +514,10 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   advancedText: {
+    flex: 1,
+    flexShrink: 1,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: 'bold',
     color: tokens.color.inkDim,
   },
   advancedSection: {
@@ -567,12 +564,13 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingVertical: 10,
     paddingHorizontal: 12,
-    borderRadius: 14,
+    borderRadius: tokens.radius.pill,
     backgroundColor: tokens.color.surface2,
   },
   restoreDefaultsText: {
+    flexShrink: 1,
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: 'bold',
     color: tokens.color.inkDim,
     marginLeft: 6,
   },
@@ -600,7 +598,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 12,
     paddingHorizontal: 14,
-    borderRadius: 16,
+    borderRadius: tokens.radius.pill,
     minHeight: 46,
     flex: 1,
     backgroundColor: tokens.color.surface2,
@@ -611,42 +609,40 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 12,
     paddingHorizontal: 16,
-    borderRadius: 16,
+    borderRadius: tokens.radius.pill,
     minHeight: 48,
     backgroundColor: tokens.color.accent,
   },
   buttonContent: {
+    flexShrink: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
   },
   secondaryButtonContent: {
+    flexShrink: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
   },
   buttonText: {
+    flexShrink: 1,
+    textAlign: 'center',
     color: '#ffffff',
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
   secondaryButtonText: {
+    flexShrink: 1,
+    textAlign: 'center',
     color: tokens.color.ink,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: 'bold',
   },
   dangerText: {
     color: tokens.color.danger,
-  },
-  spinner: {
-    width: 18,
-    height: 18,
-    borderWidth: 2,
-    borderColor: '#ffffff',
-    borderTopColor: 'transparent',
-    borderRadius: 9,
   },
 });
 

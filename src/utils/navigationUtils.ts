@@ -36,7 +36,3 @@ export const getWideLayout = () => {
     : { scale: 1.15, tv, padH: 32, padTop: 24, padBottom: 120 };
 };
 
-export const getBottomPadding = (): number => {
-  const isTV = getDeviceType().isTV;
-  return isTV ? 40 : 120;
-};

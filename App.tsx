@@ -1,6 +1,5 @@
 import './src/i18n';
 
-import { MonitorPlay, SlidersHorizontal } from 'phosphor-react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNavigationContainerRef, DarkTheme, NavigationContainer } from '@react-navigation/native'
 import { createStackNavigator } from '@react-navigation/stack'
@@ -8,10 +7,9 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { StatusBar } from 'expo-status-bar'
 import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
-import React, { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Text, TouchableOpacity, View } from 'react-native'
-import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
+import React, { useEffect, useRef, useState } from 'react'
+import { Animated, Image, StyleSheet, View } from 'react-native'
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
 import APIScreen from './src/screens/APIScreen'
 import APICategoryScreen from './src/screens/APICategoryScreen'
@@ -23,14 +21,13 @@ import * as QuickActions from 'expo-quick-actions'
 import { ErrorBoundary } from './src/components/ErrorBoundary'
 import FloatingTabBar from './src/components/FloatingTabBar'
 import TvRail from './src/components/TvRail'
-import WifiGlyph from './src/components/WifiGlyph'
 import { configService } from './src/config/AppConfig'
 import { AppContextProvider } from './src/contexts'
 import { useAutoConnectExpected } from './src/hooks/useAutoConnect'
 import ConnectionHistoryScreen from './src/screens/ConnectionHistoryScreen'
 import SettingsScreen from './src/screens/SettingsScreen'
 import { ErrorLogger } from './src/services/ErrorLogger'
-import { FreeShowTheme } from './src/theme/FreeShowTheme'
+import { motion, useReducedMotion } from './src/theme/motion'
 import { tokens } from './src/theme/tokens'
 import { getDeviceType, isPhoneLayout } from "./src/utils/navigationUtils"
 
@@ -70,29 +67,100 @@ const SettingsScreenWrapped = (props: any) => (
   </ErrorBoundary>
 );
 
+/** Continues the native splash (logo on the wall colour) until the first real screen is ready, then cross-fades out. */
+function SplashGate({ ready, children }: { ready: boolean; children: React.ReactNode }) {
+  const reduced = useReducedMotion();
+  const opacity = useRef(new Animated.Value(1)).current;
+  const [gone, setGone] = useState(false);
+
+  useEffect(() => {
+    if (!ready) return;
+    if (reduced) {
+      setGone(true);
+      return;
+    }
+    Animated.timing(opacity, {
+      toValue: 0,
+      duration: motion.duration.base,
+      easing: motion.easing.inOut,
+      useNativeDriver: true,
+    }).start(() => setGone(true));
+  }, [ready, reduced, opacity]);
+
+  return (
+    <View style={{ flex: 1, backgroundColor: tokens.color.wallDeep }}>
+      {ready && children}
+      {!gone && (
+        <Animated.View
+          pointerEvents={ready ? 'none' : 'auto'}
+          style={[
+            StyleSheet.absoluteFill,
+            { opacity, backgroundColor: tokens.color.wallDeep, alignItems: 'center', justifyContent: 'center' },
+          ]}
+        >
+          <Image source={require('./assets/logo.png')} style={{ width: 200, height: 150 }} resizeMode="contain" />
+        </Animated.View>
+      )}
+    </View>
+  );
+}
+
+/** One screen of the tab set: stays mounted, cross-fades in and out. */
+function TabPane({ active, children }: { active: boolean; children: React.ReactNode }) {
+  const reduced = useReducedMotion();
+  const opacity = useRef(new Animated.Value(active ? 1 : 0)).current;
+  const [shown, setShown] = useState(active);
+
+  useEffect(() => {
+    if (active) setShown(true);
+    if (reduced) {
+      opacity.setValue(active ? 1 : 0);
+      if (!active) setShown(false);
+      return;
+    }
+    Animated.timing(opacity, {
+      toValue: active ? 1 : 0,
+      duration: motion.duration.fast,
+      easing: active ? motion.easing.out : motion.easing.in,
+      useNativeDriver: true,
+    }).start(({ finished }) => {
+      if (finished && !active) setShown(false);
+    });
+  }, [active, reduced, opacity]);
+
+  return (
+    <Animated.View
+      pointerEvents={active ? 'auto' : 'none'}
+      style={[StyleSheet.absoluteFill, { opacity, zIndex: active ? 1 : 0, display: shown ? 'flex' : 'none' }]}
+    >
+      {children}
+    </Animated.View>
+  );
+}
+
+const TabPanes = ({ currentRoute, navigation }: { currentRoute: string; navigation: any }) => (
+  <View style={{ flex: 1 }}>
+    <TabPane active={currentRoute === 'Interface'}>
+      <InterfaceScreenComponent navigation={navigation} />
+    </TabPane>
+    <TabPane active={currentRoute === 'Connect'}>
+      <ConnectScreenWrapped navigation={navigation} />
+    </TabPane>
+    <TabPane active={currentRoute === 'Settings'}>
+      <SettingsScreenWrapped navigation={navigation} />
+    </TabPane>
+  </View>
+);
+
 const SIDEBAR_ROUTES = ['Interface', 'Connect', 'Settings'];
 const EXTERNAL_ROUTES = ['WebView', 'APIScreen', 'ConnectionHistory', 'Main'];
 
 function WideLayout() {
-  const { t } = useTranslation();
   const autoConnectExpected = useAutoConnectExpected();
 
-  const initialRoute = React.useMemo(() => {
-    return "Interface";
-  }, [autoConnectExpected]);
-
-  const [currentRoute, setCurrentRoute] = useState(initialRoute);
-
-  React.useEffect(() => {
-    if (autoConnectExpected !== null) {
-      const newInitialRoute = autoConnectExpected ? "Interface" : "Connect";
-      setCurrentRoute(newInitialRoute);
-      ErrorLogger.info(`[WideLayout] Initial route determined: ${newInitialRoute}`, 'App', {
-        autoConnectExpected,
-        initialRoute: newInitialRoute
-      });
-    }
-  }, [autoConnectExpected]);
+  // The first screen is derived directly from the saved-connection check, so nothing flashes before it settles.
+  const [selectedRoute, setCurrentRoute] = useState<string | null>(null);
+  const currentRoute = selectedRoute ?? (autoConnectExpected ? 'Interface' : 'Connect');
 
   const handleNavigate = React.useCallback((route: string) => {
     setCurrentRoute(route);
@@ -125,16 +193,8 @@ function WideLayout() {
     getParent: () => navigationRef.current || null,
   }), [handleNavigate]);
 
-  // TV shell: dark wall gradient, slim left rail, no photo band and no floating bar.
-  if (autoConnectExpected === null) {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: tokens.color.ground }}>
-        <Text style={{ color: tokens.color.ink, fontSize: 24 }}>{t('common.loading')}</Text>
-      </View>
-    );
-  }
-
   return (
+    <SplashGate ready={autoConnectExpected !== null}>
     <View style={{ flex: 1, backgroundColor: tokens.color.ground }}>
       <LinearGradient
         colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
@@ -158,29 +218,20 @@ function WideLayout() {
           </View>
         </View>
     </View>
+    </SplashGate>
   );
 }
 
 function PhoneLayout() {
-  const { t } = useTranslation();
-
   // Paint the window behind the system navigation bar so no white strip shows below the tab bar.
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(tokens.color.wallDeep).catch(() => undefined);
   }, []);
   const autoConnectExpected = useAutoConnectExpected();
 
-  const initialRoute = React.useMemo(() => {
-    return "Interface";
-  }, [autoConnectExpected]);
-
-  const [currentRoute, setCurrentRoute] = useState(initialRoute);
-
-  React.useEffect(() => {
-    if (autoConnectExpected !== null) {
-      setCurrentRoute(autoConnectExpected ? "Interface" : "Connect");
-    }
-  }, [autoConnectExpected]);
+  // The first screen is derived directly from the saved-connection check, so nothing flashes before it settles.
+  const [selectedRoute, setCurrentRoute] = useState<string | null>(null);
+  const currentRoute = selectedRoute ?? (autoConnectExpected ? 'Interface' : 'Connect');
 
   const handleNavigate = React.useCallback((route: string) => {
     setCurrentRoute(route);
@@ -209,15 +260,8 @@ function PhoneLayout() {
     getParent: () => navigationRef.current || null,
   }), [handleNavigate]);
 
-  if (autoConnectExpected === null) {
-    return (
-      <View style={{ flex: 1, backgroundColor: tokens.color.ground, justifyContent: 'center', alignItems: 'center' }}>
-        <Text style={{ color: tokens.color.ink }}>{t('common.loading')}</Text>
-      </View>
-    );
-  }
-
   return (
+    <SplashGate ready={autoConnectExpected !== null}>
     <View style={{ flex: 1, backgroundColor: tokens.color.ground }}>
       <LinearGradient
         colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
@@ -241,41 +285,21 @@ function PhoneLayout() {
       />
 
       <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['left', 'right']}>
-        <View style={{ flex: 1 }}>
-          <View style={{ flex: 1, display: currentRoute === 'Interface' ? 'flex' : 'none' }}>
-            <InterfaceScreenComponent navigation={phoneNavigation} />
-          </View>
-          <View style={{ flex: 1, display: currentRoute === 'Connect' ? 'flex' : 'none' }}>
-            <ConnectScreenWrapped navigation={phoneNavigation} />
-          </View>
-          <View style={{ flex: 1, display: currentRoute === 'Settings' ? 'flex' : 'none' }}>
-            <SettingsScreenWrapped navigation={phoneNavigation} />
-          </View>
-        </View>
+        <TabPanes currentRoute={currentRoute} navigation={phoneNavigation} />
       </SafeAreaView>
 
       <FloatingTabBar currentRoute={currentRoute} onNavigate={handleNavigate} />
     </View>
+    </SplashGate>
   );
 }
 
 function FloatingNavLayout() {
-  const { t } = useTranslation();
   const autoConnectExpected = useAutoConnectExpected();
-  const insets = useSafeAreaInsets();
 
-  const initialRoute = React.useMemo(() => {
-    return "Interface";
-  }, [autoConnectExpected]);
-
-  const [currentRoute, setCurrentRoute] = useState(initialRoute);
-
-  React.useEffect(() => {
-    if (autoConnectExpected !== null) {
-      const newInitialRoute = autoConnectExpected ? "Interface" : "Connect";
-      setCurrentRoute(newInitialRoute);
-    }
-  }, [autoConnectExpected]);
+  // The first screen is derived directly from the saved-connection check, so nothing flashes before it settles.
+  const [selectedRoute, setCurrentRoute] = useState<string | null>(null);
+  const currentRoute = selectedRoute ?? (autoConnectExpected ? 'Interface' : 'Connect');
 
   const handleNavigate = React.useCallback((route: string) => {
     setCurrentRoute(route);
@@ -307,105 +331,19 @@ function FloatingNavLayout() {
     getParent: () => navigationRef.current || null,
   }), [handleNavigate]);
 
-  const renderContent = () => {
-    return (
-      <>
-        <View style={{ flex: 1, display: currentRoute === 'Interface' ? 'flex' : 'none' }}>
-          <InterfaceScreenComponent navigation={floatingNavigation} />
-        </View>
-        <View style={{ flex: 1, display: currentRoute === 'Connect' ? 'flex' : 'none' }}>
-          <ConnectScreenWrapped navigation={floatingNavigation} />
-        </View>
-        <View style={{ flex: 1, display: currentRoute === 'Settings' ? 'flex' : 'none' }}>
-          <SettingsScreenWrapped navigation={floatingNavigation} />
-        </View>
-      </>
-    );
-  };
-
-  const tabItems = [
-    { route: 'Interface', label: t('navigation.screens') },
-    { route: 'Connect', label: t('navigation.connect') },
-    { route: 'Settings', label: t('navigation.settings') },
-  ];
-
-  if (autoConnectExpected === null) {
-    return (
+  return (
+    <SplashGate ready={autoConnectExpected !== null}>
       <LinearGradient
         colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
-        style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
+        locations={[0, 0.6, 1]}
+        style={{ flex: 1 }}
       >
-        <Text style={{ color: tokens.color.ink, fontSize: 18 }}>{t('common.loading')}</Text>
+        <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['top', 'left', 'right']}>
+          <TabPanes currentRoute={currentRoute} navigation={floatingNavigation} />
+          <FloatingTabBar wide currentRoute={currentRoute} onNavigate={handleNavigate} />
+        </SafeAreaView>
       </LinearGradient>
-    );
-  }
-
-  return (
-    <LinearGradient
-      colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
-      locations={[0, 0.6, 1]}
-      style={{ flex: 1 }}
-    >
-      <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['top', 'left', 'right']}>
-        <View style={{ flex: 1 }}>
-          {renderContent()}
-        </View>
-
-        <View style={{
-          position: 'absolute',
-          left: 32,
-          right: 32,
-          bottom: insets.bottom + 24,
-          height: 76,
-          borderRadius: tokens.radius.pill,
-          overflow: 'hidden',
-          backgroundColor: tokens.color.surface,
-          borderWidth: 1,
-          borderColor: tokens.color.line,
-          flexDirection: 'row',
-          alignItems: 'center',
-          paddingHorizontal: 8,
-        }}>
-          {tabItems.map(({ route, label }) => {
-            const isActive = currentRoute === route;
-            const color = isActive ? tokens.color.accent : tokens.color.inkDim;
-
-            return (
-              <TouchableOpacity
-                key={route}
-                style={{
-                  flex: 1,
-                  height: 62,
-                  borderRadius: tokens.radius.pill,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 3,
-                  backgroundColor: isActive ? tokens.color.surface2 : 'transparent',
-                }}
-                onPress={() => handleNavigate(route)}
-                activeOpacity={0.8}
-                accessibilityRole="button"
-                accessibilityState={{ selected: isActive }}
-                accessibilityLabel={label}
-              >
-                {route === 'Interface' && (
-                  <MonitorPlay size={24} color={color} weight={isActive ? 'bold' : 'regular'} />
-                )}
-                {route === 'Connect' && (
-                  <WifiGlyph size={24} color={color} strokeWidth={isActive ? 2.6 : 2} />
-                )}
-                {route === 'Settings' && (
-                  <SlidersHorizontal size={24} color={color} weight={isActive ? 'bold' : 'regular'} />
-                )}
-                <Text style={{ fontSize: 12, fontWeight: '500', color }} numberOfLines={1}>
-                  {label}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-      </SafeAreaView>
-    </LinearGradient>
+    </SplashGate>
   );
 }
 
@@ -428,12 +366,12 @@ const FreeShowNavigationTheme = {
   ...DarkTheme,
   colors: {
     ...DarkTheme.colors,
-    primary: FreeShowTheme.colors.secondary,
-    background: FreeShowTheme.colors.primary,
-    card: FreeShowTheme.colors.primaryDarker,
-    text: FreeShowTheme.colors.text,
-    border: FreeShowTheme.colors.primaryLighter,
-    notification: FreeShowTheme.colors.secondary,
+    primary: tokens.color.accent,
+    background: tokens.color.wallDeep,
+    card: tokens.color.surface,
+    text: tokens.color.ink,
+    border: tokens.color.line,
+    notification: tokens.color.accent,
   },
 };
 
@@ -517,7 +455,7 @@ export default Sentry.wrap(function App() {
               screenOptions={{
                 headerShown: false,
                 cardStyle: {
-                  backgroundColor: FreeShowTheme.colors.primary,
+                  backgroundColor: tokens.color.wallDeep,
                 },
                 cardStyleInterpolator: ({ current, layouts }) => ({
                   cardStyle: {

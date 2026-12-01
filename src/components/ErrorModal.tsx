@@ -1,15 +1,9 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Modal,
-  TouchableWithoutFeedback,
-} from 'react-native';
+import { View, Text, StyleSheet, Modal, TouchableWithoutFeedback } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
-import TVFocusable from './TVFocusable';
+import { tokens } from '../theme/tokens';
+import { DialogCard } from './ConfirmationModal';
+import PillButton from './PillButton';
 
 interface ErrorModalProps {
   visible: boolean;
@@ -29,50 +23,18 @@ const ErrorModal: React.FC<ErrorModalProps> = ({
   icon = 'alert-circle-outline',
 }) => {
   return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="none"
-      onRequestClose={onClose}
-    >
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <TouchableWithoutFeedback onPress={onClose}>
-        <View style={styles.modalOverlay}>
+        <View style={styles.overlay}>
           <TouchableWithoutFeedback onPress={() => {}}>
-            <View style={styles.modalContent}>
-          <View style={styles.modalHeader}>
-            <View style={styles.iconContainer}>
-              <Ionicons 
-                name={icon} 
-                size={24} 
-                color={FreeShowTheme.colors.disconnected} 
-              />
-            </View>
-            <Text style={styles.modalTitle}>{title}</Text>
-            <TVFocusable onPress={onClose}>
-              <TouchableOpacity
-              style={styles.closeButton}
-              onPress={onClose}
-            >
-              <Ionicons name="close" size={24} color={FreeShowTheme.colors.textSecondary} />
-            </TouchableOpacity>
-            </TVFocusable>
-          </View>
-          
-          <View style={styles.modalBody}>
-            <Text style={styles.modalMessage}>{message}</Text>
-          </View>
-          
-          <View style={styles.modalButtons}>
-            <TVFocusable onPress={onClose}>
-              <TouchableOpacity
-              style={styles.okButton}
-              onPress={onClose}
-            >
-              <Text style={styles.okButtonText}>{buttonText}</Text>
-            </TouchableOpacity>
-            </TVFocusable>
-          </View>
-            </View>
+            <DialogCard>
+              <View style={styles.header}>
+                <Ionicons name={icon} size={26} color={tokens.color.danger} style={{ marginRight: 12 }} />
+                <Text style={styles.title} accessibilityRole="header">{title}</Text>
+              </View>
+              <Text style={styles.message}>{message}</Text>
+              <PillButton label={buttonText} onPress={onClose} kind="primary" />
+            </DialogCard>
           </TouchableWithoutFeedback>
         </View>
       </TouchableWithoutFeedback>
@@ -81,70 +43,28 @@ const ErrorModal: React.FC<ErrorModalProps> = ({
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
+  overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  modalContent: {
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    padding: FreeShowTheme.spacing.lg,
-    margin: FreeShowTheme.spacing.lg,
-    minWidth: 300,
-    maxWidth: 400,
-    width: '85%',
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-  },
-  modalHeader: {
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: FreeShowTheme.spacing.lg,
+    marginBottom: 12,
   },
-  iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: FreeShowTheme.colors.disconnected + '20',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: FreeShowTheme.spacing.md,
-  },
-  modalTitle: {
+  title: {
     flex: 1,
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: tokens.color.ink,
   },
-  closeButton: {
-    padding: FreeShowTheme.spacing.xs,
-  },
-  modalBody: {
-    marginBottom: FreeShowTheme.spacing.xl,
-  },
-  modalMessage: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.textSecondary,
+  message: {
+    fontSize: 16,
     lineHeight: 22,
-  },
-  modalButtons: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-  },
-  okButton: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingVertical: FreeShowTheme.spacing.md,
-    borderRadius: FreeShowTheme.borderRadius.md,
-    backgroundColor: FreeShowTheme.colors.secondary,
-    minWidth: 80,
-    alignItems: 'center',
-  },
-  okButtonText: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text,
-    fontWeight: '600',
+    color: tokens.color.inkDim,
+    marginBottom: 24,
   },
 });
 

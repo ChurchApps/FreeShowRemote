@@ -16,6 +16,25 @@ import { ErrorLogger } from '../services/ErrorLogger';
 import { settingsRepository } from '../repositories';
 import { configService } from '../config/AppConfig';
 import { InterfacePingService } from '../services/InterfacePingService';
+import { autoDiscoveryService } from '../services/AutoDiscoveryService';
+
+/** Display name: user nickname, else discovered/stored name, else '' (never the host/IP). */
+const resolveConnectionName = async (hosts: string[], name?: string): Promise<string> => {
+  const isHost = (v?: string) => !!v && hosts.includes(v);
+  try {
+    const history = await settingsRepository.getConnectionHistory();
+    const entry = history.find(h => hosts.includes(h.host));
+    if (entry?.nickname && !isHost(entry.nickname)) return entry.nickname;
+    if (name && !isHost(name)) return name;
+    if (entry?.name) return entry.name;
+  } catch {
+    if (name && !isHost(name)) return name;
+  }
+  const found = autoDiscoveryService
+    .getDiscoveredServices()
+    .find(d => d.name && (hosts.includes(d.ip) || d.ips.some(i => hosts.includes(i))));
+  return found?.name || '';
+};
 
 export interface ConnectionState {
   isConnected: boolean;
@@ -307,7 +326,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       const success = await connectWithTimeout(
         lastConnection.host,
         apiPort,
-        lastConnection.nickname,
+        lastConnection.nickname || lastConnection.name,
         isMounted
       );
 
@@ -361,11 +380,12 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       validation: any,
       isMounted: boolean
     ) => {
+      const connectionName = await resolveConnectionName([lastConnection.host], lastConnection.nickname || lastConnection.name);
       setState(prev => ({
         ...prev,
         isConnected: true,
         connectionHost: lastConnection.host,
-        connectionName: lastConnection.nickname || lastConnection.host,
+        connectionName,
         connectionStatus: 'connected',
         connectionPort: apiPort,
         currentShowPorts: validation,
@@ -521,7 +541,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
               await service.connect(
                 state.connectionHost,
                 state.connectionPort || configService.getNetworkConfig().defaultPort,
-                state.connectionName || state.connectionHost
+                state.connectionName || undefined
               );
 
               if (service.isConnected()) {
@@ -588,7 +608,8 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       }));
       cancelConnectionRef.current = false;
       try {
-        const connectPromise = service.connect(host, port, name);
+        const displayName = await resolveConnectionName([host], name);
+        const connectPromise = service.connect(host, port, displayName);
         await Promise.race([
           connectPromise,
           new Promise((_, reject) => {
@@ -607,7 +628,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
             ...prev,
             isConnected: true,
             connectionHost: host,
-            connectionName: name || host,
+            connectionName: displayName,
             connectionPort: port || null,
             connectionStatus: 'connected',
             lastError: null,
@@ -661,6 +682,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       cancelConnectionRef.current = false;
 
       let lastError: string | null = null;
+      const displayName = await resolveConnectionName(ips, name);
 
       for (let i = 0; i < ips.length; i++) {
         const ip = ips[i];
@@ -681,7 +703,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         );
 
         try {
-          const connectPromise = service.connect(ip, port, name);
+          const connectPromise = service.connect(ip, port, displayName);
           await Promise.race([
             connectPromise,
             new Promise((_, reject) => {
@@ -705,7 +727,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
               ...prev,
               isConnected: true,
               connectionHost: ip,
-              connectionName: name || ip,
+              connectionName: displayName,
               connectionPort: port || null,
               connectionStatus: 'connected',
               lastError: null,

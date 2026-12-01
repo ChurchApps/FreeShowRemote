@@ -1,24 +1,26 @@
-import { Ionicons } from '@expo/vector-icons'
+import { ArrowsIn, ArrowsOut, CaretRight, Code, Gear, Info, Lightning, WifiSlash, X } from 'phosphor-react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import {
   ActivityIndicator,
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   TouchableWithoutFeedback,
   View
 } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { io, Socket } from 'socket.io-client'
 import ErrorModal from '../components/ErrorModal'
+import PressScale from '../components/PressScale'
 import ShowSwitcher from '../components/ShowSwitcher'
+import StateView from '../components/StateView'
 import { configService } from '../config/AppConfig'
 import { useConnection } from '../contexts'
 import { ErrorLogger } from '../services/ErrorLogger'
-import { FreeShowTheme } from '../theme/FreeShowTheme'
+import { tokens } from '../theme/tokens'
+import TVFocusable from '../components/TVFocusable'
 import { ShowOption } from '../types'
-import { getDeviceType } from "../utils/navigationUtils"
+import { getDeviceType } from '../utils/navigationUtils'
 import { useApiFavorites } from '../hooks/useApiFavorites'
 import { apiCategories, findCommandById } from '../services/api/apiSchema'
 import APICommandModal from '../components/api/APICommandModal'
@@ -43,7 +45,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
   const { title = 'FreeShow Remote' } = route.params || {};
   const deviceType = getDeviceType();
   const isTV = deviceType.isTV;
-  const SafeAreaWrapper = isTV ? SafeAreaView : View;
+  const topInset = useSafeAreaInsets().top;
 
   const [socketConnected, setSocketConnected] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
@@ -181,7 +183,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
               setErrorModal({
                 visible: true,
                 title: 'Connection Failed',
-                message: `Cannot connect to FreeShow:\n\n${error.message}\n\nPlease check:\n• FreeShow is running\n• WebSocket/REST API is enabled\n• Port ${configService.getNetworkConfig().defaultPort} is accessible`,
+                message: "Couldn't reach the FreeShow API. Make sure FreeShow is open, its API is turned on, and you're on the same Wi-Fi.",
                 onRetry: () => {
                   hasShownErrorRef.current = false;
                   setErrorModal({visible: false, title: '', message: ''});
@@ -200,7 +202,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
         setErrorModal({
           visible: true,
           title: 'Setup Failed',
-          message: `Failed to setup connection: ${error instanceof Error ? error.message : 'Unknown error'}`
+          message: "Couldn't set up the connection. Try again in a moment."
         });
       }
     }
@@ -252,200 +254,149 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
 
   const { favorites, removeFavorite } = useApiFavorites();
 
+  const IconButton: React.FC<{ onPress: () => void; label: string; children: React.ReactNode }> = ({ onPress, label, children }) =>
+    isTV ? (
+      <TVFocusable onPress={onPress} focusRadius={22} style={styles.iconButton}>
+        {children}
+      </TVFocusable>
+    ) : (
+      <PressScale onPress={onPress} style={styles.iconButton} accessibilityRole="button" accessibilityLabel={label}>
+        {children}
+      </PressScale>
+    );
+
+  const renderHeader = (right?: React.ReactNode, onClose: () => void = handleClose) => (
+    <View style={[styles.header, { paddingTop: isTV ? 24 : topInset + 12 }]}>
+      <IconButton onPress={onClose} label="Close">
+        <X size={22} color={tokens.color.ink} weight="bold" />
+      </IconButton>
+      <View style={{ flex: 1, marginHorizontal: 12 }}>
+        {connectionHost && isConnected ? (
+          <ShowSwitcher
+            currentTitle={title}
+            currentShowId="api"
+            connectionHost={connectionHost}
+            showPorts={currentShowPorts || undefined}
+            onShowSelect={handleShowSelect}
+          />
+        ) : (
+          <Text style={styles.title}>{title}</Text>
+        )}
+      </View>
+      {right}
+    </View>
+  );
+
+  const renderEmpty = (icon: React.ComponentProps<typeof StateView>['icon'], title: string, body: string, buttonLabel: string) => (
+    <View style={styles.centerContainer}>
+      <StateView icon={icon} title={title} body={body} actionLabel={buttonLabel} onAction={() => navigation.navigate('Connect')} />
+    </View>
+  );
+
+  const Row: React.FC<{ icon: React.ReactNode; label: string; onPress: () => void; onLongPress?: () => void; disabled?: boolean; chevron?: boolean }> = ({ icon, label, onPress, onLongPress, disabled, chevron }) => {
+    const content = (
+      <>
+        <View style={{ width: 32 }}>{icon}</View>
+        <Text style={styles.rowLabel}>{label}</Text>
+        {chevron && <CaretRight size={18} color={tokens.color.inkFaint} weight="bold" />}
+      </>
+    );
+    return isTV ? (
+      <TVFocusable onPress={onPress} onLongPress={onLongPress} disabled={disabled} focusRadius={tokens.radius.card} style={[styles.row, styles.rowTV]}>
+        {content}
+      </TVFocusable>
+    ) : (
+      <PressScale style={[styles.row, disabled && { opacity: 0.4 }]} onPress={onPress} onLongPress={onLongPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}>
+        {content}
+      </PressScale>
+    );
+  };
+
+  const Group: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+    <View style={{ marginBottom: 22 }}>
+      <Text style={styles.groupLabel}>{label}</Text>
+      <View style={isTV ? { gap: 10 } : styles.groupCard}>
+        {React.Children.toArray(children).map((child, index) => (
+          <React.Fragment key={index}>
+            {!isTV && index > 0 && <View style={styles.divider} />}
+            {child}
+          </React.Fragment>
+        ))}
+      </View>
+    </View>
+  );
+
   if (!isConnected) {
     return (
-      <SafeAreaWrapper style={styles.container}>
-        <View style={styles.header}>
-          <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
-            <Ionicons name="close" size={24} color={FreeShowTheme.colors.text} />
-          </TouchableOpacity>
-          <Text style={styles.title}>{title}</Text>
-          <View style={styles.placeholder} />
-        </View>
-        <View style={styles.centerContainer}>
-          <Ionicons name="wifi-outline" size={64} color={FreeShowTheme.colors.textSecondary} />
-          <Text style={styles.errorText}>Not connected to FreeShow</Text>
-          <TouchableOpacity 
-            style={styles.connectButton}
-            onPress={() => navigation.navigate('Connect')}
-          >
-            <Text style={styles.connectButtonText}>Go to Connect</Text>
-          </TouchableOpacity>
-        </View>
-      </SafeAreaWrapper>
+      <SafeAreaView style={styles.container} edges={['left', 'right']}>
+        {renderHeader(undefined, () => navigation.goBack())}
+        {renderEmpty(WifiSlash, 'Not connected to FreeShow', 'Connect to your computer to use the API.', 'Go to Connect')}
+      </SafeAreaView>
     );
   }
 
   if (!isApiAvailable) {
     return (
-      <SafeAreaWrapper style={styles.safeArea} {...(isTV && { edges: ['top', 'left', 'right'] })}>
-        <View style={styles.header}>
-          <TouchableOpacity style={styles.closeButton} onPress={() => navigation.goBack()}>
-            <Ionicons name="close" size={24} color={FreeShowTheme.colors.text} />
-          </TouchableOpacity>
-          
-          {connectionHost ? (
-            <ShowSwitcher
-              currentTitle={title}
-              currentShowId="api"
-              connectionHost={connectionHost}
-              showPorts={currentShowPorts || undefined}
-              onShowSelect={handleShowSelect}
-            />
-          ) : (
-            <Text style={styles.title}>{title}</Text>
-          )}
-          
-          <View style={styles.placeholder} />
-        </View>
-
-        <View style={styles.centerContainer}>
-          <Ionicons name="settings-outline" size={64} color={FreeShowTheme.colors.textSecondary} />
-          <Text style={styles.errorText}>API Interface Not Available</Text>
-          <Text style={styles.errorSubtext}>
-            The API interface is disabled in your current connection. 
-            To use API features, enable the API port in FreeShow and reconnect.
-          </Text>
-          <TouchableOpacity 
-            style={styles.connectButton}
-            onPress={() => navigation.navigate('Connect')}
-          >
-            <Text style={styles.connectButtonText}>Reconnect with API</Text>
-          </TouchableOpacity>
-        </View>
-      </SafeAreaWrapper>
+      <SafeAreaView style={styles.container} edges={['left', 'right']}>
+        {renderHeader()}
+        {renderEmpty(Gear, 'The API is switched off', 'Turn on the API in FreeShow, then reconnect.', 'Reconnect')}
+      </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      {!embedded && !isFullScreen && (
-        <View style={styles.header}>
-          <TouchableOpacity style={styles.closeButton} onPress={handleClose}>
-            <Ionicons name="close" size={24} color={FreeShowTheme.colors.text} />
-          </TouchableOpacity>
-          
-          {connectionHost ? (
-            <ShowSwitcher
-              currentTitle={title}
-              currentShowId="api"
-              connectionHost={connectionHost}
-              showPorts={currentShowPorts || undefined}
-              onShowSelect={handleShowSelect}
-            />
-          ) : (
-            <Text style={styles.title}>{title}</Text>
-          )}
+    <SafeAreaView style={styles.container} edges={['left', 'right']}>
+      {!embedded && !isFullScreen &&
+        renderHeader(
+          <IconButton onPress={handleToggleFullScreen} label="Fullscreen">
+            {isFullScreen ? <ArrowsIn size={20} color={tokens.color.ink} weight="bold" /> : <ArrowsOut size={20} color={tokens.color.ink} weight="bold" />}
+          </IconButton>
+        )}
 
-          {/* Fullscreen toggle only; search via WebView when embedded */}
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <TouchableOpacity style={styles.fullScreenButton} onPress={handleToggleFullScreen}>
-              <Ionicons 
-                name={isFullScreen ? "contract" : "expand"} 
-                size={20} 
-                color={FreeShowTheme.colors.text} 
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
-      )}
-
-      <View style={styles.container}>
-        <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Favorites</Text>
-            {favorites.length === 0 ? (
-              <Text style={styles.errorSubtext}>No favorites yet. Tap the star on any command to add it.</Text>
-            ) : (
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -8 }}>
-                {favorites.map((fav, idx) => {
-                  const handlePress = () => {
-                    if (fav.type === 'action' && (!fav.data || Object.keys(fav.data).length === 0) && fav.actionId.startsWith('get_')) {
-                      setActiveCommandId(fav.actionId)
-                      return
-                    }
-                    const args = buildSendArgsFromFavorite(fav)
-                    if (args) sendApiCommand(args.action, args.data || {}, false)
-                  }
-                  const isAction = fav.type === 'action'
-                  const label = isAction ? (findCommandById(fav.actionId)?.command.label || fav.actionId) : 'Custom'
-                  return (
-                    <View key={`${fav.id}-${idx}`} style={{ width: '50%', paddingHorizontal: 8, marginBottom: 16 }}>
-                      <TouchableOpacity
-                        style={{
-                          backgroundColor: FreeShowTheme.colors.primaryDarker,
-                          borderWidth: 1,
-                          borderColor: FreeShowTheme.colors.primaryLighter,
-                          borderRadius: FreeShowTheme.borderRadius.lg,
-                          paddingVertical: FreeShowTheme.spacing.xl,
-                          alignItems: 'center',
-                          gap: 8,
-                        }}
-                        onPress={handlePress}
-                        onLongPress={() => removeFavorite(fav.id)}
-                        activeOpacity={0.8}
-                      >
-                        <Ionicons name={(isAction ? 'flash-outline' : 'code-slash') as any} size={22} color={FreeShowTheme.colors.text} />
-                        <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '600' }}>{label}</Text>
-                      </TouchableOpacity>
-                    </View>
-                  )
-                })}
-              </View>
-            )}
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Categories</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -8 }}>
-              {apiCategories.map(cat => (
-                <View key={cat.id} style={{ width: '50%', paddingHorizontal: 8, marginBottom: 16 }}>
-                  <TouchableOpacity
-                    style={{
-                      backgroundColor: FreeShowTheme.colors.primaryDarker,
-                      borderWidth: 1,
-                      borderColor: FreeShowTheme.colors.primaryLighter,
-                      borderRadius: FreeShowTheme.borderRadius.lg,
-                      paddingVertical: FreeShowTheme.spacing.xl,
-                      alignItems: 'center',
-                      gap: 8,
-                    }}
-                    onPress={() => navigation.navigate('APICategory', { categoryId: cat.id })}
-                    activeOpacity={0.8}
-                  >
-                    <Ionicons name={(cat.icon || 'cube-outline') as any} size={22} color={FreeShowTheme.colors.text} />
-                    <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '600' }}>{cat.label}</Text>
-                  </TouchableOpacity>
-                </View>
-              ))}
-              <View style={{ width: '50%', paddingHorizontal: 8, marginBottom: 16 }}>
-                <TouchableOpacity
-                  style={{
-                    backgroundColor: FreeShowTheme.colors.primaryDarker,
-                    borderWidth: 1,
-                    borderColor: FreeShowTheme.colors.primaryLighter,
-                    borderRadius: FreeShowTheme.borderRadius.lg,
-                    paddingVertical: FreeShowTheme.spacing.xl,
-                    alignItems: 'center',
-                    gap: 8,
-                  }}
-                  onPress={() => setShowCustom(true)}
-                  activeOpacity={0.8}
-                  disabled={!socketConnected}
-                >
-                  <Ionicons name={'code-slash'} size={22} color={FreeShowTheme.colors.text} />
-                  <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '600' }}>Custom Command</Text>
-                </TouchableOpacity>
-              </View>
+      <ScrollView style={styles.content} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+        <Group label="Favorites">
+          {favorites.length === 0 ? (
+            <View style={styles.row}>
+              <Text style={styles.rowLabelDim}>No favorites yet. Tap the star on any command to add it.</Text>
             </View>
-          </View>
-        </ScrollView>
+          ) : (
+            favorites.map((fav, idx) => {
+              const handlePress = () => {
+                if (fav.type === 'action' && (!fav.data || Object.keys(fav.data).length === 0) && fav.actionId.startsWith('get_')) {
+                  setActiveCommandId(fav.actionId)
+                  return
+                }
+                const args = buildSendArgsFromFavorite(fav)
+                if (args) sendApiCommand(args.action, args.data || {}, false)
+              }
+              const isAction = fav.type === 'action'
+              const label = isAction ? (findCommandById(fav.actionId)?.command.label || fav.actionId) : 'Custom'
+              return (
+                <Row
+                  key={`${fav.id}-${idx}`}
+                  icon={isAction ? <Lightning size={22} color={tokens.color.ink} /> : <Code size={22} color={tokens.color.ink} />}
+                  label={label}
+                  onPress={handlePress}
+                  onLongPress={() => removeFavorite(fav.id)}
+                />
+              )
+            })
+          )}
+        </Group>
 
-      </View>
+        <Group label="Categories">
+          {[
+            ...apiCategories.map(cat => (
+              <Row key={cat.id} icon={<Lightning size={22} color={tokens.color.inkDim} />} label={cat.label} onPress={() => navigation.navigate('APICategory', { categoryId: cat.id })} chevron />
+            )),
+            <Row key="custom" icon={<Code size={22} color={tokens.color.inkDim} />} label="Custom command" onPress={() => setShowCustom(true)} disabled={!socketConnected} chevron />,
+          ]}
+        </Group>
+      </ScrollView>
 
       {isConnecting && (
         <View style={styles.loadingOverlay}>
-          <ActivityIndicator size="small" color={FreeShowTheme.colors.secondary} />
+          <ActivityIndicator size="small" color={tokens.color.accent} />
         </View>
       )}
 
@@ -489,16 +440,15 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
       />
 
       {!embedded && isFullScreen && showFullscreenHint && (
-        <TouchableOpacity
+        <PressScale
           style={styles.fullscreenHint}
-          activeOpacity={0.85}
           onPress={() => setShowFullscreenHint(false)}
         >
           <View style={styles.hintContainer}>
-            <Ionicons name="information-circle" size={20} color={FreeShowTheme.colors.text} />
+            <Info size={20} color={tokens.color.ink} />
             <Text style={styles.hintText}>Double-tap any corner to exit fullscreen</Text>
           </View>
-        </TouchableOpacity>
+        </PressScale>
       )}
 
       {!embedded && isFullScreen && (
@@ -525,236 +475,29 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
 };
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: FreeShowTheme.colors.primary,
-  },
-  container: {
-    flex: 1,
-    backgroundColor: FreeShowTheme.colors.primary,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: FreeShowTheme.spacing.md,
-    paddingVertical: FreeShowTheme.spacing.md,
-    paddingTop: 10,
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderBottomWidth: 1,
-    borderBottomColor: FreeShowTheme.colors.primaryLighter,
-  },
-  closeButton: {
-    padding: FreeShowTheme.spacing.sm,
-  },
-  title: {
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: 'bold',
-    color: FreeShowTheme.colors.text,
-    fontFamily: FreeShowTheme.fonts.system,
-  },
-  placeholder: {
-    width: 40,
-  },
-  content: {
-    flex: 1,
-    padding: FreeShowTheme.spacing.lg,
-  },
-  centerContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: FreeShowTheme.spacing.xl,
-  },
-  errorText: {
-    fontSize: FreeShowTheme.fontSize.lg,
-    color: FreeShowTheme.colors.textSecondary,
-    marginTop: FreeShowTheme.spacing.lg,
-    textAlign: 'center',
-  },
-  errorSubtext: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.textSecondary,
-    marginTop: FreeShowTheme.spacing.md,
-    textAlign: 'center',
-    lineHeight: 20,
-  },
-  connectButton: {
-    backgroundColor: FreeShowTheme.colors.secondary,
-    paddingHorizontal: FreeShowTheme.spacing.xl,
-    paddingVertical: FreeShowTheme.spacing.md,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    marginTop: FreeShowTheme.spacing.xl,
-  },
-  connectButtonText: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-  },
-  section: {
-    marginBottom: FreeShowTheme.spacing.xl * 1.5,
-  },
-  sectionTitle: {
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
-    marginBottom: FreeShowTheme.spacing.lg,
-  },
-  controlRow: {
-    flexDirection: 'row',
-    gap: FreeShowTheme.spacing.lg,
-  },
-  controlButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: FreeShowTheme.spacing.xl,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    gap: FreeShowTheme.spacing.sm,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-  },
-  controlButtonText: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-  },
-  previousButton: {
-    backgroundColor: '#FF851B',
-  },
-  nextButton: {
-    backgroundColor: FreeShowTheme.colors.secondary,
-  },
-  projectButton: {
-    backgroundColor: '#007bff',
-  },
-  advancedButton: {
-    backgroundColor: '#333',
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    padding: FreeShowTheme.spacing.lg,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-  },
-  advancedButtonDisabled: {
-    backgroundColor: '#6c757d',
-    opacity: 0.6,
-  },
-  advancedButtonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  advancedButtonTextContainer: {
-    flex: 1,
-    marginLeft: FreeShowTheme.spacing.lg,
-    marginRight: FreeShowTheme.spacing.md,
-  },
-  advancedButtonTitle: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '600',
-    marginBottom: FreeShowTheme.spacing.xs,
-  },
-  advancedButtonSubtitle: {
-    color: 'rgba(255, 255, 255, 0.8)',
-    fontSize: FreeShowTheme.fontSize.sm,
-  },
-  bottomSection: {
-    padding: FreeShowTheme.spacing.lg,
-    borderTopWidth: 1,
-    borderTopColor: FreeShowTheme.colors.primaryLighter,
-  },
-  clearAllButton: {
-    backgroundColor: '#dc3545',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: FreeShowTheme.spacing.lg,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    gap: FreeShowTheme.spacing.sm,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-  },
-  clearAllButtonDisabled: {
-    backgroundColor: '#6c757d',
-    opacity: 0.6,
-  },
-  clearAllButtonText: {
-    color: 'white',
-    fontSize: FreeShowTheme.fontSize.md,
-    fontWeight: '600',
-  },
-  loadingOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: 'rgba(0, 0, 0, 0.3)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  fullScreenButton: {
-    padding: FreeShowTheme.spacing.sm,
-  },
-  fullscreenHint: {
-    position: 'absolute',
-    top: 40,
-    left: 20,
-    right: 20,
-    zIndex: 1000,
-  },
-  hintContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.8)',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: 8,
-    gap: 8,
-  },
-  hintText: {
-    color: FreeShowTheme.colors.text,
-    fontSize: 14,
-    flex: 1,
-  },
-  corner: {
-    position: 'absolute',
-    width: 60,
-    height: 60,
-    backgroundColor: 'transparent',
-    zIndex: 999,
-  },
-  topLeft: {
-    top: 0,
-    left: 0,
-  },
-  topRight: {
-    top: 0,
-    right: 0,
-  },
-  bottomLeft: {
-    bottom: 0,
-    left: 0,
-  },
-  bottomRight: {
-    bottom: 0,
-    right: 0,
-  },
-  cornerFeedback: {
-    backgroundColor: FreeShowTheme.colors.secondary + '30',
-    borderRadius: 8,
-  },
+  container: { flex: 1, backgroundColor: tokens.color.ground },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 12 },
+  iconButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: tokens.color.surface2, alignItems: 'center', justifyContent: 'center' },
+  title: { fontSize: 20, fontWeight: 'bold', color: tokens.color.ink },
+  content: { flex: 1, paddingHorizontal: 16, paddingTop: 8 },
+  centerContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
+  groupLabel: { fontSize: 15, fontWeight: 'bold', color: tokens.color.inkDim, marginHorizontal: 4, marginBottom: 10 },
+  groupCard: { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, overflow: 'hidden' },
+  divider: { height: StyleSheet.hairlineWidth, backgroundColor: tokens.color.line, marginHorizontal: 16 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, minHeight: 64 },
+  rowTV: { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface },
+  rowLabel: { flex: 1, fontSize: 16, fontWeight: 'bold', color: tokens.color.ink, paddingRight: 8 },
+  rowLabelDim: { flex: 1, fontSize: 14, lineHeight: 20, color: tokens.color.inkDim },
+  loadingOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0, 0, 0, 0.3)', justifyContent: 'center', alignItems: 'center' },
+  fullscreenHint: { position: 'absolute', top: 40, left: 20, right: 20, zIndex: 1000 },
+  hintContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: tokens.color.surface2, paddingHorizontal: 16, paddingVertical: 12, borderRadius: tokens.radius.card, gap: 8 },
+  hintText: { color: tokens.color.ink, fontSize: 14, flex: 1 },
+  corner: { position: 'absolute', width: 60, height: 60, backgroundColor: 'transparent', zIndex: 999 },
+  topLeft: { top: 0, left: 0 },
+  topRight: { top: 0, right: 0 },
+  bottomLeft: { bottom: 0, left: 0 },
+  bottomRight: { bottom: 0, right: 0 },
+  cornerFeedback: { backgroundColor: tokens.color.accent + '30', borderRadius: 8 },
 });
 
-export default APIScreen; 
+export default APIScreen;

@@ -17,7 +17,8 @@ export interface AppSettings {
 export interface ConnectionHistory {
   id: string; // Now just the IP address
   host: string; // IP address
-  nickname?: string; // User-friendly nickname/display name
+  nickname?: string; // User-chosen nickname (always wins)
+  name?: string; // Computer name learned from discovery (fallback when no nickname)
   lastUsed: string; // ISO date string
   successfulConnections: number;
   showPorts?: { // Interface port configs stored per IP
@@ -112,6 +113,7 @@ export class SettingsRepository {
     try {
       const history = await this.getConnectionHistory();
       const existingIndex = history.findIndex(item => item.host === host);
+      const learnedName = nickname && nickname !== host ? nickname : undefined;
 
       // Preserve existing ports if connection already in history; use defaults for new
       const defaultPorts = configService.getDefaultShowPorts();
@@ -136,14 +138,14 @@ export class SettingsRepository {
           ...history[existingIndex],
           lastUsed: new Date().toISOString(),
           successfulConnections: history[existingIndex].successfulConnections + 1,
-          nickname: nickname || history[existingIndex].nickname || host,
+          name: learnedName || history[existingIndex].name,
           showPorts: portsToStore,
         };
       } else {
         const newEntry: ConnectionHistory = {
           id: host,
           host,
-          nickname: nickname || host, // Default nickname to hostname/IP
+          name: learnedName,
           lastUsed: new Date().toISOString(),
           successfulConnections: 1,
           showPorts: portsToStore,
@@ -177,13 +179,13 @@ export class SettingsRepository {
       if (existingIndex >= 0) {
         history[existingIndex] = {
           ...history[existingIndex],
-          nickname: nickname.trim() || history[existingIndex].host,
+          nickname: nickname.trim() && nickname.trim() !== history[existingIndex].host ? nickname.trim() : undefined,
         };
 
         await this.setConnectionHistory(history);
         ErrorLogger.info('Updated connection nickname', this.logContext, {
           hostId,
-          nickname: nickname.trim() || history[existingIndex].host
+          nickname: history[existingIndex].nickname
         });
       } else {
         throw new Error(`Connection with ID ${hostId} not found in history`);
