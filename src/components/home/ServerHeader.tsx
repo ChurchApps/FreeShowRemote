@@ -1,4 +1,4 @@
-import { CaretRight, Plugs, WarningCircle } from 'phosphor-react-native';
+import { ArrowClockwise, CaretRight, Plugs, WarningCircle } from 'phosphor-react-native';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Text, View } from 'react-native';
@@ -7,7 +7,6 @@ import { tokens } from '../../theme/tokens';
 import { deviceKind } from '../../utils/deviceKind';
 import { getDeviceType } from '../../utils/navigationUtils';
 import DeviceIcon from '../DeviceIcon';
-import PillButton from '../PillButton';
 import PressScale from '../PressScale';
 import TVFocusable from '../TVFocusable';
 
@@ -137,12 +136,10 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
       : t('home.notConnected');
 
   const stateSubtitle = showError
-    ? connectionHost ?? t('interfaceScreen.notConnectedSubtitle')
+    ? t('common.tryAgain', { defaultValue: 'Try again' })
     : isConnecting
       ? connectionHost ?? t('interfaceScreen.establishingConnection')
       : t('interfaceScreen.notConnectedSubtitle');
-
-  const retryLabel = t('common.tryAgain', { defaultValue: 'Try again' });
 
   const stateBody = (
     <View style={rowStyle}>
@@ -169,11 +166,7 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
         </Text>
       </View>
       {showError && onRetry ? (
-        isTV ? (
-          <Text style={{ fontSize: px(16), fontWeight: '700', color: tokens.color.ink }}>{retryLabel}</Text>
-        ) : (
-          <PillButton label={retryLabel} onPress={onRetry} />
-        )
+        <ArrowClockwise size={px(22)} color={tokens.color.inkDim} weight="bold" />
       ) : (
         <CaretRight size={px(22)} color={tokens.color.inkFaint} weight="bold" />
       )}
@@ -210,7 +203,7 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
 
   return (
     <PressScale
-      onPress={isConnected ? onDisconnect : isConnecting ? onCancelConnect : onPressConnect}
+      onPress={isConnected ? onDisconnect : isConnecting ? onCancelConnect : showError && onRetry ? onRetry : onPressConnect}
       onLongPress={isConnected ? onEditName : undefined}
       delayLongPress={450}
       style={shellStyle}
