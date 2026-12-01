@@ -190,7 +190,9 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
   };
 
   const handleClose = () => {
-    navigation.goBack();
+    ScreenOrientation.unlockAsync().catch(() => undefined);
+    if (navigation.canGoBack()) navigation.goBack();
+    else navigation.navigate('Main');
   };
 
   const fail = (message: string) => {

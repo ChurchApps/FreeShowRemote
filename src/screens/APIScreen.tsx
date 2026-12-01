@@ -109,7 +109,8 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
   };
 
   const handleClose = () => {
-    navigation.goBack();
+    if (navigation.canGoBack()) navigation.goBack();
+    else navigation.navigate('Main');
   };
 
   const handleCornerDoubleTap = () => {

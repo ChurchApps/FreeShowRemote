@@ -59,7 +59,7 @@
     "android": {
       "icon": "./assets/icon.png",
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": true,
+      "predictiveBackGestureEnabled": false,
       "splash": {
         "image": "./assets/splash.png",
         "resizeMode": "contain",

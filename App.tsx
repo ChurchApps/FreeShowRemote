@@ -405,6 +405,7 @@ export default Sentry.wrap(function App() {
         <AppContextProvider navigation={navigationRef} quickActionRef={quickActionRef}>
           <NavigationContainer ref={navigationRef} theme={FreeShowNavigationTheme}>
             <Stack.Navigator
+              detachInactiveScreens={false}
               screenOptions={{
                 headerShown: false,
                 animation: 'none',
