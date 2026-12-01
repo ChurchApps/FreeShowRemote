@@ -50,7 +50,11 @@
     "invalidAddress": "Enter a valid address, like 192.168.1.20",
     "invalidPort": "Check the interface ports and try again",
     "noInterfaces": "Turn on at least one interface port",
-    "connectFailed": "Couldn't connect. Check the address and that FreeShow is open."
+    "connectFailed": "Couldn't connect. Check the address and that FreeShow is open.",
+    "copy": "Copy",
+    "rename": "Rename",
+    "shareLabel": "Share connection",
+    "shareHint": "QR code"
   },
   "connectStatus": {
     "connected": "Connected",
@@ -85,7 +89,7 @@
   "interfaceScreen": {
     "availableInterfaces": "Available Interfaces",
     "notConnectedTitle": "Not Connected",
-    "notConnectedSubtitle": "Connect to FreeShow to access interfaces",
+    "notConnectedSubtitle": "Tap to connect to FreeShow",
     "connectToFreeShow": "Connect to FreeShow",
     "connectingTitle": "Connecting",
     "establishingConnection": "Establishing connection to FreeShow",

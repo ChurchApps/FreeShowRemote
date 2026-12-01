@@ -417,6 +417,7 @@ export default Sentry.wrap(function App() {
               <Stack.Screen
                 name="WebView"
                 options={{
+                  animation: 'slide_from_bottom',
                   presentation: 'modal',
                   headerShown: false,
                   gestureEnabled: true,
@@ -432,6 +433,7 @@ export default Sentry.wrap(function App() {
               <Stack.Screen
                 name="APIScreen"
                 options={{
+                  animation: 'slide_from_bottom',
                   presentation: 'modal',
                   headerShown: false,
                   gestureEnabled: true,

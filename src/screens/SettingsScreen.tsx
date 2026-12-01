@@ -382,7 +382,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
   return (
     <>
       {isPhone
-        ? renderContent({ scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 12, padBottom: 120 })
+        ? renderContent({ scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 28, padBottom: 120 })
         : renderContent(getWideLayout())}
 
       <Modal visible={showLaunchPicker} transparent={true} animationType="fade" onRequestClose={() => setShowLaunchPicker(false)}>

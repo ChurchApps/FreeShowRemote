@@ -90,6 +90,9 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
   const [status, setStatus] = useState<LoadStatus>('loading');
   const [errorMessage, setErrorMessage] = useState('');
   const [attempt, setAttempt] = useState(0);
+  // Interfaces stay mounted once opened, so switching back is instant.
+  const [visited, setVisited] = useState<string[]>(url ? [url] : []);
+  const loadedRef = useRef(new Set<string>());
   const progressRef = useRef(0);
   const [isFullScreen, setIsFullScreen] = useState(initialFullscreen);
   const [currentOrientation, setCurrentOrientation] = useState<ScreenOrientation.Orientation>(ScreenOrientation.Orientation.PORTRAIT_UP);
@@ -132,7 +135,12 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
 
   // Every new page or retry starts a fresh load, and a watchdog guarantees the overlay goes away.
   useEffect(() => {
-    if (showId === 'api') return;
+    if (showId === 'api' || !url) return;
+    setVisited(v => (v.includes(url) ? v : [...v, url]));
+    if (loadedRef.current.has(url)) {
+      setStatus('ready');
+      return;
+    }
     progressRef.current = 0;
     setStatus('loading');
     setErrorMessage('');
@@ -162,6 +170,19 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
     });
   }, [status, overlay]);
 
+  // Once the page in front is ready, warm up the other interfaces one at a time so the switcher is instant.
+  useEffect(() => {
+    if (status !== 'ready' || !connectionHost || !currentShowPorts) return;
+    const others = (['remote', 'stage', 'control', 'output'] as const)
+      .map(id => currentShowPorts[id])
+      .filter(port => port > 0)
+      .map(port => `http://${connectionHost}:${port}`);
+    const timers = others.map((pageUrl, i) =>
+      setTimeout(() => setVisited(v => (v.includes(pageUrl) ? v : [...v, pageUrl])), 800 + i * 1500)
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [status, connectionHost, currentShowPorts]);
+
   const handleRetry = () => setAttempt(a => a + 1);
 
   const handleToggleFullScreen = () => {
@@ -177,8 +198,9 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
     setStatus('error');
   };
 
-  const handleReady = () => {
-    setStatus(prev => (prev === 'error' ? prev : 'ready'));
+  const handleReady = (pageUrl: string) => {
+    loadedRef.current.add(pageUrl);
+    if (pageUrl === url) setStatus(prev => (prev === 'error' ? prev : 'ready'));
   };
 
   const handleRotateScreen = async () => {
@@ -337,23 +359,24 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
           <APIScreen navigation={navigation} route={{ params: { title: 'API', showId: 'api' } }} embedded />
         ) : (
           <>
+            {visited.map(pageUrl => (
             <WebView
-              key={`${url}-${attempt}`}
-              source={{ uri: url as string }}
-              style={styles.webView}
+              key={`${pageUrl}-${pageUrl === url ? attempt : 0}`}
+              source={{ uri: pageUrl }}
+              style={[styles.webView, pageUrl !== url && { display: 'none' }]}
               onLoadProgress={e => {
-                progressRef.current = e.nativeEvent.progress;
-                if (e.nativeEvent.progress >= 0.9) handleReady();
+                if (pageUrl === url) progressRef.current = e.nativeEvent.progress;
+                if (e.nativeEvent.progress >= 0.9) handleReady(pageUrl);
               }}
-              onLoadEnd={handleReady}
+              onLoadEnd={() => handleReady(pageUrl)}
               onError={e => {
                 const d = (e.nativeEvent.description || '').toLowerCase();
-                fail(/timed out|timeout/.test(d)
+                if (pageUrl === url) fail(/timed out|timeout/.test(d)
                   ? 'FreeShow is taking too long to answer. It may be busy or on another network.'
                   : "Make sure FreeShow is open on your computer and you're on the same Wi-Fi.");
               }}
               onHttpError={e => {
-                if (stripSlash(e.nativeEvent.url) === stripSlash(url)) {
+                if (pageUrl === url && stripSlash(e.nativeEvent.url) === stripSlash(url)) {
                   fail(e.nativeEvent.statusCode === 404
                     ? 'This page is not available. Check that the interface is turned on in FreeShow.'
                     : 'FreeShow ran into a problem loading this page. Try again in a moment.');
@@ -367,6 +390,7 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
               mixedContentMode="always"
               allowsFullscreenVideo={true}
             />
+            ))}
 
             {overlayMounted && status !== 'error' && (
               <Animated.View style={[styles.overlay, { opacity: overlay }]} pointerEvents="none">

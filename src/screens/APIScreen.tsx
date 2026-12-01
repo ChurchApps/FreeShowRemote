@@ -63,6 +63,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
   const socketRef = useRef<Socket | null>(null);
   const connectionErrorTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasShownErrorRef = useRef<boolean>(false);
+  const [connectFailed, setConnectFailed] = useState(false);
   const [errorModal, setErrorModal] = useState<{visible: boolean, title: string, message: string, onRetry?: () => void}>({
     visible: false,
     title: '',
@@ -161,6 +162,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
       socketRef.current.on('connect', () => {
         ErrorLogger.info('FreeShow Remote connected successfully', 'APIScreen');
         setSocketConnected(true);
+        setConnectFailed(false);
         
         if (connectionErrorTimeoutRef.current) {
           clearTimeout(connectionErrorTimeoutRef.current);
@@ -180,16 +182,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
           connectionErrorTimeoutRef.current = setTimeout(() => {
             if (!socketConnected && !hasShownErrorRef.current) {
               hasShownErrorRef.current = true;
-              setErrorModal({
-                visible: true,
-                title: 'Connection Failed',
-                message: "Couldn't reach the FreeShow API. Make sure FreeShow is open, its API is turned on, and you're on the same Wi-Fi.",
-                onRetry: () => {
-                  hasShownErrorRef.current = false;
-                  setErrorModal({visible: false, title: '', message: ''});
-                  connectWebSocket();
-                }
-              });
+              setConnectFailed(true);
             }
           }, 3000);
         }
@@ -340,6 +333,29 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
       <SafeAreaView style={styles.container} edges={['left', 'right']}>
         {renderHeader()}
         {renderEmpty(Gear, 'The API is switched off', 'Turn on the API in FreeShow, then reconnect.', 'Reconnect')}
+      </SafeAreaView>
+    );
+  }
+
+  if (connectFailed && !socketConnected) {
+    return (
+      <SafeAreaView style={styles.container} edges={['left', 'right']}>
+        {renderHeader()}
+        <View style={{ flex: 1, justifyContent: 'center' }}>
+          <StateView
+            icon={WifiSlash}
+            title="Can't reach the API"
+            body="Make sure FreeShow is open, its API is on, and you're on the same Wi-Fi."
+            actionLabel="Try again"
+            onAction={() => {
+              hasShownErrorRef.current = false;
+              setConnectFailed(false);
+              connectWebSocket();
+            }}
+            secondaryLabel="Back"
+            onSecondary={() => navigation.goBack()}
+          />
+        </View>
       </SafeAreaView>
     );
   }

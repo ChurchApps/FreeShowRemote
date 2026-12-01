@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { tokens } from '../../theme/tokens';
 
-export const BAND_BODY = 60;
+export const BAND_BODY = 74;
 /** How far the computer card sits over the band's bottom edge. */
 export const BAND_OVERLAP = 42;
 
@@ -25,7 +25,7 @@ const HomeBand: React.FC<HomeBandProps> = ({ title }) => {
         accessibilityIgnoresInvertColors
       />
       <View style={styles.dim} />
-      <View style={[styles.row, { paddingTop: insets.top + 8 }]}>
+      <View style={[styles.row, { paddingTop: insets.top + 22 }]}>
         <Image source={require('../../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
         <Text style={styles.title} accessibilityRole="header">
           {title}

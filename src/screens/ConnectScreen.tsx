@@ -1,5 +1,6 @@
 import Constants from 'expo-constants';
-import { Info, Keyboard, PencilSimple, QrCode, Trash } from 'phosphor-react-native';
+import { Copy, Info, Keyboard, PencilSimple, QrCode, Trash } from 'phosphor-react-native';
+import * as Clipboard from 'expo-clipboard';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -10,6 +11,7 @@ import {
   StyleSheet,
   Text,
   View,
+  Switch,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import ConfirmationModal from '../components/ConfirmationModal';
@@ -74,10 +76,14 @@ const InfoRow: React.FC<{
   value?: string;
   valueColor?: string;
   left?: React.ReactNode;
+  /** Replaces the value on the right, e.g. a switch. */
+  right?: React.ReactNode;
+  /** Small pill on the right that says what pressing the row does. */
+  action?: { label: string; icon: React.ReactNode };
   onPress?: () => void;
   scale: number;
   tv: boolean;
-}> = ({ title, detail, value, valueColor = tokens.color.inkDim, left, onPress, scale, tv }) => {
+}> = ({ title, detail, value, valueColor = tokens.color.inkDim, left, right, action, onPress, scale, tv }) => {
   const px = (n: number) => Math.round(n * scale);
   const content = (
     <>
@@ -87,6 +93,23 @@ const InfoRow: React.FC<{
         {!!detail && <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{detail}</Text>}
       </View>
       {!!value && <Text style={{ fontSize: px(15), fontWeight: 'bold', color: valueColor, flexShrink: 1, textAlign: 'right' }}>{value}</Text>}
+      {right}
+      {action && (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: px(6),
+            height: px(34),
+            paddingHorizontal: px(12),
+            borderRadius: tokens.radius.pill,
+            backgroundColor: tokens.color.surface2,
+          }}
+        >
+          {action.icon}
+          <Text style={{ fontSize: px(14), fontWeight: 'bold', color: tokens.color.ink }}>{action.label}</Text>
+        </View>
+      )}
     </>
   );
   const style = {
@@ -924,6 +947,21 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const { isTV } = getDeviceType();
   const isPhone = isPhoneLayout();
 
+  const toggleInterface = async (id: string, on: boolean) => {
+    if (!currentShowPorts) return;
+    const next = { ...currentShowPorts } as Record<string, number>;
+    next[id] = on ? 0 : (configService.getDefaultShowPorts() as unknown as Record<string, number>)[id];
+    if (!Object.values(next).some(port => port > 0)) {
+      showError(t('modals.disableInterface.cannotDisable'), t('modals.disableInterface.cannotDisableMessage'));
+      return;
+    }
+    try {
+      await actions.updateShowPorts(next as typeof currentShowPorts);
+    } catch {
+      showError(t('common.error'), t(on ? 'errors.failedToDisableInterface' : 'errors.failedToEnableInterface'));
+    }
+  };
+
   const renderConnectedContent = (options: {
     scale: number;
     tv: boolean;
@@ -978,11 +1016,24 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
                   scale={scale}
                   tv={tv}
                   title={title}
-                  detail={on ? String(show.port) : undefined}
+                  detail={on ? String(show.port) : t('connectScreen.off')}
                   left={<InterfaceTile id={show.id} size={px(36)} />}
-                  value={on ? t('connectScreen.on') : t('connectScreen.off')}
-                  valueColor={on ? tokens.color.ink : tokens.color.inkFaint}
-                  onPress={on ? () => navigationHandlers.handleShowSelect(show) : undefined}
+                  right={
+                    tv ? (
+                      <Text style={{ fontSize: px(15), fontWeight: 'bold', color: on ? tokens.color.ink : tokens.color.inkFaint }}>
+                        {on ? t('connectScreen.on') : t('connectScreen.off')}
+                      </Text>
+                    ) : (
+                      <Switch
+                        value={on}
+                        onValueChange={() => toggleInterface(show.id, on)}
+                        trackColor={{ false: tokens.color.surface2, true: tokens.color.accent }}
+                        thumbColor="#ffffff"
+                        accessibilityLabel={title}
+                      />
+                    )
+                  }
+                  onPress={tv ? () => toggleInterface(show.id, on) : on ? () => navigationHandlers.handleShowSelect(show) : undefined}
                 />
               );
             })}
@@ -990,16 +1041,32 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
           {groupLabel(t('connectScreen.connection'))}
           <InfoGroup scale={scale} tv={tv}>
-            <InfoRow scale={scale} tv={tv} title={t('connectScreen.address')} value={connectionHost ?? ''} />
+            <InfoRow
+              scale={scale}
+              tv={tv}
+              title={t('connectScreen.address')}
+              value={connectionHost ?? ''}
+              valueColor={tokens.color.ink}
+              action={{ label: t('connectScreen.copy'), icon: <Copy size={px(16)} color={tokens.color.ink} weight="bold" /> }}
+              onPress={() => connectionHost && Clipboard.setStringAsync(connectionHost)}
+            />
             <InfoRow
               scale={scale}
               tv={tv}
               title={t('connectScreen.nameLabel')}
               value={hasName ? connectionName!.trim() : t('connectScreen.notSet')}
               valueColor={hasName ? tokens.color.ink : tokens.color.inkFaint}
+              action={{ label: t('connectScreen.rename'), icon: <PencilSimple size={px(16)} color={tokens.color.ink} weight="bold" /> }}
               onPress={handleEditConnectionName}
             />
-            <InfoRow scale={scale} tv={tv} title={t('common.share')} onPress={() => setShowShareQR(true)} />
+            <InfoRow
+              scale={scale}
+              tv={tv}
+              title={t('connectScreen.shareLabel')}
+              value={t('connectScreen.shareHint')}
+              action={{ label: t('common.share'), icon: <QrCode size={px(16)} color={tokens.color.ink} weight="bold" /> }}
+              onPress={() => setShowShareQR(true)}
+            />
           </InfoGroup>
 
           <View style={{ alignItems: 'center', marginTop: px(28) }}>
@@ -1016,7 +1083,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     );
   };
 
-  const phoneLayout = { scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 12, padBottom: 120 };
+  const phoneLayout = { scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 28, padBottom: 120 };
   const connectedContent = isConnected ? renderConnectedContent(isPhone ? phoneLayout : getWideLayout()) : null;
 
   const connectionForm = (
@@ -1150,12 +1217,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           showsVerticalScrollIndicator={false}
         >
           <ScreenTitle title={t('navigation.connect')} scale={scale} tv={tv} />
-
-          {isConnecting && (
-            <Text style={{ fontSize: px(13), color: tokens.color.inkDim, marginHorizontal: px(4), marginTop: -px(10), marginBottom: px(12) }}>
-              {t('connectStatus.attemptingToConnect')}
-            </Text>
-          )}
 
           <ScanCard
             state={phoneScanState}
