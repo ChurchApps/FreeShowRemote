@@ -246,7 +246,8 @@ export class FreeShowService implements IFreeShowService {
     }
   }
 
-  async reconnect(): Promise<void> {
+  async reconnect(manual = false): Promise<void> {
+    if (manual) this.currentReconnectionAttempt = 0;
     if (!this.currentHost || !this.currentPort) {
       throw new FreeShowConnectionError(
         'Cannot reconnect: no previous connection information',

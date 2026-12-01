@@ -881,7 +881,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         lastError: null,
       }));
 
-      await service.reconnect();
+      await service.reconnect(true);
       return true;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Reconnection failed';
