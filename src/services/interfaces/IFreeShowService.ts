@@ -16,7 +16,7 @@ export interface IFreeShowServiceConfig {
 export interface IFreeShowService {
   connect(host: string, port?: number, nickname?: string): Promise<void>;
   disconnect(): Promise<void>;
-  reconnect(): Promise<void>;
+  reconnect(manual?: boolean): Promise<void>;
 
   isConnected(): boolean;
   getConnectionInfo(): any;
