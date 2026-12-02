@@ -118,42 +118,15 @@ function SplashGate({ ready, children }: { ready: boolean; children: React.React
   );
 }
 
-/** One screen of the tab set: stays mounted. The incoming pane glides up over the outgoing one, which is hidden once covered. */
+/** One screen of the tab set: stays mounted and switches instantly, with no transition. */
 function TabPane({ active, children }: { active: boolean; children: React.ReactNode }) {
-  const progress = useRef(new Animated.Value(active ? 1 : 0)).current;
-  const [shown, setShown] = useState(active);
-  const first = useRef(true);
-
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    if (active) {
-      setShown(true);
-      progress.setValue(0);
-      Animated.timing(progress, { toValue: 1, duration: 240, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
-    } else {
-      const timer = setTimeout(() => setShown(false), 260);
-      return () => clearTimeout(timer);
-    }
-  }, [active, progress]);
-
   return (
-    <Animated.View
+    <View
       pointerEvents={active ? 'auto' : 'none'}
-      style={[
-        StyleSheet.absoluteFill,
-        {
-          zIndex: active ? 1 : 0,
-          display: shown || active ? 'flex' : 'none',
-          opacity: active ? progress : 1,
-          transform: [{ translateY: active ? progress.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) : 0 }],
-        },
-      ]}
+      style={[StyleSheet.absoluteFill, { zIndex: active ? 1 : 0, display: active ? 'flex' : 'none' }]}
     >
       {children}
-    </Animated.View>
+    </View>
   );
 }
 

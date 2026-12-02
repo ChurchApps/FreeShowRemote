@@ -1,10 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { tokens } from '../theme/tokens';
-import CrossfadeText from './CrossfadeText';
 
 /** Height of the header below the status bar. Screens size themselves against this. */
 export const GLOBAL_HEADER_BODY = 64;
@@ -19,7 +18,7 @@ const TITLES: Record<string, 'app.name' | 'navigation.connect' | 'navigation.set
 
 /**
  * The phone's persistent header. It stays put while screens scroll underneath its curved panel and
- * only its title changes (a quick crossfade), so switching tabs never moves the chrome.
+ * only its title changes (instantly), so switching tabs never moves the chrome.
  */
 export const GlobalHeader: React.FC<{ route: string }> = ({ route }) => {
   const { t } = useTranslation();
@@ -30,9 +29,9 @@ export const GlobalHeader: React.FC<{ route: string }> = ({ route }) => {
     <View style={[styles.header, { paddingTop: insets.top, height: insets.top + GLOBAL_HEADER_BODY }]}>
       <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
       <View style={styles.titleSlot}>
-        <CrossfadeText contentKey={title} numberOfLines={1} style={styles.title}>
+        <Text numberOfLines={1} accessibilityRole="header" style={styles.title}>
           {title}
-        </CrossfadeText>
+        </Text>
       </View>
     </View>
   );

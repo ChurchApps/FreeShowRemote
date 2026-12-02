@@ -236,7 +236,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   }
   useEffect(() => {
     if (!settling) return;
-    const timer = setTimeout(() => setSettling(false), 600);
+    const timer = setTimeout(() => setSettling(false), 250);
     return () => clearTimeout(timer);
   }, [settling]);
 
