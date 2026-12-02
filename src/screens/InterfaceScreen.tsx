@@ -21,7 +21,7 @@ import EditNicknameModal from '../components/EditNicknameModal';
 import EnableInterfaceModal from '../components/EnableInterfaceModal';
 import ErrorModal from '../components/ErrorModal';
 import { GLOBAL_HEADER_BODY } from '../components/GlobalHeader';
-import ServerHeader from '../components/home/ServerHeader';
+import ServerHeader, { SERVER_HEADER_HEIGHT } from '../components/home/ServerHeader';
 import Reveal from '../components/Reveal';
 import ShowCard from '../components/home/ShowCard';
 import { TV_RAIL_WIDTH } from '../components/TvRail';
@@ -80,7 +80,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   const phoneCardWidth = (windowWidth - 32 - 12) / 2;
 
   // Phone: size everything from the window so four cards, the API row and the tab bar fit without scrolling.
-  const PHONE_HEADER_H = 84;
+  const PHONE_HEADER_H = SERVER_HEADER_HEIGHT;
   const PHONE_API_H = 108;
   const phoneFixed = insets.top + GLOBAL_HEADER_BODY + 24 + PHONE_HEADER_H + 12 + 12 + 12 + PHONE_API_H + insets.bottom + 108;
   const phoneCardHeight = Math.round(Math.min(244, Math.max(130, (windowHeight - phoneFixed) / 2)));

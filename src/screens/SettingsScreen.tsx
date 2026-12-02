@@ -114,10 +114,12 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
 }) => {
   const items = React.Children.toArray(children);
   const radius = Math.round(tokens.radius.card * scale);
+  // On the phone the header already names the page and each row explains itself, so groups are just spaced cards.
+  const showLabel = tv || scale !== 1;
 
   return (
-    <View style={{ marginTop: Math.round(22 * scale) }}>
-      <Text
+    <View style={{ marginTop: showLabel ? Math.round(22 * scale) : 14 }}>
+      {showLabel && <Text
         style={{
           fontSize: Math.round(15 * scale),
           fontWeight: 'bold',
@@ -127,7 +129,7 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
         }}
       >
         {label}
-      </Text>
+      </Text>}
       <View style={tv ? { gap: Math.round(10 * scale) } : { borderRadius: radius, backgroundColor: tokens.color.surface, overflow: 'hidden' }}>
         {items.map((child, index) => (
           <React.Fragment key={index}>
@@ -382,7 +384,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
   return (
     <>
       {isPhone
-        ? renderContent({ scale: 1, tv: false, padH: 16, padTop: 24, padBottom: 120 })
+        ? renderContent({ scale: 1, tv: false, padH: 16, padTop: 10, padBottom: 120 })
         : renderContent(getWideLayout())}
 
       <SheetModal

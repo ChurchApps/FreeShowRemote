@@ -24,12 +24,15 @@ interface ServerHeaderProps {
   onDisconnect: () => void;
   /** Layout scale; TV uses ~1.5 so text reads at ten feet. */
   scale?: number;
-  /** Card height in px (already scaled); defaults to 100 * scale. */
+  /** Card height in px (already scaled); defaults to SERVER_HEADER_HEIGHT * scale. */
   height?: number;
   hasTVPreferredFocus?: boolean;
 }
 
 /** Soft opacity pulse, only while `active`. */
+/** Shared by Home and Connect so the card is the same size on both. */
+export const SERVER_HEADER_HEIGHT = 84;
+
 const usePulse = (active: boolean) => {
   const value = useRef(new Animated.Value(1)).current;
   useEffect(() => {
@@ -175,7 +178,7 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
 
   const radius = Math.round(tokens.radius.panel * scale);
   const shellStyle = {
-    height: height ?? px(100),
+    height: height ?? px(SERVER_HEADER_HEIGHT),
     borderRadius: radius,
     borderWidth: 1,
     borderColor: tokens.color.line,
