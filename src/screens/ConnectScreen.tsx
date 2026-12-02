@@ -517,12 +517,14 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         stage: service.ports?.stage || 0,
         control: service.ports?.control || 0,
         output: service.ports?.output || 0,
-        // FreeShow doesn't advertise its API, so it is simply on at the default port. The API screen reports if it can't be reached.
-        api: configService.getNetworkConfig().defaultPort,
+        api: 0, // FreeShow doesn't advertise its API; it is probed below.
       };
 
       const defaultApiPort = configService.getNetworkConfig().defaultPort;
       const nameToUse = history.find(h => ips.includes(h.host))?.nickname || service.name;
+
+      // Ask the Socket.IO handshake whether the API is on, in parallel with connecting.
+      const apiProbe = interfacePingService.pingApi(host, defaultApiPort);
 
       let connected: boolean;
       if (ips.length > 1) {
@@ -536,6 +538,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       }
 
       if (connected) {
+        if ((await apiProbe).isReachable) discoveredPorts.api = defaultApiPort;
+
         try {
           await updateShowPorts(discoveredPorts);
         } catch (error) {

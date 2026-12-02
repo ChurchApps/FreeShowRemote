@@ -76,6 +76,35 @@ export class InterfacePingService {
   }
 
   /**
+   * Ask a Socket.IO server whether it is really there. FreeShow's API is Socket.IO, so its handshake
+   * endpoint answers with a session id when the API is on and nothing at all when it is off.
+   */
+  async pingApi(host: string, port: number): Promise<PortPingResult> {
+    const startTime = Date.now();
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+    try {
+      const response = await fetch(`http://${host}:${port}/socket.io/?EIO=4&transport=polling`, {
+        signal: controller.signal,
+        headers: { 'Cache-Control': 'no-cache' },
+      });
+      const body = await response.text();
+      const isReachable = response.ok && body.startsWith('0');
+      return { port, isReachable, responseTime: Date.now() - startTime, reason: isReachable ? undefined : 'http' };
+    } catch (error) {
+      return {
+        port,
+        isReachable: false,
+        responseTime: Date.now() - startTime,
+        reason: pingReason(error),
+        error: error instanceof Error ? error.message : String(error),
+      };
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+
+  /**
    * Validate interface ports by testing their connectivity
    * Returns actual reachability - disables unreachable interfaces
    */
@@ -89,15 +118,14 @@ export class InterfacePingService {
     const finalPorts = { ...ports };
 
     // Test all non-zero ports in parallel for speed
-    // The API isn't an HTTP page and FreeShow doesn't advertise it, so it is never switched off by a probe.
-    const portsToTest = Object.entries(ports).filter(([name, port]) => port > 0 && name !== 'api');
+    const portsToTest = Object.entries(ports).filter(([_, port]) => port > 0);
     
     if (portsToTest.length === 0) {
-      return { ...finalPorts, validatedPorts: [], hasEnabledInterfaces: Object.values(finalPorts).some(port => port > 0) };
+      return { ...finalPorts, validatedPorts: [], hasEnabledInterfaces: false };
     }
     
     const pingPromises = portsToTest.map(([interfaceName, port]) =>
-      this.pingPort(host, port).then(result => ({ interfaceName, result }))
+      (interfaceName === 'api' ? this.pingApi(host, port) : this.pingPort(host, port)).then(result => ({ interfaceName, result }))
     );
 
     const pingResults = await Promise.all(pingPromises);
