@@ -217,7 +217,7 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
 const createStyles = (scale: number) => {
   const px = (value: number) => Math.round(value * scale);
   return StyleSheet.create({
-    textBlock: { height: px(104), alignItems: 'center', paddingHorizontal: px(12), marginTop: px(4) },
+    textBlock: { height: px(92), alignItems: 'center', paddingHorizontal: px(12), marginTop: px(4) },
     title: {
       fontSize: px(28),
       lineHeight: px(34),
@@ -232,9 +232,9 @@ const createStyles = (scale: number) => {
     // Wide enough for "Connect to <name>" so the button never changes size between states.
     buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(320), flexDirection: 'row', gap: px(10) },
     secondary: { width: px(130) },
-    actions: { marginTop: px(22) },
+    actions: { marginTop: px(16) },
     panel: {
-      marginTop: px(24),
+      marginTop: px(16),
       minHeight: px(72) + 2,
       borderRadius: Math.round(tokens.radius.card * scale),
       backgroundColor: 'rgba(255,255,255,0.035)',

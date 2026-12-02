@@ -1,8 +1,8 @@
 /** Base radar geometry at scale 1 (phones). Tablets and TV pass a larger scale. */
 const BASE = {
-  stage: 260,
-  disc: 92,
-  node: 40,
+  stage: 200,
+  disc: 76,
+  node: 36,
   /** Ring diameters as a fraction of the stage. */
   rings: [0.52, 0.76, 1],
 };
@@ -21,8 +21,8 @@ const BASE_SLOTS = [
   { angle: -125, radius: 104 },
   { angle: 88, radius: 86 },
 ].map(({ angle, radius }) => ({
-  x: Math.cos(toRadians(angle)) * radius,
-  y: Math.sin(toRadians(angle)) * radius,
+  x: Math.cos(toRadians(angle)) * radius * 0.78,
+  y: Math.sin(toRadians(angle)) * radius * 0.78,
 }));
 
 export const MAX_NODES = BASE_SLOTS.length;
@@ -30,7 +30,7 @@ export const MAX_NODES = BASE_SLOTS.length;
 /** Faint stars scattered between the rings. Two groups twinkle in antiphase. */
 const BASE_STARS = Array.from({ length: 12 }, (_, index) => {
   const angle = index * 2.4;
-  const radius = 56 + ((index * 37) % 64);
+  const radius = (56 + ((index * 37) % 64)) * 0.78;
   return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius, group: index % 2 };
 });
 

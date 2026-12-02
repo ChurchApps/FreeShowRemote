@@ -303,7 +303,7 @@ function PhoneLayout() {
         style={{ position: 'absolute', top: -150, right: -130, width: 380, height: 380, borderRadius: 190 }}
       />
 
-      <GlobalHeader route={currentRoute} onStatusPress={() => handleNavigate('Connect')} />
+      <GlobalHeader route={currentRoute} />
 
       {/* Curved panel: the header stays put while screens scroll inside it. */}
       <View
@@ -313,8 +313,6 @@ function PhoneLayout() {
           borderTopRightRadius: PANEL_RADIUS,
           overflow: 'hidden',
           backgroundColor: 'rgba(255,255,255,0.045)',
-          borderTopWidth: 1,
-          borderColor: 'rgba(255,255,255,0.16)',
         }}
       >
         <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['left', 'right']}>
