@@ -37,13 +37,13 @@ const parseHex = (hex: string): [number, number, number] => [
   parseInt(hex.slice(5, 7), 16),
 ];
 
-/** Flat blend of an interface colour at 13% over the app ground. */
-const cardBackground = (id: string): string => {
+/** Flat blend of an interface colour over the app ground: 13% on phones, a quieter 8% on TV. */
+const cardBackground = (id: string, amount = 0.13): string => {
   const base = GEL[id] ?? tokens.color.accent;
   const [r, g, b] = parseHex(base);
   const [groundR, groundG, groundB] = parseHex(tokens.color.ground);
   const mix = (channel: number, ground: number) =>
-    Math.round(channel * 0.13 + ground * 0.87)
+    Math.round(channel * amount + ground * (1 - amount))
       .toString(16)
       .padStart(2, '0');
 
@@ -83,7 +83,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
     <>
       <Animated.View
         pointerEvents="none"
-        style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: cardBackground(show.id), opacity: tone }]}
+        style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: cardBackground(show.id, isTV ? 0.08 : 0.13), opacity: tone }]}
       />
       <Animated.View
         style={{

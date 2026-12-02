@@ -53,6 +53,7 @@ const PillButton: React.FC<{
         disabled={disabled}
         hasTVPreferredFocus={hasTVPreferredFocus}
         focusRadius={tokens.radius.pill}
+        ringColor={kind === 'quiet' ? tokens.color.accent : tokens.color.ink}
         containerStyle={grow}
         style={StyleSheet.flatten(style)}
       >

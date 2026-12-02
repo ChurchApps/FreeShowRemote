@@ -205,7 +205,7 @@ function WideLayout() {
     <SplashGate ready={autoConnectExpected !== null}>
     <View style={{ flex: 1, backgroundColor: tokens.color.ground }}>
       <LinearGradient
-        colors={[tokens.color.wallDeep, tokens.color.wallSlate, tokens.color.wallDeep]}
+        colors={[...tokens.color.tvWall]}
         locations={[0, 0.6, 1]}
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />

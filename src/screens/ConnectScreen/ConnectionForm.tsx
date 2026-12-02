@@ -213,7 +213,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
 
       <TVFocusable onPress={() => setShowAdvanced(!showAdvanced)}>
         <TouchableOpacity
-          style={styles.advancedToggle}
+          style={[styles.advancedToggle, getDeviceType().isTV && { paddingHorizontal: 16 }]}
           onPress={() => setShowAdvanced(!showAdvanced)}
           accessibilityRole="button"
           accessibilityLabel={showAdvanced ? "Hide interface ports" : "Show interface ports"}

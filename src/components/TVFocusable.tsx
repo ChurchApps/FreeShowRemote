@@ -16,6 +16,8 @@ interface TVFocusableProps {
   containerStyle?: ViewStyle;
   /** Corner radius of the focus ring, in px. */
   focusRadius?: number;
+  /** Colour of the focus ring; use a light one on top of accent or danger fills. */
+  ringColor?: string;
   /** Scale applied while focused. */
   focusScale?: number;
   delayLongPress?: number;
@@ -37,6 +39,7 @@ const TVFocusable: React.FC<TVFocusableProps> = ({
   disabled = false,
   focusRadius = 18,
   focusScale = 1.04,
+  ringColor = tokens.color.accent,
   delayLongPress,
 }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current;
@@ -99,7 +102,7 @@ const TVFocusable: React.FC<TVFocusableProps> = ({
               bottom: 0,
               borderRadius: focusRadius,
               borderWidth: 3,
-              borderColor: tokens.color.accent,
+              borderColor: ringColor,
             }}
           />
         )}

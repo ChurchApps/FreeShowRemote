@@ -1,14 +1,41 @@
 import { MonitorPlay, SlidersHorizontal } from 'phosphor-react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Text, View } from 'react-native';
+import { Animated, Image, Text, TVFocusGuideView, View } from 'react-native';
 
+import { motion } from '../theme/motion';
 import { tokens } from '../theme/tokens';
 import TVFocusable from './TVFocusable';
 import WifiGlyph from './WifiGlyph';
 
 export const TV_RAIL_WIDTH = 148;
 export const TV_RAIL_EXPANDED = 260;
+
+const LOGO_W = 56;
+const LOGO_H = 42;
+// Centres the logo in the collapsed rail (148 wide, 14 padding each side), so it never moves when the rail opens.
+const LOGO_LEFT = (TV_RAIL_WIDTH - LOGO_W) / 2 - 14;
+
+/** The mark alone while the rail is closed; the name and "Remote" fade in beside it when it opens. */
+const RailBrand: React.FC<{ expanded: boolean }> = ({ expanded }) => {
+  const reveal = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.timing(reveal, { toValue: expanded ? 1 : 0, duration: motion.duration.fast, easing: motion.ease.out, useNativeDriver: true }).start();
+  }, [expanded, reveal]);
+  return (
+    <View style={{ height: 64, justifyContent: 'center', marginBottom: 20 }}>
+      <Image source={require('../../assets/logo.png')} style={{ width: LOGO_W, height: LOGO_H, marginLeft: LOGO_LEFT }} resizeMode="contain" />
+      <Animated.View style={{ position: 'absolute', left: LOGO_LEFT + LOGO_W + 14, opacity: reveal }} pointerEvents="none">
+        <Text style={{ fontSize: 24, fontWeight: '800', color: tokens.color.ink, letterSpacing: -0.4 }} numberOfLines={1}>
+          FreeShow
+        </Text>
+        <Text style={{ fontSize: 16, fontWeight: '600', color: tokens.color.inkDim, marginTop: -2 }} numberOfLines={1}>
+          Remote
+        </Text>
+      </Animated.View>
+    </View>
+  );
+};
 
 interface TvRailProps {
   currentRoute: string;
@@ -19,6 +46,18 @@ interface TvRailProps {
 const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
   const { t } = useTranslation();
   const [expandedRoute, setExpandedRoute] = useState<string | null>(null);
+  // While focus is outside the rail only the current tab can take it, so pressing Left from anywhere lands on the current tab instead of whichever one is nearest.
+  const railFocused = expandedRoute !== null;
+  // Focus moving between two tabs fires blur then focus; wait a beat before deciding the rail lost focus.
+  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const handleFocus = (route: string) => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+    setExpandedRoute(route);
+  };
+  const handleBlur = (route: string) => {
+    if (blurTimer.current) clearTimeout(blurTimer.current);
+    blurTimer.current = setTimeout(() => setExpandedRoute(current => (current === route ? null : current)), 80);
+  };
 
   const items = [
     {
@@ -55,11 +94,9 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
           zIndex: 10,
         }}
       >
-        <View style={{ height: 80, alignItems: 'center', justifyContent: 'center', marginBottom: 20 }}>
-          <Image source={require('../../assets/logo.png')} style={{ width: 96, height: 72 }} resizeMode="contain" />
-        </View>
+        <RailBrand expanded={!!expandedRoute} />
 
-        <View style={{ gap: 10 }}>
+        <TVFocusGuideView autoFocus style={{ gap: 10 }}>
           {items.map(({ route, label, Icon }) => {
             const isActive = currentRoute === route;
             const expanded = expandedRoute === route;
@@ -69,8 +106,8 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
               <TVFocusable
                 key={route}
                 onPress={() => onNavigate(route)}
-                onFocus={() => setExpandedRoute(route)}
-                onBlur={() => setExpandedRoute(current => (current === route ? null : current))}
+                onFocus={() => handleFocus(route)}
+                onBlur={() => handleBlur(route)}
                 hasTVPreferredFocus={isActive}
                 focusRadius={18}
                 style={{
@@ -80,7 +117,7 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   paddingHorizontal: expanded ? 16 : 10,
-                  backgroundColor: isActive ? 'rgba(240,0,140,0.14)' : 'transparent',
+                  backgroundColor: isActive ? 'rgba(255,255,255,0.07)' : 'transparent',
                 }}
               >
                 <View style={{ width: 44, alignItems: 'center', justifyContent: 'center' }}>
@@ -107,7 +144,7 @@ const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
               </TVFocusable>
             );
           })}
-        </View>
+        </TVFocusGuideView>
       </View>
     </View>
   );
