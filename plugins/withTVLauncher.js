@@ -10,7 +10,6 @@ const withTVLauncher = (config) => {
 
     const usesFeatures = androidManifest.manifest['uses-feature'];
 
-    // Touchscreen not required for TV support
     const hasTouchscreen = usesFeatures.some(
       (feature) => feature['$']?.['android:name'] === 'android.hardware.touchscreen'
     );
@@ -23,7 +22,6 @@ const withTVLauncher = (config) => {
       });
     }
 
-    // Leanback not required to indicate TV support
     const hasLeanback = usesFeatures.some(
       (feature) => feature['$']?.['android:name'] === 'android.software.leanback'
     );
@@ -36,7 +34,6 @@ const withTVLauncher = (config) => {
       });
     }
 
-    // Camera not required to support devices without cameras
     const hasCamera = usesFeatures.some(
       (feature) => feature['$']?.['android:name'] === 'android.hardware.camera'
     );
@@ -49,7 +46,6 @@ const withTVLauncher = (config) => {
       });
     }
 
-    // Camera autofocus not required
     const hasCameraAutofocus = usesFeatures.some(
       (feature) => feature['$']?.['android:name'] === 'android.hardware.camera.autofocus'
     );
@@ -62,7 +58,6 @@ const withTVLauncher = (config) => {
       });
     }
 
-    // Microphone not required to support devices without microphones
     const hasMicrophone = usesFeatures.some(
       (feature) => feature['$']?.['android:name'] === 'android.hardware.microphone'
     );
