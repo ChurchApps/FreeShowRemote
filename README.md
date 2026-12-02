@@ -1,21 +1,44 @@
-# FreeShow Remote
-<img src="assets/app-icon.png" width="150" align="right" />
+<p align="center">
+  <a href="https://freeshow.app/">
+    <img src="assets/app-icon.png" alt="FreeShow Remote app icon" width="150" />
+  </a>
+</p>
 
-> FreeShow Remote is the mobile companion app for [FreeShow](https://freeshow.app) presentation software. Control your presentations wirelessly from your iOS or Android device with features including slide navigation, stage display viewing, and auto-discovery of FreeShow instances on your local network.
+<h1 align="center">FreeShow Remote</h1>
+
+<p align="center">
+  The mobile companion app for FreeShow. Control presentations, navigate slides, and view stage displays wirelessly from your iOS or Android device.
+</p>
+
+<p align="center">
+  <a href="#get-started-using-freeshow-remote"><img alt="Platforms: iOS and Android" src="https://img.shields.io/badge/platforms-iOS%20%7C%20Android-ec008c?style=for-the-badge" /></a>
+  &nbsp;
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" /></a>
+  &nbsp;
+  <a href="https://github.com/ChurchApps/FreeShowRemote/"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/ChurchApps/FreeShowRemote?style=for-the-badge" /></a>
+</p>
+
+<br />
+
+## Get Started Using FreeShow Remote
+
+1. Open [FreeShow](https://freeshow.app/) on your computer and enable the remote interfaces you want to use.
+2. Connect your mobile device to the same local network as your computer.
+3. Open FreeShow Remote and use **Connect** to find your computer, scan its QR code, or enter its IP address manually.
+4. Choose an interface from **Screens** to control presentations or view a stage display.
 
 ## Preview
 
-<img src="screenshots/iosPhone/Home.png" width="24%" /> <img src="screenshots/iosPhone/Connect.png" width="24%" /> <img src="screenshots/iosPhone/ControlShow.png" width="24%" /> <img src="screenshots/iosPhone/StageShow.png" width="24%" />
+<p align="center">
+  <img src="screenshots/androidPhone/Home.png" alt="Connected home page with all FreeShow interfaces available" width="24%" />
+  <img src="screenshots/androidPhone/Connected.png" alt="Connection page showing the connected computer and enabled interfaces" width="24%" />
+  <img src="screenshots/androidPhone/Remote.png" alt="RemoteShow with song slides and the active slide selected" width="24%" />
+  <img src="screenshots/androidPhone/Control.png" alt="ControlShow with presentation navigation controls" width="24%" />
+</p>
 
-## Features
+## Short description
 
-- **Auto-Discovery**: Automatically find FreeShow instances on your network using Zeroconf/Bonjour
-- **Manual Connection**: Connect via QR code or manual IP address entry
-- **Remote Control**: Navigate slides, control presentation playback, and manage shows
-- **Stage Display**: View stage display content directly on your mobile device
-- **Cross-Platform**: Available for iOS (iPhone & iPad), Android (Phone & Tablet), and TV platforms (Android TV, Fire TV)
-- **Dark Mode**: Beautiful dark interface optimized for various lighting conditions
-- **Quick Actions**: Fast access to recently connected servers
+FreeShow Remote is a free and open-source app for controlling [FreeShow](https://github.com/ChurchApps/FreeShow) presentations and viewing stage displays. It automatically finds FreeShow computers on your local network and runs on iOS, Android phones and tablets, Android TV, and Fire TV.
 
 ## Get Involved
 
@@ -55,43 +78,6 @@ Please consider supporting our work. It takes a lot of time and effort to develo
    npm run ios      # iOS simulator
    npm run android  # Android emulator
    ```
-
-## Release Builds
-
-### Android
-
-1. Update version in `app.json` and `package.json`
-2. Run version sync script:
-   ```bash
-   npm run version
-   ```
-3. Build for Android:
-   ```bash
-   npm run build:android    # Google Play (AAB)
-   npm run build:amazon     # Amazon Appstore (APK)
-   ```
-4. Submit to stores:
-   ```bash
-   npm run submit:android
-   ```
-
-### iOS
-
-1. Update version numbers:
-   - Update `version` in `package.json`
-   - Update `CFBundleShortVersionString` in `app.json` → `ios.infoPlist`
-   - Increment `CFBundleVersion` (build number) in `app.json` → `ios.infoPlist`
-
-2. Build for iOS:
-   ```bash
-   npm run build:ios
-   ```
-
-3. Submit to App Store:
-   ```bash
-   npm run submit:ios
-   ```
-
 
 ## Credits
 
