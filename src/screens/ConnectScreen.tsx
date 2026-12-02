@@ -25,6 +25,7 @@ import PressScale from '../components/PressScale';
 import QRScannerModal from '../components/QRScannerModal';
 import ShareQRModal from '../components/ShareQRModal';
 import QuickActions from '../components/connect/QuickActions';
+import { announceConnected } from '../utils/connectReveal';
 import ComputerRow from '../components/connect/ComputerRow';
 import ConnectHero, { ScanCardState } from '../components/connect/ConnectHero';
 import ServerHeader from '../components/home/ServerHeader';
@@ -362,6 +363,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           );
         }
 
+        announceConnected();
         navigation.navigate('Interface');
       } else {
         setIsPingingInterfaces(false);
@@ -443,7 +445,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
           if (result.success) {
             if (navigation && typeof navigation.navigate === 'function') {
-              navigation.navigate('Interface');
+              announceConnected();
+        navigation.navigate('Interface');
             } else {
               ErrorLogger.warn(
                 'Connected successfully, but no navigation function available',
@@ -561,6 +564,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           nameToUse,
           discoveredPorts
         );
+        announceConnected();
         navigation.navigate('Interface');
       } else {
         setFailedService(service);
@@ -725,7 +729,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             nameToUse,
             sanitizedShowPorts
           );
-          navigation.navigate('Interface');
+          announceConnected();
+        navigation.navigate('Interface');
         }
       } catch (connectionError) {
         ErrorLogger.error(
@@ -812,7 +817,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
               error instanceof Error ? error : new Error(String(error))
             );
           }
-          navigation.navigate('Interface');
+          announceConnected();
+        navigation.navigate('Interface');
         }
       } catch (connectionError) {
         ErrorLogger.error(

@@ -5,10 +5,11 @@ import { createNavigationContainerRef, DarkTheme, NavigationContainer } from '@r
 import { CardStyleInterpolators, createStackNavigator, StackNavigationOptions } from '@react-navigation/stack'
 import { LinearGradient } from 'expo-linear-gradient'
 import { StatusBar } from 'expo-status-bar'
+import * as SplashScreen from 'expo-splash-screen'
 import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Image, StyleSheet, View } from 'react-native'
+import { Easing, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
 import APIScreen from './src/screens/APIScreen'
@@ -42,6 +43,8 @@ Sentry.init({
   // spotlight: __DEV__,
 });
 const Stack = createStackNavigator();
+
+SplashScreen.preventAutoHideAsync().catch(() => undefined)
 
 /** Short and decisive: screens should feel instant, not float in. */
 const quickSpec = (openMs: number, closeMs: number) => ({
@@ -90,32 +93,13 @@ const SettingsScreenWrapped = (props: any) => (
   </ErrorBoundary>
 );
 
-/** Continues the native splash (logo on the wall colour) until the first real screen is ready, then fades the logo out quickly. */
+/** Keeps the native splash (its one logo) up until the first real screen is ready, then hands over to the app. */
 function SplashGate({ ready, children }: { ready: boolean; children: React.ReactNode }) {
-  const opacity = useRef(new Animated.Value(1)).current;
-  const [gone, setGone] = useState(false);
-
   useEffect(() => {
-    if (!ready) return;
-    Animated.timing(opacity, { toValue: 0, duration: 120, useNativeDriver: true }).start(() => setGone(true));
-  }, [ready, opacity]);
+    if (ready) SplashScreen.hideAsync().catch(() => undefined);
+  }, [ready]);
 
-  return (
-    <View style={{ flex: 1, backgroundColor: tokens.color.wallDeep }}>
-      {ready && children}
-      {!gone && (
-        <Animated.View
-          pointerEvents={ready ? 'none' : 'auto'}
-          style={[
-            StyleSheet.absoluteFill,
-            { opacity, backgroundColor: tokens.color.wallDeep, alignItems: 'center', justifyContent: 'center' },
-          ]}
-        >
-          <Image source={require('./assets/logo.png')} style={{ width: 200, height: 150 }} resizeMode="contain" />
-        </Animated.View>
-      )}
-    </View>
-  );
+  return <View style={{ flex: 1, backgroundColor: tokens.color.wallDeep }}>{ready && children}</View>;
 }
 
 /** One screen of the tab set: stays mounted and switches instantly, with no transition. */

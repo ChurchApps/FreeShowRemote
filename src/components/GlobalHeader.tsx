@@ -10,8 +10,8 @@ export const GLOBAL_HEADER_BODY = 64;
 /** Radius of the content panel's curved top edge. */
 export const PANEL_RADIUS = 32;
 
-const TITLES: Record<string, 'navigation.home' | 'navigation.connect' | 'navigation.settings'> = {
-  Interface: 'navigation.home',
+const TITLES: Record<string, 'app.name' | 'navigation.connect' | 'navigation.settings'> = {
+  Interface: 'app.name',
   Connect: 'navigation.connect',
   Settings: 'navigation.settings',
 };
@@ -23,12 +23,15 @@ const TITLES: Record<string, 'navigation.home' | 'navigation.connect' | 'navigat
 export const GlobalHeader: React.FC<{ route: string }> = ({ route }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const title = t(TITLES[route] ?? 'navigation.home');
+  const title = t(TITLES[route] ?? 'app.name');
 
   return (
     <View style={[styles.header, { paddingTop: insets.top, height: insets.top + GLOBAL_HEADER_BODY }]}>
-      {route === 'Interface' && <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />}
-      <View style={styles.titleSlot}>
+      {/* Always mounted (collapsed off Home) so the image is already decoded when Home appears. */}
+      <View style={{ width: route === 'Interface' ? 40 : 0, overflow: 'hidden' }}>
+        <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
+      </View>
+      <View style={[styles.titleSlot, { marginLeft: route === 'Interface' ? 10 : 0 }]}>
         <Text numberOfLines={1} accessibilityRole="header" style={styles.title}>
           {title}
         </Text>
@@ -38,7 +41,7 @@ export const GlobalHeader: React.FC<{ route: string }> = ({ route }) => {
 };
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, gap: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, gap: 0 },
   logo: { width: 40, height: 30 },
   titleSlot: { flex: 1, justifyContent: 'center' },
   title: { fontSize: 26, lineHeight: 32, fontWeight: '700', letterSpacing: -0.6, color: tokens.color.ink },

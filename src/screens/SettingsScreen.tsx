@@ -288,9 +288,6 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
           showsVerticalScrollIndicator={false}
         >
           {tv || scale !== 1 ? <ScreenTitle title={t('settingsScreen.title')} scale={scale} tv={tv} /> : null}
-          <Text style={{ fontSize: px(14), color: tokens.color.inkDim, marginHorizontal: px(4), marginTop: px(4), marginBottom: px(6) }}>
-            {t('settingsScreen.subtitle')}
-          </Text>
 
           <Group tv={tv} label={t('settingsScreen.groupScreen')} scale={scale}>
             <Row

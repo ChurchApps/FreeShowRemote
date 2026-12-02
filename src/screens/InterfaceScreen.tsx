@@ -1,8 +1,9 @@
 import * as Clipboard from 'expo-clipboard';
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Animated, Linking, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useConnectReveal } from '../utils/connectReveal';
 
 import { configService } from '../config/AppConfig';
 import { useConnection, useSettings } from '../contexts';
@@ -36,6 +37,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   const { state, actions } = useConnection();
   const { isTV } = getDeviceType();
   const isPhone = isPhoneLayout();
+  const reveal = useConnectReveal();
 
   const {
     isConnected,
@@ -352,7 +354,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
 
   if (isPhone) {
     return (
-      <View style={styles.phoneContainer}>
+      <Animated.View style={[styles.phoneContainer, reveal]}>
         <StatusBar barStyle="light-content" />
 
         <ScrollView
@@ -394,12 +396,12 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         </ScrollView>
 
         {modals}
-      </View>
+      </Animated.View>
     );
   }
 
   const redesignedHome = (
-    <View style={styles.redesignedContainer}>
+    <Animated.View style={[styles.redesignedContainer, reveal]}>
       <StatusBar barStyle="light-content" />
 
       <ScrollView
@@ -454,7 +456,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
       </ScrollView>
 
       {modals}
-    </View>
+    </Animated.View>
   );
 
   return redesignedHome;
