@@ -2,7 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import { Check, Copy, GlobeSimple, LockKey, MinusCircle } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Linking, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Keyboard, Linking, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { configService } from '../config/AppConfig';
@@ -12,6 +12,7 @@ import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
 import PillButton from './PillButton';
 import PressScale from './PressScale';
+import SheetModal from './SheetModal';
 
 interface InterfaceSheetProps {
   /** The interface being edited; null closes the sheet. */
@@ -25,7 +26,11 @@ interface InterfaceSheetProps {
  * One place to manage an interface: change its port, turn it on (default port) or off, copy its address.
  * Opened by a long press on an interface anywhere in the app.
  */
-const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show, onClose, onError }) => {
+const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClose, onError }) => {
+  // Keep the last interface while the sheet slides away, so closing doesn't blank its content first.
+  const lastShow = React.useRef<ShowOption | null>(requested);
+  if (requested) lastShow.current = requested;
+  const show = requested ?? lastShow.current;
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { state, actions } = useConnection();
@@ -60,6 +65,7 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show, onClose, onError 
   }, []);
 
   if (!show) return null;
+  const open = !!requested;
 
   const url = connectionHost && enabled ? `http://${connectionHost}:${livePort}` : null;
   const dirty = draft.trim() !== String(livePort || '');
@@ -113,88 +119,74 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show, onClose, onError 
   };
 
   return (
-    <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <View style={styles.backdrop}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" />
-        <View style={[styles.sheet, { paddingBottom: Math.max(24, insets.bottom + 16) + keyboard }]}>
-          <View style={styles.handle} />
+    <SheetModal visible={open} onClose={onClose} style={[styles.sheet, { paddingBottom: Math.max(24, insets.bottom + 16) + keyboard }]}>
+      <View style={styles.handle} />
 
-          <View style={styles.header}>
-            <View style={styles.titleBox}>
-              <Text style={styles.title}>{t(`interfaces.${show.id}.title`, { defaultValue: show.title })}</Text>
-              <Text style={styles.subtitle} numberOfLines={1}>
-                {enabled ? `${connectionHost}:${livePort}` : t('connectScreen.off')}
-              </Text>
-            </View>
-            {enabled && (
-              <View style={styles.headerActions}>
-                <PressScale style={styles.iconButton} onPress={copy} accessibilityRole="button" accessibilityLabel="Copy URL to clipboard">
-                  <Copy size={20} color={tokens.color.ink} weight="bold" />
-                </PressScale>
-                <PressScale style={styles.iconButton} onPress={openBrowser} accessibilityRole="button" accessibilityLabel="Open in browser">
-                  <GlobeSimple size={20} color={tokens.color.ink} weight="bold" />
-                </PressScale>
-              </View>
-            )}
-          </View>
-
-          <View style={styles.portRow}>
-            <Text style={styles.portLabel}>{t('compactPopup.port')}</Text>
-            <TextInput
-              style={styles.input}
-              value={draft}
-              onChangeText={text => {
-                setDraft(text.replace(/[^0-9]/g, ''));
-                setError(null);
-              }}
-              placeholder={defaultPort}
-              placeholderTextColor={tokens.color.inkFaint}
-              keyboardType="number-pad"
-              maxLength={5}
-              returnKeyType="done"
-              onSubmitEditing={save}
-              selectTextOnFocus
-              accessibilityLabel={t('compactPopup.port')}
-            />
-            {enabled && (
-              <PressScale
-                style={[styles.saveButton, { opacity: dirty ? 1 : 0.35 }]}
-                onPress={save}
-                disabled={!dirty}
-                accessibilityRole="button"
-                accessibilityLabel="Save port"
-              >
-                <Check size={20} color="#ffffff" weight="bold" />
-              </PressScale>
-            )}
-          </View>
-          <Text style={[styles.hint, !!error && { color: tokens.color.danger }]}>
-            {error ?? (enabled ? t('compactPopup.portHint', { port: defaultPort }) : t('compactPopup.enableHint', { port: defaultPort }))}
+      <View style={styles.header}>
+        <View style={styles.titleBox}>
+          <Text style={styles.title}>{t(`interfaces.${show.id}.title`, { defaultValue: show.title })}</Text>
+          <Text style={styles.subtitle} numberOfLines={1}>
+            {enabled ? `${connectionHost}:${livePort}` : t('connectScreen.off')}
           </Text>
-
-          {id === 'api' && hasSavedPassword && (
-            <PressScale style={[styles.actionRow, { marginBottom: 10 }]} onPress={forgetPassword} accessibilityRole="button">
-              <LockKey size={24} color={tokens.color.ink} weight="bold" />
-              <Text style={styles.actionLabel}>Forget saved password</Text>
-            </PressScale>
-          )}
-
-          {enabled ? (
-            <PressScale style={styles.actionRow} onPress={disable} accessibilityRole="button">
-              <MinusCircle size={24} color={tokens.color.ink} weight="bold" />
-              <Text style={styles.actionLabel}>{t('compactPopup.disableInterface')}</Text>
-            </PressScale>
-          ) : (
-            <PillButton label={t('compactPopup.enableInterface')} onPress={save} kind="primary" />
-          )}
         </View>
+        {enabled && (
+          <View style={styles.headerActions}>
+            <PressScale style={styles.iconButton} onPress={copy} accessibilityRole="button" accessibilityLabel="Copy URL to clipboard">
+              <Copy size={20} color={tokens.color.ink} weight="bold" />
+            </PressScale>
+            <PressScale style={styles.iconButton} onPress={openBrowser} accessibilityRole="button" accessibilityLabel="Open in browser">
+              <GlobeSimple size={20} color={tokens.color.ink} weight="bold" />
+            </PressScale>
+          </View>
+        )}
       </View>
-    </Modal>
+
+      <View style={styles.portRow}>
+        <Text style={styles.portLabel}>{t('compactPopup.port')}</Text>
+        <TextInput
+          style={styles.input}
+          value={draft}
+          onChangeText={text => {
+            setDraft(text.replace(/[^0-9]/g, ''));
+            setError(null);
+          }}
+          placeholder={defaultPort}
+          placeholderTextColor={tokens.color.inkFaint}
+          keyboardType="number-pad"
+          maxLength={5}
+          returnKeyType="done"
+          onSubmitEditing={save}
+          selectTextOnFocus
+          accessibilityLabel={t('compactPopup.port')}
+        />
+        {enabled && (
+          <PressScale style={[styles.saveButton, { opacity: dirty ? 1 : 0.35 }]} onPress={save} disabled={!dirty} accessibilityRole="button" accessibilityLabel="Save port">
+            <Check size={20} color="#ffffff" weight="bold" />
+          </PressScale>
+        )}
+      </View>
+      <Text style={[styles.hint, !!error && { color: tokens.color.danger }]}>{error ?? (enabled ? t('compactPopup.portHint', { port: defaultPort }) : t('compactPopup.enableHint', { port: defaultPort }))}</Text>
+
+      {id === 'api' && hasSavedPassword && (
+        <PressScale style={[styles.actionRow, { marginBottom: 10 }]} onPress={forgetPassword} accessibilityRole="button">
+          <LockKey size={24} color={tokens.color.ink} weight="bold" />
+          <Text style={styles.actionLabel}>Forget saved password</Text>
+        </PressScale>
+      )}
+
+      {enabled ? (
+        <PressScale style={styles.actionRow} onPress={disable} accessibilityRole="button">
+          <MinusCircle size={24} color={tokens.color.ink} weight="bold" />
+          <Text style={styles.actionLabel}>{t('compactPopup.disableInterface')}</Text>
+        </PressScale>
+      ) : (
+        <PillButton label={t('compactPopup.enableInterface')} onPress={save} kind="primary" />
+      )}
+    </SheetModal>
   );
 };
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   sheet: {
     backgroundColor: tokens.color.surface2,
     borderTopLeftRadius: tokens.radius.panel,

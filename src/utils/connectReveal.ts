@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import { Animated, Easing } from 'react-native';
+import { Animated } from 'react-native';
+import { motion } from '../theme/motion';
 
 /**
  * Connecting to a computer sends the user to Screens. Tab switches are instant, so only that
@@ -34,7 +35,7 @@ export const useConnectReveal = () => {
 
   useEffect(() => {
     if (announced === 0) return;
-    const animation = Animated.timing(progress, { toValue: 1, duration: 420, delay: 60, easing: Easing.out(Easing.cubic), useNativeDriver: true });
+    const animation = Animated.timing(progress, { toValue: 1, duration: 420, delay: 60, easing: motion.ease.out, useNativeDriver: true });
     animation.start();
     return () => animation.stop();
   }, [announced, progress]);

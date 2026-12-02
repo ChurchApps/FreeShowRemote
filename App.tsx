@@ -9,7 +9,7 @@ import * as SplashScreen from 'expo-splash-screen'
 import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
 import React, { useEffect, useState } from 'react'
-import { Easing, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
 import APICategoryScreen from './src/screens/APICategoryScreen'
@@ -33,6 +33,7 @@ import { getDeviceType, isPhoneLayout } from "./src/utils/navigationUtils"
 
 const Tab = createBottomTabNavigator();
 import * as Sentry from '@sentry/react-native';
+import { motion } from './src/theme/motion';
 
 Sentry.init({
   dsn: 'https://7013ba6a75324fd1201daf8817b11394@o4510432524107776.ingest.us.sentry.io/4510446363607040',
@@ -48,8 +49,8 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined)
 
 /** Short and decisive: screens should feel instant, not float in. */
 const quickSpec = (openMs: number, closeMs: number) => ({
-  open: { animation: 'timing' as const, config: { duration: openMs, easing: Easing.out(Easing.cubic) } },
-  close: { animation: 'timing' as const, config: { duration: closeMs, easing: Easing.in(Easing.cubic) } },
+  open: { animation: 'timing' as const, config: { duration: openMs, easing: motion.ease.out } },
+  close: { animation: 'timing' as const, config: { duration: closeMs, easing: motion.ease.out } },
 });
 
 /** Sub-pages (saved computers, API categories) slide in from the right and swipe back. */

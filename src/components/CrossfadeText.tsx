@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, StyleProp, Text, TextStyle } from 'react-native';
+import { Animated, StyleProp, Text, TextStyle } from 'react-native';
 import { useReduceMotion } from '../hooks/useReduceMotion';
+import { motion } from '../theme/motion';
 
 interface CrossfadeTextProps {
   /** Identifies the content; the text fades out and back in only when this changes. */
@@ -27,7 +28,7 @@ const CrossfadeText: React.FC<CrossfadeTextProps> = ({ contentKey, children, ...
   useEffect(() => {
     if (shownKey === contentKey) {
       // Content is current: fade (back) in. A no-op when already fully visible.
-      const fadeIn = Animated.timing(opacity, { toValue: 1, duration: 200, easing: Easing.out(Easing.cubic), useNativeDriver: true });
+      const fadeIn = Animated.timing(opacity, { toValue: 1, duration: motion.duration.base, easing: motion.ease.out, useNativeDriver: true });
       fadeIn.start();
       return () => fadeIn.stop();
     }
@@ -37,7 +38,7 @@ const CrossfadeText: React.FC<CrossfadeTextProps> = ({ contentKey, children, ...
       return;
     }
     let cancelled = false;
-    Animated.timing(opacity, { toValue: 0, duration: 110, easing: Easing.out(Easing.quad), useNativeDriver: true }).start(
+    Animated.timing(opacity, { toValue: 0, duration: motion.duration.fast - 30, easing: motion.ease.out, useNativeDriver: true }).start(
       ({ finished }) => {
         if (cancelled || !finished) return;
         setShownKey(contentKey);

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Dimensions, Easing, Modal, Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import { Animated, Dimensions, Modal, Pressable, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { useReduceMotion } from '../hooks/useReduceMotion';
+import { motion } from '../theme/motion';
 
 interface SheetModalProps {
   visible: boolean;
@@ -12,8 +13,6 @@ interface SheetModalProps {
   children: React.ReactNode;
 }
 
-const OPEN_MS = 240;
-const CLOSE_MS = 190;
 
 /**
  * Modal with a quick, directional transition: the sheet slides up from the bottom and slides back down
@@ -29,8 +28,8 @@ const SheetModal: React.FC<SheetModalProps> = ({ visible, onClose, placement = '
     if (visible) setMounted(true);
     const animation = Animated.timing(progress, {
       toValue: visible ? 1 : 0,
-      duration: reduced ? 0 : visible ? OPEN_MS : CLOSE_MS,
-      easing: visible ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
+      duration: reduced ? 0 : visible ? motion.duration.sheetOpen : motion.duration.sheetClose,
+      easing: motion.ease.drawer,
       useNativeDriver: true,
     });
     animation.start(({ finished }) => {

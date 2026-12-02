@@ -1,8 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { tokens } from '../../theme/tokens';
+import { motion } from '../../theme/motion';
 
 interface RevealRowProps {
   /** False for rows already present when the screen opened: they render in place with no entrance. */
@@ -24,8 +25,8 @@ const RevealRow: React.FC<RevealRowProps> = ({ animate, children }) => {
       return;
     }
     const run = Animated.parallel([
-      Animated.timing(enter, { toValue: 1, duration: 380, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(wash, { toValue: 0, duration: 1000, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+      Animated.timing(enter, { toValue: 1, duration: motion.duration.enter, easing: motion.ease.out, useNativeDriver: true }),
+      Animated.timing(wash, { toValue: 0, duration: 1000, easing: motion.ease.out, useNativeDriver: true }),
     ]);
     run.start();
     return () => run.stop();

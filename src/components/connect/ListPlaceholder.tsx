@@ -2,6 +2,7 @@ import { useTabVisible } from '../../utils/tabVisibility';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { tokens } from '../../theme/tokens';
+import { motion } from '../../theme/motion';
 
 interface ListPlaceholderProps {
   /** Shown until the first computer arrives; then it fades out under the real row. */
@@ -21,7 +22,7 @@ const ListPlaceholder: React.FC<ListPlaceholderProps> = ({ visible, scanning, mi
   const tabVisible = useTabVisible();
 
   useEffect(() => {
-    const fade = Animated.timing(shown, { toValue: visible ? 1 : 0, duration: 300, easing: Easing.out(Easing.quad), useNativeDriver: true });
+    const fade = Animated.timing(shown, { toValue: visible ? 1 : 0, duration: motion.duration.base, easing: motion.ease.out, useNativeDriver: true });
     fade.start();
     return () => fade.stop();
   }, [visible, shown]);

@@ -1,10 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text } from 'react-native';
+import { Animated, StyleSheet, Text } from 'react-native';
 
 import { tokens } from '../theme/tokens';
 import { getDeviceType } from '../utils/navigationUtils';
 import PressScale from './PressScale';
 import TVFocusable from './TVFocusable';
+import { motion } from '../theme/motion';
 
 export type PillKind = 'primary' | 'danger' | 'quiet';
 
@@ -26,7 +27,7 @@ const PillButton: React.FC<{
 
   // The fill eases between kinds, so a state change never flashes a different colour.
   useEffect(() => {
-    const animation = Animated.timing(fill, { toValue: kindIndex, duration: 240, easing: Easing.out(Easing.quad), useNativeDriver: false });
+    const animation = Animated.timing(fill, { toValue: kindIndex, duration: motion.duration.base, easing: motion.ease.out, useNativeDriver: false });
     animation.start();
     return () => animation.stop();
   }, [kindIndex, fill]);

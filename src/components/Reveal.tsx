@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { AccessibilityInfo, Animated, Easing, StyleProp, ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, StyleProp, ViewStyle } from 'react-native';
+import { motion } from '../theme/motion';
 
 /** One-time entrance for the first launch: a short fade with a small rise, staggered by `index`. */
 const Reveal: React.FC<{ children: React.ReactNode; index?: number; style?: StyleProp<ViewStyle> }> = ({
@@ -19,9 +20,9 @@ const Reveal: React.FC<{ children: React.ReactNode; index?: number; style?: Styl
       }
       Animated.timing(value, {
         toValue: 1,
-        duration: 240,
+        duration: motion.duration.enter,
         delay: index * 45,
-        easing: Easing.out(Easing.cubic),
+        easing: motion.ease.out,
         useNativeDriver: true,
       }).start();
     });
