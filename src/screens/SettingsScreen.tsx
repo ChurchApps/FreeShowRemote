@@ -209,6 +209,8 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
     }
   };
 
+  const fullscreenLocked = autoLaunchInterface === 'none' || autoLaunchInterface === 'api';
+
   const handleAutoLaunchSelect = async (showId: string) => {
     const typedShowId = showId as 'none' | 'remote' | 'stage' | 'control' | 'output' | 'api';
     setAutoLaunchInterface(typedShowId);
@@ -329,16 +331,13 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
                 </View>
               </Row>
 
-              <View
-                style={{ opacity: autoLaunchInterface === 'none' || autoLaunchInterface === 'api' ? 0.4 : 1 }}
-                pointerEvents={autoLaunchInterface === 'none' || autoLaunchInterface === 'api' ? 'none' : 'auto'}
-              >
+              <View style={{ opacity: fullscreenLocked ? 0.4 : 1 }} pointerEvents={fullscreenLocked ? 'none' : 'auto'}>
                 <Row
                   title={t('settingsScreen.startInFullscreen')}
                   description={t('settingsScreen.autoLaunchFullscreenDescription')}
                   scale={scale}
                   tv={tv}
-                  onPress={tv ? () => handleAutoLaunchFullscreenToggle(!autoLaunchFullscreen) : undefined}
+                  onPress={tv && !fullscreenLocked ? () => handleAutoLaunchFullscreenToggle(!autoLaunchFullscreen) : undefined}
                 >
                   {switchControl(autoLaunchFullscreen, handleAutoLaunchFullscreenToggle)}
                 </Row>
