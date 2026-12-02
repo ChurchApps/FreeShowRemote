@@ -4,7 +4,6 @@ import * as Clipboard from 'expo-clipboard';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Alert,
   Animated,
   KeyboardAvoidingView,
   Platform,
@@ -19,6 +18,7 @@ import EditNicknameModal from '../components/EditNicknameModal';
 import ErrorModal from '../components/ErrorModal';
 import InterfaceTile from '../components/InterfaceTile';
 import { ShowOption } from '../types';
+import ConnectionActionSheet from '../components/ConnectionActionSheet';
 import InterfaceSheet from '../components/InterfaceSheet';
 import PillButton from '../components/PillButton';
 import TVFocusable from '../components/TVFocusable';
@@ -153,6 +153,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const [showQRScanner, setShowQRScanner] = useState(false);
   const [showShareQR, setShowShareQR] = useState(false);
   const [showEditNickname, setShowEditNickname] = useState(false);
+  const [actionItem, setActionItem] = useState<ConnectionHistory | null>(null);
   const [editingConnection, setEditingConnection] = useState<ConnectionHistory | null>(null);
   const [animatedScanProgress] = useState(new Animated.Value(0));
   const [errorModal, setErrorModal] = useState<{
@@ -577,15 +578,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
   const handleRemoveFromHistory = async (itemId: string) => {
     await historyActions.removeFromHistory(itemId);
-  };
-
-  /** Touch and hold on a recent computer: rename or remove, instead of two permanent buttons on every row. */
-  const confirmHistoryAction = (item: ConnectionHistory) => {
-    Alert.alert(item.nickname || item.host, undefined, [
-      { text: t('connectScreen.rename'), onPress: () => handleEditNickname(item) },
-      { text: t('connectScreen.remove'), style: 'destructive', onPress: () => handleRemoveFromHistory(item.id) },
-      { text: t('common.cancel'), style: 'cancel' },
-    ]);
   };
 
   const handleEditNickname = (item: ConnectionHistory) => {
@@ -1357,7 +1349,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
                     connected={isConnected && !!connectionHost && item.host === connectionHost}
                     showChevron={false}
                     onPress={() => handleHistoryConnect(item)}
-                    onLongPress={() => confirmHistoryAction(item)}
+                    onLongPress={() => setActionItem(item)}
                     accessibilityLabel={`Connect to ${item.nickname || item.host}`}
                     accessibilityHint="Tap to reconnect. Touch and hold to rename or remove."
                     scale={scale}
@@ -1393,6 +1385,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       {connectedContent}
       {disconnectedContent}
 
+      <ConnectionActionSheet item={actionItem} onClose={() => setActionItem(null)} onRename={handleEditNickname} onRemove={item => handleRemoveFromHistory(item.id)} />
       <EditNicknameModal
         visible={showEditNickname}
         connection={editingConnection}
