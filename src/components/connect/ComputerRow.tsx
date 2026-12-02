@@ -148,6 +148,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
       <TVFocusable
         onPress={onPress}
         onLongPress={onLongPress}
+        delayLongPress={300}
         disabled={disabled || !onPress}
         hasTVPreferredFocus={hasTVPreferredFocus}
         focusRadius={radius}

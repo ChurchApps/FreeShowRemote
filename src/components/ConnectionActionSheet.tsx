@@ -46,7 +46,7 @@ const ConnectionActionSheet: React.FC<ConnectionActionSheetProps> = ({ item: req
             </Text>
           )}
           <View style={styles.actions}>
-            <PressScale style={styles.row} onPress={() => run(onRename)} accessibilityRole="button" accessibilityLabel={t('connectScreen.rename')}>
+            <PressScale style={styles.row} onPress={() => run(onRename)} hasTVPreferredFocus accessibilityRole="button" accessibilityLabel={t('connectScreen.rename')}>
               <PencilSimple size={24} color={tokens.color.ink} weight="bold" />
               <Text style={styles.label}>{t('connectScreen.rename')}</Text>
             </PressScale>

@@ -48,6 +48,7 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
   const enabled = livePort > 0;
   const defaultPort = String(defaults[id] ?? '');
   const [draft, setDraft] = useState('');
+  const [focusedField, setFocusedField] = useState<'port' | 'password' | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -145,7 +146,7 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
       </View>
 
       <View style={styles.group}>
-        <View style={styles.row}>
+        <View style={[styles.row, focusedField === 'port' && styles.rowFocused]}>
           <Text style={styles.portLabel}>{t('compactPopup.port')}</Text>
           <TextInput
             style={styles.input}
@@ -161,6 +162,8 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
             returnKeyType="done"
             onSubmitEditing={save}
             selectTextOnFocus
+            onFocus={() => setFocusedField('port')}
+            onBlur={() => setFocusedField(null)}
             accessibilityLabel={t('compactPopup.port')}
           />
           <View style={styles.slot}>
@@ -175,7 +178,7 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
         {id === 'api' && enabled && (
           <>
             <View style={styles.divider} />
-            <View style={styles.row}>
+            <View style={[styles.row, focusedField === 'password' && styles.rowFocused]}>
               <Text style={styles.portLabel}>Password</Text>
               <TextInput
                 style={styles.input}
@@ -188,6 +191,8 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
                 autoCorrect={false}
                 returnKeyType="done"
                 onSubmitEditing={commitPassword}
+                onFocus={() => setFocusedField('password')}
+                onBlur={() => setFocusedField(null)}
                 accessibilityLabel="API password"
               />
               <View style={styles.slot}>
@@ -213,12 +218,12 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
       <View style={{ height: 16 }} />
 
       {enabled ? (
-        <PressScale style={styles.actionRow} onPress={disable} accessibilityRole="button">
+        <PressScale style={styles.actionRow} onPress={disable} accessibilityRole="button" hasTVPreferredFocus>
           <MinusCircle size={24} color={tokens.color.ink} weight="bold" />
           <Text style={styles.actionLabel}>{t('compactPopup.disableInterface')}</Text>
         </PressScale>
       ) : (
-        <PillButton label={t('compactPopup.enableInterface')} onPress={save} kind="primary" />
+        <PillButton label={t('compactPopup.enableInterface')} onPress={save} kind="primary" hasTVPreferredFocus />
       )}
     </SheetModal>
   );
@@ -240,6 +245,7 @@ const styles = StyleSheet.create({
   iconButton: { width: 44, height: 44, borderRadius: tokens.radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.surface },
   group: { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, overflow: 'hidden' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingLeft: 20, paddingRight: 6 },
+  rowFocused: { backgroundColor: 'rgba(255,255,255,0.06)' },
   slot: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   divider: { height: 1, marginHorizontal: 20, backgroundColor: 'rgba(255,255,255,0.07)' },
   error: { fontSize: 13, color: tokens.color.danger, marginTop: 8, marginHorizontal: 8 },

@@ -46,8 +46,6 @@ interface TvRailProps {
 const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
   const { t } = useTranslation();
   const [expandedRoute, setExpandedRoute] = useState<string | null>(null);
-  // While focus is outside the rail only the current tab can take it, so pressing Left from anywhere lands on the current tab instead of whichever one is nearest.
-  const railFocused = expandedRoute !== null;
   // Focus moving between two tabs fires blur then focus; wait a beat before deciding the rail lost focus.
   const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const handleFocus = (route: string) => {
