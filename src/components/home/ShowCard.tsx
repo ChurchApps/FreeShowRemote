@@ -100,8 +100,8 @@ const ShowCard: React.FC<ShowCardProps> = ({
           fontSize: px(18),
           fontWeight: '700',
           color: tokens.color.ink,
-          textAlign: 'center',
-          ...(wide && { flex: 1, paddingRight: artWidth }),
+          textAlign: wide ? 'left' : 'center',
+          ...(wide && { flex: 1, marginLeft: px(28), paddingRight: px(8) }),
           opacity: tone.interpolate({ inputRange: [0, 1], outputRange: [0.45, 1] }),
         }}
         numberOfLines={1}

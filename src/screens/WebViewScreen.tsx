@@ -7,7 +7,6 @@ import {
   ArrowSquareOut,
   DeviceMobile,
   Info,
-  MagnifyingGlass,
   WifiSlash,
   X
 } from 'phosphor-react-native'
@@ -16,12 +15,9 @@ import {
   Animated,
   Image,
   Linking,
-  Modal,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableWithoutFeedback,
   View
 } from 'react-native'
@@ -39,7 +35,6 @@ import { ErrorLogger } from '../services/ErrorLogger'
 import { tokens } from '../theme/tokens'
 import { ShowOption } from '../types'
 import { getDeviceType } from "../utils/navigationUtils"
-import { apiCategories } from '../services/api/apiSchema'
 
 interface WebViewScreenProps {
   navigation: any;
@@ -97,8 +92,6 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
   const [isFullScreen, setIsFullScreen] = useState(initialFullscreen);
   const [currentOrientation, setCurrentOrientation] = useState<ScreenOrientation.Orientation>(ScreenOrientation.Orientation.PORTRAIT_UP);
   const isTV = getDeviceType().isTV;
-  const [showSearch, setShowSearch] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [errorModal, setErrorModal] = useState<{ visible: boolean, title: string, message: string }>({
     visible: false,
     title: '',
@@ -340,12 +333,6 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
             </IconButton>
           )}
 
-          {isApi && (
-            <IconButton onPress={() => setShowSearch(true)} label="Search commands">
-              <MagnifyingGlass size={20} weight="bold" color={tokens.color.ink} />
-            </IconButton>
-          )}
-
           {!isTV && (
             <IconButton onPress={handleToggleFullScreen} label="Fullscreen">
               {isFullScreen
@@ -418,56 +405,6 @@ const WebViewScreen: React.FC<WebViewScreenProps> = ({ navigation, route }) => {
         )}
       </View>
 
-      {isApi && (
-        <Modal
-          visible={showSearch}
-          animationType="fade"
-          transparent
-          onRequestClose={() => setShowSearch(false)}
-        >
-          <Pressable style={styles.searchBackdrop} onPress={() => setShowSearch(false)}>
-            <Pressable style={styles.searchPanel}>
-              <Text style={styles.searchTitle}>Search commands</Text>
-              <TextInput
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-                placeholder="Search by name or id"
-                placeholderTextColor={tokens.color.inkFaint}
-                style={styles.searchInput}
-                autoFocus
-              />
-              <ScrollView style={styles.searchResults}>
-                {apiCategories.flatMap(cat => (
-                  cat.commands
-                    .filter(cmd =>
-                      searchQuery.trim().length > 0 && (
-                        cmd.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                        cmd.id.toLowerCase().includes(searchQuery.toLowerCase())
-                      )
-                    )
-                    .map(cmd => ({ cat, cmd }))
-                )).slice(0, 30).map(({ cat, cmd }) => (
-                  <Pressable
-                    key={`${cat.id}-${cmd.id}`}
-                    style={styles.searchRow}
-                    onPress={() => {
-                      setShowSearch(false)
-                      setSearchQuery('')
-                      navigation.navigate('APICategory', { categoryId: cat.id, highlightCommandId: cmd.id })
-                    }}
-                  >
-                    <Text style={styles.searchRowTitle}>{cmd.label}</Text>
-                    <Text style={styles.searchRowSub}>{cat.label} - {cmd.id}</Text>
-                  </Pressable>
-                ))}
-                {searchQuery.trim().length > 0 && apiCategories.every(cat => cat.commands.every(cmd => !cmd.label.toLowerCase().includes(searchQuery.toLowerCase()) && !cmd.id.toLowerCase().includes(searchQuery.toLowerCase()))) && (
-                  <Text style={styles.searchEmpty}>No results</Text>
-                )}
-              </ScrollView>
-            </Pressable>
-          </Pressable>
-        </Modal>
-      )}
 
       <ErrorModal
         visible={errorModal.visible}
@@ -541,37 +478,6 @@ const styles = StyleSheet.create({
   },
   logo: { width: 72, height: 72, marginBottom: 16 },
   overlayText: { fontSize: 16, color: tokens.color.inkDim, textAlign: 'center', maxWidth: 360 },
-  searchBackdrop: { flex: 1, backgroundColor: 'rgba(5,2,13,0.7)' },
-  searchPanel: {
-    marginTop: 80,
-    marginHorizontal: 16,
-    alignSelf: 'center',
-    width: '100%',
-    maxWidth: 520,
-    padding: 16,
-    borderRadius: tokens.radius.panel,
-    backgroundColor: tokens.color.surface,
-  },
-  searchTitle: { fontSize: 18, fontWeight: '800', color: tokens.color.ink, marginBottom: 12, paddingHorizontal: 4 },
-  searchInput: {
-    height: 48,
-    paddingHorizontal: 18,
-    borderRadius: tokens.radius.pill,
-    backgroundColor: tokens.color.surface2,
-    color: tokens.color.ink,
-    fontSize: 16,
-  },
-  searchResults: { maxHeight: 320, marginTop: 12 },
-  searchRow: {
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: tokens.radius.card,
-    backgroundColor: tokens.color.surface2,
-    marginBottom: 8,
-  },
-  searchRowTitle: { color: tokens.color.ink, fontWeight: '700', fontSize: 15 },
-  searchRowSub: { color: tokens.color.inkDim, fontSize: 13, marginTop: 2 },
-  searchEmpty: { color: tokens.color.inkDim, textAlign: 'center', paddingVertical: 12 },
   cornerTapArea: {
     position: 'absolute',
     width: 60,

@@ -1,4 +1,4 @@
-import { ArrowsIn, ArrowsOut, CaretRight, Code, Gear, Info, Lightning, WifiSlash, X } from 'phosphor-react-native'
+import { ArrowsIn, ArrowsOut, Code, Gear, Info, Star, WifiSlash, X } from 'phosphor-react-native'
 import React, { useEffect, useRef, useState } from 'react'
 import {
   ActivityIndicator,
@@ -22,7 +22,11 @@ import TVFocusable from '../components/TVFocusable'
 import { ShowOption } from '../types'
 import { getDeviceType } from '../utils/navigationUtils'
 import { useApiFavorites } from '../hooks/useApiFavorites'
-import { apiCategories, findCommandById } from '../services/api/apiSchema'
+import { ApiCommandDef, apiCategories, findCommandById } from '../services/api/apiSchema'
+import { categoryName, describeCommand, hasInput, isLookup, needsConfirmation } from '../services/api/apiPresentation'
+import CommandCard from '../components/api/CommandCard'
+import { CategoryCard, FavoriteTile, SearchField, SectionLabel } from '../components/api/ApiTiles'
+import { categoryIcon } from '../components/api/categoryIcons'
 import APICommandModal from '../components/api/APICommandModal'
 import CustomCommandModal from '../components/api/CustomCommandModal'
 import { buildSendArgsFromFavorite } from '../services/api/favoriteUtils'
@@ -37,6 +41,12 @@ interface APIScreenProps {
   };
   navigation: any;
   embedded?: boolean;
+}
+
+const chunk = <T,>(items: T[], size: number): T[][] => {
+  const rows: T[][] = []
+  for (let i = 0; i < items.length; i += size) rows.push(items.slice(i, i + size))
+  return rows
 }
 
 const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = false }) => {
@@ -246,7 +256,54 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
     }
   };
 
-  const { favorites, removeFavorite } = useApiFavorites();
+  const { favorites, removeFavorite, toggleActionId } = useApiFavorites();
+
+  const [query, setQuery] = useState('');
+  const [doneKey, setDoneKey] = useState<string | null>(null);
+  const doneTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (doneTimer.current) clearTimeout(doneTimer.current); }, []);
+  const flashDone = (key: string) => {
+    setDoneKey(key);
+    if (doneTimer.current) clearTimeout(doneTimer.current);
+    doneTimer.current = setTimeout(() => setDoneKey(null), 900);
+  };
+
+  const searching = query.trim().length > 0;
+  const results = React.useMemo(() => {
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length === 0) return [];
+    return apiCategories
+      .flatMap(cat => cat.commands.map(cmd => ({ cmd, haystack: `${describeCommand(cmd).label} ${describeCommand(cmd).qualifier ?? ''} ${categoryName(cat)} ${cmd.id}`.toLowerCase() })))
+      .filter(({ haystack }) => words.every(word => haystack.includes(word)))
+      .slice(0, 40)
+      .map(({ cmd }) => cmd);
+  }, [query]);
+
+  const isFavoriteAction = (cmd: ApiCommandDef) => !hasInput(cmd) && !!favorites.find(f => f.type === 'action' && f.actionId === cmd.id);
+
+  /** Tap behaviour: input or lookups open the sheet, removals ask first, everything else just runs. */
+  const runCommand = (cmd: ApiCommandDef) => {
+    if (hasInput(cmd) || isLookup(cmd.id)) {
+      setActiveCommandId(cmd.id);
+    } else if (needsConfirmation(cmd.id)) {
+      setConfirmCommandId(cmd.id);
+    } else {
+      sendApiCommand(cmd.id);
+      flashDone(cmd.id);
+    }
+  };
+
+  const runFavorite = (fav: (typeof favorites)[number]) => {
+    if (fav.type === 'action' && (!fav.data || Object.keys(fav.data).length === 0) && isLookup(fav.actionId)) {
+      setActiveCommandId(fav.actionId);
+      return;
+    }
+    const args = buildSendArgsFromFavorite(fav);
+    if (args) {
+      sendApiCommand(args.action, args.data || {}, false);
+      flashDone(fav.id);
+    }
+  };
 
   const IconButton: React.FC<{ onPress: () => void; label: string; children: React.ReactNode }> = ({ onPress, label, children }) =>
     isTV ? (
@@ -259,7 +316,8 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
       </PressScale>
     );
 
-  const renderHeader = (right?: React.ReactNode, onClose: () => void = handleClose) => (
+  // Embedded in the web view screen, that screen already draws the header.
+  const renderHeader = (right?: React.ReactNode, onClose: () => void = handleClose) => embedded ? null : (
     <View style={[styles.header, { paddingTop: isTV ? 24 : topInset + 12 }]}>
       <IconButton onPress={onClose} label="Close">
         <X size={22} color={tokens.color.ink} weight="bold" />
@@ -284,39 +342,6 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
   const renderEmpty = (icon: React.ComponentProps<typeof StateView>['icon'], title: string, body: string, buttonLabel: string) => (
     <View style={styles.centerContainer}>
       <StateView icon={icon} title={title} body={body} actionLabel={buttonLabel} onAction={() => navigation.navigate('Connect')} />
-    </View>
-  );
-
-  const Row: React.FC<{ icon: React.ReactNode; label: string; onPress: () => void; onLongPress?: () => void; disabled?: boolean; chevron?: boolean }> = ({ icon, label, onPress, onLongPress, disabled, chevron }) => {
-    const content = (
-      <>
-        <View style={{ width: 32 }}>{icon}</View>
-        <Text style={styles.rowLabel}>{label}</Text>
-        {chevron && <CaretRight size={18} color={tokens.color.inkFaint} weight="bold" />}
-      </>
-    );
-    return isTV ? (
-      <TVFocusable onPress={onPress} onLongPress={onLongPress} disabled={disabled} focusRadius={tokens.radius.card} style={[styles.row, styles.rowTV]}>
-        {content}
-      </TVFocusable>
-    ) : (
-      <PressScale style={[styles.row, disabled && { opacity: 0.4 }]} onPress={onPress} onLongPress={onLongPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label}>
-        {content}
-      </PressScale>
-    );
-  };
-
-  const Group: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
-    <View style={{ marginBottom: 22 }}>
-      <Text style={styles.groupLabel}>{label}</Text>
-      <View style={isTV ? { gap: 10 } : styles.groupCard}>
-        {React.Children.toArray(children).map((child, index) => (
-          <React.Fragment key={index}>
-            {!isTV && index > 0 && <View style={styles.divider} />}
-            {child}
-          </React.Fragment>
-        ))}
-      </View>
     </View>
   );
 
@@ -370,45 +395,100 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
           </IconButton>
         )}
 
-      <ScrollView style={styles.content} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
-        <Group label="Favorites">
-          {favorites.length === 0 ? (
-            <View style={styles.row}>
-              <Text style={styles.rowLabelDim}>No favorites yet. Tap the star on any command to add it.</Text>
-            </View>
-          ) : (
-            favorites.map((fav, idx) => {
-              const handlePress = () => {
-                if (fav.type === 'action' && (!fav.data || Object.keys(fav.data).length === 0) && fav.actionId.startsWith('get_')) {
-                  setActiveCommandId(fav.actionId)
-                  return
-                }
-                const args = buildSendArgsFromFavorite(fav)
-                if (args) sendApiCommand(args.action, args.data || {}, false)
-              }
-              const isAction = fav.type === 'action'
-              const label = isAction ? (findCommandById(fav.actionId)?.command.label || fav.actionId) : 'Custom'
-              return (
-                <Row
-                  key={`${fav.id}-${idx}`}
-                  icon={isAction ? <Lightning size={22} color={tokens.color.ink} /> : <Code size={22} color={tokens.color.ink} />}
-                  label={label}
-                  onPress={handlePress}
-                  onLongPress={() => removeFavorite(fav.id)}
-                />
-              )
-            })
-          )}
-        </Group>
+      <ScrollView style={styles.content} contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <View style={{ marginBottom: 22 }}>
+          <SearchField value={query} onChange={setQuery} placeholder="Search commands" />
+        </View>
 
-        <Group label="Categories">
-          {[
-            ...apiCategories.map(cat => (
-              <Row key={cat.id} icon={<Lightning size={22} color={tokens.color.inkDim} />} label={cat.label} onPress={() => navigation.navigate('APICategory', { categoryId: cat.id })} chevron />
-            )),
-            <Row key="custom" icon={<Code size={22} color={tokens.color.inkDim} />} label="Custom command" onPress={() => setShowCustom(true)} disabled={!socketConnected} chevron />,
-          ]}
-        </Group>
+        {searching ? (
+          <View style={{ marginBottom: 22 }}>
+            <SectionLabel>{results.length === 1 ? '1 result' : `${results.length} results`}</SectionLabel>
+            {results.length === 0 ? (
+              <View style={styles.emptyCard}>
+                <Text style={styles.rowLabelDim}>Nothing matches “{query.trim()}”. Try a shorter word, like “slide” or “timer”.</Text>
+              </View>
+            ) : (
+              <View style={isTV ? { gap: 10 } : styles.groupCard}>
+                {results.map((cmd, index) => (
+                  <React.Fragment key={cmd.id}>
+                    {!isTV && index > 0 && <View style={styles.divider} />}
+                    <CommandCard
+                      command={cmd}
+                      done={doneKey === cmd.id}
+                      isFavorite={isFavoriteAction(cmd)}
+                      onToggleFavorite={() => (hasInput(cmd) ? setActiveCommandId(cmd.id) : toggleActionId(cmd.id))}
+                      onPress={() => runCommand(cmd)}
+                    />
+                  </React.Fragment>
+                ))}
+              </View>
+            )}
+          </View>
+        ) : (
+          <>
+            <View style={{ marginBottom: 26 }}>
+              <SectionLabel>Favorites</SectionLabel>
+              {favorites.length === 0 ? (
+                <View style={styles.emptyCard}>
+                  <Star size={22} color={tokens.color.accent} weight="fill" />
+                  <Text style={[styles.rowLabelDim, { marginLeft: 12 }]}>
+                    Pin the commands you use most. Tap the star beside any command and it lands here, one tap away.
+                  </Text>
+                </View>
+              ) : (
+                chunk(favorites, 2).map((pair, rowIndex) => (
+                  <View key={rowIndex} style={{ flexDirection: 'row', gap: 10, marginBottom: 10 }}>
+                    {pair.map((fav, idx) => {
+                      const isAction = fav.type === 'action'
+                      const found = isAction ? findCommandById(fav.actionId)?.command : undefined
+                      const described = found ? describeCommand(found) : undefined
+                      return (
+                        <FavoriteTile
+                          key={`${fav.id}-${idx}`}
+                          label={described?.label ?? (isAction ? fav.actionId : 'Custom command')}
+                          hint={described?.qualifier}
+                          done={doneKey === fav.id}
+                          onPress={() => runFavorite(fav)}
+                          onLongPress={() => removeFavorite(fav.id)}
+                        />
+                      )
+                    })}
+                    {pair.length === 1 && <View style={{ flex: 1 }} />}
+                  </View>
+                ))
+              )}
+              {favorites.length > 0 && <Text style={styles.hint}>Touch and hold a favorite to remove it.</Text>}
+            </View>
+
+            <SectionLabel>Browse</SectionLabel>
+            {chunk<React.ReactNode>(
+              [
+                ...apiCategories.map(cat => (
+                  <CategoryCard
+                    key={cat.id}
+                    name={categoryName(cat)}
+                    count={cat.commands.length}
+                    icon={categoryIcon(cat.id)}
+                    onPress={() => navigation.navigate('APICategory', { categoryId: cat.id })}
+                  />
+                )),
+                <CategoryCard
+                  key="custom"
+                  name="Custom command"
+                  icon={<Code size={20} color={tokens.color.ink} weight="bold" />}
+                  disabled={!socketConnected}
+                  onPress={() => setShowCustom(true)}
+                />,
+              ],
+              2
+            ).map((pair, rowIndex) => (
+              <View key={rowIndex} style={{ flexDirection: 'row', gap: 10, marginBottom: 10 }}>
+                {pair}
+                {pair.length === 1 && <View style={{ flex: 1 }} />}
+              </View>
+            ))}
+          </>
+        )}
       </ScrollView>
 
       {isConnecting && (
@@ -431,7 +511,7 @@ const APIScreen: React.FC<APIScreenProps> = ({ route, navigation, embedded = fal
 
       <ConfirmRunModal
         visible={!!confirmCommandId}
-        title={findCommandById(confirmCommandId || '')?.command.label || 'Run Command'}
+        title={(() => { const found = findCommandById(confirmCommandId || '')?.command; return found ? describeCommand(found).label : 'Run command' })()}
         message={'Are you sure you want to run this command?'}
         onCancel={() => setConfirmCommandId(null)}
         onConfirm={async () => {
@@ -504,6 +584,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 14, minHeight: 64 },
   rowTV: { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface },
   rowLabel: { flex: 1, fontSize: 16, fontWeight: 'bold', color: tokens.color.ink, paddingRight: 8 },
+  emptyCard: { flexDirection: 'row', alignItems: 'center', borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, padding: 16 },
+  hint: { fontSize: 12, color: tokens.color.inkFaint, marginHorizontal: 4, marginTop: 2 },
   rowLabelDim: { flex: 1, fontSize: 14, lineHeight: 20, color: tokens.color.inkDim },
   loadingOverlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0, 0, 0, 0.3)', justifyContent: 'center', alignItems: 'center' },
   fullscreenHint: { position: 'absolute', top: 40, left: 20, right: 20, zIndex: 1000 },

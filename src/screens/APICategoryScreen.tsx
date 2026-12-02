@@ -8,6 +8,7 @@ import ScreenTitle from '../components/ScreenTitle'
 import TVFocusable from '../components/TVFocusable'
 import { getWideLayout, isPhoneLayout } from '../utils/navigationUtils'
 import { apiCategories, ApiCategoryDef } from '../services/api/apiSchema'
+import { categoryName, describeCommand, hasInput, isLookup, needsConfirmation } from '../services/api/apiPresentation'
 import { useApiFavorites } from '../hooks/useApiFavorites'
 import CommandCard from '../components/api/CommandCard'
 import APICommandModal from '../components/api/APICommandModal'
@@ -80,7 +81,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
             </PressScale>
           )}
           <View style={{ flex: 1 }}>
-            <ScreenTitle title={category?.label || 'API'} scale={scale} tv={tv} inline />
+            <ScreenTitle title={category ? categoryName(category) : 'API'} scale={scale} tv={tv} inline />
           </View>
         </View>
 
@@ -103,16 +104,16 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
                     }
                   }}
                   onPress={(id) => {
-                    const hasParams = !!cmd.params && Object.keys(cmd.params).length > 0
-                    if (hasParams) {
+                    if (hasInput(cmd) || isLookup(id)) {
                       setActiveCommandId(id)
+                    } else if (needsConfirmation(id)) {
+                      setConfirmCommandId(id)
                     } else {
-                      // For GET commands without params, open modal to show response and allow copy
-                      if (cmd.id.startsWith('get_')) {
-                        setActiveCommandId(id)
-                      } else {
-                        setConfirmCommandId(id)
-                      }
+                      // Everyday commands just run; a check confirms the tap landed.
+                      send(id)
+                      setDoneId(id)
+                      if (doneTimer.current) clearTimeout(doneTimer.current)
+                      doneTimer.current = setTimeout(() => setDoneId(null), 900)
                     }
                   }}
                 />
@@ -139,7 +140,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
 
       <ConfirmRunModal
         visible={!!confirmCommandId}
-        title={category?.commands.find(c => c.id === confirmCommandId)?.label || 'Run Command'}
+        title={(() => { const found = category?.commands.find(c => c.id === confirmCommandId); return found ? describeCommand(found).label : 'Run command' })()}
         message={'Are you sure you want to run this command?'}
         onCancel={() => setConfirmCommandId(null)}
         onConfirm={async () => {

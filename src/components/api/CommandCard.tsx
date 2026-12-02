@@ -3,6 +3,7 @@ import { View, Text } from 'react-native'
 import { Check, Star } from 'phosphor-react-native'
 import { tokens } from '../../theme/tokens'
 import { ApiCommandDef } from '../../services/api/apiSchema'
+import { describeCommand } from '../../services/api/apiPresentation'
 import { getDeviceType } from '../../utils/navigationUtils'
 import PressScale from '../PressScale'
 import TVFocusable from '../TVFocusable'
@@ -21,14 +22,19 @@ const CommandCard: React.FC<Props> = ({ command, isFavorite, onToggleFavorite, o
   const hasParams = !!command.params && Object.keys(command.params).length > 0
   const isTV = getDeviceType().isTV
 
+  const { label, qualifier } = describeCommand(command)
+  const subtitle = [qualifier, hasParams ? 'Needs input' : undefined].filter(Boolean).join(' · ')
+
   const main = (
-    <View style={{ flex: 1, paddingRight: 8 }}>
-      <Text style={{ color: tokens.color.ink, fontSize: 16, fontWeight: 'bold' }}>{command.label}</Text>
-      {hasParams && <Text style={{ color: tokens.color.inkDim, marginTop: 2, fontSize: 13 }}>Needs input</Text>}
-      <View style={{ opacity: done ? 1 : 0 }} pointerEvents="none">
-        <Check size={20} weight="bold" color={tokens.color.ink} />
+    <>
+      <View style={{ flex: 1, paddingRight: 8 }}>
+        <Text style={{ color: tokens.color.ink, fontSize: 16, fontWeight: 'bold' }}>{label}</Text>
+        {!!subtitle && <Text style={{ color: tokens.color.inkDim, marginTop: 2, fontSize: 13 }}>{subtitle}</Text>}
       </View>
-    </View>
+      <View style={{ width: 22, opacity: done ? 1 : 0 }} pointerEvents="none">
+        <Check size={20} weight="bold" color={tokens.color.accent} />
+      </View>
+    </>
   )
   const mainStyle = {
     flex: 1,
@@ -50,7 +56,7 @@ const CommandCard: React.FC<Props> = ({ command, isFavorite, onToggleFavorite, o
           {main}
         </TVFocusable>
       ) : (
-        <PressScale onPress={() => onPress(command.id)} style={mainStyle} accessibilityRole="button" accessibilityLabel={command.label}>
+        <PressScale onPress={() => onPress(command.id)} style={mainStyle} accessibilityRole="button" accessibilityLabel={label}>
           {main}
         </PressScale>
       )}
