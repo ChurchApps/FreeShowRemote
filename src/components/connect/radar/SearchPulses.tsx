@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, Easing, StyleSheet } from 'react-native';
 import { RadarGeometry } from './layout';
 
 const PULSE_COUNT = 3;
@@ -9,12 +9,17 @@ const PULSE_MS = 3000;
 const SearchPulses: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ active, geometry }) => {
   const startScale = geometry.disc / geometry.stage;
   const pulses = useRef(Array.from({ length: PULSE_COUNT }, () => new Animated.Value(0))).current;
+  const visible = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (!active) {
-      pulses.forEach(pulse => pulse.setValue(0));
-      return;
-    }
+    // Pulses fade away when the search ends rather than vanishing mid-ring.
+    const fade = Animated.timing(visible, { toValue: active ? 1 : 0, duration: active ? 200 : 450, useNativeDriver: true });
+    fade.start();
+    return () => fade.stop();
+  }, [active, visible]);
+
+  useEffect(() => {
+    if (!active) return;
 
     const loops: Animated.CompositeAnimation[] = [];
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -31,12 +36,11 @@ const SearchPulses: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ 
     return () => {
       timers.forEach(clearTimeout);
       loops.forEach(loop => loop.stop());
-      pulses.forEach(pulse => pulse.setValue(0));
     };
   }, [active, pulses]);
 
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+    <Animated.View style={[StyleSheet.absoluteFill, { opacity: visible }]} pointerEvents="none">
       {pulses.map((pulse, index) => (
         <Animated.View
           key={index}
@@ -50,7 +54,7 @@ const SearchPulses: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ 
           ]}
         />
       ))}
-    </View>
+    </Animated.View>
   );
 };
 

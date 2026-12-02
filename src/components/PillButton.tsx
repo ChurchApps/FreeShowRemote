@@ -1,5 +1,5 @@
-import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Easing, StyleSheet, Text } from 'react-native';
 
 import { tokens } from '../theme/tokens';
 import { getDeviceType } from '../utils/navigationUtils';
@@ -7,6 +7,9 @@ import PressScale from './PressScale';
 import TVFocusable from './TVFocusable';
 
 export type PillKind = 'primary' | 'danger' | 'quiet';
+
+const KINDS: PillKind[] = ['primary', 'danger', 'quiet'];
+const FILLS = [tokens.color.accent, tokens.color.danger, tokens.color.surface2];
 
 /** The one pill button: accent for the main action, danger for destructive, quiet for the rest. */
 const PillButton: React.FC<{
@@ -18,7 +21,17 @@ const PillButton: React.FC<{
   row?: boolean;
   hasTVPreferredFocus?: boolean;
 }> = ({ label, onPress, kind = 'quiet', disabled = false, row = false, hasTVPreferredFocus = false }) => {
-  const background = kind === 'primary' ? tokens.color.accent : kind === 'danger' ? tokens.color.danger : tokens.color.surface2;
+  const kindIndex = KINDS.indexOf(kind);
+  const fill = useRef(new Animated.Value(kindIndex)).current;
+
+  // The fill eases between kinds, so a state change never flashes a different colour.
+  useEffect(() => {
+    const animation = Animated.timing(fill, { toValue: kindIndex, duration: 240, easing: Easing.out(Easing.quad), useNativeDriver: false });
+    animation.start();
+    return () => animation.stop();
+  }, [kindIndex, fill]);
+
+  const background = FILLS[kindIndex];
   const style = [styles.button, { backgroundColor: background }, disabled && { opacity: 0.5 }];
   const grow = row ? { flex: 1 } : undefined;
   const text = (
@@ -53,8 +66,15 @@ const PillButton: React.FC<{
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={[style, grow]}
+      style={[styles.button, disabled && { opacity: 0.5 }, grow]}
     >
+      <Animated.View
+        pointerEvents="none"
+        style={[
+          StyleSheet.absoluteFill,
+          { borderRadius: tokens.radius.pill, backgroundColor: fill.interpolate({ inputRange: [0, 1, 2], outputRange: FILLS }) },
+        ]}
+      />
       {text}
     </PressScale>
   );

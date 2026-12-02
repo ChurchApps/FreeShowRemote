@@ -54,7 +54,9 @@
     "copy": "Copy",
     "rename": "Rename",
     "shareLabel": "Share connection",
-    "shareHint": "QR code"
+    "shareHint": "QR code",
+    "seeAll": "See all",
+    "remove": "Remove"
   },
   "connectStatus": {
     "connected": "Connected",
@@ -207,6 +209,11 @@
     "tryAgain": "Try again",
     "emptyBody": "Check that FreeShow is open on the same Wi-Fi, or enter the address yourself.",
     "offlineTitle": "Search isn't available",
-    "offlineBody": "Searching didn't start on this build. Scan the QR code or enter the address instead."
+    "offlineBody": "Searching didn't start on this build. Scan the QR code or enter the address instead.",
+    "connectTo": "Connect to {{name}}",
+    "connectingTo": "Connecting to {{name}}",
+    "readyToConnect": "Ready to connect",
+    "chooseOne": "Choose a computer to connect",
+    "placeholder": "Computers on your Wi-Fi will appear here"
   }
 }

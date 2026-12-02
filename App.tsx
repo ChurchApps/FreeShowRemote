@@ -2,13 +2,13 @@ import './src/i18n';
 
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNavigationContainerRef, DarkTheme, NavigationContainer } from '@react-navigation/native'
-import { createStackNavigator } from '@react-navigation/stack'
+import { CardStyleInterpolators, createStackNavigator, StackNavigationOptions } from '@react-navigation/stack'
 import { LinearGradient } from 'expo-linear-gradient'
 import { StatusBar } from 'expo-status-bar'
 import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Image, StyleSheet, View } from 'react-native'
+import { Animated, Easing, Image, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
 import APIScreen from './src/screens/APIScreen'
@@ -41,6 +41,33 @@ Sentry.init({
   // spotlight: __DEV__,
 });
 const Stack = createStackNavigator();
+
+/** Short and decisive: screens should feel instant, not float in. */
+const quickSpec = (openMs: number, closeMs: number) => ({
+  open: { animation: 'timing' as const, config: { duration: openMs, easing: Easing.out(Easing.cubic) } },
+  close: { animation: 'timing' as const, config: { duration: closeMs, easing: Easing.in(Easing.cubic) } },
+});
+
+/** Sub-pages (saved computers, API categories) slide in from the right and swipe back. */
+const slideFromRight: StackNavigationOptions = {
+  presentation: 'card',
+  headerShown: false,
+  gestureEnabled: true,
+  gestureDirection: 'horizontal',
+  cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS,
+  transitionSpec: quickSpec(280, 240),
+};
+
+/** Full screens (interfaces, API) rise from the bottom and swipe down to close. */
+const slideFromBottom: StackNavigationOptions = {
+  presentation: 'card',
+  headerShown: false,
+  gestureEnabled: true,
+  gestureDirection: 'vertical',
+  cardOverlayEnabled: true,
+  cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+  transitionSpec: quickSpec(260, 220),
+};
 
 const navigationRef = createNavigationContainerRef();
 
@@ -408,7 +435,6 @@ export default Sentry.wrap(function App() {
               detachInactiveScreens={false}
               screenOptions={{
                 headerShown: false,
-                animation: 'none',
                 cardStyle: {
                   backgroundColor: tokens.color.wallDeep,
                 },
@@ -417,13 +443,7 @@ export default Sentry.wrap(function App() {
               <Stack.Screen name="Main" component={MainLayout} />
               <Stack.Screen
                 name="WebView"
-                options={{
-                  animation: 'slide_from_bottom',
-                  presentation: 'modal',
-                  headerShown: false,
-                  gestureEnabled: true,
-                  cardOverlayEnabled: true,
-                }}
+                options={slideFromBottom}
               >
                 {(props) => (
                   <ErrorBoundary onError={(error, errorInfo) => ErrorLogger.error('WebViewScreen Error', 'App', error, { errorInfo })}>
@@ -433,13 +453,7 @@ export default Sentry.wrap(function App() {
               </Stack.Screen>
               <Stack.Screen
                 name="APIScreen"
-                options={{
-                  animation: 'slide_from_bottom',
-                  presentation: 'modal',
-                  headerShown: false,
-                  gestureEnabled: true,
-                  cardOverlayEnabled: true,
-                }}
+                options={slideFromBottom}
               >
                 {(props) => (
                   <ErrorBoundary onError={(error, errorInfo) => ErrorLogger.error('APIScreen Error', 'App', error, { errorInfo })}>
@@ -450,10 +464,7 @@ export default Sentry.wrap(function App() {
 
               <Stack.Screen
                 name="APICategory"
-                options={{
-                  presentation: 'card',
-                  headerShown: false,
-                }}
+                options={slideFromRight}
               >
                 {(props) => (
                   <ErrorBoundary onError={(error, errorInfo) => ErrorLogger.error('APICategoryScreen Error', 'App', error, { errorInfo })}>
@@ -464,12 +475,7 @@ export default Sentry.wrap(function App() {
 
               <Stack.Screen
                 name="ConnectionHistory"
-                options={{
-                  presentation: 'card',
-                  cardStyle: {
-                    backgroundColor: 'transparent',
-                  },
-                }}
+                options={slideFromRight}
               >
                 {(props) => (
                   <ErrorBoundary onError={(error, errorInfo) => ErrorLogger.error('ConnectionHistoryScreen Error', 'App', error, { errorInfo })}>

@@ -26,6 +26,9 @@ export interface ComputerRowProps {
   connecting?: boolean;
   disabled?: boolean;
   onPress?: () => void;
+  onLongPress?: () => void;
+  /** The computer the main Connect button will connect to. */
+  selected?: boolean;
   trailing?: React.ReactNode;
   showChevron?: boolean;
   accessibilityLabel?: string;
@@ -46,6 +49,8 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
   connecting = false,
   disabled = false,
   onPress,
+  onLongPress,
+  selected = false,
   trailing,
   showChevron = true,
   accessibilityLabel,
@@ -61,6 +66,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
 
   const body = (
     <>
+      {selected && flat && <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: px(16), bottom: px(16), width: 3, borderTopRightRadius: 3, borderBottomRightRadius: 3, backgroundColor: tokens.color.accent }} />}
       <View style={{ width: px(56), alignItems: 'flex-start', justifyContent: 'center' }}>
         <DeviceIcon kind={deviceKind(name, meta)} size={px(44)} />
       </View>
@@ -130,7 +136,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
     minHeight: px(72),
     paddingVertical: px(8),
     borderRadius: radius,
-    backgroundColor: flat ? 'transparent' : tokens.color.surface,
+    backgroundColor: selected && flat ? 'rgba(240,0,140,0.07)' : flat ? 'transparent' : tokens.color.surface,
     paddingHorizontal: px(flat ? 20 : 16),
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
@@ -143,6 +149,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
     return (
       <TVFocusable
         onPress={onPress}
+        onLongPress={onLongPress}
         disabled={disabled || !onPress}
         hasTVPreferredFocus={hasTVPreferredFocus}
         focusRadius={radius}
@@ -157,8 +164,10 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
     <PressScale
       style={rowStyle}
       onPress={onPress}
+      onLongPress={onLongPress}
       disabled={disabled || !onPress}
       accessibilityRole="button"
+      accessibilityState={{ selected }}
       accessibilityLabel={accessibilityLabel || name}
       accessibilityHint={accessibilityHint}
     >

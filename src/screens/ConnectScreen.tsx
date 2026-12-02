@@ -1,9 +1,10 @@
 import Constants from 'expo-constants';
-import { Copy, Info, Keyboard, PencilSimple, QrCode, Trash } from 'phosphor-react-native';
+import { ArrowClockwise, Copy, Info, Keyboard, PencilSimple, QrCode } from 'phosphor-react-native';
 import * as Clipboard from 'expo-clipboard';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Alert,
   Animated,
   KeyboardAvoidingView,
   Platform,
@@ -14,7 +15,6 @@ import {
   Switch,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import ConfirmationModal from '../components/ConfirmationModal';
 import EditNicknameModal from '../components/EditNicknameModal';
 import ErrorModal from '../components/ErrorModal';
 import InterfaceTile from '../components/InterfaceTile';
@@ -24,7 +24,7 @@ import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
 import PressScale from '../components/PressScale';
 import QRScannerModal from '../components/QRScannerModal';
 import ShareQRModal from '../components/ShareQRModal';
-import ActionBar from '../components/connect/ActionBar';
+import QuickActions from '../components/connect/QuickActions';
 import ComputerRow from '../components/connect/ComputerRow';
 import ConnectHero, { ScanCardState } from '../components/connect/ConnectHero';
 import ServerHeader from '../components/home/ServerHeader';
@@ -153,7 +153,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const [showEditNickname, setShowEditNickname] = useState(false);
   const [editingConnection, setEditingConnection] = useState<ConnectionHistory | null>(null);
   const [animatedScanProgress] = useState(new Animated.Value(0));
-  const [showClearAllConfirm, setShowClearAllConfirm] = useState(false);
   const [errorModal, setErrorModal] = useState<{
     visible: boolean;
     title: string;
@@ -167,6 +166,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const [connectError, setConnectError] = useState<string | null>(null);
   // Discovered computer being connected to, and the last failed attempt (shown calmly inside the scan card).
   const [connectingKey, setConnectingKey] = useState<string | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [failedService, setFailedService] = useState<any | null>(null);
 
   // Phone layout state
@@ -569,6 +569,15 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     await historyActions.removeFromHistory(itemId);
   };
 
+  /** Touch and hold on a recent computer: rename or remove, instead of two permanent buttons on every row. */
+  const confirmHistoryAction = (item: ConnectionHistory) => {
+    Alert.alert(item.nickname || item.host, undefined, [
+      { text: t('connectScreen.rename'), onPress: () => handleEditNickname(item) },
+      { text: t('connectScreen.remove'), style: 'destructive', onPress: () => handleRemoveFromHistory(item.id) },
+      { text: t('common.cancel'), style: 'cancel' },
+    ]);
+  };
+
   const handleEditNickname = (item: ConnectionHistory) => {
     setEditingConnection(item);
     setShowEditNickname(true);
@@ -619,19 +628,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     setShowEditNickname(false);
     setEditingConnection(null);
   }, []);
-
-  const handleClearAllHistory = () => {
-    setShowClearAllConfirm(true);
-  };
-
-  const confirmClearAllHistory = async () => {
-    await historyActions.clearHistory();
-    setShowClearAllConfirm(false);
-  };
-
-  const cancelClearAllHistory = () => {
-    setShowClearAllConfirm(false);
-  };
 
   useEffect(() => {
     // Navigation.addListener unavailable in sidebar layout; check getParam as fallback
@@ -1121,6 +1117,10 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   // Phone layout state
   const phoneServices = phoneMockServices ?? (discoveredServices as DiscoveredFreeShowInstance[]);
   const phoneScanning = phoneMockScanning || isScanActive || isDiscovering;
+  // The computer the main button connects to: the one the user picked, else the first that can be connected.
+  const connectableServices = phoneServices.filter(service => !!service.capabilities && service.capabilities.length > 0);
+  const selectedService =
+    isExpoGo ? null : connectableServices.find(service => serviceKey(service) === selectedKey) ?? connectableServices[0] ?? null;
   const discoveryUnavailable = !isExpoGo && !isDiscoveryAvailable;
   const phoneScanState: ScanCardState =
     phoneServices.length > 0
@@ -1192,15 +1192,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   }) => {
     const { scale, tv, padH, padTop, padBottom } = options;
     const px = (value: number) => Math.round(value * scale);
-    const iconButtonStyle = {
-      width: px(56),
-      height: px(56),
-      borderRadius: Math.round(tokens.radius.card * scale),
-      backgroundColor: tokens.color.surface,
-      alignItems: 'center' as const,
-      justifyContent: 'center' as const,
-    };
-
     const renderServiceRow = (service: DiscoveredFreeShowInstance) => {
       const hasServices = !!service.capabilities && service.capabilities.length > 0;
       const isCurrent =
@@ -1221,11 +1212,17 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           connected={isCurrent}
           connecting={connectingKey === serviceKey(service)}
           disabled={!hasServices || isExpoGo}
-          onPress={() => handleDiscoveredConnect(service)}
+          selected={!!selectedService && serviceKey(service) === serviceKey(selectedService)}
+          // First tap picks the computer; tapping the picked one connects straight away.
+          onPress={() =>
+            selectedService && serviceKey(service) === serviceKey(selectedService)
+              ? handleDiscoveredConnect(service)
+              : setSelectedKey(serviceKey(service))
+          }
           accessibilityLabel={`Connect to ${service.name || service.ip}`}
           accessibilityHint={
             hasServices
-              ? 'Tap to connect to this FreeShow computer'
+              ? 'Tap to choose this computer, then press Connect'
               : 'This computer has no interfaces enabled'
           }
           scale={scale}
@@ -1233,21 +1230,32 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       );
     };
 
-    const actionBar = (
-      <ActionBar
+    const quickActions = (
+      <QuickActions
         scale={scale}
         items={[
+          // On TV there is no tappable "Search again" link, so it lives here.
+          ...(tv
+            ? [
+                {
+                  key: 'search',
+                  label: t('scanCard.searchAgain'),
+                  icon: <ArrowClockwise size={px(22)} color={tokens.color.ink} weight="bold" />,
+                  onPress: handlePhoneScanPress,
+                },
+              ]
+            : []),
           {
             key: 'qr',
             label: t('connectScreen.scanQrCode'),
-            icon: <QrCode size={20} color={tokens.color.accent} weight="bold" />,
+            icon: <QrCode size={px(22)} color={tokens.color.ink} weight="bold" />,
             onPress: () => setShowQRScanner(true),
             hint: 'Open the camera to scan a connection QR code',
           },
           {
             key: 'manual',
             label: t('connectScreen.enterAddress'),
-            icon: <Keyboard size={20} color={tokens.color.accent} weight="bold" />,
+            icon: <Keyboard size={px(22)} color={showManualForm ? tokens.color.accent : tokens.color.ink} weight="bold" />,
             onPress: () => setShowManualForm(open => !open),
             active: showManualForm,
             hint: 'Enter a server address and interface ports manually',
@@ -1284,7 +1292,10 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
                 meta: service.meta,
                 row: renderServiceRow(service),
               }))}
-              actions={actionBar}
+              selected={selectedService ? { key: `${selectedService.ip}-${selectedService.name}`, name: selectedService.name || selectedService.host || selectedService.ip } : null}
+              onConnect={selectedService ? () => handleDiscoveredConnect(selectedService) : undefined}
+              connecting={!!connectingKey}
+              actions={quickActions}
               scale={scale}
               hasTVPreferredFocus={tv}
             />
@@ -1310,93 +1321,39 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
                 </Text>
                 {tv ? (
                   <TVFocusable
-                    onPress={handleClearAllHistory}
+                    onPress={() => navigation.navigate('ConnectionHistory')}
                     focusRadius={px(12)}
                     style={{ paddingVertical: px(8), paddingHorizontal: px(10) }}
                   >
-                    <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('quickConnect.clearAll')}</Text>
+                    <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('connectScreen.seeAll')}</Text>
                   </TVFocusable>
                 ) : (
                   <PressScale
-                    onPress={handleClearAllHistory}
+                    onPress={() => navigation.navigate('ConnectionHistory')}
                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                     accessibilityRole="button"
-                    accessibilityLabel={t('quickConnect.clearAll')}
+                    accessibilityLabel={t('connectScreen.seeAll')}
                   >
-                    <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('quickConnect.clearAll')}</Text>
+                    <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('connectScreen.seeAll')}</Text>
                   </PressScale>
                 )}
               </View>
 
               <View style={{ gap: px(10) }}>
-                {history.slice(0, 3).map(item => {
-                  const isCurrent = isConnected && !!connectionHost && item.host === connectionHost;
-                  const row = (
-                    <ComputerRow
-                      key={item.id}
-                      name={item.nickname || item.host}
-                      subtitle={renderHistorySubtitle(item)}
-                      connected={isCurrent}
-                      showChevron={false}
-                      onPress={() => handleHistoryConnect(item)}
-                      accessibilityLabel={`Connect to ${item.nickname || item.host}`}
-                      accessibilityHint="Tap to reconnect to this previously used FreeShow computer"
-                      scale={scale}
-                      trailing={
-                        tv ? undefined : (
-                          <>
-                            <PressScale
-                              style={styles.rowAction}
-                              onPress={event => {
-                                event.stopPropagation();
-                                handleEditNickname(item);
-                              }}
-                              hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-                              accessibilityRole="button"
-                              accessibilityLabel="Rename this computer"
-                            >
-                              <PencilSimple size={px(18)} color={tokens.color.inkDim} weight="regular" />
-                            </PressScale>
-                            <PressScale
-                              style={styles.rowAction}
-                              onPress={event => {
-                                event.stopPropagation();
-                                handleRemoveFromHistory(item.id);
-                              }}
-                              hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-                              accessibilityRole="button"
-                              accessibilityLabel="Remove this computer from recent connections"
-                            >
-                              <Trash size={px(18)} color={tokens.color.inkDim} weight="regular" />
-                            </PressScale>
-                          </>
-                        )
-                      }
-                    />
-                  );
-
-                  if (!tv) return row;
-
-                  return (
-                    <View key={item.id} style={{ flexDirection: 'row', alignItems: 'center', gap: px(8) }}>
-                      <View style={{ flex: 1 }}>{row}</View>
-                      <TVFocusable
-                        onPress={() => handleEditNickname(item)}
-                        focusRadius={Math.round(tokens.radius.card * scale)}
-                        style={iconButtonStyle}
-                      >
-                        <PencilSimple size={px(22)} color={tokens.color.inkDim} weight="regular" />
-                      </TVFocusable>
-                      <TVFocusable
-                        onPress={() => handleRemoveFromHistory(item.id)}
-                        focusRadius={Math.round(tokens.radius.card * scale)}
-                        style={iconButtonStyle}
-                      >
-                        <Trash size={px(22)} color={tokens.color.inkDim} weight="regular" />
-                      </TVFocusable>
-                    </View>
-                  );
-                })}
+                {history.slice(0, 3).map(item => (
+                  <ComputerRow
+                    key={item.id}
+                    name={item.nickname || item.host}
+                    subtitle={renderHistorySubtitle(item)}
+                    connected={isConnected && !!connectionHost && item.host === connectionHost}
+                    showChevron={false}
+                    onPress={() => handleHistoryConnect(item)}
+                    onLongPress={() => confirmHistoryAction(item)}
+                    accessibilityLabel={`Connect to ${item.nickname || item.host}`}
+                    accessibilityHint="Tap to reconnect. Touch and hold to rename or remove."
+                    scale={scale}
+                  />
+                ))}
               </View>
             </View>
           )}
@@ -1439,18 +1396,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         visible={showQRScanner}
         onClose={() => setShowQRScanner(false)}
         onScan={handleQRScan}
-      />
-
-      <ConfirmationModal
-        visible={showClearAllConfirm}
-        title="Clear All History"
-        message="Are you sure you want to remove all connection history? This action cannot be undone."
-        confirmText="Clear All"
-        cancelText="Cancel"
-        confirmStyle="destructive"
-        icon="warning-outline"
-        onConfirm={confirmClearAllHistory}
-        onCancel={cancelClearAllHistory}
       />
 
       <ErrorModal

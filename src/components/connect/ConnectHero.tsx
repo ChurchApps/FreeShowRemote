@@ -1,10 +1,11 @@
 import React, { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { LayoutAnimation, StyleSheet, Text, View } from 'react-native';
 import { tokens } from '../../theme/tokens';
 import { DeviceMeta, deviceKind } from '../../utils/deviceKind';
 import CrossfadeText from '../CrossfadeText';
 import PillButton from '../PillButton';
+import ListPlaceholder from './ListPlaceholder';
 import RevealRow from './RevealRow';
 import ConnectRadar, { RadarDevice } from './radar/ConnectRadar';
 
@@ -22,11 +23,16 @@ export interface HeroItem {
 interface ConnectHeroProps {
   state: ScanCardState;
   count?: number;
+  /** Start, stop or restart the search. */
   onPress: () => void;
   errorText?: string | null;
   onRetry?: () => void;
   /** Computers found so far. Each appears as a node on the radar and as a row, at the same moment. */
   items?: HeroItem[];
+  /** The computer the main button connects to. When set, the button reads "Connect to <name>". */
+  selected?: { key: string; name: string } | null;
+  onConnect?: () => void;
+  connecting?: boolean;
   /** Secondary actions, kept above the list so a growing list never pushes them down. */
   actions?: React.ReactNode;
   /** Layout scale; tablets and TV pass more than 1. */
@@ -34,11 +40,13 @@ interface ConnectHeroProps {
   hasTVPreferredFocus?: boolean;
 }
 
+/** Rows grow the list smoothly instead of jumping. */
+const GROW = LayoutAnimation.create(260, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity);
 
 /**
- * Phone Connect hero. The geometry is identical in every state (radar, text block, button), so
- * pressing Search never moves anything. Found computers are the only thing that grows, and they
- * grow downward at the end of the page.
+ * Phone, tablet and TV Connect hero. The geometry is identical in every state (radar, text block,
+ * button, list slot), so pressing Search never moves anything. The only thing that grows is the
+ * list, downward, with a short layout animation.
  */
 const ConnectHero: React.FC<ConnectHeroProps> = ({
   state,
@@ -47,12 +55,15 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
   errorText,
   onRetry,
   items = [],
+  selected = null,
+  onConnect,
+  connecting = false,
   actions,
   scale = 1,
   hasTVPreferredFocus = false,
 }) => {
-  const styles = useMemo(() => createStyles(scale), [scale]);
   const { t } = useTranslation();
+  const styles = useMemo(() => createStyles(scale), [scale]);
   const scanning = state === 'scanning';
   const offline = state === 'unavailable';
   const empty = state === 'empty';
@@ -62,35 +73,74 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
   if (initialKeys.current === null) initialKeys.current = new Set(items.map(item => item.key));
   const isNew = (key: string) => !initialKeys.current!.has(key);
 
+  // Let the list (and anything below it) glide when the number of rows changes.
+  const previousCount = useRef(items.length);
+  if (previousCount.current !== items.length) {
+    if (items.length > previousCount.current && previousCount.current > 0) LayoutAnimation.configureNext(GROW);
+    previousCount.current = items.length;
+  }
+
+  const selectedKey = selected?.key;
   const devices = useMemo<RadarDevice[]>(
-    () => items.map(item => ({ key: item.key, kind: deviceKind(item.name, item.meta), animate: isNew(item.key) })),
-    [items.map(item => item.key).join('|')]
+    () =>
+      items.map(item => ({
+        key: item.key,
+        kind: deviceKind(item.name, item.meta),
+        animate: isNew(item.key),
+        selected: item.key === selectedKey,
+      })),
+    [items.map(item => item.key).join('|'), selectedKey]
   );
+
+  const hasTarget = !!selected && !offline;
 
   const title = offline
     ? t('scanCard.offlineTitle')
     : empty
       ? t('scanCard.noComputersTitle')
-      : scanning && count === 0
-        ? t('scanCard.searchingTitle')
+      : hasTarget && count === 1
+        ? selected!.name
         : count > 0
           ? count === 1
             ? t('scanCard.foundOne', { count })
             : t('scanCard.foundMany', { count })
-          : t('scanCard.idleTitle');
+          : scanning
+            ? t('scanCard.searchingTitle')
+            : t('scanCard.idleTitle');
 
   const subtitle = offline
     ? t('scanCard.offlineBody')
     : empty
       ? t('scanCard.emptyBody')
-      : scanning
-        ? t('scanCard.searchingSubtitle')
-        : count > 0
-          ? t('scanCard.foundSubtitle')
-          : t('scanCard.idleSubtitle');
+      : connecting && selected
+        ? t('scanCard.connectingTo', { name: selected.name })
+        : hasTarget
+          ? count === 1
+            ? t('scanCard.readyToConnect')
+            : t('scanCard.chooseOne')
+          : scanning
+            ? t('scanCard.searchingSubtitle')
+            : count > 0
+              ? t('scanCard.foundSubtitle')
+              : t('scanCard.idleSubtitle');
 
-  const buttonLabel = scanning ? t('scanCard.stopSearching') : state === 'idle' ? t('scanCard.search') : t('scanCard.searchAgain');
-  const primary = !scanning;
+  // Once something is found, searching again is a quiet inline link and Connect leads.
+  const showSearchAgain = count > 0 && !scanning && !connecting && !errorText;
+
+  let buttonLabel: string;
+  let buttonKind: 'primary' | 'quiet' = 'primary';
+  let buttonAction = onPress;
+  if (connecting) {
+    buttonLabel = t('scanCard.connecting');
+  } else if (hasTarget && onConnect) {
+    buttonLabel = t('scanCard.connectTo', { name: selected!.name });
+    buttonAction = onConnect;
+  } else if (scanning) {
+    buttonLabel = t('scanCard.stopSearching');
+    buttonKind = 'quiet';
+  } else {
+    buttonLabel = state === 'idle' ? t('scanCard.search') : t('scanCard.searchAgain');
+  }
 
   return (
     <View>
@@ -115,35 +165,42 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
           >
             {errorText ?? subtitle}
             {!!errorText && !!onRetry && (
-              <Text onPress={onRetry} style={styles.retry}>
+              <Text onPress={onRetry} style={styles.link}>
                 {'  '}
                 {t('scanCard.tryAgain')}
+              </Text>
+            )}
+            {showSearchAgain && (
+              <Text onPress={onPress} style={styles.link}>
+                {'  '}
+                {t('scanCard.searchAgain')}
               </Text>
             )}
           </CrossfadeText>
         </View>
       </View>
 
-      <View style={[styles.buttonWrap, primary && styles.buttonGlow]}>
+      <View style={styles.buttonWrap}>
         <PillButton
           label={buttonLabel}
-          onPress={onPress}
-          kind={primary ? 'primary' : 'quiet'}
+          onPress={buttonAction}
+          kind={buttonKind}
+          disabled={connecting}
           hasTVPreferredFocus={hasTVPreferredFocus}
         />
       </View>
 
       {!!actions && <View style={styles.actions}>{actions}</View>}
 
-      {items.length > 0 && (
-        <View style={styles.panel}>
-          {items.map((item, index) => (
-            <View key={item.key} style={index > 0 ? styles.divider : undefined}>
-              <RevealRow animate={isNew(item.key)}>{item.row}</RevealRow>
-            </View>
-          ))}
-        </View>
-      )}
+      {/* The list slot is always present and always one row tall, so the first result drops in without a jump. */}
+      <View style={styles.panel}>
+        <ListPlaceholder visible={items.length === 0} scanning={scanning} minHeight={styles.row.minHeight as number} label={t('scanCard.placeholder')} />
+        {items.map((item, index) => (
+          <View key={item.key} style={index > 0 ? styles.divider : undefined}>
+            <RevealRow animate={isNew(item.key)}>{item.row}</RevealRow>
+          </View>
+        ))}
+      </View>
     </View>
   );
 };
@@ -162,23 +219,20 @@ const createStyles = (scale: number) => {
     },
     subtitleWrap: { marginTop: px(8), maxWidth: px(320) },
     subtitle: { fontSize: px(15), lineHeight: px(21), color: tokens.color.inkDim, textAlign: 'center' },
-    retry: { fontWeight: '700', color: tokens.color.ink },
-    buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(220) },
-    buttonGlow: {
-      shadowColor: tokens.color.accent,
-      shadowOpacity: 0.3,
-      shadowRadius: 20,
-      shadowOffset: { width: 0, height: 8 },
-    },
-    actions: { marginTop: px(28) },
+    link: { fontWeight: '700', color: tokens.color.ink },
+    // Wide enough for "Connect to <name>" so the button never changes size between states.
+    buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(280) },
+    actions: { marginTop: px(22) },
     panel: {
-      marginTop: px(20),
+      marginTop: px(24),
+      minHeight: px(72) + 2,
       borderRadius: Math.round(tokens.radius.card * scale),
       backgroundColor: 'rgba(255,255,255,0.035)',
       borderWidth: 1,
       borderColor: 'rgba(255,255,255,0.08)',
       overflow: 'hidden',
     },
+    row: { minHeight: px(72) },
     divider: { borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.07)' },
   });
 };

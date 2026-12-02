@@ -14,6 +14,7 @@ export interface RadarDevice {
   kind: DeviceKind;
   /** False when the computer was already listed on first render. */
   animate: boolean;
+  selected?: boolean;
 }
 
 interface ConnectRadarProps {
@@ -56,7 +57,7 @@ const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 
         const slot = slots.current.get(device.key);
         if (slot === undefined) return null;
         const { x, y } = geometry.slots[slot];
-        return <RadarNode key={device.key} kind={device.kind} x={x} y={y} animate={device.animate} geometry={geometry} />;
+        return <RadarNode key={device.key} kind={device.kind} x={x} y={y} animate={device.animate} selected={device.selected} geometry={geometry} />;
       })}
     </View>
   );

@@ -24,8 +24,8 @@ const RevealRow: React.FC<RevealRowProps> = ({ animate, children }) => {
       return;
     }
     const run = Animated.parallel([
-      Animated.timing(enter, { toValue: 1, duration: 500, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(wash, { toValue: 0, duration: 1200, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+      Animated.timing(enter, { toValue: 1, duration: 380, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.timing(wash, { toValue: 0, duration: 1000, easing: Easing.out(Easing.quad), useNativeDriver: true }),
     ]);
     run.start();
     return () => run.stop();
@@ -35,13 +35,13 @@ const RevealRow: React.FC<RevealRowProps> = ({ animate, children }) => {
     <Animated.View
       style={{
         opacity: enter,
-        transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }],
+        transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) }],
       }}
     >
       <View>
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: wash }]} pointerEvents="none">
           <LinearGradient
-            colors={[`${tokens.color.accent}33`, `${tokens.color.accent}00`]}
+            colors={[`${tokens.color.accent}22`, `${tokens.color.accent}00`]}
             start={{ x: 0, y: 0.5 }}
             end={{ x: 0.75, y: 0.5 }}
             style={StyleSheet.absoluteFill}
