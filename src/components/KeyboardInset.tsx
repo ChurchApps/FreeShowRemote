@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Dimensions, Keyboard, StyleProp, View, ViewStyle } from 'react-native';
 
-/**
- * How far the on-screen keyboard covers the bottom of the window. Edge-to-edge Android doesn't resize the
- * window for the keyboard, so anything with a text field has to lift itself by this much.
- */
+// Edge-to-edge Android does not resize the window for the keyboard.
 export const useKeyboardInset = (): number => {
   const [inset, setInset] = useState(0);
 
@@ -23,7 +20,6 @@ export const useKeyboardInset = (): number => {
   return inset;
 };
 
-/** Fills its parent and ends above the keyboard, so inputs and buttons are never hidden behind it. */
 const KeyboardInset: React.FC<{ children: React.ReactNode; style?: StyleProp<ViewStyle> }> = ({ children, style }) => {
   const inset = useKeyboardInset();
   return <View style={[{ flex: 1, paddingBottom: inset }, style]}>{children}</View>;

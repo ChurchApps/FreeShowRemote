@@ -25,7 +25,6 @@ const EditNicknameModal: React.FC<EditNicknameModalProps> = ({
   const [nickname, setNickname] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
-  // Update nickname when connection changes
   useEffect(() => {
     if (connection) {
       setNickname(connection.nickname || connection.host);

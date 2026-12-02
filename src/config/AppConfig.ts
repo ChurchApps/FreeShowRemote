@@ -2,7 +2,6 @@ import { Platform } from 'react-native';
 import { ShowOption } from '../types';
 import { ErrorLogger } from '../services/ErrorLogger';
 
-/** Centralized configuration for timeouts, ports, and other constants */
 export interface NetworkConfig {
   defaultPort: number;
   connectionTimeout: number;
@@ -53,7 +52,6 @@ export interface AppConfig {
   platform: 'ios' | 'android' | 'web';
 }
 
-/** Interface configuration for UI components */
 export interface InterfaceConfig {
   id: string;
   title: string;
@@ -62,23 +60,22 @@ export interface InterfaceConfig {
   color: string;
 }
 
-/** Can be overridden by environment variables or secure storage */
 const DEFAULT_CONFIG: AppConfig = {
   network: {
     defaultPort: 5505,
-    connectionTimeout: 10000, // 10 seconds
-    autoConnectTimeout: 15000, // 15 seconds
-    discoveryTimeout: 5000, // 5 seconds
-    reconnectDelay: 3000, // 3 seconds
+    connectionTimeout: 10000,
+    autoConnectTimeout: 15000,
+    discoveryTimeout: 5000,
+    reconnectDelay: 3000,
     maxRetries: 3,
-    keepAliveInterval: 30000, // 30 seconds
+    keepAliveInterval: 30000,
     defaultHost: '192.168.1.100',
     hostPlaceholder: '192.168.1.100',
-    interfacePingTimeout: 2000, // 2 seconds
-    doubleTapDelay: 300, // milliseconds
-    fullscreenHintDuration: 3000, // 3 seconds
-    cornerFeedbackDuration: 200, // milliseconds
-    sidebarCloseDelay: 150, // milliseconds
+    interfacePingTimeout: 2000,
+    doubleTapDelay: 300,
+    fullscreenHintDuration: 3000,
+    cornerFeedbackDuration: 200,
+    sidebarCloseDelay: 150,
   },
   defaultShowPorts: {
     remote: 5510,
@@ -125,25 +122,22 @@ const DEFAULT_CONFIG: AppConfig = {
     },
   ],
   validation: {
-    maxHostLength: 253, // RFC compliant max domain length
+    maxHostLength: 253,
     maxPortLength: 5,
     portRange: {
       min: 1,
       max: 65535,
     },
-    // IPv4 and IPv6 validation patterns
     ipRegexPattern: '^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$|^(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$',
-    // Hostname validation (RFC 1123 compliant)
     hostRegexPattern: '^(?!-)[A-Za-z0-9-]{1,63}(?<!-)(?:\\.(?!-)[A-Za-z0-9-]{1,63}(?<!-))*$',
   },
   storage: {
-    maxConnectionHistory: 50, // Maximum number of connections to store in history
+    maxConnectionHistory: 50,
   },
   isDevelopment: __DEV__,
   platform: Platform.OS as 'ios' | 'android' | 'web',
 };
 
-/** Configuration service for managing app settings */
 class ConfigService {
   private config: AppConfig = DEFAULT_CONFIG;
 

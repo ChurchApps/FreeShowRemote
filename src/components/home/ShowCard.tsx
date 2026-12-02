@@ -14,18 +14,13 @@ import { motion } from '../../theme/motion';
 interface ShowCardProps {
   show: ShowOption;
   width: number;
-  /** Card height; defaults to 228 at scale 1. */
   height?: number;
-  /** Full-width, skinny layout: art on the left, name centred. */
   wide?: boolean;
-  /** Greyed out: not connected, or this interface is disabled. */
   inactive?: boolean;
   onPress: () => void;
   onLongPress: () => void;
-  /** Layout scale; TV uses ~1.5 so text reads at ten feet. */
   scale?: number;
   hasTVPreferredFocus?: boolean;
-  /** Position in the first-launch reveal. */
   index?: number;
 }
 
@@ -37,7 +32,6 @@ const parseHex = (hex: string): [number, number, number] => [
   parseInt(hex.slice(5, 7), 16),
 ];
 
-/** Flat blend of an interface colour over the app ground: 13% on phones, a quieter 8% on TV. */
 const cardBackground = (id: string, amount = 0.13): string => {
   const base = GEL[id] ?? tokens.color.accent;
   const [r, g, b] = parseHex(base);
@@ -66,7 +60,6 @@ const ShowCard: React.FC<ShowCardProps> = ({
   const isTV = getDeviceType().isTV;
   const px = (value: number) => Math.round(value * scale);
 
-  // Greyed <-> active switch fades briefly instead of flashing.
   const tone = useRef(new Animated.Value(inactive ? 0 : 1)).current;
   useEffect(() => {
     Animated.timing(tone, { toValue: inactive ? 0 : 1, duration: motion.duration.fast, easing: motion.ease.out, useNativeDriver: true }).start();

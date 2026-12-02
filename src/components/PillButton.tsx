@@ -12,20 +12,17 @@ export type PillKind = 'primary' | 'danger' | 'quiet';
 const KINDS: PillKind[] = ['primary', 'danger', 'quiet'];
 const FILLS = [tokens.color.accent, tokens.color.danger, tokens.color.surface2];
 
-/** The one pill button: accent for the main action, danger for destructive, quiet for the rest. */
 const PillButton: React.FC<{
   label: string;
   onPress: () => void;
   kind?: PillKind;
   disabled?: boolean;
-  /** Share the row equally with sibling buttons. */
   row?: boolean;
   hasTVPreferredFocus?: boolean;
 }> = ({ label, onPress, kind = 'quiet', disabled = false, row = false, hasTVPreferredFocus = false }) => {
   const kindIndex = KINDS.indexOf(kind);
   const fill = useRef(new Animated.Value(kindIndex)).current;
 
-  // The fill eases between kinds, so a state change never flashes a different colour.
   useEffect(() => {
     const animation = Animated.timing(fill, { toValue: kindIndex, duration: motion.duration.base, easing: motion.ease.out, useNativeDriver: false });
     animation.start();

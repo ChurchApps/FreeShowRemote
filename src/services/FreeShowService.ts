@@ -36,9 +36,6 @@ export class FreeShowNetworkError extends Error {
   }
 }
 
-/**
- * FreeShow service implementation
- */
 export class FreeShowService implements IFreeShowService {
   private socket: Socket | null = null;
   private currentHost: string | null = null;
@@ -187,7 +184,6 @@ export class FreeShowService implements IFreeShowService {
   }
 
   private async connectWithoutAPI(): Promise<void> {
-    // Create a mock connection state without WebSocket
     this.connectionStateManager.setConnected(true);
     this.connectionStateManager.setConnectionDetails(
       this.currentHost!,
@@ -200,7 +196,6 @@ export class FreeShowService implements IFreeShowService {
       { host: this.currentHost, port: this.currentPort }
     );
 
-    // Emit connect event
     this.eventManager.emit('connect', {
       host: this.currentHost,
       port: this.currentPort,
@@ -213,26 +208,21 @@ export class FreeShowService implements IFreeShowService {
     try {
       this.errorLogger.info('Disconnecting from FreeShow', this.logContext);
 
-      // Stop heartbeat
       this.stopHeartbeat();
 
-      // Clear request queue
       this.requestQueue.clearQueue();
 
-      // Disconnect socket if it exists
       if (this.socket) {
         this.socket.removeAllListeners();
         this.socket.disconnect();
         this.socket = null;
       }
 
-      // Update state
       this.connectionStateManager.setConnected(false);
       this.currentHost = null;
       this.currentPort = null;
       this.currentReconnectionAttempt = 0;
 
-      // Emit disconnect event
       this.eventManager.emit('disconnect', {
         timestamp: new Date().toISOString(),
       });
@@ -270,10 +260,8 @@ export class FreeShowService implements IFreeShowService {
       this.logContext
     );
 
-    // Wait before reconnecting
     await new Promise(resolve => setTimeout(resolve, networkConfig.reconnectDelay));
 
-    // Don't pass nickname during reconnect to preserve existing nickname
     await this.connect(this.currentHost, this.currentPort);
   }
 
@@ -307,7 +295,6 @@ export class FreeShowService implements IFreeShowService {
           { host: this.currentHost, port: this.currentPort }
         );
 
-        // Emit connect event
         this.eventManager.emit('connect', {
           host: this.currentHost,
           port: this.currentPort,
@@ -341,7 +328,6 @@ export class FreeShowService implements IFreeShowService {
       this.connectionStateManager.setConnected(false);
       this.eventManager.emit('disconnect', { reason, timestamp: new Date().toISOString() });
 
-      // Auto-reconnect if enabled and not manually disconnected
       if (this.config.enableAutoReconnect && reason !== 'io client disconnect') {
         setTimeout(() => {
           this.reconnect().catch(error => {

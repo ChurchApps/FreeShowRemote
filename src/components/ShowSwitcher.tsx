@@ -137,7 +137,6 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
                     <Text style={styles.rowTitle} numberOfLines={1}>
                       {show.title}
                     </Text>
-                    {/* The tick has a reserved slot, so the active row is exactly as tall and as wide as the rest. */}
                     <View style={styles.rowCheck}>{active && <Check size={20} weight="bold" color={tokens.color.ink} />}</View>
                   </>
                 );

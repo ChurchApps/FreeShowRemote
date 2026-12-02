@@ -1,4 +1,3 @@
-// Discovery Context - Handles auto-discovery of FreeShow instances
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
@@ -31,7 +30,7 @@ const DiscoveryContext = createContext<DiscoveryContextType | undefined>(undefin
 
 interface DiscoveryProviderProps {
   children: ReactNode;
-  autoStartDiscovery?: boolean; // Whether to start discovery automatically
+  autoStartDiscovery?: boolean;
 }
 
 export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ 
@@ -48,7 +47,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
 
   const logContext = 'DiscoveryProvider';
 
-  // Set up discovery event listeners
   useEffect(() => {
     const handleServicesUpdated = (services: DiscoveredFreeShowInstance[]) => {
       setState(prev => ({
@@ -58,7 +56,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
         discoveryError: null,
       }));
 
-      // Cache discovery results
       services.forEach(service => {
         connectionRepository.addDiscoveryResult({
           host: service.host,
@@ -88,7 +85,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
       ErrorLogger.info(`Discovery finished: ${error}`, logContext);
     };
 
-    // Register event listeners using the correct methods
     autoDiscoveryService.onServicesUpdated(handleServicesUpdated);
     autoDiscoveryService.onError(handleDiscoveryError);
 
@@ -98,7 +94,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     };
   }, [logContext]);
 
-  // Load cached discovery results on mount (the Connect screen starts the automatic scan)
   useEffect(() => {
     const loadCachedResults = async () => {
       try {
@@ -108,7 +103,7 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
             host: result.host,
             port: result.port,
             name: result.name,
-            ip: result.metadata?.ip || result.host, // Use IP from metadata or fallback to host
+            ip: result.metadata?.ip || result.host,
             ips: result.metadata?.ips || [result.metadata?.ip || result.host],
             ports: result.metadata?.ports,
             capabilities: result.metadata?.capabilities,
@@ -131,20 +126,16 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     loadCachedResults();
   }, [logContext]);
 
-  // Auto-start discovery if enabled
   useEffect(() => {
     if (autoStartDiscovery && state.isDiscoveryAvailable && !state.isDiscovering) {
       startDiscovery();
     }
   }, [autoStartDiscovery, state.isDiscoveryAvailable, state.isDiscovering]);
 
-  // App state listener to clear discovery results when app goes to background
   useEffect(() => {
     const handleAppStateChange = async (nextAppState: AppStateStatus) => {
-      // Clear discovery results when app goes to background or inactive
       if (nextAppState === 'background' || nextAppState === 'inactive') {
         try {
-          // Clear in-memory discovery results
           setState(prev => ({
             ...prev,
             discoveredServices: [],
@@ -152,10 +143,8 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
             discoveryError: null,
           }));
 
-          // Clear cached discovery results
           await connectionRepository.clearDiscoveryCache();
           
-          // Stop any ongoing discovery
           if (state.isDiscovering) {
             autoDiscoveryService.stopDiscovery();
           }
@@ -186,7 +175,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     }
 
     try {
-      // Mark discovering immediately for snappier UI feedback
       setState(prev => ({ ...prev, isDiscovering: true }));
       autoDiscoveryService.startDiscovery();
     } catch (error) {
@@ -202,7 +190,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     }
 
     try {
-      // Mark not discovering immediately for snappier UI feedback
       setState(prev => ({ ...prev, isDiscovering: false }));
       autoDiscoveryService.stopDiscovery();
     } catch (error) {
@@ -211,7 +198,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
   }, [state.isDiscovering, logContext]);
 
   const refreshDiscovery = useCallback(() => {
-    // Always clear current results first
     setState(prev => ({
       ...prev,
       discoveredServices: [],
@@ -219,11 +205,9 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     }));
 
     try {
-      // Use the service's restart method for more reliable refresh
       autoDiscoveryService.restartDiscovery();
     } catch (error) {
       ErrorLogger.error('Failed to restart discovery', logContext, error instanceof Error ? error : new Error(String(error)));
-      // Fallback to manual restart
       if (state.isDiscovering) {
         stopDiscovery();
         setTimeout(() => {
@@ -244,7 +228,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
       discoveryError: null,
     }));
 
-    // Clear cache
     connectionRepository.clearDiscoveryCache().catch(error => {
       ErrorLogger.warn('Failed to clear discovery cache', logContext, error);
     });

@@ -7,7 +7,6 @@ import TVFocusable from '../TVFocusable';
 
 export interface QuickAction {
   key: string;
-  /** Spoken label; the button itself shows only the icon. */
   label: string;
   icon: React.ReactNode;
   onPress: () => void;
@@ -15,7 +14,6 @@ export interface QuickAction {
   hint?: string;
 }
 
-/** A centred row of icon-only round buttons. Secondary actions stay quiet so the one primary button leads. */
 const QuickActions: React.FC<{ items: QuickAction[]; scale?: number }> = ({ items, scale = 1 }) => {
   const size = Math.round(56 * scale);
   const isTV = getDeviceType().isTV;

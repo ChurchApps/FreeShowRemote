@@ -5,7 +5,6 @@ import { Text, View } from 'react-native';
 import { tokens } from '../theme/tokens';
 import PillButton from './PillButton';
 
-/** Calm empty / error / offline state: icon, one title, one line of help, optional actions. */
 const StateView: React.FC<{
   icon: Icon;
   title: string;

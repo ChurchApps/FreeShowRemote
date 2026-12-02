@@ -2,7 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { IStorageRepository } from './IStorageRepository';
 import { ErrorLogger } from '../services/ErrorLogger';
 
-/** AsyncStorage implementation with error handling and type safety */
 export class AsyncStorageRepository implements IStorageRepository {
   private readonly logContext = 'AsyncStorageRepository';
 
@@ -13,7 +12,6 @@ export class AsyncStorageRepository implements IStorageRepository {
         return null;
       }
 
-      // Try JSON parse; fall back to string if it fails
       try {
         return JSON.parse(value) as T;
       } catch {
@@ -60,7 +58,7 @@ export class AsyncStorageRepository implements IStorageRepository {
     try {
       const keys = await AsyncStorage.getAllKeys();
       ErrorLogger.debug(`Retrieved ${keys.length} storage keys`, this.logContext);
-      return [...keys]; // Convert readonly array to mutable array
+      return [...keys];
     } catch (error) {
       ErrorLogger.error('Failed to get all keys', this.logContext, error instanceof Error ? error : new Error(String(error)));
       return [];

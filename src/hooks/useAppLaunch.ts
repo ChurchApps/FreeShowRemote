@@ -1,10 +1,8 @@
 import { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Session-scoped animation flags (reset on cold app start)
 let sessionInterfaceIntroAnimated = false;
 
-/** Tracks app launch state and manages animation preferences. */
 export const useAppLaunch = () => {
   const [isFirstLaunch, setIsFirstLaunch] = useState<boolean | null>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
@@ -14,15 +12,12 @@ export const useAppLaunch = () => {
       try {
         const hasLaunched = await AsyncStorage.getItem('hasLaunchedBefore');
         if (hasLaunched === null) {
-          // First launch ever
           setIsFirstLaunch(true);
           await AsyncStorage.setItem('hasLaunchedBefore', 'true');
         } else {
-          // Not first launch
           setIsFirstLaunch(false);
         }
       } catch {
-        // If AsyncStorage fails, assume it's not first launch for safety
         setIsFirstLaunch(false);
       }
     };

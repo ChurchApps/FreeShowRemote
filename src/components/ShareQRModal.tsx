@@ -11,25 +11,21 @@ interface ShareQRModalProps {
   visible: boolean;
   onClose: () => void;
   host: string;
-  port?: string; // optional fallback
+  port?: string;
 }
 
-// Responsive sizing utility
 const getResponsiveDimensions = () => {
   const { width, height } = Dimensions.get('window');
   const isTablet = Math.min(width, height) > 600;
   const isLandscape = width > height;
   
-  // Calculate QR size based on device type and orientation
   let qrSize: number;
   let modalMaxWidth: number;
   
   if (isTablet) {
-    // Tablet sizing
     qrSize = isLandscape ? Math.min(300, height * 0.4) : Math.min(280, width * 0.4);
     modalMaxWidth = isLandscape ? Math.min(500, width * 0.5) : Math.min(450, width * 0.7);
   } else {
-    // Phone sizing
     qrSize = isLandscape ? Math.min(200, height * 0.5) : Math.min(250, width * 0.65);
     modalMaxWidth = isLandscape ? Math.min(400, width * 0.6) : Math.min(350, width * 0.85);
   }
@@ -47,16 +43,13 @@ const getResponsiveDimensions = () => {
 const ShareQRModal: React.FC<ShareQRModalProps> = ({ visible, onClose, host, port }) => {
   const { history } = useSettings();
   
-  // Memoize default ports
   const defaultPorts = useMemo(() => configService.getDefaultShowPorts(), []);
   
-  // Memoize connection lookup
   const connection = useMemo(() => 
     history.find(h => h.host === host),
     [history, host]
   );
 
-  // Memoize payload to prevent recreating on every render
   const payload = useMemo(() => ({
     type: 'freeshow-remote-connection',
     version: 1,
@@ -73,7 +66,6 @@ const ShareQRModal: React.FC<ShareQRModalProps> = ({ visible, onClose, host, por
   
   const [dimensions, setDimensions] = useState(getResponsiveDimensions());
 
-  // Update dimensions when orientation changes
   useEffect(() => {
     const subscription = Dimensions.addEventListener('change', () => {
       setDimensions(getResponsiveDimensions());
@@ -82,7 +74,6 @@ const ShareQRModal: React.FC<ShareQRModalProps> = ({ visible, onClose, host, por
     return () => subscription?.remove();
   }, []);
 
-  // Recalculate dimensions when modal becomes visible
   useEffect(() => {
     if (visible) {
       setDimensions(getResponsiveDimensions());

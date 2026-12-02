@@ -6,14 +6,12 @@ import { motion } from '../../../theme/motion';
 const PULSE_COUNT = 3;
 const PULSE_MS = 3000;
 
-/** Rings that expand from the disc while searching. Transform and opacity only, all on the native driver. */
 const SearchPulses: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ active, geometry }) => {
   const startScale = geometry.disc / geometry.stage;
   const pulses = useRef(Array.from({ length: PULSE_COUNT }, () => new Animated.Value(0))).current;
   const visible = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    // Pulses fade away when the search ends rather than vanishing mid-ring.
     const fade = Animated.timing(visible, { toValue: active ? 1 : 0, duration: active ? motion.duration.base : motion.duration.enter, easing: motion.ease.out, useNativeDriver: true });
     fade.start();
     return () => fade.stop();

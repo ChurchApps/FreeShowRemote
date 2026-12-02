@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { settingsRepository } from '../repositories';
 import { ErrorLogger } from '../services/ErrorLogger';
 
-/** Checks if auto-connect should be attempted. */
 export const useAutoConnectExpected = () => {
   const [autoConnectExpected, setAutoConnectExpected] = useState<boolean | null>(null);
 
@@ -38,7 +37,6 @@ export const useAutoConnectExpected = () => {
   return autoConnectExpected;
 };
 
-/** True only on the very first launch: no computer has ever been connected. null until known. */
 export const useIsFirstLaunch = () => {
   const [firstLaunch, setFirstLaunch] = useState<boolean | null>(null);
 

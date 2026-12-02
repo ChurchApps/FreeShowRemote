@@ -6,7 +6,6 @@ import { getDeviceType } from '../../utils/navigationUtils'
 import PressScale from '../PressScale'
 import TVFocusable from '../TVFocusable'
 
-/** Press target that is a focusable surface on TV and a press-scale button elsewhere. */
 export const Tap: React.FC<{
   onPress: () => void
   onLongPress?: () => void
@@ -27,7 +26,6 @@ export const Tap: React.FC<{
 
 const TILE_HEIGHT = 76
 
-/** One tap runs a pinned command. A check replaces the star-dot for a moment so the tap clearly landed. */
 export const FavoriteTile: React.FC<{ label: string; hint?: string; done: boolean; onPress: () => void; onLongPress: () => void }> = ({
   label,
   hint,
@@ -59,7 +57,6 @@ export const FavoriteTile: React.FC<{ label: string; hint?: string; done: boolea
   </Tap>
 )
 
-/** A category as a card: icon, plain name, how many commands it holds. */
 export const CategoryCard: React.FC<{ name: string; count?: number; icon: React.ReactNode; disabled?: boolean; onPress: () => void }> = ({
   name,
   count,
@@ -114,7 +111,6 @@ export const SearchField: React.FC<{ value: string; onChange: (next: string) => 
   </View>
 )
 
-/** Section heading used on the API screen. */
 export const SectionLabel: React.FC<{ children: string }> = ({ children }) => (
   <Text style={{ fontSize: 13, fontWeight: '700', letterSpacing: 0.4, textTransform: 'uppercase', color: tokens.color.inkFaint, marginHorizontal: 4, marginBottom: 10 }}>
     {children}

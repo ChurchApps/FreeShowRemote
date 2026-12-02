@@ -13,7 +13,6 @@ import { assignSlots, radarGeometry } from './layout';
 export interface RadarDevice {
   key: string;
   kind: DeviceKind;
-  /** False when the computer was already listed on first render. */
   animate: boolean;
   selected?: boolean;
 }
@@ -22,15 +21,10 @@ interface ConnectRadarProps {
   scanning: boolean;
   devices: RadarDevice[];
   scale?: number;
-  /** Tapping the centre searches again. */
   onDiscPress?: () => void;
   discLabel?: string;
 }
 
-/**
- * The Connect hero. Neutral while idle and searching; pink appears only when something is found.
- * Fixed size, so no state change can move anything around it.
- */
 const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 1, onDiscPress, discLabel }) => {
   const visible = useTabVisible();
   const animating = scanning && visible;

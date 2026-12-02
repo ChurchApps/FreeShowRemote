@@ -1,18 +1,12 @@
-/** Base radar geometry at scale 1 (phones). Tablets and TV pass a larger scale. */
 const BASE = {
   stage: 200,
   disc: 76,
   node: 36,
-  /** Ring diameters as a fraction of the stage. */
   rings: [0.52, 0.76, 1],
 };
 
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 
-/**
- * Where discovered computers sit, as offsets from the disc centre at scale 1. Slots are spread so that
- * neighbours never overlap, and they are filled in order so the radar fills out evenly.
- */
 const BASE_SLOTS = [
   { angle: -50, radius: 100 },
   { angle: 200, radius: 88 },
@@ -27,7 +21,6 @@ const BASE_SLOTS = [
 
 export const MAX_NODES = BASE_SLOTS.length;
 
-/** Faint stars scattered between the rings. Two groups twinkle in antiphase. */
 const BASE_STARS = Array.from({ length: 12 }, (_, index) => {
   const angle = index * 2.4;
   const radius = (56 + ((index * 37) % 64)) * 0.78;
@@ -46,7 +39,6 @@ export interface RadarGeometry {
 
 const cache = new Map<number, RadarGeometry>();
 
-/** Fixed geometry for the Connect radar at a given scale. It never changes between states. */
 export const radarGeometry = (scale = 1): RadarGeometry => {
   const cached = cache.get(scale);
   if (cached) return cached;
@@ -63,7 +55,6 @@ export const radarGeometry = (scale = 1): RadarGeometry => {
   return geometry;
 };
 
-/** Stable key → slot assignment. Existing computers keep their slot; new ones take the lowest free one. */
 export const assignSlots = (previous: Map<string, number>, keys: string[]): Map<string, number> => {
   const next = new Map<string, number>();
   const used = new Set<number>();

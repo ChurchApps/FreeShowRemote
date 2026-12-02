@@ -14,42 +14,29 @@ import ConnectRadar, { RadarDevice } from './radar/ConnectRadar';
 export type ScanCardState = 'idle' | 'scanning' | 'done' | 'empty' | 'unavailable';
 
 export interface HeroItem {
-  /** Stable identity; also decides the computer's slot on the radar. */
   key: string;
   name: string;
   meta?: DeviceMeta;
-  /** The row to show in the list. */
   row: React.ReactNode;
 }
 
 interface ConnectHeroProps {
   state: ScanCardState;
   count?: number;
-  /** Start, stop or restart the search. */
   onPress: () => void;
   errorText?: string | null;
   onRetry?: () => void;
-  /** Computers found so far. Each appears as a node on the radar and as a row, at the same moment. */
   items?: HeroItem[];
-  /** The computer the main button connects to. When set, the button reads "Connect to <name>". */
   selected?: { key: string; name: string } | null;
   onConnect?: () => void;
   connecting?: boolean;
-  /** Secondary actions, kept above the list so a growing list never pushes them down. */
   actions?: React.ReactNode;
-  /** Layout scale; tablets and TV pass more than 1. */
   scale?: number;
   hasTVPreferredFocus?: boolean;
 }
 
-/** Rows grow the list smoothly instead of jumping. */
 const GROW = LayoutAnimation.create(motion.duration.enter, LayoutAnimation.Types.easeOut, LayoutAnimation.Properties.opacity);
 
-/**
- * Phone, tablet and TV Connect hero. The geometry is identical in every state (radar, text block,
- * button, list slot), so pressing Search never moves anything. The only thing that grows is the
- * list, downward, with a short layout animation.
- */
 const ConnectHero: React.FC<ConnectHeroProps> = ({
   state,
   count = 0,
@@ -71,12 +58,10 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
   const offline = state === 'unavailable';
   const empty = state === 'empty';
 
-  // Computers already listed when the screen opens appear in place; only later arrivals animate.
   const initialKeys = useRef<Set<string> | null>(null);
   if (initialKeys.current === null) initialKeys.current = new Set(items.map(item => item.key));
   const isNew = (key: string) => !initialKeys.current!.has(key);
 
-  // Let the list (and anything below it) glide when the number of rows changes.
   const previousCount = useRef(items.length);
   if (previousCount.current !== items.length) {
     if (items.length > previousCount.current && previousCount.current > 0) LayoutAnimation.configureNext(GROW);
@@ -127,7 +112,6 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
               ? t('scanCard.foundSubtitle')
               : t('scanCard.idleSubtitle');
 
-  // Once something is found, searching again is a quiet inline link and Connect leads.
   const showSearchAgain = count > 0 && !scanning && !connecting && !errorText;
 
   let buttonLabel: string;
@@ -155,7 +139,6 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
         discLabel={t('scanCard.searchAgain')}
       />
 
-      {/* Fixed-height text block: title and subtitle (or error) swap in place without moving the button. */}
       <View style={styles.textBlock}>
         <CrossfadeText
           contentKey={title}
@@ -195,7 +178,6 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
         </View>
       </View>
 
-      {/* A fixed row so "Search again" appearing never moves the button or anything below it. */}
       <View style={styles.searchAgainRow} pointerEvents={showSearchAgain && hasTarget ? 'auto' : 'none'}>
         <Text
           onPress={onPress}
@@ -208,7 +190,6 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
 
       {!!actions && <View style={styles.actions}>{actions}</View>}
 
-      {/* The list slot is always present and always one row tall, so the first result drops in without a jump. */}
       <View style={styles.panel}>
         <ListPlaceholder visible={items.length === 0} scanning={scanning} minHeight={styles.row.minHeight as number} label={t('scanCard.placeholder')} />
         {items.map((item, index) => (
@@ -236,7 +217,6 @@ const createStyles = (scale: number) => {
     subtitleWrap: { marginTop: px(8), maxWidth: px(320) },
     subtitle: { fontSize: px(15), lineHeight: px(21), color: tokens.color.inkDim, textAlign: 'center' },
     link: { fontWeight: '700', color: tokens.color.ink },
-    // Wide enough for "Connect to <name>" so the button never changes size between states.
     buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(320) },
     searchAgain: { fontSize: px(15), color: tokens.color.inkDim },
     searchAgainRow: { height: px(32), alignItems: 'center', justifyContent: 'center', marginTop: px(4) },

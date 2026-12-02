@@ -1,6 +1,5 @@
 import './src/i18n';
 
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNavigationContainerRef, DarkTheme, NavigationContainer } from '@react-navigation/native'
 import { CardStyleInterpolators, createStackNavigator, StackNavigationOptions } from '@react-navigation/stack'
 import { LinearGradient } from 'expo-linear-gradient'
@@ -31,7 +30,6 @@ import { tokens } from './src/theme/tokens'
 import { TabVisibleProvider } from './src/utils/tabVisibility'
 import { getDeviceType, isPhoneLayout } from "./src/utils/navigationUtils"
 
-const Tab = createBottomTabNavigator();
 import * as Sentry from '@sentry/react-native';
 import { motion } from './src/theme/motion';
 import KeyboardInset from './src/components/KeyboardInset';
@@ -41,20 +39,16 @@ Sentry.init({
   sendDefaultPii: true,
   enableLogs: true,
 
-  // uncomment the line below to enable Spotlight (https://spotlightjs.com)
-  // spotlight: __DEV__,
 });
 const Stack = createStackNavigator();
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined)
 
-/** Short and decisive: screens should feel instant, not float in. */
 const quickSpec = (openMs: number, closeMs: number) => ({
   open: { animation: 'timing' as const, config: { duration: openMs, easing: motion.ease.out } },
   close: { animation: 'timing' as const, config: { duration: closeMs, easing: motion.ease.out } },
 });
 
-/** Sub-pages (saved computers, API categories) slide in from the right and swipe back. */
 const slideFromRight: StackNavigationOptions = {
   presentation: 'card',
   headerShown: false,
@@ -64,7 +58,6 @@ const slideFromRight: StackNavigationOptions = {
   transitionSpec: quickSpec(280, 240),
 };
 
-/** Full screens (interfaces, API) rise from the bottom and swipe down to close. */
 const slideFromBottom: StackNavigationOptions = {
   presentation: 'card',
   headerShown: false,
@@ -95,7 +88,6 @@ const SettingsScreenWrapped = (props: any) => (
   </ErrorBoundary>
 );
 
-/** Keeps the native splash (its one logo) up until the first real screen is ready, then hands over to the app. */
 function SplashGate({ ready, children }: { ready: boolean; children: React.ReactNode }) {
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);
@@ -104,7 +96,6 @@ function SplashGate({ ready, children }: { ready: boolean; children: React.React
   return <View style={{ flex: 1, backgroundColor: tokens.color.wallDeep }}>{ready && children}</View>;
 }
 
-/** One screen of the tab set: stays mounted and switches instantly, with no transition. */
 function TabPane({ active, mounted, children }: { active: boolean; mounted: boolean; children: React.ReactNode }) {
   return (
     <View
@@ -116,17 +107,11 @@ function TabPane({ active, mounted, children }: { active: boolean; mounted: bool
   );
 }
 
-/**
- * Only the visible screen is built for the first frame. The others are built one at a time shortly
- * after, while the user is still looking at the first, so tab switches are instant by the time anyone
- * taps and the first paint isn't waiting on three screens.
- */
 const BUILD_AFTER_MS = [350, 800];
 const ROUTES_IN_ORDER = ['Interface', 'Connect', 'Settings'];
 const TabPanes = ({ currentRoute, navigation }: { currentRoute: string; navigation: any }) => {
   const [built, setBuilt] = useState<string[]>([currentRoute]);
 
-  // A screen that is shown is always built, and stays built.
   const buildNext = React.useCallback(() => {
     setBuilt(previous => {
       const next = ROUTES_IN_ORDER.find(route => !previous.includes(route));
@@ -166,7 +151,6 @@ const EXTERNAL_ROUTES = ['ShowHost', 'ConnectionHistory', 'Main'];
 function WideLayout() {
   const autoConnectExpected = useAutoConnectExpected();
 
-  // The first screen is derived directly from the saved-connection check, so nothing flashes before it settles.
   const [selectedRoute, setCurrentRoute] = useState<string | null>(null);
   const currentRoute = selectedRoute ?? (autoConnectExpected ? 'Interface' : 'Connect');
 
@@ -176,7 +160,6 @@ function WideLayout() {
 
   const navigateSafely = (routeName: string, params?: Record<string, any>) => {
     if (navigationRef.current?.navigate) {
-      // Type assertion to bypass strict typing for dynamic navigation
       (navigationRef.current.navigate as (routeName: string, params?: Record<string, any>) => void)(routeName, params);
     } else {
       console.warn(`[WideLayout] No valid main navigation available for: ${routeName}`);
@@ -195,7 +178,6 @@ function WideLayout() {
       }
     },
     addListener: (_event: string, _callback: () => void) => {
-      // Screens remain mounted; listeners not used
       return () => {};
     },
     getParent: () => navigationRef.current || null,
@@ -237,7 +219,6 @@ function PhoneLayout() {
   }, []);
   const autoConnectExpected = useAutoConnectExpected();
 
-  // The first screen is derived directly from the saved-connection check, so nothing flashes before it settles.
   const [selectedRoute, setCurrentRoute] = useState<string | null>(null);
   const currentRoute = selectedRoute ?? (autoConnectExpected ? 'Interface' : 'Connect');
 
@@ -262,7 +243,6 @@ function PhoneLayout() {
       }
     },
     addListener: (_event: string, _callback: () => void) => {
-      // Screens remain mounted; listeners not used
       return () => {};
     },
     getParent: () => navigationRef.current || null,
@@ -276,7 +256,6 @@ function PhoneLayout() {
         locations={[0, 0.62, 1]}
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
       />
-      {/* Faint colour washes in the top corners, kept very low opacity */}
       <LinearGradient
         colors={['rgba(21,11,43,0.55)', 'rgba(21,11,43,0)']}
         start={{ x: 0, y: 0 }}
@@ -294,7 +273,6 @@ function PhoneLayout() {
 
       <GlobalHeader route={currentRoute} />
 
-      {/* Curved panel: the header stays put while screens scroll inside it. */}
       <View
         style={{
           flex: 1,
@@ -318,7 +296,6 @@ function PhoneLayout() {
 function FloatingNavLayout() {
   const autoConnectExpected = useAutoConnectExpected();
 
-  // The first screen is derived directly from the saved-connection check, so nothing flashes before it settles.
   const [selectedRoute, setCurrentRoute] = useState<string | null>(null);
   const currentRoute = selectedRoute ?? (autoConnectExpected ? 'Interface' : 'Connect');
 
@@ -328,7 +305,6 @@ function FloatingNavLayout() {
 
   const navigateSafelyFloating = (routeName: string, params?: Record<string, any>) => {
     if (navigationRef.current?.navigate) {
-      // Type assertion to bypass strict typing for dynamic navigation
       (navigationRef.current.navigate as (routeName: string, params?: Record<string, any>) => void)(routeName, params);
     } else {
       console.warn(`[FloatingNavLayout] No valid main navigation available for: ${routeName}`);
@@ -346,7 +322,6 @@ function FloatingNavLayout() {
       }
     },
     addListener: (_event: string, _callback: () => void) => {
-      // Screens remain mounted; listeners not used
       return () => {};
     },
     getParent: () => navigationRef.current || null,
@@ -375,7 +350,6 @@ function MainLayout() {
     return <WideLayout />
   }
 
-  // Phone gets the floating capsule bar, tablets get the flat bottom bar, TV gets the rail.
   if (isPhoneLayout()) {
     return <PhoneLayout />
   }
@@ -410,7 +384,6 @@ export default Sentry.wrap(function App() {
         if (update.isAvailable) {
           ErrorLogger.info('Update available, downloading...', 'App');
           await Updates.fetchUpdateAsync();
-          // Applied on the next launch; restarting mid-use would drop the user's connection and screen.
           ErrorLogger.info('Update downloaded, it applies on the next launch', 'App');
         } else {
           ErrorLogger.info('App is up to date', 'App');
@@ -420,7 +393,6 @@ export default Sentry.wrap(function App() {
       }
     };
 
-    // Off the startup path: the update check is network work nobody is waiting on.
     const timer = setTimeout(checkForUpdates, 5000);
     return () => clearTimeout(timer);
   }, []);

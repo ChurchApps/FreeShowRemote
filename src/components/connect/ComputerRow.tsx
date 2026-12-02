@@ -22,21 +22,17 @@ export interface ComputerRowProps {
   meta?: DeviceMeta;
   capabilities?: string[] | null;
   connected?: boolean;
-  /** Shows a small inline Connecting state in place of the trailing glyphs. */
   connecting?: boolean;
   disabled?: boolean;
   onPress?: () => void;
   onLongPress?: () => void;
-  /** The computer the main Connect button will connect to. */
   selected?: boolean;
   trailing?: React.ReactNode;
   showChevron?: boolean;
   accessibilityLabel?: string;
   accessibilityHint?: string;
-  /** Layout scale; TV uses ~1.5 so text reads at ten feet. */
   scale?: number;
   hasTVPreferredFocus?: boolean;
-  /** Sits inside a card: no fill, no radius, no outline. */
   flat?: boolean;
 }
 
@@ -87,7 +83,6 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
         )}
       </View>
 
-      {/* One fixed-width status slot so Connecting / check / glyphs swap without reflowing the name. */}
       <View
         style={
           hasCapabilities
@@ -135,7 +130,6 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
     minHeight: px(72),
     paddingVertical: px(8),
     borderRadius: radius,
-    // A connected row is marked by its check icon and a slightly lighter surface, never an outline.
     backgroundColor: selected && flat ? 'rgba(255,255,255,0.06)' : flat ? 'transparent' : connected ? tokens.color.surface2 : tokens.color.surface,
     paddingHorizontal: px(flat ? 20 : 16),
     flexDirection: 'row' as const,

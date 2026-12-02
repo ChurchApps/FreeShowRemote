@@ -34,7 +34,6 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
   const doneTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   React.useEffect(() => () => { if (doneTimer.current) clearTimeout(doneTimer.current) }, [])
 
-  /** Sends the command and shows a check on its row; says so when the API isn't ready. */
   const runNow = async (id: string) => {
     if (await send(id)) {
       setDoneId(id)
@@ -122,7 +121,6 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
                     } else if (needsConfirmation(id)) {
                       setConfirmCommandId(id)
                     } else {
-                      // Everyday commands just run; a check confirms the tap landed.
                       runNow(id)
                     }
                   }}

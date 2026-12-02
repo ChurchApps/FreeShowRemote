@@ -1,4 +1,3 @@
-// Settings Context - Handles app settings and connection history
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import {
@@ -46,7 +45,7 @@ const SettingsContext = createContext<SettingsContextType | undefined>(
 
 interface SettingsProviderProps {
   children: ReactNode;
-  autoLoad?: boolean; // Whether to load settings automatically on mount
+  autoLoad?: boolean;
 }
 
 export const SettingsProvider: React.FC<SettingsProviderProps> = ({ 
@@ -69,7 +68,6 @@ export const SettingsProvider: React.FC<SettingsProviderProps> = ({
       setHistory(connectionHistory);
       setError(null);
       
-      // Update quick actions with recent connections
       await quickActionsService.updateRecentConnections(connectionHistory);
       
       ErrorLogger.debug('Settings and history loaded', 'SettingsProvider', {
@@ -118,7 +116,6 @@ export const SettingsProvider: React.FC<SettingsProviderProps> = ({
       const connectionHistory = await settingsRepository.getConnectionHistory();
       setHistory(connectionHistory);
       
-      // Update quick actions with recent connections
       await quickActionsService.updateRecentConnections(connectionHistory);
     } catch (e) {
       const err = e instanceof Error ? e : new Error(String(e));
@@ -152,7 +149,6 @@ export const SettingsProvider: React.FC<SettingsProviderProps> = ({
   const clearError = useCallback(() => {
     setError(null);
   }, []);
-
 
   const contextValue = useMemo<SettingsContextType>(
     () => ({

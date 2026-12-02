@@ -5,7 +5,6 @@ import { motion } from '../../../theme/motion';
 
 const CYCLE_MS = 2800;
 
-/** Faint twinkling stars. Two shared values drive every star, so the cost is two animations, not twelve. */
 const Stars: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ active, geometry }) => {
   const center = geometry.stage / 2;
   const groups = useRef([new Animated.Value(0), new Animated.Value(0)]).current;

@@ -1,22 +1,13 @@
 import { configService } from '../config/AppConfig';
 import { ErrorLogger } from './ErrorLogger';
 
-/**
- * Validation result interface
- */
 export interface ValidationResult {
   isValid: boolean;
   error?: string;
   sanitizedValue?: any;
 }
 
-/**
- * Comprehensive input validation and sanitization service
- */
 export class InputValidationService {
-  /**
-   * Sanitize a string by removing dangerous characters
-   */
   private static sanitizeString(input: string): string {
     if (typeof input !== 'string') {
       return String(input);
@@ -29,9 +20,6 @@ export class InputValidationService {
       .replace(/[^\w\s\-._:[\]]/g, '');
   }
 
-  /**
-   * Validate and sanitize IP address
-   */
   static validateIPAddress(ip: string): ValidationResult {
     try {
       if (!ip || typeof ip !== 'string') {
@@ -88,9 +76,6 @@ export class InputValidationService {
     }
   }
 
-  /**
-   * Validate and sanitize hostname
-   */
   static validateHostname(hostname: string): ValidationResult {
     try {
       if (!hostname || typeof hostname !== 'string') {
@@ -123,7 +108,6 @@ export class InputValidationService {
         };
       }
 
-      // Validate hostname format
       if (!configService.isValidHostname(sanitized)) {
         return {
           isValid: false,
@@ -144,12 +128,8 @@ export class InputValidationService {
     }
   }
 
-  /**
-   * Validate and sanitize port number
-   */
   static validatePort(port: string | number): ValidationResult {
     try {
-      // Allow blank ports (treat as disabled)
       if (port === '' || port === 0) {
         return {
           isValid: true,
@@ -221,9 +201,6 @@ export class InputValidationService {
     }
   };
 
-  /**
-   * Validate host (IP address or hostname)
-   */
   static validateHost(host: string): ValidationResult {
     const ipResult = this.validateIPAddress(host);
     if (ipResult.isValid) {
@@ -241,9 +218,6 @@ export class InputValidationService {
     };
   }
 
-  /**
-   * Validate QR code content with enhanced security
-   */
   static validateQRContent(content: string): ValidationResult {
     try {
       if (!content || typeof content !== 'string') {
@@ -350,7 +324,7 @@ export class InputValidationService {
           }
         }
       } catch {
-        // Not a host:port pair; fall through to URL parsing below.
+        // ignored
       }
 
       try {
@@ -378,9 +352,6 @@ export class InputValidationService {
     }
   }
 
-  /**
-   * Check if IP is in private range
-   */
   private static isPrivateIP(ip: string): boolean {
     const privateRanges = [
       /^10\./,                    // 10.0.0.0/8
@@ -393,9 +364,6 @@ export class InputValidationService {
     return privateRanges.some(range => range.test(ip));
   }
 
-  /**
-   * Validate show ports
-   */
   static validateShowPorts(ports: any): ValidationResult {
     try {
       if (!ports || typeof ports !== 'object') {
@@ -414,7 +382,6 @@ export class InputValidationService {
           continue;
         }
 
-        // Allow blank ports (treat as disabled)
         if (ports[portName] === '' || ports[portName] === 0 || ports[portName] === null || ports[portName] === undefined) {
           sanitizedPorts[portName] = 0;
           continue;

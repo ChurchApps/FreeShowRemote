@@ -12,7 +12,6 @@ interface PressScaleProps extends Omit<PressableProps, 'style'> {
   scale?: number;
 }
 
-/** Pressable with a short scale-down on touch, quick in and slightly slower out. */
 const PressScale: React.FC<PressScaleProps> = ({ style, scale = motion.pressScale, onPressIn, onPressOut, onFocus, onBlur, children, ...rest }) => {
   const [focused, setFocused] = useState(false);
   const isTV = getDeviceType().isTV;

@@ -38,19 +38,12 @@ interface FreeShowApi {
 
 const FreeShowApiContext = createContext<FreeShowApi | null>(null)
 
-/** How long a failing socket is allowed to keep retrying before the UI calls it unreachable. */
 const FAIL_AFTER_MS = 3000
 
-/** How long to wait for an "Unauthorized" reply to the first message before treating the API as open. */
 const PROBE_MS = 400
 
-/** Longest the UI may show "connecting" before calling the API unreachable. */
 const OVERALL_MS = 8000
 
-/**
- * The one API socket for the whole app. Screens never open their own: they call `useFreeShowApi()`,
- * which keeps this socket open for as long as at least one of them is on screen.
- */
 export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { state } = useConnection()
   const { connectionHost, isConnected, currentShowPorts } = state
@@ -65,14 +58,11 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [lastResponse, setLastResponse] = useState<unknown>(null)
   const [attempt, setAttempt] = useState(0)
   const socketRef = useRef<Socket | null>(null)
-  /** A typed password is only saved once the server has accepted it. */
   const rememberRef = useRef(false)
 
-  // The socket stays open whenever the API is on, so opening API Controls is instant instead of waiting on a handshake.
   const wanted = users > 0 || (isConnected && apiPort > 0)
   const reachable = isConnected && !!connectionHost && apiPort > 0 && passwordLoaded
 
-  // Load this computer's saved password before the first socket opens.
   useEffect(() => {
     let cancelled = false
     setPasswordLoaded(false)
@@ -135,7 +125,6 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
     socket.on('error', (message: unknown) => {
       if (/unauthori[sz]ed|\b401\b/i.test(String(message))) lock()
     })
-    // Never sit on "connecting" forever: if nothing has answered by now, say so and offer a retry.
     const overallTimer = setTimeout(() => setSocketStatus(current => (current === 'connecting' ? 'failed' : current)), OVERALL_MS)
     socket.on('disconnect', reason => {
       ErrorLogger.info('FreeShow API disconnected', 'FreeShowApi', { reason })
@@ -154,7 +143,7 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
       try {
         parsed = typeof reply === 'string' ? JSON.parse(reply) : reply
       } catch {
-        // Not JSON: keep the raw reply.
+        // not JSON: keep the raw reply
       }
       if ((parsed as { status?: number } | null)?.status === 401) {
         lock()
@@ -233,7 +222,6 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
   return <FreeShowApiContext.Provider value={value}>{children}</FreeShowApiContext.Provider>
 }
 
-/** The shared API connection. Using it keeps the socket open while the calling screen is mounted. */
 export function useFreeShowApi(): Omit<FreeShowApi, 'acquire'> {
   const api = useContext(FreeShowApiContext)
   if (!api) throw new Error('useFreeShowApi must be used within a FreeShowApiProvider')
@@ -242,7 +230,6 @@ export function useFreeShowApi(): Omit<FreeShowApi, 'acquire'> {
   return api
 }
 
-/** Reads the API state without opening the socket; for screens that only need to show or change settings. */
 export function useFreeShowApiSettings(): Pick<FreeShowApi, 'hasSavedPassword' | 'forgetPassword' | 'savePassword'> {
   const api = useContext(FreeShowApiContext)
   if (!api) throw new Error('useFreeShowApiSettings must be used within a FreeShowApiProvider')

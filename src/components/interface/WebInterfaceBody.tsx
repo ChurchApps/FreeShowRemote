@@ -9,7 +9,6 @@ import { motion } from '../../theme/motion';
 
 type LoadStatus = 'loading' | 'ready' | 'error'
 
-// A page that has not reached 50% after this long is treated as unreachable.
 const LOAD_TIMEOUT_MS = 20000
 
 const stripSlash = (u?: string) => (u || '').replace(/\/+$/, '')
@@ -17,16 +16,11 @@ const stripSlash = (u?: string) => (u || '').replace(/\/+$/, '')
 interface WebInterfaceBodyProps {
   url: string
   title: string
-  /** Bumped by the frame's reload button; every bump starts a fresh load of the page in front. */
   attempt: number
   onRetry: () => void
   onClose: () => void
 }
 
-/**
- * A FreeShow web interface: the page, its loading cover and its error state. Pages stay mounted once
- * opened so switching back is instant, and the other interfaces are warmed up in the background.
- */
 const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt, onRetry, onClose }) => {
   const { state } = useConnection()
   const { connectionHost, currentShowPorts } = state
@@ -36,7 +30,6 @@ const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt
   const loadedRef = useRef(new Set<string>())
   const progressRef = useRef(0)
 
-  // Every new page or retry starts a fresh load, and a watchdog guarantees the cover goes away.
   useEffect(() => {
     setVisited(v => (v.includes(url) ? v : [...v, url]))
     if (loadedRef.current.has(url)) {
@@ -57,7 +50,6 @@ const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt
     return () => clearTimeout(timer)
   }, [url, attempt])
 
-  // Loading cover: shown immediately, fades out quickly when the page is ready.
   const cover = useRef(new Animated.Value(1)).current
   const [coverMounted, setCoverMounted] = useState(true)
   useEffect(() => {
@@ -71,7 +63,6 @@ const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt
     })
   }, [status, cover])
 
-  // Once the page in front is ready, warm up the other interfaces one at a time so the switcher is instant.
   useEffect(() => {
     if (status !== 'ready' || !connectionHost || !currentShowPorts) return
     const others = (['remote', 'stage', 'control', 'output'] as const)

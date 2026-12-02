@@ -64,7 +64,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     return configService.separateInterfaceOptions(options).allOptions;
   }, [currentShowPorts]);
 
-  // Phone home shows the four show interfaces; the API stays reachable elsewhere.
   const phoneShows = React.useMemo(() => {
     const order = ['remote', 'stage', 'control', 'output'];
     return order
@@ -76,7 +75,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
 
   const phoneCardWidth = (windowWidth - 32 - 12) / 2;
 
-  // Phone: size everything from the window so four cards, the API row and the tab bar fit without scrolling.
   const PHONE_HEADER_H = SERVER_HEADER_HEIGHT;
   const PHONE_API_H = 108;
   const phoneFixed = insets.top + GLOBAL_HEADER_BODY + 24 + PHONE_HEADER_H + 12 + 12 + 12 + PHONE_API_H + insets.bottom + 108;
@@ -87,7 +85,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
       navigationHandlers.navigateToConnect();
       return;
     }
-    // Check if interface is disabled
     if (!show.port || show.port === 0) {
       enableOnDefaultPort(show);
       return;
@@ -95,7 +92,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     navigationHandlers.handleShowSelect(show);
   };
 
-  // Do not block on AsyncStorage; animation is session-scoped
 
   const handleDisconnect = () => {
     modalState.showDisconnectConfirmModal();
@@ -123,7 +119,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     return String(portMap[interfaceId] ?? defaultPorts.api);
   };
 
-  /** A tap on an interface that is off turns it on at its default port; the long-press sheet changes the port. */
   const enableOnDefaultPort = async (show: ShowOption) => {
     if (!currentShowPorts) return;
     try {
@@ -144,7 +139,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   }, [connectionHost, history]);
 
   const handleNicknameSaved = useCallback(async (nickname: string) => {
-    // Refresh history and update connection name
     await settingsActions.refreshHistory();
     actions.updateConnectionName(nickname);
     setEditingConnection(null);
@@ -159,7 +153,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     setEditingConnection(null);
   }, []);
 
-  // Tablet and TV show the same redesigned home: title, computer card, interface cards.
   const wide = getWideLayout();
   const gridScale = wide.scale;
   const tvCardWidth = Math.floor((windowWidth - TV_RAIL_WIDTH - 96 - 2 * wide.padH - 60) / 4);

@@ -13,7 +13,6 @@ export interface NavigationResult {
   error?: string;
 }
 
-/** Manages interface navigation and error modal state. */
 export const useInterfaceNavigation = (
   navigation: any,
   connectionHost: string | null,

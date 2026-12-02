@@ -5,17 +5,12 @@ import { tokens } from '../../theme/tokens';
 import { motion } from '../../theme/motion';
 
 interface ListPlaceholderProps {
-  /** Shown until the first computer arrives; then it fades out under the real row. */
   visible: boolean;
   scanning: boolean;
   minHeight: number;
   label: string;
 }
 
-/**
- * Skeleton that holds the place of the first row. It pulses while searching and rests quietly otherwise,
- * so the list slot never appears or disappears and the first result simply replaces it.
- */
 const ListPlaceholder: React.FC<ListPlaceholderProps> = ({ visible, scanning, minHeight, label }) => {
   const shown = useRef(new Animated.Value(visible ? 1 : 0)).current;
   const pulse = useRef(new Animated.Value(0)).current;

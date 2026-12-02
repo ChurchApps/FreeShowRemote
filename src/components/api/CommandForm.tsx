@@ -7,7 +7,6 @@ interface Props {
   command: ApiCommandDef
   values: Record<string, any>
   onChange: (key: string, value: any) => void
-  /** Keys that failed validation. */
   invalidKeys?: string[]
 }
 
@@ -25,7 +24,6 @@ const Field: React.FC<{ name: string; schema: CommandParam; value: any; onChange
     )
   }
   if (schema.type === 'enum' && schema.enum) {
-    // Simple text input that suggests enum; could be improved with a Picker
     return (
       <View style={{ marginBottom: 16 }}>
         <Text style={{ color: tokens.color.ink, fontSize: 15, fontWeight: 'bold', marginBottom: 6 }}>{label} ({schema.enum.join(', ')})</Text>

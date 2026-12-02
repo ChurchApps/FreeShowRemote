@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Animated, StyleProp, ViewStyle } from 'react-native';
 import { motion } from '../theme/motion';
 
-/** One-time entrance for the first launch: a short fade with a small rise, staggered by `index`. */
 const Reveal: React.FC<{ children: React.ReactNode; index?: number; style?: StyleProp<ViewStyle> }> = ({
   children,
   index = 0,

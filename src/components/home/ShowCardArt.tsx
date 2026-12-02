@@ -286,7 +286,6 @@ const ApiArt: React.FC<{ gel: string }> = ({ gel }) => (
   </>
 );
 
-/** Flat illustration for an interface card, drawn in a 120x100 box. */
 const ShowCardArt: React.FC<ShowCardArtProps> = ({ id, width }) => {
   const gel = GEL[id] ?? tokens.color.accent;
   const height = (width * 100) / 120;

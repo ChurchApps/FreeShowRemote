@@ -13,7 +13,6 @@ const ICONS: Record<string, React.ComponentType<{ size: number; color: string; w
   api: Code,
 };
 
-/** Round tile with the interface's icon in its colour; the one marker used for interfaces everywhere. */
 const InterfaceTile: React.FC<{ id: string; size?: number }> = ({ id, size = 36 }) => {
   const Icon = ICONS[id] ?? Code;
   const neutral = id === 'none';

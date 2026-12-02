@@ -12,7 +12,6 @@ import WifiGlyph from './WifiGlyph';
 interface FloatingTabBarProps {
   currentRoute: string;
   onNavigate: (route: string) => void;
-  /** Tablet: full-width, slightly larger bar. */
   wide?: boolean;
 }
 
@@ -40,7 +39,6 @@ const TabContent: React.FC<{ Icon: React.ComponentType<GlyphProps>; label: strin
   </View>
 );
 
-/** Floating capsule navigation; the active tab switches instantly. */
 const FloatingTabBar: React.FC<FloatingTabBarProps> = ({ currentRoute, onNavigate, wide = false }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
@@ -53,7 +51,6 @@ const FloatingTabBar: React.FC<FloatingTabBarProps> = ({ currentRoute, onNavigat
   const pad = wide ? 8 : 6;
 
   const activeIndex = Math.max(0, ROUTES.findIndex(item => item.route === currentRoute));
-  // The bar floats over the page; with the keyboard up it would sit on top of the field being typed in.
   if (keyboardInset > 0) return null;
 
   return (

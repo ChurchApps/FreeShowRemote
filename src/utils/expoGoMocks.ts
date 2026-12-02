@@ -1,10 +1,6 @@
 import { configService } from '../config/AppConfig';
 import { DiscoveredFreeShowInstance } from '../services/AutoDiscoveryService';
 
-/**
- * Simulated discovery results shown in Expo Go, where Bonjour is unavailable.
- * Mirrors the sample network used by the quick connect card.
- */
 export const createExpoGoMockServices = (): DiscoveredFreeShowInstance[] => {
   const defaultPort = configService.getNetworkConfig().defaultPort;
   const showPorts = configService.getDefaultShowPorts();

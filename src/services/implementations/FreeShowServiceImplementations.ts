@@ -5,24 +5,18 @@ import {
 import { ErrorLogger } from '../ErrorLogger';
 import { configService } from '../../config/AppConfig';
 
-/**
- * Default socket factory implementation
- */
 export class SocketFactory {
   createSocket(url: string, options?: any): Socket {
     return io(url, {
       transports: ['websocket'],
       autoConnect: false,
-      reconnection: false, // We handle reconnection manually
+      reconnection: false,
       timeout: configService.getNetworkConfig().connectionTimeout,
       ...options,
     });
   }
 }
 
-/**
- * Connection state manager implementation
- */
 export class ConnectionStateManager {
   private connected: boolean = false;
   private connectionInfo: {
@@ -73,9 +67,6 @@ export class ConnectionStateManager {
   }
 }
 
-/**
- * Event manager implementation
- */
 export class EventManager {
   private listeners: { [key: string]: ((data: any) => void)[] } = {};
   private readonly logContext = 'EventManager';
@@ -85,8 +76,6 @@ export class EventManager {
       this.listeners[event] = [];
     }
     this.listeners[event].push(callback);
-    // Reduced logging to prevent spam
-    // ErrorLogger.debug(`Added listener for event: ${event}`, this.logContext);
   }
 
   removeListener(event: string, callback: (data: any) => void): void {
@@ -94,8 +83,6 @@ export class EventManager {
       const index = this.listeners[event].indexOf(callback);
       if (index > -1) {
         this.listeners[event].splice(index, 1);
-        // Reduced logging to prevent spam
-        // ErrorLogger.debug(`Removed listener for event: ${event}`, this.logContext);
       }
     }
   }
@@ -129,9 +116,6 @@ export class EventManager {
   }
 }
 
-/**
- * Default service configuration
- */
 export const defaultFreeShowServiceConfig: IFreeShowServiceConfig = {
   enableHeartbeat: true,
   enableAutoReconnect: true,
@@ -141,9 +125,6 @@ export const defaultFreeShowServiceConfig: IFreeShowServiceConfig = {
   requestQueueSize: 100,
 };
 
-/**
- * Request queue manager for handling concurrent requests
- */
 export class RequestQueueManager {
   private queue: Array<{
     id: string;

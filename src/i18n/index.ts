@@ -2,7 +2,6 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization';
 
-// Locale files are required on demand so only the active language (and English) is evaluated at startup.
 const locales: Record<string, () => object> = {
   ar: () => require('./locales/ar.json'),
   cs: () => require('./locales/cs_CZ.json'),
@@ -23,7 +22,7 @@ const locales: Record<string, () => object> = {
   pl: () => require('./locales/pl.json'),
   'pt-BR': () => require('./locales/pt_BR.json'),
   'pt-PT': () => require('./locales/pt_PT.json'),
-  pt: () => require('./locales/pt_BR.json'), // Default Portuguese to Brazilian
+  pt: () => require('./locales/pt_BR.json'),
   ro: () => require('./locales/ro.json'),
   ru: () => require('./locales/ru.json'),
   sk: () => require('./locales/sk.json'),
@@ -32,21 +31,18 @@ const locales: Record<string, () => object> = {
   sv: () => require('./locales/sv.json'),
   tr: () => require('./locales/tr.json'),
   uk: () => require('./locales/ua.json'), // Ukrainian uses 'uk' as language code
-  zh: () => require('./locales/zh_CN.json'), // Default Chinese to Simplified
+  zh: () => require('./locales/zh_CN.json'),
   'zh-CN': () => require('./locales/zh_CN.json'),
 };
 
 const supportedLanguages = Object.keys(locales);
 
-// Get device locale info
 const deviceLocale = Localization.getLocales()[0];
 const deviceLanguage = deviceLocale?.languageCode ?? 'en';
 const deviceRegion = deviceLocale?.regionCode;
 
-// Build full locale tag (e.g., 'en-GB', 'pt-BR')
 const fullLocale = deviceRegion ? `${deviceLanguage}-${deviceRegion}` : deviceLanguage;
 
-// Try full locale first, then just language code, then fallback to English
 const getLanguage = (): string => {
   if (supportedLanguages.includes(fullLocale)) {
     return fullLocale;

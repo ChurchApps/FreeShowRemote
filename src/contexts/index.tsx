@@ -1,4 +1,3 @@
-// Combined Context Provider - Combines all focused contexts for backward compatibility
 
 import React, { ReactNode } from 'react';
 import { ConnectionProvider } from './ConnectionStateContext';
@@ -7,8 +6,6 @@ import { SettingsProvider, useSettings } from './SettingsContext';
 import { ApiFavoritesProvider } from './ApiFavoritesContext';
 import { FreeShowApiProvider } from './FreeShowApiContext';
 
-
-// Inner component that has access to the settings context
 const ConnectionProviderWithSettings: React.FC<{
   children: ReactNode;
   navigation?: any;
@@ -29,7 +26,6 @@ const ConnectionProviderWithSettings: React.FC<{
   );
 };
 
-// Combine all providers into a single AppContext
 export const AppContextProvider: React.FC<{
   children: ReactNode;
   navigation?: any;
@@ -50,4 +46,3 @@ export * from './ConnectionStateContext';
 export * from './DiscoveryContext';
 export * from './SettingsContext';
 export * from './FreeShowApiContext';
-

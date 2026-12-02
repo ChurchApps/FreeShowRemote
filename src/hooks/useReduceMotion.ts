@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-/** True when the OS asks for reduced motion. Starts false and settles on the first read. */
 export const useReduceMotion = (): boolean => {
   const [reduced, setReduced] = useState(false);
 

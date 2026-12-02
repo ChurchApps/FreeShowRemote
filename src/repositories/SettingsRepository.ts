@@ -3,39 +3,36 @@ import { ErrorLogger } from '../services/ErrorLogger'
 import { storageRepository } from './AsyncStorageRepository'
 import { IStorageRepository, StorageKeys } from './IStorageRepository'
 
-// Types for settings domain
 export interface AppSettings {
   theme: 'light' | 'dark' | 'auto';
   notifications: boolean;
   autoReconnect: boolean;
   autoLaunchInterface: 'none' | 'remote' | 'stage' | 'control' | 'output' | 'api';
   autoLaunchFullscreen: boolean;
-  connectionTimeout: number; // in seconds
+  connectionTimeout: number;
   keepAwake: boolean;
 }
 
 export interface ConnectionHistory {
-  id: string; // Now just the IP address
-  host: string; // IP address
-  nickname?: string; // User-chosen nickname (always wins)
-  name?: string; // Computer name learned from discovery (fallback when no nickname)
-  lastUsed: string; // ISO date string
+  id: string;
+  host: string;
+  nickname?: string;
+  name?: string;
+  lastUsed: string;
   successfulConnections: number;
-  showPorts?: { // Interface port configs stored per IP
+  showPorts?: {
     remote: number;
     stage: number;
     control: number;
     output: number;
-    api: number; // Include API port as well
+    api: number;
   };
 }
 
-/** Repository for managing application settings and user preferences */
 export class SettingsRepository {
   private readonly logContext = 'SettingsRepository';
   private storage: IStorageRepository;
 
-  /** Read-through cache: startup asks for the same settings and history from several places. */
   private cache = new Map<string, Promise<string | undefined>>();
 
   constructor(storage: IStorageRepository = storageRepository) {
@@ -50,7 +47,6 @@ export class SettingsRepository {
       entry.catch(() => this.cache.delete(key));
     }
     const raw = await entry;
-    // A fresh copy each time, so callers can sort or edit what they get without touching the cache.
     return raw === undefined ? null : (JSON.parse(raw) as T);
   }
 
@@ -140,7 +136,6 @@ export class SettingsRepository {
       const existingIndex = history.findIndex(item => item.host === host);
       const learnedName = nickname && nickname !== host ? nickname : undefined;
 
-      // Preserve existing ports if connection already in history; use defaults for new
       const defaultPorts = configService.getDefaultShowPorts();
       let portsToStore;
 
@@ -301,5 +296,4 @@ export class SettingsRepository {
   }
 }
 
-// Export singleton instance
 export const settingsRepository = new SettingsRepository();

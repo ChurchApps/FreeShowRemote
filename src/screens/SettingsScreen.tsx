@@ -114,7 +114,6 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
 }) => {
   const items = React.Children.toArray(children);
   const radius = Math.round(tokens.radius.card * scale);
-  // On the phone the header already names the page and each row explains itself, so groups are just spaced cards.
   const showLabel = tv || scale !== 1;
 
   return (
@@ -169,7 +168,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
       description: t(`interfaces.${config.id}.description` as any),
       icon: config.icon,
       color: config.color,
-      port: 0, // Port not relevant for this usage
+      port: 0,
     })),
   ];
 
@@ -197,7 +196,6 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
   const handleAutoReconnectToggle = async (value: boolean) => {
     setAutoReconnect(value);
 
-    // If turning off auto-reconnect, also disable auto-launch features
     if (!value) {
       setAutoLaunchInterface('none');
       setAutoLaunchFullscreen(false);
@@ -215,7 +213,6 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
     const typedShowId = showId as 'none' | 'remote' | 'stage' | 'control' | 'output' | 'api';
     setAutoLaunchInterface(typedShowId);
 
-    // If setting to 'none' or 'api', disable fullscreen
     if (typedShowId === 'none' || typedShowId === 'api') {
       setAutoLaunchFullscreen(false);
       await actions.updateSettings({

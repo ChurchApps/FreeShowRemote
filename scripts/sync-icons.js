@@ -1,5 +1,4 @@
 // Writes src/theme/icons.ts from the Phosphor icons the source actually imports, so the bundle only includes those.
-// Metro runs this on startup (see metro.config.js); nothing to maintain by hand.
 const fs = require("fs");
 const path = require("path");
 

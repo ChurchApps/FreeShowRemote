@@ -13,11 +13,9 @@ interface CrossfadeTextProps {
   minimumFontScale?: number;
 }
 
-/** Swaps text in place with a quick fade. It never changes its own size, so nothing around it moves. */
 const CrossfadeText: React.FC<CrossfadeTextProps> = ({ contentKey, children, ...textProps }) => {
   const reduced = useReduceMotion();
   const opacity = useRef(new Animated.Value(1)).current;
-  // The key whose content is currently on screen; it lags contentKey only during the fade-out.
   const [shownKey, setShownKey] = useState(contentKey);
   const latest = useRef(children);
   const frozen = useRef(children);
@@ -27,7 +25,6 @@ const CrossfadeText: React.FC<CrossfadeTextProps> = ({ contentKey, children, ...
 
   useEffect(() => {
     if (shownKey === contentKey) {
-      // Content is current: fade (back) in. A no-op when already fully visible.
       const fadeIn = Animated.timing(opacity, { toValue: 1, duration: motion.duration.base, easing: motion.ease.out, useNativeDriver: true });
       fadeIn.start();
       return () => fadeIn.stop();
@@ -47,7 +44,6 @@ const CrossfadeText: React.FC<CrossfadeTextProps> = ({ contentKey, children, ...
     return () => {
       cancelled = true;
     };
-    // Only a change of key (or motion preference) should restart the fade, never a parent re-render.
   }, [contentKey, reduced, shownKey, opacity]);
 
   return (

@@ -11,7 +11,6 @@ import PressScale from '../PressScale'
 import ShowSwitcher from '../ShowSwitcher'
 import TVFocusable from '../TVFocusable'
 
-/** Round header button. Screens pass these as `actions` so every interface has the same controls. */
 export const FrameButton: React.FC<{ onPress: () => void; onLongPress?: () => void; label: string; children: React.ReactNode }> = ({
   onPress,
   onLongPress,
@@ -32,21 +31,14 @@ export const FrameButton: React.FC<{ onPress: () => void; onLongPress?: () => vo
 
 interface InterfaceFrameProps {
   title: string
-  /** Which interface is showing; the switcher highlights it. */
   showId: string
   onClose: () => void
   onSelectShow: (show: ShowOption) => void
-  /** Buttons between the switcher and the fullscreen toggle. */
   actions?: React.ReactNode
   initialFullscreen?: boolean
   children: React.ReactNode
 }
 
-/**
- * The one piece of chrome every full-screen interface (web pages and the API console) lives in:
- * close, the interface switcher, optional actions and fullscreen. Content is passed in as children
- * and never draws a header of its own.
- */
 const InterfaceFrame: React.FC<InterfaceFrameProps> = ({ title, showId, onClose, onSelectShow, actions, initialFullscreen = false, children }) => {
   const { state } = useConnection()
   const { connectionHost, currentShowPorts } = state
@@ -65,7 +57,6 @@ const InterfaceFrame: React.FC<InterfaceFrameProps> = ({ title, showId, onClose,
     return () => clearTimeout(timer)
   }, [fullscreen, network.fullscreenHintDuration])
 
-  // Two quick taps on any corner leave fullscreen.
   const handleCornerTap = () => {
     const now = Date.now()
     setCornerFlash(true)

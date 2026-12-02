@@ -19,16 +19,11 @@ export const getDeviceType = (): DeviceType => {
   };
 };
 
-/**
- * Phone layout switch, robust against phone landscape widths.
- * Tablets stay at 768 or more on their smallest side.
- */
 export const isPhoneLayout = (): boolean => {
   const { width, height } = Dimensions.get('window');
   return !Platform.isTV && Math.min(width, height) < 768;
 };
 
-/** Shared sizing for the tablet and TV screens (phones use their own layout). */
 export const getWideLayout = () => {
   const tv = Platform.isTV;
   return tv

@@ -15,7 +15,6 @@ import { motion } from '../../theme/motion';
 interface ServerHeaderProps {
   isConnected: boolean;
   isConnecting: boolean;
-  /** Last connection attempt failed or the connection was lost. */
   hasError?: boolean;
   connectionName: string | null;
   connectionHost: string | null;
@@ -24,15 +23,11 @@ interface ServerHeaderProps {
   onRetry?: () => void;
   onEditName?: () => void;
   onDisconnect: () => void;
-  /** Layout scale; TV uses ~1.5 so text reads at ten feet. */
   scale?: number;
-  /** Card height in px (already scaled); defaults to SERVER_HEADER_HEIGHT * scale. */
   height?: number;
   hasTVPreferredFocus?: boolean;
 }
 
-/** Soft opacity pulse, only while `active`. */
-/** Shared by Home and Connect so the card is the same size on both. */
 export const SERVER_HEADER_HEIGHT = 84;
 
 const usePulse = (active: boolean) => {
@@ -55,7 +50,6 @@ const usePulse = (active: boolean) => {
   return value;
 };
 
-/** Flat card describing the connected computer (or the current connection state). */
 const ServerHeader: React.FC<ServerHeaderProps> = ({
   isConnected,
   isConnecting,
@@ -90,7 +84,6 @@ const ServerHeader: React.FC<ServerHeaderProps> = ({
     paddingHorizontal: px(18),
     gap: px(14),
   };
-  // Same size in every state; long text wraps instead of shrinking.
   const subtitleStyle = { fontSize: px(14), lineHeight: px(18), color: tokens.color.inkDim };
   const tile = (children: React.ReactNode) => (
     <View

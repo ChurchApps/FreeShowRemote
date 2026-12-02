@@ -5,14 +5,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { tokens } from '../../theme/tokens';
 
 export const BAND_BODY = 74;
-/** How far the computer card sits over the band's bottom edge. */
 export const BAND_OVERLAP = 42;
 
 interface HomeBandProps {
   title: string;
 }
 
-/** Photo band at the top of Home: dimmed crowd photo, logo and title, curved bottom edge. */
 const HomeBand: React.FC<HomeBandProps> = ({ title }) => {
   const insets = useSafeAreaInsets();
 

@@ -10,18 +10,15 @@ import PressScale from './PressScale';
 import SheetModal from './SheetModal';
 
 interface ConnectionActionSheetProps {
-  /** The saved computer being managed; null closes the sheet. */
   item: ConnectionHistory | null;
   onClose: () => void;
   onRename: (item: ConnectionHistory) => void;
   onRemove: (item: ConnectionHistory) => void;
 }
 
-/** Touch and hold on a recent computer: rename or remove it, in the app's own sheet. */
 const ConnectionActionSheet: React.FC<ConnectionActionSheetProps> = ({ item: requested, onClose, onRename, onRemove }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  // Keep the last computer while the sheet slides away, so closing doesn't blank its content first.
   const last = useRef<ConnectionHistory | null>(requested);
   if (requested) last.current = requested;
   const item = requested ?? last.current;

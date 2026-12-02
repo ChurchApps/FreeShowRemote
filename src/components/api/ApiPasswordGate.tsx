@@ -5,14 +5,12 @@ import { tokens } from '../../theme/tokens';
 import PillButton from '../PillButton';
 
 interface ApiPasswordGateProps {
-  /** A password was already tried and refused. */
   rejected: boolean;
   computerName?: string | null;
   onSubmit: (password: string, remember: boolean) => void;
   onBack: () => void;
 }
 
-/** Asked for when FreeShow's API is protected: one field, one button, remembered on this device by default. */
 const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerName, onSubmit, onBack }) => {
   const [value, setValue] = useState('');
   const [visible, setVisible] = useState(false);
@@ -61,7 +59,6 @@ const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerNam
           {visible ? <EyeSlash size={22} color={tokens.color.inkDim} weight="bold" /> : <Eye size={22} color={tokens.color.inkDim} weight="bold" />}
         </Pressable>
       </View>
-      {/* Always occupies a line so the error appearing never moves anything. */}
       <Text style={{ minHeight: 20, marginTop: 8, marginHorizontal: 12, fontSize: 14, color: tokens.color.danger }}>{rejected ? "That password didn't work. Check it and try again." : ' '}</Text>
 
       <View style={{ height: 12 }} />

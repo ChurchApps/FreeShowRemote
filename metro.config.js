@@ -5,7 +5,6 @@ require("./scripts/sync-icons").syncIcons();
 
 const config = getSentryExpoConfig(__dirname);
 
-// Only bundle the Phosphor icons in src/theme/icons.ts (generated from the imports) instead of the package's whole icon set.
 const upstreamResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (moduleName === "phosphor-react-native") {

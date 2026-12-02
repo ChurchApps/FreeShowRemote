@@ -27,15 +27,9 @@ const chunk = <T,>(items: T[], size: number): T[][] => {
 
 interface ApiConsoleProps {
   navigation: any
-  /** Leaves the interface; used by the error states' Back button. */
   onExit: () => void
 }
 
-/**
- * The API controls: search, pinned favorites and the command categories. It is content only; the
- * interface frame around it owns the header and fullscreen. The API connection comes from the shared
- * `useFreeShowApi()` hook, so this screen never opens a socket of its own.
- */
 const ApiConsole: React.FC<ApiConsoleProps> = ({ navigation, onExit }) => {
   const isTV = getDeviceType().isTV
   const { status, connected, send, retry, passwordRejected, unlock } = useFreeShowApi()
@@ -57,7 +51,6 @@ const ApiConsole: React.FC<ApiConsoleProps> = ({ navigation, onExit }) => {
     doneTimer.current = setTimeout(() => setDoneKey(null), 900)
   }
 
-  /** Sends a command and shows a check on `key` if it went out; says so if the API isn't ready. */
   const run = async (action: string, data: Record<string, unknown>, key: string) => {
     if (await send(action, data)) flashDone(key)
     else setNotice(status === 'connecting' ? "Still connecting to FreeShow's API. Try again in a moment." : 'Not connected to the FreeShow API.')
@@ -81,7 +74,6 @@ const ApiConsole: React.FC<ApiConsoleProps> = ({ navigation, onExit }) => {
 
   const isFavoriteAction = (cmd: ApiCommandDef) => !hasInput(cmd) && !!favorites.find(f => f.type === 'action' && f.actionId === cmd.id)
 
-  /** Tap behaviour: input or lookups open the sheet, removals ask first, everything else just runs. */
   const runCommand = (cmd: ApiCommandDef) => {
     if (hasInput(cmd) || isLookup(cmd.id)) setActiveCommandId(cmd.id)
     else if (needsConfirmation(cmd.id)) setConfirmCommandId(cmd.id)
@@ -106,7 +98,6 @@ const ApiConsole: React.FC<ApiConsoleProps> = ({ navigation, onExit }) => {
     return centered(<StateView icon={Gear} title="The API is switched off" body="Turn on the API in FreeShow, then reconnect." actionLabel="Back" onAction={onExit} />)
   }
   if (status === 'locked') {
-    // Fresh key per attempt so a refused password clears the field.
     return <ApiPasswordGate key={passwordRejected ? 'again' : 'first'} rejected={passwordRejected} computerName={connectionName || connectionHost} onSubmit={unlock} onBack={onExit} />
   }
   if (status === 'failed') {

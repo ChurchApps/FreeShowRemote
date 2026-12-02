@@ -139,7 +139,6 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
   const handleConnect = async (item: ConnectionHistory) => {
     setRowError(null);
     try {
-      // Validate host from history
       const hostValidation = ValidationService.validateHost(item.host);
       if (!hostValidation.isValid) {
         ErrorLogger.warn('Invalid host in history item', 'ConnectionHistoryScreen', new Error(hostValidation.error || 'Unknown validation error'));
@@ -147,10 +146,8 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
         return;
       }
 
-      // Update UI with history item data
       const sanitizedHost = hostValidation.sanitizedValue as string;
 
-      // Validate and update interface ports from stored history
       let validatedShowPorts;
 
       if (item.showPorts) {
@@ -162,11 +159,9 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
           validatedShowPorts = showPortsValidation.sanitizedValue;
         }
       } else {
-        // Use default ports if none stored
         validatedShowPorts = configService.getDefaultShowPorts();
       }
 
-      // Ping host to check if it's reachable
       setIsPingingHost(item.id);
       try {
         const pingResult = await interfacePingService.pingHost(sanitizedHost);
@@ -189,14 +184,11 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
       if (!connected) setRowError({ id: item.id, message: "Couldn't connect. Check that FreeShow is open on that computer." });
 
       if (connected) {
-        // Update show ports after successful connection
         try {
           await updateShowPorts(validatedShowPorts);
-          // Navigate to Interface screen using the correct nested navigation
           navigation.navigate('Main', { screen: 'Interface' });
         } catch (error) {
           ErrorLogger.error('Failed to update show ports after connection', 'ConnectionHistoryScreen', error instanceof Error ? error : new Error(String(error)));
-          // Still navigate even if port update fails
           navigation.navigate('Main', { screen: 'Interface' });
         }
       }

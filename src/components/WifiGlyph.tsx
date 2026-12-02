@@ -7,7 +7,6 @@ interface WifiGlyphProps {
   strokeWidth?: number;
 }
 
-/** Simple three-arc Wi-Fi mark drawn with plain strokes. */
 export const WifiGlyph: React.FC<WifiGlyphProps> = ({ size = 24, color, strokeWidth = 2 }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round">
     <Path d="M2 9a15 15 0 0 1 20 0" />

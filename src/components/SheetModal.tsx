@@ -10,18 +10,12 @@ interface SheetModalProps {
   onClose: () => void;
   /** 'bottom' slides up from the screen edge; 'center' scales in from the middle (tablet and TV). */
   placement?: 'bottom' | 'center';
-  /** Style for the sheet itself (fill, radius, padding). */
   style?: StyleProp<ViewStyle>;
   children: React.ReactNode;
 }
 
 
-/**
- * Modal with a quick, directional transition: the sheet slides up from the bottom and slides back down
- * on close while the backdrop fades. It stays mounted until the close animation has finished.
- */
 const SheetModal: React.FC<SheetModalProps> = ({ visible, onClose, placement: requestedPlacement = 'bottom', style, children }) => {
-  // On a TV the sheet floats in the middle at a readable width, and focus moves into it.
   const { isTV } = getDeviceType();
   const placement = isTV ? 'center' : requestedPlacement;
   const reduced = useReduceMotion();

@@ -12,7 +12,6 @@ interface DeviceIconProps {
   color?: string;
 }
 
-/** Flat device glyph used by the connected-computer card. */
 export const DeviceIcon: React.FC<DeviceIconProps> = ({
   kind,
   size = 60,

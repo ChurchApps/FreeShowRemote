@@ -13,11 +13,9 @@ interface Props {
   isFavorite: boolean
   onToggleFavorite: (id: string) => void
   onPress: (id: string) => void
-  /** Briefly true after the command ran: shows a Check. */
   done?: boolean
 }
 
-/** One command row. The screen draws the grouped surface card around the rows (TV rows carry their own surface). */
 const CommandCard: React.FC<Props> = ({ command, isFavorite, onToggleFavorite, onPress, done = false }) => {
   const hasParams = !!command.params && Object.keys(command.params).length > 0
   const isTV = getDeviceType().isTV

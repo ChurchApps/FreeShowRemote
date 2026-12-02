@@ -6,12 +6,10 @@ import { tokens } from '../../theme/tokens';
 import { motion } from '../../theme/motion';
 
 interface RevealRowProps {
-  /** False for rows already present when the screen opened: they render in place with no entrance. */
   animate: boolean;
   children: React.ReactNode;
 }
 
-/** Fades a newly found row up into place, with a soft pink wash that fades out behind it. */
 const RevealRow: React.FC<RevealRowProps> = ({ animate, children }) => {
   const reduced = useReduceMotion();
   const enter = useRef(new Animated.Value(animate ? 0 : 1)).current;

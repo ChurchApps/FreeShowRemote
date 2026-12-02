@@ -4,7 +4,6 @@ import type { Icon } from 'phosphor-react-native';
 import { tokens } from '../theme/tokens';
 import PillButton from './PillButton';
 
-/** Dialog surface shared by the modals. */
 export const DialogCard: React.FC<{ children: React.ReactNode; style?: StyleProp<ViewStyle> }> = ({ children, style }) => (
   <View style={[styles.dialog, style]}>{children}</View>
 );

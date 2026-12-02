@@ -5,12 +5,7 @@ export interface DeviceMeta {
   device?: string | null;
 }
 
-/**
- * Best-effort guess at what kind of computer the connected server is.
- * Uses advertised metadata when present, otherwise falls back to the name.
- */
 export const deviceKind = (name?: string | null, meta?: DeviceMeta | null): DeviceKind => {
-  // `name` may be a hostname from the Bonjour TXT `name` field (e.g. "Johns-MacBook-Pro.local")
   const hinted = `${meta?.device ?? ''} ${meta?.platform ?? ''}`.trim().toLowerCase();
   const source = (hinted || name || '').toLowerCase();
 

@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { RadarGeometry } from './layout';
 
-/** Static, neutral backdrop: a faint bloom and three hairline rings. Drawn once, never animated. */
 const RadarBackdrop: React.FC<{ geometry: RadarGeometry }> = ({ geometry }) => {
   const { stage } = geometry;
   const bloom = stage * 1.5;

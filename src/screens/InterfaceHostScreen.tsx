@@ -21,10 +21,6 @@ interface InterfaceHostScreenProps {
 const isLandscapeOrientation = (orientation: ScreenOrientation.Orientation) =>
   orientation === ScreenOrientation.Orientation.LANDSCAPE_LEFT || orientation === ScreenOrientation.Orientation.LANDSCAPE_RIGHT
 
-/**
- * Hosts one full-screen interface at a time inside the shared frame: a FreeShow web page, or the API
- * console. Switching interfaces only changes the route params, so the frame never remounts.
- */
 const InterfaceHostScreen: React.FC<InterfaceHostScreenProps> = ({ navigation, route }) => {
   const { url, title = 'FreeShow', showId, initialFullscreen = false } = route.params || {}
   const { state } = useConnection()
@@ -93,7 +89,6 @@ const InterfaceHostScreen: React.FC<InterfaceHostScreenProps> = ({ navigation, r
     }
   }
 
-  // Header buttons that only make sense for the current interface.
   const actions = isApi ? null : (
     <>
       <FrameButton onPress={() => setAttempt(a => a + 1)} label="Reload">

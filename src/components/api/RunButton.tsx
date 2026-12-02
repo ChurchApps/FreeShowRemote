@@ -8,7 +8,6 @@ import TVFocusable from '../TVFocusable'
 
 type Phase = 'idle' | 'busy' | 'done'
 
-/** Accent pill that shows progress while the command runs, then a brief Check. `run` resolves to true on success. */
 const RunButton: React.FC<{ label: string; onRun: () => Promise<boolean> | boolean; disabled?: boolean }> = ({ label, onRun, disabled = false }) => {
   const [phase, setPhase] = useState<Phase>('idle')
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)

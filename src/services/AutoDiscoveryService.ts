@@ -26,7 +26,6 @@ export interface DiscoveredFreeShowInstance {
   };
   capabilities: string[];
   apiEnabled: boolean;
-  /** Optional platform hints broadcast in the Bonjour TXT record */
   meta?: {
     platform?: string;
     device?: string;
@@ -36,7 +35,6 @@ export interface DiscoveredFreeShowInstance {
 export type DiscoveryEventCallback = (instances: DiscoveredFreeShowInstance[]) => void;
 export type ErrorEventCallback = (error: string) => void;
 
-// Internal interface for pending service aggregation
 interface PendingService {
   name: string;
   host: string;
@@ -117,7 +115,6 @@ class AutoDiscoveryService {
     return this.browse;
   }
 
-  /** Why search is unavailable, when it is. A build problem, not a network one. */
   getUnavailableReason(): string | null {
     return this.browse ? null : this.loadError;
   }
@@ -387,5 +384,4 @@ class AutoDiscoveryService {
   }
 }
 
-// Export singleton instance
 export const autoDiscoveryService = new AutoDiscoveryService();

@@ -31,16 +31,10 @@ export interface InterfaceValidationResult {
 const pingReason = (error: unknown): PingFailureReason =>
   error instanceof Error && error.name === 'AbortError' ? 'timeout' : 'unreachable';
 
-/**
- * Service for validating FreeShow interface ports and host connectivity
- */
 export class InterfacePingService {
   private readonly logContext = 'InterfacePingService';
   private readonly timeout = configService.getNetworkConfig().interfacePingTimeout;
 
-  /**
-   * Test a specific port on a host
-   */
   async pingPort(host: string, port: number): Promise<PortPingResult> {
     const startTime = Date.now();
     
@@ -104,10 +98,6 @@ export class InterfacePingService {
     }
   }
 
-  /**
-   * Validate interface ports by testing their connectivity
-   * Returns actual reachability - disables unreachable interfaces
-   */
   async validateInterfacePorts(host: string, ports: {
     remote: number;
     stage: number;
@@ -117,7 +107,6 @@ export class InterfacePingService {
   }): Promise<InterfaceValidationResult> {
     const finalPorts = { ...ports };
 
-    // Test all non-zero ports in parallel for speed
     const portsToTest = Object.entries(ports).filter(([_, port]) => port > 0);
     
     if (portsToTest.length === 0) {
@@ -149,9 +138,6 @@ export class InterfacePingService {
     };
   }
 
-  /**
-   * Test host connectivity on common FreeShow ports
-   */
   async pingHost(host: string): Promise<PingResult> {
     const startTime = Date.now();
     
@@ -160,7 +146,6 @@ export class InterfacePingService {
       const testPorts = [defaultPort, 80, 443];
       let lastReason: PingFailureReason = 'unreachable';
 
-      // Probe the ports in parallel; the first one to answer wins.
       const reachable = await new Promise<boolean>(resolve => {
         let pending = testPorts.length;
         testPorts.forEach(async port => {

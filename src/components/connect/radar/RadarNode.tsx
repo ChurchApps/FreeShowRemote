@@ -10,13 +10,11 @@ interface RadarNodeProps {
   kind: DeviceKind;
   x: number;
   y: number;
-  /** False for computers that were already known when the screen opened: they appear without the entrance. */
   animate: boolean;
   selected?: boolean;
   geometry: RadarGeometry;
 }
 
-/** A discovered computer: a small glass node that blooms in with one pink ping, then stays put. */
 const RadarNode: React.FC<RadarNodeProps> = ({ kind, x, y, animate, selected = false, geometry }) => {
   const { node, stage } = geometry;
   const bloom = useRef(new Animated.Value(animate ? 0 : 1)).current;

@@ -36,7 +36,6 @@ interface ConnectionFormProps {
   onShowShareQR: () => void;
   navigation: any;
   scale?: number;
-  /** One-line failure from the last connect attempt (already human copy). */
   error?: string | null;
 }
 
@@ -80,8 +79,6 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
     api: apiPort.trim() === '' ? 0 : (parseInt(apiPort) || 0),
   }), [remotePort, stagePort, controlPort, outputPort, apiPort]);
 
-  // Update show ports from form fields only when not connected (during connection setup)
-  // When connected, ShowSelector controls interface states
   const prevPortsRef = useRef<string>('');
 
   useEffect(() => {
@@ -111,7 +108,6 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
       return;
     }
 
-    // Blank ports are treated as disabled (port = 0)
     const validatedPorts: Record<string, number> = {};
     const portValues = { remote: remotePort, stage: stagePort, control: controlPort, output: outputPort, api: apiPort };
     for (const [portName, portValue] of Object.entries(portValues)) {

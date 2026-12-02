@@ -16,19 +16,12 @@ import PressScale from './PressScale';
 import SheetModal from './SheetModal';
 
 interface InterfaceSheetProps {
-  /** The interface being edited; null closes the sheet. */
   show: ShowOption | null;
   onClose: () => void;
-  /** Called with a message when something goes wrong that the sheet can't show inline. */
   onError?: (message: string) => void;
 }
 
-/**
- * One place to manage an interface: change its port, turn it on (default port) or off, copy its address.
- * Opened by a long press on an interface anywhere in the app.
- */
 const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClose, onError }) => {
-  // Keep the last interface while the sheet slides away, so closing doesn't blank its content first.
   const lastShow = React.useRef<ShowOption | null>(requested);
   if (requested) lastShow.current = requested;
   const show = requested ?? lastShow.current;
@@ -58,7 +51,6 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
       setPasswordDraft('');
       setShowPassword(false);
     }
-    // Reset only when a different interface is opened.
   }, [show?.id]);
 
   if (!show) return null;

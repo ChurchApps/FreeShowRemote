@@ -13,10 +13,8 @@ export const TV_RAIL_EXPANDED = 260;
 
 const LOGO_W = 56;
 const LOGO_H = 42;
-// Centres the logo in the collapsed rail (148 wide, 14 padding each side), so it never moves when the rail opens.
 const LOGO_LEFT = (TV_RAIL_WIDTH - LOGO_W) / 2 - 14;
 
-/** The mark alone while the rail is closed; the name and "Remote" fade in beside it when it opens. */
 const RailBrand: React.FC<{ expanded: boolean }> = ({ expanded }) => {
   const reveal = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -42,7 +40,6 @@ interface TvRailProps {
   onNavigate: (route: string) => void;
 }
 
-/** Slim TV rail: icons, labels revealed while focused, no glass and no status dots. */
 const TvRail: React.FC<TvRailProps> = ({ currentRoute, onNavigate }) => {
   const { t } = useTranslation();
   const [expandedRoute, setExpandedRoute] = useState<string | null>(null);

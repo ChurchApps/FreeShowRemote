@@ -42,18 +42,16 @@ import { ValidationService } from '../services/InputValidationService';
 import { interfacePingService } from '../services/InterfacePingService';
 import { tokens } from '../theme/tokens';
 import { createExpoGoMockServices } from '../utils/expoGoMocks';
-import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
+import { getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
 import ScreenTitle from '../components/ScreenTitle';
 import ConnectionForm from './ConnectScreen/ConnectionForm';
 
-// Computers already auto-connected to this app session, so it can never loop.
 const autoConnectedThisSession = new Set<string>();
 
 interface ConnectScreenProps {
   navigation: any;
 }
 
-/** Grouped surface card; hairline separators on touch, separate cards on TV. */
 const InfoGroup: React.FC<{ children: React.ReactNode; scale: number; tv: boolean }> = ({ children, scale, tv }) => (
   <View
     style={
@@ -79,9 +77,7 @@ const InfoRow: React.FC<{
   value?: string;
   valueColor?: string;
   left?: React.ReactNode;
-  /** Replaces the value on the right, e.g. a switch. */
   right?: React.ReactNode;
-  /** Small pill on the right that says what pressing the row does. */
   action?: { label: string; icon: React.ReactNode };
   onPress?: () => void;
   onLongPress?: () => void;
@@ -167,12 +163,10 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   });
   const [isPingingInterfaces, setIsPingingInterfaces] = useState(false);
   const [connectError, setConnectError] = useState<string | null>(null);
-  // Discovered computer being connected to, and the last failed attempt (shown calmly inside the scan card).
   const [connectingKey, setConnectingKey] = useState<string | null>(null);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [failedService, setFailedService] = useState<any | null>(null);
 
-  // Phone layout state
   const [showManualForm, setShowManualForm] = useState(false);
   const [phoneMockServices, setPhoneMockServices] = useState<DiscoveredFreeShowInstance[] | null>(null);
   const [phoneMockScanning, setPhoneMockScanning] = useState(false);
@@ -212,7 +206,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     cancelConnection,
   } = actions;
 
-  const { history, actions: historyActions, settings } = useSettings();
+  const { history, actions: historyActions } = useSettings();
 
   const discovery = useDiscovery();
   const discoveryActions = useDiscoveryActions();
@@ -220,19 +214,14 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const { discoveredServices, isDiscovering, isDiscoveryAvailable } = discoveryState;
   const { startDiscovery, stopDiscovery, clearDiscoveredServices } = discoveryActions;
 
-  // UI progress bar reflects snappier discovery feedback than actual timeout
   const discoveryTimeout = configService.getNetworkConfig().discoveryTimeout;
-  const [scanComplete, setScanComplete] = useState(false);
   const [isScanActive, setIsScanActive] = useState(false);
   const scanTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     clearDiscoveredServices();
-    setScanComplete(false);
   }, []);
 
-  // Right after connecting, keep the search view up while the Screens tab slides over it, so the
-  // connected view never flashes in between.
   const [settling, setSettling] = useState(false);
   const [prevConnected, setPrevConnected] = useState(isConnected);
   if (isConnected !== prevConnected) {
@@ -254,7 +243,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
   useEffect(() => {
     if (isScanActive) {
-      setScanComplete(false);
       const start = Date.now();
       scanTimerRef.current = setInterval(() => {
         const elapsed = Date.now() - start;
@@ -266,7 +254,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         }).start();
         if (progress >= 1) {
           clearInterval(scanTimerRef.current!);
-          setScanComplete(true);
           setIsScanActive(false);
           stopDiscovery();
         }
@@ -518,13 +505,12 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         stage: service.ports?.stage || 0,
         control: service.ports?.control || 0,
         output: service.ports?.output || 0,
-        api: 0, // FreeShow doesn't advertise its API; it is probed below.
+        api: 0,
       };
 
       const defaultApiPort = configService.getNetworkConfig().defaultPort;
       const nameToUse = history.find(h => ips.includes(h.host))?.nickname || service.name;
 
-      // Ask the Socket.IO handshake whether the API is on, in parallel with connecting.
       const apiProbe = interfacePingService.pingApi(host, defaultApiPort);
 
       let connected: boolean;
@@ -593,7 +579,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       handleEditNickname(historyItem);
     } else {
       const placeholderItem: ConnectionHistory = {
-        id: '', // Will be generated when saved
+        id: '',
         host: connectionHost,
         showPorts: currentShowPorts || configService.getDefaultShowPorts(),
         lastUsed: new Date().toISOString(),
@@ -740,7 +726,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         const url = new URL(sanitizedContent);
         extractedHost = url.hostname;
       } catch {
-        // content is IP/hostname, not URL
+        // ignored
       }
 
       const hostValidation = ValidationService.validateHost(extractedHost);
@@ -775,7 +761,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           validatedPorts[portName] = portValidation.sanitizedValue;
         }
 
-        // Additional validation for show ports as a group
         const showPortsValidation = ValidationService.validateShowPorts(validatedPorts);
         if (!showPortsValidation.isValid) {
           showError(
@@ -832,24 +817,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     ]
   );
 
-  const handleScanPress = () => {
-    if (isScanActive) {
-      stopDiscovery();
-      setIsScanActive(false);
-      setScanComplete(false);
-      animatedScanProgress.setValue(0);
-      if (scanTimerRef.current) {
-        clearInterval(scanTimerRef.current);
-      }
-    } else {
-      clearDiscoveredServices();
-      setScanComplete(false);
-      setIsScanActive(true);
-      animatedScanProgress.setValue(0);
-      startDiscovery();
-    }
-  };
-
   const stopPhoneScan = useCallback(() => {
     if (phoneMockTimerRef.current) {
       clearTimeout(phoneMockTimerRef.current);
@@ -862,7 +829,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     }
 
     setIsScanActive(false);
-    setScanComplete(false);
     animatedScanProgress.setValue(0);
     if (scanTimerRef.current) {
       clearInterval(scanTimerRef.current);
@@ -885,7 +851,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
     setHasSearched(true);
     setFailedService(null);
-    setScanComplete(false);
     setPhoneMockServices(null);
 
     if (isExpoGo) {
@@ -945,7 +910,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
   const [sheetShow, setSheetShow] = useState<ShowOption | null>(null);
   const isConnecting = connectionStatus === 'connecting';
-  const { isTV } = getDeviceType();
   const isPhone = isPhoneLayout();
 
   const toggleInterface = async (id: string, on: boolean) => {
@@ -1122,10 +1086,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     />
   );
 
-  // Phone layout state
   const phoneServices = phoneMockServices ?? (discoveredServices as DiscoveredFreeShowInstance[]);
   const phoneScanning = phoneMockScanning || isScanActive || isDiscovering;
-  // The computer the main button connects to: the one the user picked, else the first that can be connected.
   const connectableServices = phoneServices.filter(service => !!service.capabilities && service.capabilities.length > 0);
   const selectedService =
     isExpoGo ? null : connectableServices.find(service => serviceKey(service) === selectedKey) ?? connectableServices[0] ?? null;
@@ -1143,8 +1105,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             ? 'empty'
             : 'idle';
 
-  // Search by itself only on the very first launch. After that the app just reconnects to the last computer
-  // (Settings > Auto reconnect) and waits for you to press Search.
   useEffect(() => {
     if (autoStartedRef.current || firstLaunch !== true || isConnected || isExpoGo) return;
     autoStartedRef.current = true;
@@ -1153,7 +1113,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     }
   }, [firstLaunch]);
 
-  // When a scan ends with exactly one computer, connect to it (once per session).
   useEffect(() => {
     if (phoneScanning || !hasSearched || scanStoppedByUserRef.current) return;
     if (isConnected || isConnecting || manualDisconnectRef.current || isExpoGo) return;
@@ -1214,7 +1173,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           connecting={connectingKey === serviceKey(service)}
           disabled={!hasServices || isExpoGo}
           selected={!!selectedService && serviceKey(service) === serviceKey(selectedService)}
-          // First tap picks the computer; tapping the picked one connects straight away.
           onPress={() =>
             selectedService && serviceKey(service) === serviceKey(selectedService)
               ? handleDiscoveredConnect(service)
@@ -1235,7 +1193,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       <QuickActions
         scale={scale}
         items={[
-          // On TV there is no tappable "Search again" link, so it lives here.
           ...(tv
             ? [
                 {

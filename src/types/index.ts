@@ -1,4 +1,3 @@
-// FreeShow Remote App Types
 
 export interface ShowOption {
   id: string;

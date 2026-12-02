@@ -14,19 +14,12 @@ interface TVFocusableProps {
   hasTVPreferredFocus?: boolean;
   disabled?: boolean;
   containerStyle?: ViewStyle;
-  /** Corner radius of the focus ring, in px. */
   focusRadius?: number;
-  /** Colour of the focus ring; use a light one on top of accent or danger fills. */
   ringColor?: string;
-  /** Scale applied while focused. */
   focusScale?: number;
   delayLongPress?: number;
 }
 
-/**
- * Focus ring for D-pad navigation. Wraps its children in a Pressable and draws
- * a 3px accent ring plus a small scale-up while focused.
- */
 const TVFocusable: React.FC<TVFocusableProps> = ({
   children,
   style,
