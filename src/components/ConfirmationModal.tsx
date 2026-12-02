@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import type { Icon } from 'phosphor-react-native';
 import { tokens } from '../theme/tokens';
 import PillButton from './PillButton';
 
@@ -18,7 +18,7 @@ interface ConfirmationModalProps {
   confirmStyle?: 'default' | 'destructive';
   onConfirm: () => void;
   onCancel: () => void;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: Icon;
 }
 
 const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
@@ -30,7 +30,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   confirmStyle = 'default',
   onConfirm,
   onCancel,
-  icon,
+  icon: IconComponent,
 }) => {
   const destructive = confirmStyle === 'destructive';
 
@@ -39,10 +39,10 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       <View style={styles.overlay}>
         <DialogCard>
           <View style={styles.header}>
-            {icon && (
-              <Ionicons
-                name={icon}
+            {IconComponent && (
+              <IconComponent
                 size={26}
+                weight="bold"
                 color={destructive ? tokens.color.danger : tokens.color.accent}
                 style={{ marginRight: 12 }}
               />

@@ -8,7 +8,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { CameraView, useCameraPermissions, BarcodeScanningResult } from 'expo-camera';
-import { Ionicons } from '@expo/vector-icons';
+import { Camera, Flashlight, X } from 'phosphor-react-native';
 import { tokens } from '../theme/tokens';
 import { ValidationService } from '../services/InputValidationService';
 import { ErrorLogger } from '../services/ErrorLogger';
@@ -109,7 +109,7 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
       <Modal visible={visible} animationType="slide">
         <View style={styles.container}>
           <View style={styles.permissionContainer}>
-            <Ionicons name="camera-outline" size={64} color={tokens.color.inkFaint} />
+            <Camera size={64} color={tokens.color.inkFaint} />
             <Text style={styles.permissionTitle}>Camera Permission Required</Text>
             <Text style={styles.permissionText}>
               Please allow camera access to scan QR codes for FreeShow connections.
@@ -136,11 +136,7 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
               accessibilityLabel={torchEnabled ? "Turn off flashlight" : "Turn on flashlight"}
               accessibilityHint="Toggle camera flashlight for better scanning in low light"
             >
-              <Ionicons 
-                name={torchEnabled ? "flashlight" : "flashlight-outline"} 
-                size={24} 
-                color={tokens.color.ink} 
-              />
+              <Flashlight size={24} weight={torchEnabled ? "fill" : "regular"} color={tokens.color.ink} />
             </TouchableOpacity>
             <TouchableOpacity 
               style={styles.closeButton} 
@@ -149,7 +145,7 @@ const QRScannerModal: React.FC<QRScannerModalProps> = ({ visible, onClose, onSca
               accessibilityLabel="Close scanner"
               accessibilityHint="Close the QR code scanner"
             >
-              <Ionicons name="close" size={24} color={tokens.color.ink} />
+              <X size={24} weight="bold" color={tokens.color.ink} />
             </TouchableOpacity>
           </View>
         </View>

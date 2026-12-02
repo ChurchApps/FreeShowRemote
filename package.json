@@ -30,7 +30,6 @@
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.17",
-    "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-tvos/config-tv": "^0.1.7",
     "@react-navigation/bottom-tabs": "^7.22.0",
@@ -76,6 +75,7 @@
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.16.0",
     "eslint-config-expo": "~58.0.4",
+    "expo-atlas": "^0.5.0",
     "prettier": "^3.10.1",
     "typescript": "~6.0.3"
   },

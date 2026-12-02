@@ -1,6 +1,17 @@
 const { getSentryExpoConfig } = require("@sentry/react-native/metro");
 
+const path = require("path");
+
 const config = getSentryExpoConfig(__dirname);
+
+// Only bundle the Phosphor icons listed in src/theme/icons.ts instead of the package's whole icon set.
+const upstreamResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName === "phosphor-react-native") {
+    return { type: "sourceFile", filePath: path.resolve(__dirname, "src/theme/icons.ts") };
+  }
+  return (upstreamResolveRequest || context.resolveRequest)(context, moduleName, platform);
+};
 
 // Expo leaves inlineRequires off; enabling it defers module evaluation (screens, socket.io, WebView, camera) until first use.
 const baseGetTransformOptions = config.transformer.getTransformOptions;

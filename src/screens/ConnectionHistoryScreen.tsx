@@ -1,4 +1,4 @@
-import { CaretLeft, ClockCounterClockwise, PencilSimple, Trash } from 'phosphor-react-native';
+import { CaretLeft, ClockCounterClockwise, PencilSimple, Trash, Warning } from 'phosphor-react-native';
 import React, { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -327,7 +327,7 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
         confirmText="Remove"
         cancelText="Cancel"
         confirmStyle="destructive"
-        icon="trash-outline"
+        icon={Trash}
         onConfirm={confirmRemoveFromHistory}
         onCancel={cancelRemoveFromHistory}
       />
@@ -339,7 +339,7 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
         confirmText="Clear all"
         cancelText="Cancel"
         confirmStyle="destructive"
-        icon="warning-outline"
+        icon={Warning}
         onConfirm={confirmClearAllHistory}
         onCancel={cancelClearAllHistory}
       />

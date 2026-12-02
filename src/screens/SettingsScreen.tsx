@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { CaretRight, Check } from 'phosphor-react-native';
+import { CaretRight, Check, Trash } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
@@ -453,7 +453,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
         confirmText={t('connectionHistory.clear')}
         cancelText={t('common.cancel')}
         confirmStyle="destructive"
-        icon="trash-outline"
+        icon={Trash}
         onConfirm={confirmClearHistory}
         onCancel={() => setShowClearHistoryConfirm(false)}
       />

@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons'
+import { ArrowClockwise, CaretDown, CaretUp, Info, QrCode, ShareNetwork, SignOut, WifiHigh, X } from 'phosphor-react-native'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
@@ -202,7 +202,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
               accessibilityLabel="Scan QR code"
               accessibilityHint="Open camera to scan a QR code for connection details"
             >
-              <Ionicons name="qr-code-outline" size={px(22)} color={tokens.color.accent} />
+              <QrCode size={px(22)} color={tokens.color.accent} />
             </TouchableOpacity>
           )}
         </View>
@@ -220,11 +220,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
           accessibilityHint="Toggle display of advanced port configuration options"
         >
           <Text style={[styles.advancedText, { fontSize: px(15) }]}>{t('connectScreen.interfacePorts')}</Text>
-          <Ionicons
-            name={showAdvanced ? "chevron-up" : "chevron-down"}
-            size={px(20)}
-            color={tokens.color.inkFaint}
-          />
+          {showAdvanced ? <CaretUp size={px(20)} color={tokens.color.inkFaint} /> : <CaretDown size={px(20)} color={tokens.color.inkFaint} />}
         </TouchableOpacity>
       </TVFocusable>
 
@@ -250,7 +246,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                       style={styles.clearPortButton}
                       onPress={() => handleClearPort('remote')}
                     >
-                      <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
+                      <X size={16} weight="bold" color={tokens.color.inkFaint} />
                     </TouchableOpacity>
                   </TVFocusable>
                 )}
@@ -275,7 +271,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('stage')}
                   >
-                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
+                    <X size={16} weight="bold" color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -299,7 +295,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('control')}
                   >
-                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
+                    <X size={16} weight="bold" color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -323,7 +319,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('output')}
                   >
-                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
+                    <X size={16} weight="bold" color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -347,7 +343,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                     style={styles.clearPortButton}
                     onPress={() => handleClearPort('api')}
                   >
-                    <Ionicons name="close" size={16} color={tokens.color.inkFaint} />
+                    <X size={16} weight="bold" color={tokens.color.inkFaint} />
                   </TouchableOpacity>
                 )}
               </View>
@@ -356,7 +352,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
 
           <View style={styles.portHelpContainer}>
             <Text style={[styles.portHelpText, { fontSize: px(13), lineHeight: px(18) }]}>
-              <Ionicons name="information-circle-outline" size={px(14)} color={tokens.color.inkFaint} />
+              <Info size={px(14)} color={tokens.color.inkFaint} />
               {' '}{t('connectScreen.portHelpText')}
             </Text>
           </View>
@@ -367,7 +363,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                 style={styles.restoreDefaultsButton}
                 onPress={handleRestoreDefaults}
               >
-                <Ionicons name="refresh" size={px(16)} color={tokens.color.inkFaint} />
+                <ArrowClockwise size={px(16)} color={tokens.color.inkFaint} />
                 <Text style={[styles.restoreDefaultsText, { fontSize: px(13) }]}>{t('connectScreen.restoreDefaults')}</Text>
               </TouchableOpacity>
             </TVFocusable>
@@ -386,7 +382,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
               accessibilityHint="Generate and display a QR code for sharing this connection"
             >
               <View style={styles.secondaryButtonContent}>
-                <Ionicons name="share-outline" size={px(20)} color={tokens.color.accent} />
+                <ShareNetwork size={px(20)} color={tokens.color.accent} />
                 <Text style={[styles.secondaryButtonText, { fontSize: px(15) }]}>{t('common.share')}</Text>
               </View>
             </TouchableOpacity>
@@ -400,7 +396,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                 accessibilityHint="End the current connection to the FreeShow server"
               >
                 <View style={styles.secondaryButtonContent}>
-                  <Ionicons name="log-out-outline" size={px(20)} color={tokens.color.danger} />
+                  <SignOut size={px(20)} color={tokens.color.danger} />
                   <Text style={[styles.secondaryButtonText, styles.dangerText, { fontSize: px(15) }]}>
                     {t('common.disconnect')}
                   </Text>
@@ -415,7 +411,7 @@ const ConnectionForm: React.FC<ConnectionFormProps> = ({
                 {isConnecting ? (
                   <ActivityIndicator size="small" color="#ffffff" />
                 ) : (
-                  <Ionicons name="wifi" size={px(20)} color="#ffffff" />
+                  <WifiHigh size={px(20)} weight="bold" color="#ffffff" />
                 )}
                 <Text style={[styles.buttonText, { fontSize: px(15) }]}>
                   {isConnecting ? t('scanCard.connecting') : t('common.connect')}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Modal, TouchableWithoutFeedback } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { WarningCircle, type Icon } from 'phosphor-react-native';
 import { tokens } from '../theme/tokens';
 import { DialogCard } from './ConfirmationModal';
 import PillButton from './PillButton';
@@ -11,7 +11,7 @@ interface ErrorModalProps {
   message: string;
   buttonText?: string;
   onClose: () => void;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: Icon;
 }
 
 const ErrorModal: React.FC<ErrorModalProps> = ({
@@ -20,7 +20,7 @@ const ErrorModal: React.FC<ErrorModalProps> = ({
   message,
   buttonText = 'OK',
   onClose,
-  icon = 'alert-circle-outline',
+  icon: IconComponent = WarningCircle,
 }) => {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -29,7 +29,7 @@ const ErrorModal: React.FC<ErrorModalProps> = ({
           <TouchableWithoutFeedback onPress={() => {}}>
             <DialogCard>
               <View style={styles.header}>
-                <Ionicons name={icon} size={26} color={tokens.color.danger} style={{ marginRight: 12 }} />
+                <IconComponent size={26} weight="bold" color={tokens.color.danger} style={{ marginRight: 12 }} />
                 <Text style={styles.title} accessibilityRole="header">{title}</Text>
               </View>
               <Text style={styles.message}>{message}</Text>

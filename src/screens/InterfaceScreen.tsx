@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SignOut } from 'phosphor-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useConnectReveal } from '../utils/connectReveal';
 
@@ -203,7 +204,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         confirmText="Disconnect"
         cancelText="Cancel"
         confirmStyle="destructive"
-        icon="log-out-outline"
+        icon={SignOut}
         onConfirm={confirmDisconnect}
         onCancel={modalState.hideDisconnectConfirmModal}
       />
