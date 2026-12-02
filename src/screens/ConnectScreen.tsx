@@ -1,38 +1,138 @@
-import { LinearGradient } from 'expo-linear-gradient';
+import Constants from 'expo-constants';
+import { ArrowClockwise, Copy, Info, Keyboard, PencilSimple, QrCode } from 'phosphor-react-native';
+import * as Clipboard from 'expo-clipboard';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Animated,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   StyleSheet,
+  Text,
   View,
+  Switch,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import ConfirmationModal from '../components/ConfirmationModal';
-import ConnectedScreen from '../components/ConnectedScreen';
 import EditNicknameModal from '../components/EditNicknameModal';
 import ErrorModal from '../components/ErrorModal';
+import InterfaceTile from '../components/InterfaceTile';
+import { ShowOption } from '../types';
+import ConnectionActionSheet from '../components/ConnectionActionSheet';
+import InterfaceSheet from '../components/InterfaceSheet';
+import PillButton from '../components/PillButton';
+import TVFocusable from '../components/TVFocusable';
+import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
+import PressScale from '../components/PressScale';
 import QRScannerModal from '../components/QRScannerModal';
 import ShareQRModal from '../components/ShareQRModal';
+import QuickActions from '../components/connect/QuickActions';
+import { announceConnected } from '../utils/connectReveal';
+import ComputerRow from '../components/connect/ComputerRow';
+import ConnectHero, { ScanCardState } from '../components/connect/ConnectHero';
+import ServerHeader from '../components/home/ServerHeader';
 import { configService } from '../config/AppConfig';
 import { useConnection, useDiscovery, useDiscoveryActions, useSettings } from '../contexts';
 import { useAppLaunch } from '../hooks/useAppLaunch';
+import { useIsFirstLaunch } from '../hooks/useAutoConnect';
 import { ConnectionHistory, settingsRepository } from '../repositories';
 import { DiscoveredFreeShowInstance } from '../services/AutoDiscoveryService';
 import { ErrorLogger } from '../services/ErrorLogger';
 import { ValidationService } from '../services/InputValidationService';
 import { interfacePingService } from '../services/InterfacePingService';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
-import { getDeviceType } from '../utils/navigationUtils';
+import { tokens } from '../theme/tokens';
+import { createExpoGoMockServices } from '../utils/expoGoMocks';
+import { getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
+import ScreenTitle from '../components/ScreenTitle';
 import ConnectionForm from './ConnectScreen/ConnectionForm';
-import Header from './ConnectScreen/Header';
-import HelpSection from './ConnectScreen/HelpSection';
-import QuickConnectSection from './ConnectScreen/QuickConnectSection';
+
 
 interface ConnectScreenProps {
   navigation: any;
 }
+
+const InfoGroup: React.FC<{ children: React.ReactNode; scale: number; tv: boolean }> = ({ children, scale, tv }) => (
+  <View
+    style={
+      tv
+        ? { gap: Math.round(10 * scale) }
+        : { borderRadius: Math.round(tokens.radius.card * scale), backgroundColor: tokens.color.surface, overflow: 'hidden' }
+    }
+  >
+    {React.Children.toArray(children).map((child, index) => (
+      <React.Fragment key={index}>
+        {!tv && index > 0 && (
+          <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: tokens.color.line, marginHorizontal: 16 }} />
+        )}
+        {child}
+      </React.Fragment>
+    ))}
+  </View>
+);
+
+const InfoRow: React.FC<{
+  title: string;
+  detail?: string;
+  value?: string;
+  valueColor?: string;
+  left?: React.ReactNode;
+  right?: React.ReactNode;
+  action?: { label: string; icon: React.ReactNode };
+  onPress?: () => void;
+  onLongPress?: () => void;
+  scale: number;
+  tv: boolean;
+}> = ({ title, detail, value, valueColor = tokens.color.inkDim, left, right, action, onPress, onLongPress, scale, tv }) => {
+  const px = (n: number) => Math.round(n * scale);
+  const content = (
+    <>
+      {left}
+      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: px(8), flexWrap: 'wrap' }}>
+        <Text style={{ fontSize: px(16), fontWeight: 'bold', color: tokens.color.ink }}>{title}</Text>
+        {!!detail && <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{detail}</Text>}
+      </View>
+      {!!value && <Text style={{ fontSize: px(15), fontWeight: 'bold', color: valueColor, flexShrink: 1, textAlign: 'right' }}>{value}</Text>}
+      {right}
+      {action && (
+        <View
+          accessibilityLabel={action.label}
+          style={{
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: px(36),
+            height: px(36),
+            borderRadius: px(18),
+            backgroundColor: tokens.color.surface2,
+          }}
+        >
+          {action.icon}
+        </View>
+      )}
+    </>
+  );
+  const style = {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: px(12),
+    paddingHorizontal: px(16),
+    paddingVertical: px(12),
+    minHeight: px(60),
+    ...(tv && { borderRadius: px(tokens.radius.card), backgroundColor: tokens.color.surface }),
+  };
+  if (!onPress) return <View style={style}>{content}</View>;
+  if (tv) {
+    return (
+      <TVFocusable onPress={onPress} onLongPress={onLongPress} focusRadius={px(tokens.radius.card)} style={style}>
+        {content}
+      </TVFocusable>
+    );
+  }
+  return (
+    <PressScale style={style} onPress={onPress} onLongPress={onLongPress} accessibilityRole="button" accessibilityLabel={title}>
+      {content}
+    </PressScale>
+  );
+};
 
 const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const appLaunch = useAppLaunch();
@@ -48,11 +148,9 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const [showQRScanner, setShowQRScanner] = useState(false);
   const [showShareQR, setShowShareQR] = useState(false);
   const [showEditNickname, setShowEditNickname] = useState(false);
+  const [actionItem, setActionItem] = useState<ConnectionHistory | null>(null);
   const [editingConnection, setEditingConnection] = useState<ConnectionHistory | null>(null);
-  const [showQrModalVisible, setShowQrModalVisible] = useState(false);
-  const [connectionPulse] = useState(new Animated.Value(1));
   const [animatedScanProgress] = useState(new Animated.Value(0));
-  const [showClearAllConfirm, setShowClearAllConfirm] = useState(false);
   const [errorModal, setErrorModal] = useState<{
     visible: boolean;
     title: string;
@@ -63,6 +161,20 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     message: '',
   });
   const [isPingingInterfaces, setIsPingingInterfaces] = useState(false);
+  const [connectError, setConnectError] = useState<string | null>(null);
+  const [connectingKey, setConnectingKey] = useState<string | null>(null);
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [failedService, setFailedService] = useState<any | null>(null);
+
+  const [showManualForm, setShowManualForm] = useState(false);
+  const [phoneMockServices, setPhoneMockServices] = useState<DiscoveredFreeShowInstance[] | null>(null);
+  const [phoneMockScanning, setPhoneMockScanning] = useState(false);
+  const [phoneMockNotice, setPhoneMockNotice] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
+  const phoneMockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const { t } = useTranslation();
+  const isExpoGo = Constants.executionEnvironment === 'storeClient';
 
   const showError = useCallback((title: string, message: string) => {
     setErrorModal({ visible: true, title, message });
@@ -73,10 +185,16 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   }, []);
 
   const processedHistoryItemRef = useRef(false);
+  const manualDisconnectRef = useRef(false);
+  const scanStoppedByUserRef = useRef(false);
+  const autoStartedRef = useRef(false);
+  const firstLaunch = useIsFirstLaunch();
+  const connectToSoleResultRef = useRef(false);
 
   const connection = useConnection();
   const { state, actions } = connection;
   const { isConnected, connectionStatus, connectionHost, connectionName, currentShowPorts } = state;
+  const navigationHandlers = useInterfaceNavigation(navigation, connectionHost, isConnected);
 
   const {
     connect,
@@ -88,7 +206,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     cancelConnection,
   } = actions;
 
-  const { history, actions: historyActions, settings } = useSettings();
+  const { history, actions: historyActions } = useSettings();
 
   const discovery = useDiscovery();
   const discoveryActions = useDiscoveryActions();
@@ -96,18 +214,28 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const { discoveredServices, isDiscovering, isDiscoveryAvailable } = discoveryState;
   const { startDiscovery, stopDiscovery, clearDiscoveredServices } = discoveryActions;
 
-  // UI progress bar reflects snappier discovery feedback than actual timeout
   const discoveryTimeout = configService.getNetworkConfig().discoveryTimeout;
-  const [scanComplete, setScanComplete] = useState(false);
   const [isScanActive, setIsScanActive] = useState(false);
-  const scanTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const scanTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     clearDiscoveredServices();
-    setScanComplete(false);
   }, []);
 
+  const [settling, setSettling] = useState(false);
+  const [prevConnected, setPrevConnected] = useState(isConnected);
+  if (isConnected !== prevConnected) {
+    setPrevConnected(isConnected);
+    setSettling(isConnected);
+  }
   useEffect(() => {
+    if (!settling) return;
+    const timer = setTimeout(() => setSettling(false), 250);
+    return () => clearTimeout(timer);
+  }, [settling]);
+
+  useEffect(() => {
+    if (isConnected) setIsPingingInterfaces(false);
     if (isConnected && connectionHost) {
       setHost(connectionHost);
     }
@@ -115,7 +243,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
   useEffect(() => {
     if (isScanActive) {
-      setScanComplete(false);
       const start = Date.now();
       scanTimerRef.current = setInterval(() => {
         const elapsed = Date.now() - start;
@@ -127,7 +254,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         }).start();
         if (progress >= 1) {
           clearInterval(scanTimerRef.current!);
-          setScanComplete(true);
           setIsScanActive(false);
           stopDiscovery();
         }
@@ -148,6 +274,19 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   }, [isDiscovering]);
 
   useEffect(() => {
+    if (isDiscovering) {
+      setHasSearched(true);
+    }
+  }, [isDiscovering]);
+
+  useEffect(
+    () => () => {
+      if (phoneMockTimerRef.current) clearTimeout(phoneMockTimerRef.current);
+    },
+    []
+  );
+
+  useEffect(() => {
     if (!currentShowPorts) return;
 
     setRemotePort(currentShowPorts.remote > 0 ? String(currentShowPorts.remote) : '');
@@ -159,9 +298,10 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
   const handleConnect = async () => {
     try {
+      setConnectError(null);
       const hostValidation = ValidationService.validateHost(host.trim());
       if (!hostValidation.isValid) {
-        showError('Invalid Host', hostValidation.error || 'Please enter a valid host address');
+        setConnectError(t('connectScreen.invalidAddress'));
         return;
       }
 
@@ -175,10 +315,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
       const hasDesiredInterfaces = Object.values(desiredPorts).some(port => port > 0);
       if (!hasDesiredInterfaces) {
-        showError(
-          'No Interfaces Enabled',
-          'Please enable at least one interface to connect to FreeShow.'
-        );
+        setConnectError(t('connectScreen.noInterfaces'));
         return;
       }
 
@@ -194,7 +331,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       );
 
       const result = await connectWithValidation(sanitizedHost, desiredPorts, nameToUse);
-      setIsPingingInterfaces(false);
 
       if (result.success && result.validatedPorts) {
         await settingsRepository.addToConnectionHistory(
@@ -218,12 +354,11 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           );
         }
 
+        announceConnected();
         navigation.navigate('Interface');
       } else {
-        showError(
-          'Connection Failed',
-          result.error || 'Unable to connect to FreeShow. Please check your settings and try again.'
-        );
+        setIsPingingInterfaces(false);
+        setConnectError(t('connectScreen.connectFailed'));
       }
     } catch (error) {
       setIsPingingInterfaces(false);
@@ -232,11 +367,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         'ConnectScreen',
         error instanceof Error ? error : new Error(String(error))
       );
-      setErrorModal({
-        visible: true,
-        title: 'Connection Error',
-        message: 'Failed to connect to FreeShow. Please check your connection and try again.',
-      });
+      setConnectError(t('connectScreen.connectFailed'));
     }
   };
 
@@ -305,7 +436,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
           if (result.success) {
             if (navigation && typeof navigation.navigate === 'function') {
-              navigation.navigate('Interface');
+              announceConnected();
+        navigation.navigate('Interface');
             } else {
               ErrorLogger.warn(
                 'Connected successfully, but no navigation function available',
@@ -339,10 +471,12 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   );
 
   const handleDisconnect = () => {
+    manualDisconnectRef.current = true;
     disconnect();
   };
 
   const handleDiscoveredConnect = async (service: any) => {
+    if (connectingKey) return;
     if (!service.capabilities || service.capabilities.length === 0) {
       setErrorModal({
         visible: true,
@@ -355,8 +489,12 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     await proceedWithConnection(service);
   };
 
+  const serviceKey = (service: any) => `${service.name}|${service.ip || service.host}`;
+
   const proceedWithConnection = async (service: any) => {
     const host = service.ip || service.host;
+    setConnectingKey(serviceKey(service));
+    setFailedService(null);
     const ips = service.ips && service.ips.length > 0 ? service.ips : [host];
     setHost(host);
     stopDiscovery();
@@ -367,14 +505,13 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         stage: service.ports?.stage || 0,
         control: service.ports?.control || 0,
         output: service.ports?.output || 0,
-        api: 0, // API not broadcasted, we'll test it separately
+        api: 0,
       };
 
       const defaultApiPort = configService.getNetworkConfig().defaultPort;
       const nameToUse = history.find(h => ips.includes(h.host))?.nickname || service.name;
 
-      // Test API port in parallel (don't block connection)
-      const apiValidationPromise = interfacePingService.pingPort(host, defaultApiPort);
+      const apiProbe = interfacePingService.pingApi(host, defaultApiPort);
 
       let connected: boolean;
       if (ips.length > 1) {
@@ -388,16 +525,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       }
 
       if (connected) {
-        const apiResult = await apiValidationPromise;
-        if (apiResult.isReachable) {
-          discoveredPorts.api = defaultApiPort;
-          ErrorLogger.info(`API interface available on port ${defaultApiPort}`, 'ConnectScreen');
-        } else {
-          ErrorLogger.info(
-            `API interface not available on port ${defaultApiPort}`,
-            'ConnectScreen'
-          );
-        }
+        if ((await apiProbe).isReachable) discoveredPorts.api = defaultApiPort;
 
         try {
           await updateShowPorts(discoveredPorts);
@@ -417,7 +545,10 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           nameToUse,
           discoveredPorts
         );
+        announceConnected();
         navigation.navigate('Interface');
+      } else {
+        setFailedService(service);
       }
     } catch (error) {
       ErrorLogger.error(
@@ -425,11 +556,9 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         'ConnectScreen',
         error instanceof Error ? error : new Error(String(error))
       );
-      setErrorModal({
-        visible: true,
-        title: 'Connection Error',
-        message: `Failed to connect to "${service.name}". Please ensure FreeShow is running.`,
-      });
+      setFailedService(service);
+    } finally {
+      setConnectingKey(null);
     }
   };
 
@@ -450,11 +579,11 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       handleEditNickname(historyItem);
     } else {
       const placeholderItem: ConnectionHistory = {
-        id: '', // Will be generated when saved
+        id: '',
         host: connectionHost,
         showPorts: currentShowPorts || configService.getDefaultShowPorts(),
         lastUsed: new Date().toISOString(),
-        nickname: connectionName || connectionHost,
+        nickname: connectionName && connectionName !== connectionHost ? connectionName : '',
         successfulConnections: 0,
       };
       setEditingConnection(placeholderItem);
@@ -487,19 +616,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     setShowEditNickname(false);
     setEditingConnection(null);
   }, []);
-
-  const handleClearAllHistory = () => {
-    setShowClearAllConfirm(true);
-  };
-
-  const confirmClearAllHistory = async () => {
-    await historyActions.clearHistory();
-    setShowClearAllConfirm(false);
-  };
-
-  const cancelClearAllHistory = () => {
-    setShowClearAllConfirm(false);
-  };
 
   useEffect(() => {
     // Navigation.addListener unavailable in sidebar layout; check getParam as fallback
@@ -585,7 +701,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             nameToUse,
             sanitizedShowPorts
           );
-          navigation.navigate('Interface');
+          announceConnected();
+        navigation.navigate('Interface');
         }
       } catch (connectionError) {
         ErrorLogger.error(
@@ -609,7 +726,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         const url = new URL(sanitizedContent);
         extractedHost = url.hostname;
       } catch {
-        // content is IP/hostname, not URL
+        // ignored
       }
 
       const hostValidation = ValidationService.validateHost(extractedHost);
@@ -644,7 +761,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           validatedPorts[portName] = portValidation.sanitizedValue;
         }
 
-        // Additional validation for show ports as a group
         const showPortsValidation = ValidationService.validateShowPorts(validatedPorts);
         if (!showPortsValidation.isValid) {
           showError(
@@ -672,7 +788,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
               error instanceof Error ? error : new Error(String(error))
             );
           }
-          navigation.navigate('Interface');
+          announceConnected();
+        navigation.navigate('Interface');
         }
       } catch (connectionError) {
         ErrorLogger.error(
@@ -700,26 +817,69 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     ]
   );
 
-  const handleScanPress = () => {
-    if (isScanActive) {
-      stopDiscovery();
-      setIsScanActive(false);
-      setScanComplete(false);
-      animatedScanProgress.setValue(0);
-      if (scanTimerRef.current) {
-        clearInterval(scanTimerRef.current);
-      }
-    } else {
-      clearDiscoveredServices();
-      setScanComplete(false);
-      setIsScanActive(true);
-      animatedScanProgress.setValue(0);
-      startDiscovery();
+  const stopPhoneScan = useCallback(() => {
+    if (phoneMockTimerRef.current) {
+      clearTimeout(phoneMockTimerRef.current);
+      phoneMockTimerRef.current = null;
     }
-  };
+    setPhoneMockScanning(false);
 
-  const handleQRScan = async (scannedContent: string) => {
-    try {
+    if (isDiscovering) {
+      stopDiscovery();
+    }
+
+    setIsScanActive(false);
+    animatedScanProgress.setValue(0);
+    if (scanTimerRef.current) {
+      clearInterval(scanTimerRef.current);
+      scanTimerRef.current = null;
+    }
+  }, [isDiscovering, stopDiscovery, animatedScanProgress]);
+
+  const handlePhoneScanPress = useCallback(() => {
+    const isScanningNow = phoneMockScanning || isScanActive || isDiscovering;
+
+    if (isScanningNow) {
+      scanStoppedByUserRef.current = true;
+      stopPhoneScan();
+      return;
+    }
+
+    scanStoppedByUserRef.current = false;
+    manualDisconnectRef.current = false;
+    connectToSoleResultRef.current = false;
+
+    setHasSearched(true);
+    setFailedService(null);
+    setPhoneMockServices(null);
+
+    if (isExpoGo) {
+      setPhoneMockNotice(true);
+      setPhoneMockScanning(true);
+      phoneMockTimerRef.current = setTimeout(() => {
+        setPhoneMockServices(createExpoGoMockServices());
+        setPhoneMockScanning(false);
+        phoneMockTimerRef.current = null;
+      }, 1600);
+      return;
+    }
+
+    clearDiscoveredServices();
+    setIsScanActive(true);
+    animatedScanProgress.setValue(0);
+    startDiscovery();
+  }, [
+    phoneMockScanning,
+    isScanActive,
+    isDiscovering,
+    isExpoGo,
+    stopPhoneScan,
+    clearDiscoveredServices,
+    startDiscovery,
+    animatedScanProgress,
+  ]);
+
+  const handleQRScan = async (scannedContent: string) => {    try {
       const qrValidation = ValidationService.validateQRContent(scannedContent);
       if (!qrValidation.isValid) {
         showError('Invalid QR Code', qrValidation.error || 'The QR code contains invalid content');
@@ -748,36 +908,440 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     }
   };
 
+  const [sheetShow, setSheetShow] = useState<ShowOption | null>(null);
   const isConnecting = connectionStatus === 'connecting';
+  const isPhone = isPhoneLayout();
 
-  const connectedContent = isConnected ? (
-    <>
-      <ConnectedScreen
-        connectionName={connectionName}
-        connectionHost={connectionHost}
-        currentShowPorts={currentShowPorts}
-        onDisconnect={handleDisconnect}
-        onShowQRCode={() => setShowQrModalVisible(true)}
-        onEditNickname={() => {
-          let currentConnection = history.find(
-            item => item.host === connectionHost && item.showPorts?.api === currentShowPorts?.api
-          );
+  const toggleInterface = async (id: string, on: boolean) => {
+    if (!currentShowPorts) return;
+    const next = { ...currentShowPorts } as Record<string, number>;
+    next[id] = on ? 0 : (configService.getDefaultShowPorts() as unknown as Record<string, number>)[id];
+    if (!Object.values(next).some(port => port > 0)) {
+      showError(t('modals.disableInterface.cannotDisable'), t('modals.disableInterface.cannotDisableMessage'));
+      return;
+    }
+    try {
+      await actions.updateShowPorts(next as typeof currentShowPorts);
+    } catch {
+      showError(t('common.error'), t(on ? 'errors.failedToDisableInterface' : 'errors.failedToEnableInterface'));
+    }
+  };
 
-          if (!currentConnection) {
-            currentConnection = {
-              id: connectionHost || 'unknown',
-              host: connectionHost || 'unknown',
-              nickname: connectionName || undefined,
-              lastUsed: new Date().toISOString(),
-              successfulConnections: 1,
-              showPorts: currentShowPorts || undefined,
-            };
+  const renderConnectedContent = (options: {
+    scale: number;
+    tv: boolean;
+    padH: number;
+    padTop: number;
+    padBottom: number;
+  }) => {
+    const { scale, tv, padH, padTop, padBottom } = options;
+    const px = (value: number) => Math.round(value * scale);
+
+    const hasName = !!connectionName?.trim() && connectionName.trim() !== connectionHost;
+    const ports = (currentShowPorts ?? {}) as unknown as Record<string, number>;
+    const interfaces = configService.createShowOptions(ports).map(option => ({ ...option, port: ports[option.id] ?? 0 }));
+
+    const labelSize = px(15);
+    const groupLabel = (label: string) => (
+      <Text style={{ fontSize: labelSize, fontWeight: 'bold', color: tokens.color.inkDim, marginHorizontal: 4, marginTop: px(22), marginBottom: px(10) }}>
+        {label}
+      </Text>
+    );
+
+    return (
+      <View style={{ flex: 1 }}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={{ paddingHorizontal: padH, paddingTop: padTop, paddingBottom: padBottom }}
+          showsVerticalScrollIndicator={false}
+        >
+          {!isPhone && <ScreenTitle title={t('navigation.connect')} scale={scale} tv={tv} />}
+
+          <ServerHeader
+            isConnected
+            isConnecting={false}
+            connectionName={connectionName}
+            connectionHost={connectionHost}
+            onPressConnect={() => undefined}
+            onCancelConnect={cancelConnection}
+            onEditName={handleEditConnectionName}
+            onDisconnect={handleDisconnect}
+            scale={scale}
+            hasTVPreferredFocus={tv}
+          />
+
+          {groupLabel(t('connectScreen.interfaces'))}
+          <InfoGroup scale={scale} tv={tv}>
+            {interfaces.map(show => {
+              const on = show.port > 0;
+              const title = t(`interfaces.${show.id}.title`, { defaultValue: show.title });
+              return (
+                <InfoRow
+                  key={show.id}
+                  scale={scale}
+                  tv={tv}
+                  title={title}
+                  detail={on ? String(show.port) : t('connectScreen.off')}
+                  left={<InterfaceTile id={show.id} size={px(36)} />}
+                  right={
+                    tv ? (
+                      <Text style={{ fontSize: px(15), fontWeight: 'bold', color: on ? tokens.color.ink : tokens.color.inkFaint }}>
+                        {on ? t('connectScreen.on') : t('connectScreen.off')}
+                      </Text>
+                    ) : (
+                      <Switch
+                        value={on}
+                        onValueChange={() => toggleInterface(show.id, on)}
+                        trackColor={{ false: tokens.color.surface2, true: tokens.color.accent }}
+                        thumbColor="#ffffff"
+                        accessibilityLabel={title}
+                      />
+                    )
+                  }
+                  onPress={tv ? () => toggleInterface(show.id, on) : on ? () => navigationHandlers.handleShowSelect(show) : () => setSheetShow(show)}
+                  onLongPress={() => setSheetShow(show)}
+                />
+              );
+            })}
+          </InfoGroup>
+
+          {groupLabel(t('connectScreen.connection'))}
+          <InfoGroup scale={scale} tv={tv}>
+            <InfoRow
+              scale={scale}
+              tv={tv}
+              title={t('connectScreen.address')}
+              value={connectionHost ?? ''}
+              valueColor={tokens.color.ink}
+              action={{ label: t('connectScreen.copy'), icon: <Copy size={px(16)} color={tokens.color.ink} weight="bold" /> }}
+              onPress={() => connectionHost && Clipboard.setStringAsync(connectionHost)}
+            />
+            <InfoRow
+              scale={scale}
+              tv={tv}
+              title={t('connectScreen.nameLabel')}
+              value={hasName ? connectionName!.trim() : t('connectScreen.notSet')}
+              valueColor={hasName ? tokens.color.ink : tokens.color.inkFaint}
+              action={{ label: t('connectScreen.rename'), icon: <PencilSimple size={px(16)} color={tokens.color.ink} weight="bold" /> }}
+              onPress={handleEditConnectionName}
+            />
+            <InfoRow
+              scale={scale}
+              tv={tv}
+              title={t('connectScreen.shareLabel')}
+              value={t('connectScreen.shareHint')}
+              action={{ label: t('common.share'), icon: <QrCode size={px(16)} color={tokens.color.ink} weight="bold" /> }}
+              onPress={() => setShowShareQR(true)}
+            />
+          </InfoGroup>
+
+          <View style={{ alignItems: 'center', marginTop: px(28) }}>
+            <PillButton kind="danger" label={t('common.disconnect')} onPress={handleDisconnect} />
+          </View>
+        </ScrollView>
+        <InterfaceSheet show={sheetShow} onClose={() => setSheetShow(null)} onError={message => showError(t('common.error'), message)} />
+        <ErrorModal
+          visible={navigationHandlers.errorModal.visible}
+          title={navigationHandlers.errorModal.title}
+          message={navigationHandlers.errorModal.message}
+          onClose={navigationHandlers.hideError}
+        />
+      </View>
+    );
+  };
+
+  const phoneLayout = { scale: 1, tv: false, padH: 16, padTop: 24, padBottom: 120 };
+  const showConnectedView = isConnected && !settling;
+  const connectedContent = showConnectedView ? renderConnectedContent(isPhone ? phoneLayout : getWideLayout()) : null;
+
+  const connectionForm = (
+    <ConnectionForm
+      host={host}
+      setHost={value => {
+        setConnectError(null);
+        setHost(value);
+      }}
+      remotePort={remotePort}
+      setRemotePort={setRemotePort}
+      stagePort={stagePort}
+      setStagePort={setStagePort}
+      controlPort={controlPort}
+      setControlPort={setControlPort}
+      outputPort={outputPort}
+      setOutputPort={setOutputPort}
+      apiPort={apiPort}
+      setApiPort={setApiPort}
+      showAdvanced={showAdvanced}
+      setShowAdvanced={setShowAdvanced}
+      isConnected={isConnected}
+      isConnecting={isConnecting || isPingingInterfaces}
+      onConnect={handleConnect}
+      onDisconnect={handleDisconnect}
+      onCancelConnection={cancelConnection}
+      onShowQRScanner={() => setShowQRScanner(true)}
+      onShowShareQR={() => setShowShareQR(true)}
+      navigation={navigation}
+      scale={isPhone ? 1 : getWideLayout().scale}
+      error={connectError}
+    />
+  );
+
+  const phoneServices = phoneMockServices ?? (discoveredServices as DiscoveredFreeShowInstance[]);
+  const phoneScanning = phoneMockScanning || isScanActive || isDiscovering;
+  const connectableServices = phoneServices.filter(service => !!service.capabilities && service.capabilities.length > 0);
+  const selectedService =
+    isExpoGo ? null : connectableServices.find(service => serviceKey(service) === selectedKey) ?? connectableServices[0] ?? null;
+  const discoveryUnavailable = !isExpoGo && !isDiscoveryAvailable;
+  const phoneScanState: ScanCardState =
+    phoneServices.length > 0
+      ? phoneScanning
+        ? 'scanning'
+        : 'done'
+      : discoveryUnavailable
+        ? 'unavailable'
+        : phoneScanning
+          ? 'scanning'
+          : hasSearched
+            ? 'empty'
+            : 'idle';
+
+  useEffect(() => {
+    if (autoStartedRef.current || firstLaunch !== true || isConnected || isExpoGo) return;
+    autoStartedRef.current = true;
+    if (!isConnectedRef.current && !isConnectingRef.current && !scanningRef.current) {
+      handlePhoneScanRef.current();
+      connectToSoleResultRef.current = true;
+    }
+  }, [firstLaunch]);
+
+  useEffect(() => {
+    if (phoneScanning || !hasSearched || scanStoppedByUserRef.current) return;
+    if (isConnected || isConnecting || manualDisconnectRef.current || isExpoGo) return;
+    if (!connectToSoleResultRef.current || phoneServices.length !== 1) return;
+    const service = phoneServices[0];
+    if (!service.capabilities || service.capabilities.length === 0) return;
+    connectToSoleResultRef.current = false;
+    proceedWithConnection(service);
+  }, [phoneScanning, phoneServices.length, isConnected, isConnecting]);
+
+  const isConnectedRef = useRef(isConnected);
+  const isConnectingRef = useRef(isConnecting);
+  const scanningRef = useRef(phoneScanning);
+  scanningRef.current = phoneScanning;
+  const handlePhoneScanRef = useRef(handlePhoneScanPress);
+  isConnectedRef.current = isConnected;
+  isConnectingRef.current = isConnecting;
+  handlePhoneScanRef.current = handlePhoneScanPress;
+
+  const renderHistorySubtitle = (item: ConnectionHistory) => {
+    const lastConnected = t('connectScreen.lastConnected', {
+      date: new Date(item.lastUsed).toLocaleDateString(),
+    });
+    return item.nickname && item.nickname !== item.host
+      ? `${item.host} · ${lastConnected}`
+      : lastConnected;
+  };
+
+  const renderConnectContent = (options: {
+    scale: number;
+    tv: boolean;
+    padH: number;
+    padTop: number;
+    padBottom: number;
+  }) => {
+    const { scale, tv, padH, padTop, padBottom } = options;
+    const px = (value: number) => Math.round(value * scale);
+    const renderServiceRow = (service: DiscoveredFreeShowInstance) => {
+      const hasServices = !!service.capabilities && service.capabilities.length > 0;
+      const isCurrent =
+        isConnected &&
+        !!connectionHost &&
+        (service.ip === connectionHost ||
+          service.host === connectionHost ||
+          (service.ips || []).includes(connectionHost));
+
+      return (
+        <ComputerRow
+          key={`${service.ip}-${service.name}`}
+          flat
+          name={service.name || service.host || service.ip}
+          subtitle={service.ip}
+          meta={service.meta}
+          capabilities={service.capabilities}
+          connected={isCurrent}
+          connecting={connectingKey === serviceKey(service)}
+          disabled={!hasServices || isExpoGo}
+          selected={!!selectedService && serviceKey(service) === serviceKey(selectedService)}
+          onPress={() =>
+            selectedService && serviceKey(service) === serviceKey(selectedService)
+              ? handleDiscoveredConnect(service)
+              : setSelectedKey(serviceKey(service))
           }
+          accessibilityLabel={`Connect to ${service.name || service.ip}`}
+          accessibilityHint={
+            hasServices
+              ? 'Tap to choose this computer, then press Connect'
+              : 'This computer has no interfaces enabled'
+          }
+          scale={scale}
+        />
+      );
+    };
 
-          handleEditNickname(currentConnection);
-        }}
+    const quickActions = (
+      <QuickActions
+        scale={scale}
+        items={[
+          ...(tv
+            ? [
+                {
+                  key: 'search',
+                  label: t('scanCard.searchAgain'),
+                  icon: <ArrowClockwise size={px(22)} color={tokens.color.ink} weight="bold" />,
+                  onPress: handlePhoneScanPress,
+                },
+              ]
+            : []),
+          {
+            key: 'qr',
+            label: t('connectScreen.scanQrCode'),
+            icon: <QrCode size={px(22)} color={tokens.color.ink} weight="bold" />,
+            onPress: () => setShowQRScanner(true),
+            hint: 'Open the camera to scan a connection QR code',
+          },
+          {
+            key: 'manual',
+            label: t('connectScreen.enterAddress'),
+            icon: <Keyboard size={px(22)} color={showManualForm ? tokens.color.accent : tokens.color.ink} weight="bold" />,
+            onPress: () => setShowManualForm(open => !open),
+            active: showManualForm,
+            hint: 'Enter a server address and interface ports manually',
+          },
+        ]}
       />
+    );
 
+    const body = (
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.keyboardView}
+      >
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={{
+            paddingHorizontal: padH,
+            paddingTop: padTop,
+            paddingBottom: padBottom,
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={{ width: '100%', maxWidth: px(560), alignSelf: 'center' }}>
+            <ConnectHero
+              state={phoneScanState}
+              count={phoneServices.length}
+              onPress={handlePhoneScanPress}
+              errorText={failedService ? t('scanCard.connectFailed', { name: failedService.name || failedService.ip }) : null}
+              onRetry={failedService ? () => proceedWithConnection(failedService) : undefined}
+              items={phoneServices.map(service => ({
+                key: `${service.ip}-${service.name}`,
+                name: service.name || service.host || service.ip,
+                meta: service.meta,
+                row: renderServiceRow(service),
+              }))}
+              selected={selectedService ? { key: `${selectedService.ip}-${selectedService.name}`, name: selectedService.name || selectedService.host || selectedService.ip } : null}
+              onConnect={selectedService ? () => handleDiscoveredConnect(selectedService) : undefined}
+              connecting={!!connectingKey || settling}
+              actions={quickActions}
+              scale={scale}
+              hasTVPreferredFocus={tv}
+            />
+          </View>
+
+          {isExpoGo && phoneMockNotice && (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(6), marginTop: px(10), marginHorizontal: px(4) }}>
+              <Info size={px(14)} color={tokens.color.inkFaint} weight="regular" />
+              <Text style={{ flex: 1, fontSize: px(12), color: tokens.color.inkFaint }}>
+                {t('quickConnect.expoGoNotice')}
+              </Text>
+            </View>
+          )}
+
+
+          {showManualForm && <View style={{ marginTop: px(16) }}>{connectionForm}</View>}
+
+          {history.length > 0 && (
+            <View>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginHorizontal: px(4), marginTop: px(22), marginBottom: px(12) }}>
+                <Text style={{ fontSize: px(17), fontWeight: 'bold', color: tokens.color.ink }}>
+                  {t('connectScreen.recent')}
+                </Text>
+                {tv ? (
+                  <TVFocusable
+                    onPress={() => navigation.navigate('ConnectionHistory')}
+                    focusRadius={px(12)}
+                    style={{ paddingVertical: px(8), paddingHorizontal: px(10) }}
+                  >
+                    <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('connectScreen.seeAll')}</Text>
+                  </TVFocusable>
+                ) : (
+                  <PressScale
+                    onPress={() => navigation.navigate('ConnectionHistory')}
+                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                    accessibilityRole="button"
+                    accessibilityLabel={t('connectScreen.seeAll')}
+                  >
+                    <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('connectScreen.seeAll')}</Text>
+                  </PressScale>
+                )}
+              </View>
+
+              <View style={{ gap: px(10) }}>
+                {history.slice(0, 3).map(item => (
+                  <ComputerRow
+                    key={item.id}
+                    name={item.nickname || item.host}
+                    subtitle={renderHistorySubtitle(item)}
+                    connected={isConnected && !!connectionHost && item.host === connectionHost}
+                    showChevron={false}
+                    onPress={() => handleHistoryConnect(item)}
+                    onLongPress={() => setActionItem(item)}
+                    accessibilityLabel={`Connect to ${item.nickname || item.host}`}
+                    accessibilityHint="Tap to reconnect. Touch and hold to rename or remove."
+                    scale={scale}
+                  />
+                ))}
+              </View>
+            </View>
+          )}
+
+        </ScrollView>
+      </KeyboardAvoidingView>
+    );
+
+    if (tv) {
+      return <View style={{ flex: 1 }}>{body}</View>;
+    }
+
+    return (
+      <SafeAreaView style={styles.phoneContainer} edges={['left', 'right']}>
+        {body}
+      </SafeAreaView>
+    );
+  };
+
+  const disconnectedContent = !showConnectedView
+    ? isPhone
+      ? renderConnectContent(phoneLayout)
+      : renderConnectContent(getWideLayout())
+    : null;
+
+  return (
+    <>
+      {connectedContent}
+      {disconnectedContent}
+
+      <ConnectionActionSheet item={actionItem} onClose={() => setActionItem(null)} onRename={handleEditNickname} onRemove={item => handleRemoveFromHistory(item.id)} />
       <EditNicknameModal
         visible={showEditNickname}
         connection={editingConnection}
@@ -785,130 +1349,24 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         onSaved={handleNicknameSaved}
         onError={handleEditError}
       />
-    </>
-  ) : null;
 
-  const isTV = getDeviceType().isTV;
-  const SafeAreaWrapper = isTV ? SafeAreaView : View;
+      <QRScannerModal
+        visible={showQRScanner}
+        onClose={() => setShowQRScanner(false)}
+        onScan={handleQRScan}
+      />
 
-  const disconnectedContent = !isConnected ? (
-    <LinearGradient colors={FreeShowTheme.gradients.appBackground} style={styles.container}>
-      <SafeAreaWrapper style={styles.safeArea}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={styles.keyboardView}
-        >
-          <ScrollView
-            style={styles.scrollView}
-            contentContainerStyle={
-              isTV ? styles.scrollContent : styles.scrollContentWithFloatingNav
-            }
-            showsVerticalScrollIndicator={false}
-          >
-            <Header
-              isConnected={isConnected}
-              connectionName={connectionName}
-              connectionHost={connectionHost}
-              connectionPulse={connectionPulse}
-              shouldAnimate={appLaunch.isLoading() ? false : appLaunch.shouldAnimate()}
-              connectionStatus={connectionStatus}
-              currentShowPorts={currentShowPorts}
-              onEditConnectionName={handleEditConnectionName}
-            />
-
-            {!isConnected &&
-              (history.length > 0 || discoveredServices.length > 0 || isDiscoveryAvailable) && (
-                <QuickConnectSection
-                  history={history}
-                  discoveredServices={discoveredServices as DiscoveredFreeShowInstance[]}
-                  isDiscoveryAvailable={isDiscoveryAvailable}
-                  isScanActive={isScanActive}
-                  scanComplete={scanComplete}
-                  animatedScanProgress={animatedScanProgress}
-                  onScanPress={handleScanPress}
-                  onDiscoveredConnect={handleDiscoveredConnect}
-                  onHistoryConnect={handleHistoryConnect}
-                  onRemoveFromHistory={handleRemoveFromHistory}
-                  onEditNickname={handleEditNickname}
-                  onClearAllHistory={handleClearAllHistory}
-                />
-              )}
-
-            <ConnectionForm
-              host={host}
-              setHost={setHost}
-              remotePort={remotePort}
-              setRemotePort={setRemotePort}
-              stagePort={stagePort}
-              setStagePort={setStagePort}
-              controlPort={controlPort}
-              setControlPort={setControlPort}
-              outputPort={outputPort}
-              setOutputPort={setOutputPort}
-              apiPort={apiPort}
-              setApiPort={setApiPort}
-              showAdvanced={showAdvanced}
-              setShowAdvanced={setShowAdvanced}
-              isConnected={isConnected}
-              isConnecting={isConnecting || isPingingInterfaces}
-              onConnect={handleConnect}
-              onDisconnect={handleDisconnect}
-              onCancelConnection={cancelConnection}
-              onShowQRScanner={() => setShowQRScanner(true)}
-              onShowShareQR={() => setShowShareQR(true)}
-              navigation={navigation}
-            />
-
-            <HelpSection isConnected={isConnected} />
-          </ScrollView>
-
-          <EditNicknameModal
-            visible={showEditNickname}
-            connection={editingConnection}
-            onClose={handleCloseEditModal}
-            onSaved={handleNicknameSaved}
-            onError={handleEditError}
-          />
-
-          <QRScannerModal
-            visible={showQRScanner}
-            onClose={() => setShowQRScanner(false)}
-            onScan={handleQRScan}
-          />
-
-          <ConfirmationModal
-            visible={showClearAllConfirm}
-            title="Clear All History"
-            message="Are you sure you want to remove all connection history? This action cannot be undone."
-            confirmText="Clear All"
-            cancelText="Cancel"
-            confirmStyle="destructive"
-            icon="warning-outline"
-            onConfirm={confirmClearAllHistory}
-            onCancel={cancelClearAllHistory}
-          />
-
-          <ErrorModal
-            visible={errorModal.visible}
-            title={errorModal.title}
-            message={errorModal.message}
-            onClose={hideError}
-          />
-        </KeyboardAvoidingView>
-      </SafeAreaWrapper>
-    </LinearGradient>
-  ) : null;
-
-  return (
-    <>
-      {connectedContent}
-      {disconnectedContent}
+      <ErrorModal
+        visible={errorModal.visible}
+        title={errorModal.title}
+        message={errorModal.message}
+        onClose={hideError}
+      />
 
       <ShareQRModal
-        visible={showShareQR || showQrModalVisible}
+        visible={showShareQR}
         onClose={() => {
           setShowShareQR(false);
-          setShowQrModalVisible(false);
         }}
         host={connectionHost || host}
         port={String(configService.getNetworkConfig().defaultPort)}
@@ -918,28 +1376,19 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-    backgroundColor: 'transparent',
-  },
   keyboardView: {
     flex: 1,
   },
   scrollView: {
     flex: 1,
   },
-  scrollContent: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingTop: FreeShowTheme.spacing.md,
-    paddingBottom: FreeShowTheme.spacing.xxxl,
+  phoneContainer: {
+    flex: 1,
+    backgroundColor: 'transparent',
   },
-  scrollContentWithFloatingNav: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingTop: FreeShowTheme.spacing.md,
-    paddingBottom: 120,
+  rowAction: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
   },
 });
 

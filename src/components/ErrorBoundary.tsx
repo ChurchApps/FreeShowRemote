@@ -1,13 +1,8 @@
 import React, { Component, ReactNode } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ScrollView,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { Warning } from 'phosphor-react-native';
+import StateView from './StateView';
+import { tokens } from '../theme/tokens';
 import { ErrorLogger } from '../services/ErrorLogger';
 import ErrorModal from './ErrorModal';
 
@@ -68,9 +63,6 @@ export class ErrorBoundary extends Component<Props, State> {
       error,
       errorInfo,
     });
-
-    // Optional: Report to crash analytics service
-    // crashlytics().recordError(error);
   }
 
   componentDidUpdate(prevProps: Props) {
@@ -149,61 +141,22 @@ export class ErrorBoundary extends Component<Props, State> {
 
       return (
         <View style={styles.container}>
-          <View style={styles.errorContainer}>
-            <Ionicons 
-              name="warning-outline" 
-              size={64} 
-              color={FreeShowTheme.colors.disconnected} 
-            />
-            
-            <Text style={styles.title}>Something went wrong</Text>
-            
-            <Text style={styles.message}>
-              An unexpected error occurred. The app can continue running, but some features might not work properly.
-            </Text>
+          <StateView
+            icon={Warning}
+            title="Something went wrong"
+            body="The app can keep running, but some things may not work. Try again."
+            actionLabel="Try again"
+            onAction={this.handleRetry}
+            secondaryLabel="Report error"
+            onSecondary={this.handleReportError}
+          />
 
-            {__DEV__ && this.state.error && (
-              <ScrollView style={styles.debugContainer}>
-                <Text style={styles.debugTitle}>Error Details (Development Mode)</Text>
-                <Text style={styles.debugText}>
-                  {this.state.error.message}
-                </Text>
-                {this.state.error.stack && (
-                  <Text style={styles.debugStack}>
-                    {this.state.error.stack}
-                  </Text>
-                )}
-              </ScrollView>
-            )}
-
-            <View style={styles.buttonContainer}>
-              <TouchableOpacity
-                style={[styles.button, styles.primaryButton]}
-                onPress={this.handleRetry}
-              >
-                <Ionicons 
-                  name="refresh-outline" 
-                  size={20} 
-                  color={FreeShowTheme.colors.text} 
-                />
-                <Text style={styles.buttonText}>Try Again</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={[styles.button, styles.secondaryButton]}
-                onPress={this.handleReportError}
-              >
-                <Ionicons 
-                  name="bug-outline" 
-                  size={20} 
-                  color={FreeShowTheme.colors.secondary} 
-                />
-                <Text style={[styles.buttonText, styles.secondaryButtonText]}>
-                  Report Error
-                </Text>
-              </TouchableOpacity>
-            </View>
-          </View>
+          {__DEV__ && this.state.error && (
+            <ScrollView style={styles.debugContainer}>
+              <Text style={styles.debugText}>{this.state.error.message}</Text>
+              {this.state.error.stack && <Text style={styles.debugStack}>{this.state.error.stack}</Text>}
+            </ScrollView>
+          )}
 
           <ErrorModal
             visible={this.state.showErrorModal}
@@ -222,86 +175,28 @@ export class ErrorBoundary extends Component<Props, State> {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: FreeShowTheme.colors.primary,
+    backgroundColor: tokens.color.ground,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
-  },
-  errorContainer: {
-    maxWidth: 400,
-    alignItems: 'center',
     padding: 24,
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.disconnected + '40',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: FreeShowTheme.colors.text,
-    marginTop: 16,
-    marginBottom: 12,
-    textAlign: 'center',
-  },
-  message: {
-    fontSize: 16,
-    color: FreeShowTheme.colors.text + 'CC',
-    textAlign: 'center',
-    lineHeight: 24,
-    marginBottom: 24,
   },
   debugContainer: {
     maxHeight: 200,
     width: '100%',
-    backgroundColor: FreeShowTheme.colors.primaryDarkest,
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 24,
-  },
-  debugTitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: FreeShowTheme.colors.secondary,
-    marginBottom: 8,
+    maxWidth: 420,
+    backgroundColor: tokens.color.surface,
+    borderRadius: tokens.radius.card,
+    padding: 16,
+    marginTop: 24,
   },
   debugText: {
-    fontSize: 12,
-    color: FreeShowTheme.colors.disconnected,
-    fontFamily: 'monospace',
+    fontSize: 13,
+    fontWeight: '700',
+    color: tokens.color.danger,
     marginBottom: 8,
   },
   debugStack: {
-    fontSize: 10,
-    color: FreeShowTheme.colors.text + '80',
-    fontFamily: 'monospace',
-  },
-  buttonContainer: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  button: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 8,
-    gap: 8,
-  },
-  primaryButton: {
-    backgroundColor: FreeShowTheme.colors.secondary,
-  },
-  secondaryButton: {
-    backgroundColor: 'transparent',
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.secondary,
-  },
-  buttonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
-  },
-  secondaryButtonText: {
-    color: FreeShowTheme.colors.secondary,
+    fontSize: 11,
+    color: tokens.color.inkFaint,
   },
 });

@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Abbrechen",
-    "confirm": "Bestätigen",
-    "ok": "OK",
-    "save": "Speichern",
-    "delete": "Löschen",
-    "edit": "Bearbeiten",
-    "close": "Schließen",
     "loading": "Lädt...",
     "error": "Fehler",
-    "retry": "Erneut versuchen",
     "share": "Teilen",
     "disconnect": "Trennen",
     "connect": "Verbinden",
@@ -32,8 +25,6 @@
     "disconnected": "Getrennt"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Steuern Sie Ihre Präsentationen",
     "manualConnection": "Manuelle Verbindung",
     "connectionDetails": "Verbindungsdetails",
     "serverAddress": "Serveradresse",
@@ -122,29 +113,8 @@
     "none": "Keine",
     "noneDescription": "Auf Verbindungsbildschirm bleiben"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Nicht mit FreeShow verbunden",
-    "goToConnect": "Zu Verbinden gehen",
-    "apiNotAvailable": "API-Schnittstelle nicht verfügbar",
-    "apiNotAvailableDescription": "Die API-Schnittstelle ist in Ihrer aktuellen Verbindung deaktiviert. Um API-Funktionen zu verwenden, aktivieren Sie den API-Port in FreeShow und verbinden Sie sich erneut.",
-    "reconnectWithApi": "Mit API erneut verbinden",
-    "favorites": "Favoriten",
-    "noFavorites": "Noch keine Favoriten. Tippen Sie auf den Stern bei einem beliebigen Befehl, um ihn hinzuzufügen.",
-    "categories": "Kategorien",
-    "customCommand": "Benutzerdefinierter Befehl",
-    "connectionFailed": "Verbindung fehlgeschlagen",
-    "setupFailed": "Einrichtung fehlgeschlagen",
-    "commandFailed": "Befehl fehlgeschlagen",
-    "fullscreenHint": "Doppeltippen Sie auf eine beliebige Ecke, um den Vollbildmodus zu verlassen"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Trennen",
-      "message": "Möchten Sie die Verbindung zu FreeShow wirklich trennen?"
-    },
     "enableInterface": {
-      "title": "Schnittstelle aktivieren",
       "invalidPort": "Ungültiger Port",
       "invalidPortMessage": "Bitte geben Sie eine gültige Portnummer zwischen 1 und 65535 ein"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Schnittstelle kann nicht deaktiviert werden",
       "cannotDisableMessage": "Mindestens eine Schnittstelle muss aktiviert bleiben. Bitte aktivieren Sie eine andere Schnittstelle, bevor Sie diese deaktivieren."
     },
-    "runCommand": {
-      "title": "Befehl ausführen",
-      "message": "Möchten Sie diesen Befehl wirklich ausführen?"
-    },
     "clearHistory": {
       "title": "Verlauf löschen",
       "message": "Möchten Sie den gesamten Verbindungsverlauf wirklich löschen?"
-    },
-    "removeConnection": {
-      "title": "Verbindung entfernen",
-      "message": "Möchten Sie diese Verbindung wirklich aus dem Verlauf entfernen?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "URL kann nicht im Browser geöffnet werden",
     "failedToOpenUrl": "URL konnte nicht im Browser geöffnet werden",
     "failedToEnableInterface": "Schnittstelle konnte nicht aktiviert werden. Bitte versuchen Sie es erneut.",
-    "failedToDisableInterface": "Schnittstelle konnte nicht deaktiviert werden. Bitte versuchen Sie es erneut.",
-    "notConnectedToFreeShow": "Nicht mit FreeShow verbunden",
-    "connectionFailed": "Verbindung fehlgeschlagen",
-    "invalidConfiguration": "Ungültige Konfiguration"
-  },
-  "validation": {
-    "invalidHost": "Bitte geben Sie eine gültige Hostadresse ein",
-    "invalidPortConfig": "Ungültige Port-Konfiguration"
+    "failedToDisableInterface": "Schnittstelle konnte nicht deaktiviert werden. Bitte versuchen Sie es erneut."
   },
   "ports": {
     "remote": "Remote",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Verbindungsverlauf",
-    "subtitle": "Zeigen Sie Ihre vergangenen Verbindungen an und verwalten Sie sie",
-    "noHistory": "Noch kein Verbindungsverlauf",
-    "noHistoryDescription": "Ihre vergangenen Verbindungen werden hier angezeigt",
-    "lastUsed": "Zuletzt verwendet",
-    "remove": "Entfernen",
-    "clear": "Löschen",
-    "clearAll": "Alles löschen"
+    "clear": "Löschen"
   },
   "compactPopup": {
-    "copyUrl": "URL kopieren",
-    "openInBrowser": "Im Browser öffnen",
-    "openInterface": "Schnittstelle öffnen",
     "enableInterface": "Schnittstelle aktivieren",
     "disableInterface": "Schnittstelle deaktivieren",
     "interfaceDisabled": "Schnittstelle deaktiviert",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Verbindungsname bearbeiten",
-    "label": "Verbindungsname",
-    "placeholder": "Geben Sie einen Namen für diese Verbindung ein"
   }
 }

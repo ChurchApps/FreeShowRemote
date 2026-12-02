@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ShowOption } from '../types';
 
-/** Manages interface-related modal states. */
 export const useModalState = () => {
   const [showDisconnectConfirm, setShowDisconnectConfirm] = useState(false);
 

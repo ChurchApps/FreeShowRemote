@@ -1,31 +1,27 @@
-import * as Clipboard from 'expo-clipboard';
-import { LinearGradient } from 'expo-linear-gradient';
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Linking, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { Animated, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SignOut } from 'phosphor-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useConnectReveal } from '../utils/connectReveal';
 
 import { configService } from '../config/AppConfig';
 import { useConnection, useSettings } from '../contexts';
-import { useAppLaunch } from '../hooks/useAppLaunch';
 import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
 import { useModalState } from '../hooks/useModalState';
-import { settingsRepository } from '../repositories';
-import { ErrorLogger } from '../services/ErrorLogger';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
 import { ShowOption } from '../types';
-import { getDeviceType } from '../utils/navigationUtils';
+import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
+import ScreenTitle from '../components/ScreenTitle';
 
-import CompactPopup from '../components/CompactPopup';
 import ConfirmationModal from '../components/ConfirmationModal';
-import ConnectingScreen from '../components/ConnectingScreen';
-import DisabledInterfaceModal from '../components/DisabledInterfaceModal';
 import EditNicknameModal from '../components/EditNicknameModal';
-import EnableInterfaceModal from '../components/EnableInterfaceModal';
 import ErrorModal from '../components/ErrorModal';
-import InterfaceCard from '../components/InterfaceCard';
-import InterfaceHeader from '../components/InterfaceHeader';
-import NotConnectedScreen from '../components/NotConnectedScreen';
+import InterfaceSheet from '../components/InterfaceSheet';
+import { GLOBAL_HEADER_BODY } from '../components/GlobalHeader';
+import ServerHeader, { SERVER_HEADER_HEIGHT } from '../components/home/ServerHeader';
+import Reveal from '../components/Reveal';
+import ShowCard from '../components/home/ShowCard';
+import { TV_RAIL_WIDTH } from '../components/TvRail';
 
 interface InterfaceScreenProps {
   navigation: any;
@@ -33,69 +29,31 @@ interface InterfaceScreenProps {
 
 const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   const { t } = useTranslation();
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { state, actions } = useConnection();
-  const { isTablet, isTV } = getDeviceType();
+  const { isTV } = getDeviceType();
+  const isPhone = isPhoneLayout();
+  const reveal = useConnectReveal();
 
   const {
     isConnected,
     connectionHost,
     connectionName,
     currentShowPorts,
-    autoConnectAttempted,
     connectionStatus,
   } = state;
-  const { disconnect, updateShowPorts, cancelConnection } = actions;
+  const { disconnect, updateShowPorts, cancelConnection, reconnect } = actions;
+  const retryConnection = useCallback(() => {
+    reconnect().catch(() => undefined);
+  }, [reconnect]);
 
   const { history, actions: settingsActions } = useSettings();
   const [showEditNickname, setShowEditNickname] = useState(false);
   const [editingConnection, setEditingConnection] = useState<any>(null);
 
-  // Separate animation values for main content to avoid being consumed by placeholder
-  const contentFade = React.useRef(new Animated.Value(0)).current;
-  const contentSlide = React.useRef(new Animated.Value(50)).current;
-
   const modalState = useModalState();
   const navigationHandlers = useInterfaceNavigation(navigation, connectionHost, isConnected);
-  const appLaunch = useAppLaunch();
-
-  // Only animate once per cold start (session); render instantly on reconnect to avoid janky re-entry
-  const introAnimatingRef = React.useRef(false);
-  useEffect(() => {
-    if (!isConnected) {
-      contentFade.setValue(1);
-      contentSlide.setValue(0);
-      introAnimatingRef.current = false;
-      return;
-    }
-
-    const shouldAnimate = appLaunch.shouldInterfaceIntroAnimate();
-    if (shouldAnimate && !introAnimatingRef.current) {
-      introAnimatingRef.current = true;
-      contentFade.setValue(0);
-      contentSlide.setValue(50);
-      requestAnimationFrame(() => {
-        Animated.parallel([
-          Animated.timing(contentFade, {
-            toValue: 1,
-            duration: appLaunch.getAnimationDuration(),
-            useNativeDriver: true,
-          }),
-          Animated.timing(contentSlide, {
-            toValue: 0,
-            duration: appLaunch.getSlideDuration(),
-            useNativeDriver: true,
-          }),
-        ]).start(() => {
-          appLaunch.markInterfaceIntroComplete();
-          introAnimatingRef.current = false;
-        });
-      });
-    } else if (!shouldAnimate && !introAnimatingRef.current) {
-      contentFade.setValue(1);
-      contentSlide.setValue(0);
-    }
-  }, [isConnected, contentFade, contentSlide, appLaunch]);
 
   const showOptions = React.useMemo(() => {
     const defaultPorts = configService.getDefaultShowPorts();
@@ -106,16 +64,34 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     return configService.separateInterfaceOptions(options).allOptions;
   }, [currentShowPorts]);
 
+  const phoneShows = React.useMemo(() => {
+    const order = ['remote', 'stage', 'control', 'output'];
+    return order
+      .map(id => showOptions.find(option => option.id === id))
+      .filter((option): option is ShowOption => !!option);
+  }, [showOptions]);
+
+  const apiOption = React.useMemo(() => showOptions.find(option => option.id === 'api'), [showOptions]);
+
+  const phoneCardWidth = (windowWidth - 32 - 12) / 2;
+
+  const PHONE_HEADER_H = SERVER_HEADER_HEIGHT;
+  const PHONE_API_H = 108;
+  const phoneFixed = insets.top + GLOBAL_HEADER_BODY + 24 + PHONE_HEADER_H + 12 + 12 + 12 + PHONE_API_H + insets.bottom + 108;
+  const phoneCardHeight = Math.round(Math.min(244, Math.max(130, (windowHeight - phoneFixed) / 2)));
+
   const handleShowSelect = (show: ShowOption) => {
-    // Check if interface is disabled
+    if (!isConnected) {
+      navigationHandlers.navigateToConnect();
+      return;
+    }
     if (!show.port || show.port === 0) {
-      modalState.showDisabledInterfaceModal(show);
+      enableOnDefaultPort(show);
       return;
     }
     navigationHandlers.handleShowSelect(show);
   };
 
-  // Do not block on AsyncStorage; animation is session-scoped
 
   const handleDisconnect = () => {
     modalState.showDisconnectConfirmModal();
@@ -127,45 +103,8 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     navigationHandlers.navigateToConnect();
   };
 
-  const getInterfaceUrl = (show: ShowOption): string | null => {
-    if (!connectionHost) {
-      modalState.showErrorModal(t('common.error'), t('errors.noConnectionHost'));
-      return null;
-    }
-    return `http://${connectionHost}:${show.port}`;
-  };
-
   const openCompactPopup = (show: ShowOption) => {
     modalState.showCompactPopup(show);
-  };
-
-  const copyToClipboard = async (show: ShowOption) => {
-    const url = getInterfaceUrl(show);
-    if (!url) return;
-
-    try {
-      await Clipboard.setStringAsync(url);
-      modalState.hideCompactPopup();
-    } catch {
-      modalState.showErrorModal(t('common.error'), t('errors.failedToCopyUrl'));
-    }
-  };
-
-  const openInBrowser = async (show: ShowOption) => {
-    const url = getInterfaceUrl(show);
-    if (!url) return;
-
-    try {
-      const supported = await Linking.canOpenURL(url);
-      if (supported) {
-        await Linking.openURL(url);
-        modalState.hideCompactPopup();
-      } else {
-        modalState.showErrorModal(t('common.error'), t('errors.cannotOpenUrl'));
-      }
-    } catch {
-      modalState.showErrorModal(t('common.error'), t('errors.failedToOpenUrl'));
-    }
   };
 
   const getDefaultPortForInterface = (interfaceId: string): string => {
@@ -180,13 +119,13 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     return String(portMap[interfaceId] ?? defaultPorts.api);
   };
 
-  const handleDisabledInterfaceClick = (show: ShowOption) => {
-    modalState.showDisabledInterfaceModal(show);
-  };
-
-  const handleEnableInterfaceFromPopup = (show: ShowOption) => {
-    const defaultPort = getDefaultPortForInterface(show.id);
-    modalState.showEnableInterfaceModal(show, defaultPort);
+  const enableOnDefaultPort = async (show: ShowOption) => {
+    if (!currentShowPorts) return;
+    try {
+      await updateShowPorts({ ...currentShowPorts, [show.id]: Number(getDefaultPortForInterface(show.id)) });
+    } catch {
+      modalState.showErrorModal(t('common.error'), t('errors.failedToEnableInterface'));
+    }
   };
 
   const handleEditConnectionName = useCallback(() => {
@@ -200,7 +139,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   }, [connectionHost, history]);
 
   const handleNicknameSaved = useCallback(async (nickname: string) => {
-    // Refresh history and update connection name
     await settingsActions.refreshHistory();
     actions.updateConnectionName(nickname);
     setEditingConnection(null);
@@ -215,239 +153,41 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     setEditingConnection(null);
   }, []);
 
-  const handleEnableDisabledInterface = () => {
-    const show = modalState.disabledInterfaceModal.show;
-    if (!show) return;
+  const wide = getWideLayout();
+  const gridScale = wide.scale;
+  const tvCardWidth = Math.floor((windowWidth - TV_RAIL_WIDTH - 96 - 2 * wide.padH - 60) / 4);
+  const tabletCardWidth = (windowWidth - 64 - 14) / 2;
+  const homeCardWidth = isTV ? tvCardWidth : tabletCardWidth;
+  const homeShows = phoneShows;
+  const px = (value: number) => Math.round(value * gridScale);
 
-    const defaultPort = getDefaultPortForInterface(show.id);
-
-    modalState.hideDisabledInterfaceModal();
-    modalState.showEnableInterfaceModal(show, defaultPort);
+  const handleHomeDisconnect = () => {
+    modalState.showDisconnectConfirmModal();
   };
 
-  const handleEnableInterfaceSave = async (port: string) => {
-    const show = modalState.enableInterfaceModal.show;
-    if (!show || !port || !currentShowPorts) return;
-
-    const portNumber = parseInt(port, 10);
-    if (isNaN(portNumber) || portNumber < 1 || portNumber > 65535) {
-      modalState.showErrorModal(
-        t('modals.enableInterface.invalidPort'),
-        t('modals.enableInterface.invalidPortMessage')
-      );
-      return;
-    }
-
-    try {
-      const updatedPorts = { ...currentShowPorts };
-      updatedPorts[show.id as keyof typeof updatedPorts] = portNumber;
-      await updateShowPorts(updatedPorts);
-      modalState.hideEnableInterfaceModal();
-    } catch (error) {
-      ErrorLogger.error(
-        'Failed to enable interface',
-        'InterfaceScreen',
-        error instanceof Error ? error : new Error(String(error))
-      );
-      modalState.showErrorModal(t('common.error'), t('errors.failedToEnableInterface'));
-    }
-  };
-
-  const handleDisableInterface = async (show: ShowOption) => {
-    if (!currentShowPorts) return;
-
-    const updatedPorts = { ...currentShowPorts };
-    updatedPorts[show.id as keyof typeof updatedPorts] = 0;
-
-    const enabledInterfaces = Object.values(updatedPorts).filter(port => port > 0);
-    if (enabledInterfaces.length === 0) {
-      modalState.showErrorModal(
-        t('modals.disableInterface.cannotDisable'),
-        t('modals.disableInterface.cannotDisableMessage')
-      );
-      return;
-    }
-
-    try {
-      await updateShowPorts(updatedPorts);
-      modalState.hideCompactPopup();
-    } catch (error) {
-      ErrorLogger.error(
-        'Failed to disable interface',
-        'InterfaceScreen',
-        error instanceof Error ? error : new Error(String(error))
-      );
-      modalState.showErrorModal(t('common.error'), t('errors.failedToDisableInterface'));
-    }
-  };
-
-  if (
-    !isConnected &&
-    !autoConnectAttempted &&
-    (connectionStatus === 'connecting' ||
-      connectionStatus === 'disconnected' ||
-      connectionStatus === 'error')
-  ) {
-    return <ConnectingScreen onCancel={cancelConnection} connectionStatus={connectionStatus} />;
-  }
-
-  if (!isConnected) {
-    return <NotConnectedScreen onNavigateToConnect={navigationHandlers.navigateToConnect} />;
-  }
-
-  return (
-    <LinearGradient
-      colors={FreeShowTheme.gradients.appBackground}
-      style={[styles.container, isTV && { paddingTop: insets.top }]}
-    >
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-
-      <Animated.ScrollView
-        style={[
-          isTV ? styles.content : styles.contentWithFloatingNav,
-          {
-            opacity: contentFade,
-            transform: [{ translateY: contentSlide }],
-          },
-        ]}
-      >
-        <InterfaceHeader
-          connectionName={connectionName}
-          connectionHost={connectionHost}
-          onDisconnect={handleDisconnect}
-          onEditConnectionName={handleEditConnectionName}
+  const renderApiCard = (width: number, height: number, scale: number) =>
+    apiOption && (
+      <View style={{ marginTop: Math.round((isPhone ? 12 : 16) * scale) }}>
+        <ShowCard
+          show={apiOption}
+          wide
+          index={3}
+          width={width}
+          height={height}
+          scale={scale}
+          inactive={!isConnected}
+          onPress={() => handleShowSelect(apiOption)}
+          onLongPress={() => isConnected && openCompactPopup(apiOption)}
         />
+      </View>
+    );
 
-        <View style={styles.interfacesSection}>
-          <Text
-            style={[styles.sectionTitleLarge, isTablet && styles.sectionTitleLargeTablet]}
-            accessibilityRole="header"
-          >
-            {t('interfaceScreen.availableInterfaces')}
-          </Text>
-
-          <Animated.View
-            style={[
-              styles.interfacesContainer,
-              { opacity: contentFade, transform: [{ translateY: contentSlide }] },
-            ]}
-          >
-            <View style={[styles.interfacesRow, (isTablet || isTV) && { marginBottom: 12 }]}>
-              {showOptions.slice(0, 2).map((show, index) => (
-                <Animated.View
-                  key={show.id}
-                  style={[
-                    styles.interfaceCardWrapper,
-                    styles.halfWidth,
-                    (isTablet || isTV) && styles.halfWidthTablet,
-                    {
-                      transform: [
-                        {
-                          translateY: contentSlide.interpolate({
-                            inputRange: [0, 50],
-                            outputRange: [0, 50 + index * 5],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  <InterfaceCard
-                    show={show}
-                    onPress={() => handleShowSelect(show)}
-                    onLongPress={() => openCompactPopup(show)}
-                    size={isTablet ? 'large' : 'default'}
-                  />
-                </Animated.View>
-              ))}
-            </View>
-
-            <View
-              style={[
-                styles.interfacesRow,
-                (isTablet || isTV) && { marginBottom: 12 },
-                showOptions.length <= 4 && { marginBottom: 0 },
-              ]}
-            >
-              {showOptions.slice(2, 4).map((show, index) => (
-                <Animated.View
-                  key={show.id}
-                  style={[
-                    styles.interfaceCardWrapper,
-                    styles.halfWidth,
-                    (isTablet || isTV) && styles.halfWidthTablet,
-                    {
-                      transform: [
-                        {
-                          translateY: contentSlide.interpolate({
-                            inputRange: [0, 50],
-                            outputRange: [0, 50 + (index + 2) * 5],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  <InterfaceCard
-                    show={show}
-                    onPress={() => handleShowSelect(show)}
-                    onLongPress={() => openCompactPopup(show)}
-                    size={isTablet || isTV ? 'large' : 'default'}
-                  />
-                </Animated.View>
-              ))}
-            </View>
-
-            {/* Third Row - 1 full width card */}
-            {showOptions.length > 4 && (
-              <View
-                style={[
-                  styles.interfacesRow,
-                  isTablet && { marginBottom: 0 },
-                  isTV && { marginBottom: 50 },
-                ]}
-              >
-                <Animated.View
-                  key={showOptions[4].id}
-                  style={[
-                    styles.interfaceCardWrapper,
-                    styles.fullWidth,
-                    { marginBottom: 0 },
-                    {
-                      transform: [
-                        {
-                          translateY: contentSlide.interpolate({
-                            inputRange: [0, 50],
-                            outputRange: [0, 50 + 4 * 5],
-                          }),
-                        },
-                      ],
-                    },
-                  ]}
-                >
-                  <InterfaceCard
-                    show={showOptions[4]}
-                    onPress={() => handleShowSelect(showOptions[4])}
-                    onLongPress={() => openCompactPopup(showOptions[4])}
-                    size={isTablet ? 'large' : 'default'}
-                  />
-                </Animated.View>
-              </View>
-            )}
-          </Animated.View>
-        </View>
-      </Animated.ScrollView>
-
-      <CompactPopup
-        visible={modalState.compactPopup.visible}
-        show={modalState.compactPopup.show}
-        connectionHost={connectionHost}
+  const modals = (
+    <>
+      <InterfaceSheet
+        show={modalState.compactPopup.visible ? modalState.compactPopup.show : null}
         onClose={modalState.hideCompactPopup}
-        onCopyToClipboard={copyToClipboard}
-        onOpenInBrowser={openInBrowser}
-        onOpenShow={handleShowSelect}
-        onEnableInterface={handleEnableInterfaceFromPopup}
-        onDisableInterface={handleDisableInterface}
+        onError={message => modalState.showErrorModal(t('common.error'), message)}
       />
 
       <ConfirmationModal
@@ -457,24 +197,9 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         confirmText="Disconnect"
         cancelText="Cancel"
         confirmStyle="destructive"
-        icon="log-out-outline"
+        icon={SignOut}
         onConfirm={confirmDisconnect}
         onCancel={modalState.hideDisconnectConfirmModal}
-      />
-
-      <DisabledInterfaceModal
-        visible={modalState.disabledInterfaceModal.visible}
-        show={modalState.disabledInterfaceModal.show}
-        onEnable={handleEnableDisabledInterface}
-        onCancel={modalState.hideDisabledInterfaceModal}
-      />
-
-      <EnableInterfaceModal
-        visible={modalState.enableInterfaceModal.visible}
-        show={modalState.enableInterfaceModal.show}
-        onClose={modalState.hideEnableInterfaceModal}
-        onSave={handleEnableInterfaceSave}
-        onCancel={modalState.hideEnableInterfaceModal}
       />
 
       <ErrorModal
@@ -491,97 +216,136 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         onSaved={handleNicknameSaved}
         onError={handleEditError}
       />
-    </LinearGradient>
+    </>
   );
+
+  if (isPhone) {
+    return (
+      <Animated.View style={[styles.phoneContainer, reveal]}>
+        <StatusBar barStyle="light-content" />
+
+        <ScrollView
+          contentContainerStyle={[styles.phoneContent, { paddingBottom: insets.bottom + 108 }]}
+          showsVerticalScrollIndicator={false}
+        >
+          <Reveal style={styles.phoneHeaderWrap}>
+            <ServerHeader
+              isConnected={isConnected}
+              isConnecting={connectionStatus === 'connecting'}
+              hasError={connectionStatus === 'error'}
+              onRetry={retryConnection}
+              connectionName={connectionName}
+              connectionHost={connectionHost}
+              onPressConnect={navigationHandlers.navigateToConnect}
+              onCancelConnect={cancelConnection}
+              onEditName={handleEditConnectionName}
+              onDisconnect={handleDisconnect}
+              height={PHONE_HEADER_H}
+            />
+          </Reveal>
+
+          <View style={styles.phoneGrid}>
+            {phoneShows.map(show => (
+              <ShowCard
+                key={show.id}
+                index={1 + Math.floor(phoneShows.indexOf(show) / 2)}
+                show={show}
+                width={phoneCardWidth}
+                height={phoneCardHeight}
+                inactive={!isConnected || !show.port}
+                onPress={() => handleShowSelect(show)}
+                onLongPress={() => isConnected && openCompactPopup(show)}
+              />
+            ))}
+          </View>
+
+          {renderApiCard(windowWidth - 32, PHONE_API_H, 1)}
+        </ScrollView>
+
+        {modals}
+      </Animated.View>
+    );
+  }
+
+  const redesignedHome = (
+    <Animated.View style={[styles.redesignedContainer, reveal]}>
+      <StatusBar barStyle="light-content" />
+
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          paddingHorizontal: wide.padH,
+          paddingTop: wide.padTop,
+          paddingBottom: wide.padBottom,
+        }}
+        showsVerticalScrollIndicator={false}
+      >
+        <ScreenTitle title={t('app.name')} scale={gridScale} tv={isTV} logo={!isTV} />
+
+        <ServerHeader
+          isConnected={isConnected}
+          isConnecting={connectionStatus === 'connecting'}
+          hasError={connectionStatus === 'error'}
+          onRetry={retryConnection}
+          connectionName={connectionName}
+          connectionHost={connectionHost}
+          onPressConnect={navigationHandlers.navigateToConnect}
+          onCancelConnect={cancelConnection}
+          onEditName={handleEditConnectionName}
+          onDisconnect={handleHomeDisconnect}
+          scale={gridScale}
+          hasTVPreferredFocus={isTV}
+        />
+
+        <View
+          style={{
+            flexDirection: 'row',
+            flexWrap: isTV ? 'nowrap' : 'wrap',
+            gap: isTV ? 20 : 14,
+            marginTop: px(22),
+          }}
+        >
+          {homeShows.map(show => (
+            <ShowCard
+              key={show.id}
+              index={1 + homeShows.indexOf(show)}
+              show={show}
+              width={homeCardWidth}
+              scale={gridScale}
+              inactive={!isConnected || !show.port}
+              onPress={() => handleShowSelect(show)}
+              onLongPress={() => isConnected && openCompactPopup(show)}
+            />
+          ))}
+        </View>
+
+        {renderApiCard(isTV ? tvCardWidth * 4 + 60 : windowWidth - 64, px(64), gridScale)}
+      </ScrollView>
+
+      {modals}
+    </Animated.View>
+  );
+
+  return redesignedHome;
 };
 
 const styles = StyleSheet.create({
-  container: {
+  redesignedContainer: {
     flex: 1,
   },
-  content: {
+  phoneContainer: {
     flex: 1,
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingTop: FreeShowTheme.spacing.md,
-    paddingBottom: 40, // Space for bottom bar navigation
   },
-  contentWithFloatingNav: {
-    flex: 1,
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingTop: FreeShowTheme.spacing.md,
-    paddingBottom: 120,
+  phoneContent: {
+    paddingHorizontal: 16,
+    paddingTop: 24,
   },
-
-  // Interfaces Section
-  interfacesSection: {
-    flex: 1,
-    paddingHorizontal: 0,
-    justifyContent: 'space-between',
-  },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: 'white',
-    marginBottom: 8,
-    letterSpacing: -0.3,
-  },
-  sectionTitleLarge: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: 'white',
-    marginBottom: 8,
-    letterSpacing: -0.3,
-  },
-  sectionTitleLargeTablet: {
-    fontSize: 20,
-  },
-  interfacesContainer: {
-    flex: 1,
-    justifyContent: 'space-between',
-  },
-
-  interfacesRow: {
-    flex: 1,
+  phoneHeaderWrap: {},
+  phoneGrid: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-  },
-
-  // Interface Cards
-  interfaceCardWrapper: {
-    marginBottom: 8,
-  },
-  halfWidth: {
-    width: '48%',
-  },
-  halfWidthTablet: {
-    width: '49%',
-  },
-  fullWidth: {
-    width: '100%',
-  },
-  interfaceCard: {
-    flex: 1,
-    borderRadius: 12,
-    overflow: 'hidden',
-  },
-  interfaceCardPressed: {
-    transform: [{ scale: 0.98 }],
-  },
-  disabledCard: {
-    opacity: 0.6,
-  },
-
-  // Loading State
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  loadingText: {
-    color: 'rgba(255,255,255,0.7)',
-    fontSize: 16,
-    fontWeight: '500',
+    flexWrap: 'wrap',
+    gap: 12,
+    marginTop: 12,
   },
 });
 

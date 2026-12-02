@@ -1,52 +1,74 @@
 import React from 'react'
-import { TouchableOpacity, View, Text } from 'react-native'
-import { Ionicons } from '@expo/vector-icons'
-import { FreeShowTheme } from '../../theme/FreeShowTheme'
+import { View, Text } from 'react-native'
+import { Check, Star } from 'phosphor-react-native'
+import { tokens } from '../../theme/tokens'
 import { ApiCommandDef } from '../../services/api/apiSchema'
+import { describeCommand } from '../../services/api/apiPresentation'
+import { getDeviceType } from '../../utils/navigationUtils'
+import PressScale from '../PressScale'
+import TVFocusable from '../TVFocusable'
 
 interface Props {
   command: ApiCommandDef
   isFavorite: boolean
   onToggleFavorite: (id: string) => void
   onPress: (id: string) => void
+  done?: boolean
 }
 
-const CommandCard: React.FC<Props> = ({ command, isFavorite, onToggleFavorite, onPress }) => {
+const CommandCard: React.FC<Props> = ({ command, isFavorite, onToggleFavorite, onPress, done = false }) => {
   const hasParams = !!command.params && Object.keys(command.params).length > 0
+  const isTV = getDeviceType().isTV
+
+  const { label, qualifier } = describeCommand(command)
+  const subtitle = [qualifier, hasParams ? 'Needs input' : undefined].filter(Boolean).join(' · ')
+
+  const main = (
+    <>
+      <View style={{ flex: 1, paddingRight: 8 }}>
+        <Text style={{ color: tokens.color.ink, fontSize: 16, fontWeight: 'bold' }}>{label}</Text>
+        {!!subtitle && <Text style={{ color: tokens.color.inkDim, marginTop: 2, fontSize: 13 }}>{subtitle}</Text>}
+      </View>
+      <View style={{ width: 22, opacity: done ? 1 : 0 }} pointerEvents="none">
+        <Check size={20} weight="bold" color={tokens.color.accent} />
+      </View>
+    </>
+  )
+  const mainStyle = {
+    flex: 1,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    minHeight: 64,
+    paddingVertical: 12,
+    paddingHorizontal: isTV ? 16 : 0,
+    ...(isTV && { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface }),
+  }
+  const star = (
+    <Star size={22} color={isFavorite ? tokens.color.accent : tokens.color.inkFaint} weight={isFavorite ? 'fill' : 'bold'} />
+  )
 
   return (
-    <TouchableOpacity
-      onPress={() => onPress(command.id)}
-      style={{
-        backgroundColor: FreeShowTheme.colors.primaryDarker,
-        borderWidth: 1,
-        borderColor: FreeShowTheme.colors.primaryLighter,
-        borderRadius: FreeShowTheme.borderRadius.lg,
-        padding: FreeShowTheme.spacing.md,
-      }}
-      activeOpacity={0.8}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ flex: 1 }}>
-          <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '600' }}>{command.label}</Text>
-          {hasParams && (
-            <Text style={{ color: FreeShowTheme.colors.textSecondary, marginTop: 2, fontSize: FreeShowTheme.fontSize.sm }}>
-              Requires parameters
-            </Text>
-          )}
-        </View>
-        <TouchableOpacity onPress={() => onToggleFavorite(command.id)} hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}>
-          <Ionicons
-            name={isFavorite ? 'star' : 'star-outline'}
-            size={20}
-            color={isFavorite ? FreeShowTheme.colors.secondary : FreeShowTheme.colors.textSecondary}
-          />
-        </TouchableOpacity>
-      </View>
-    </TouchableOpacity>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: isTV ? 10 : 0, paddingHorizontal: isTV ? 0 : 16 }}>
+      {isTV ? (
+        <TVFocusable onPress={() => onPress(command.id)} focusRadius={tokens.radius.card} style={mainStyle} containerStyle={{ flex: 1 }}>
+          {main}
+        </TVFocusable>
+      ) : (
+        <PressScale onPress={() => onPress(command.id)} style={mainStyle} accessibilityRole="button" accessibilityLabel={label}>
+          {main}
+        </PressScale>
+      )}
+      {isTV ? (
+        <TVFocusable onPress={() => onToggleFavorite(command.id)} focusRadius={22} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tokens.color.surface2, alignItems: 'center', justifyContent: 'center' }}>
+          {star}
+        </TVFocusable>
+      ) : (
+        <PressScale onPress={() => onToggleFavorite(command.id)} hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }} accessibilityRole="button" accessibilityLabel="Favorite">
+          {star}
+        </PressScale>
+      )}
+    </View>
   )
 }
 
 export default CommandCard
-
-

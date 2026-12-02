@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Anuluj",
-    "confirm": "Potwierdź",
-    "ok": "OK",
-    "save": "Zapisz",
-    "delete": "Usuń",
-    "edit": "Edytuj",
-    "close": "Zamknij",
     "loading": "Ładowanie...",
     "error": "Błąd",
-    "retry": "Spróbuj ponownie",
     "share": "Udostępnij",
     "disconnect": "Rozłącz",
     "connect": "Połącz",
@@ -32,8 +25,6 @@
     "disconnected": "Rozłączono"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Steruj swoimi prezentacjami",
     "manualConnection": "Połączenie ręczne",
     "connectionDetails": "Szczegóły połączenia",
     "serverAddress": "Adres serwera",
@@ -122,29 +113,8 @@
     "none": "Brak",
     "noneDescription": "Pozostań na ekranie połączenia"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Nie połączono z FreeShow",
-    "goToConnect": "Przejdź do połączenia",
-    "apiNotAvailable": "Interfejs API niedostępny",
-    "apiNotAvailableDescription": "Interfejs API jest wyłączony w bieżącym połączeniu. Aby korzystać z funkcji API, włącz port API w FreeShow i połącz się ponownie.",
-    "reconnectWithApi": "Połącz ponownie z API",
-    "favorites": "Ulubione",
-    "noFavorites": "Brak ulubionych. Dotknij gwiazdkę przy dowolnym poleceniu, aby je dodać.",
-    "categories": "Kategorie",
-    "customCommand": "Polecenie niestandardowe",
-    "connectionFailed": "Połączenie nie powiodło się",
-    "setupFailed": "Konfiguracja nie powiodła się",
-    "commandFailed": "Polecenie nie powiodło się",
-    "fullscreenHint": "Dotknij dwukrotnie dowolny róg, aby wyjść z pełnego ekranu"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Rozłącz",
-      "message": "Czy na pewno chcesz rozłączyć się z FreeShow?"
-    },
     "enableInterface": {
-      "title": "Włącz interfejs",
       "invalidPort": "Nieprawidłowy port",
       "invalidPortMessage": "Wprowadź prawidłowy numer portu między 1 a 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Nie można wyłączyć interfejsu",
       "cannotDisableMessage": "Co najmniej jeden interfejs musi pozostać włączony. Włącz inny interfejs przed wyłączeniem tego."
     },
-    "runCommand": {
-      "title": "Uruchom polecenie",
-      "message": "Czy na pewno chcesz uruchomić to polecenie?"
-    },
     "clearHistory": {
       "title": "Wyczyść historię",
       "message": "Czy na pewno chcesz wyczyścić całą historię połączeń?"
-    },
-    "removeConnection": {
-      "title": "Usuń połączenie",
-      "message": "Czy na pewno chcesz usunąć to połączenie z historii?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Nie można otworzyć adresu URL w przeglądarce",
     "failedToOpenUrl": "Nie udało się otworzyć adresu URL w przeglądarce",
     "failedToEnableInterface": "Nie udało się włączyć interfejsu. Spróbuj ponownie.",
-    "failedToDisableInterface": "Nie udało się wyłączyć interfejsu. Spróbuj ponownie.",
-    "notConnectedToFreeShow": "Nie połączono z FreeShow",
-    "connectionFailed": "Połączenie nie powiodło się",
-    "invalidConfiguration": "Nieprawidłowa konfiguracja"
-  },
-  "validation": {
-    "invalidHost": "Wprowadź prawidłowy adres hosta",
-    "invalidPortConfig": "Nieprawidłowa konfiguracja portu"
+    "failedToDisableInterface": "Nie udało się wyłączyć interfejsu. Spróbuj ponownie."
   },
   "ports": {
     "remote": "Zdalny",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Historia połączeń",
-    "subtitle": "Zobacz i zarządzaj wcześniejszymi połączeniami",
-    "noHistory": "Brak historii połączeń",
-    "noHistoryDescription": "Twoje wcześniejsze połączenia pojawią się tutaj",
-    "lastUsed": "Ostatnio użyto",
-    "remove": "Usuń",
-    "clear": "Wyczyść",
-    "clearAll": "Wyczyść wszystko"
+    "clear": "Wyczyść"
   },
   "compactPopup": {
-    "copyUrl": "Kopiuj URL",
-    "openInBrowser": "Otwórz w przeglądarce",
-    "openInterface": "Otwórz interfejs",
     "enableInterface": "Włącz interfejs",
     "disableInterface": "Wyłącz interfejs",
     "interfaceDisabled": "Interfejs wyłączony",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Edytuj nazwę połączenia",
-    "label": "Nazwa połączenia",
-    "placeholder": "Wprowadź nazwę dla tego połączenia"
   }
 }

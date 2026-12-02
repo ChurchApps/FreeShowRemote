@@ -1,5 +1,23 @@
-const { getSentryExpoConfig } = require("@sentry/react-native/metro");
+const { getDefaultConfig } = require("expo/metro-config");
 
-const config = getSentryExpoConfig(__dirname);
+const path = require("path");
+require("./scripts/sync-icons").syncIcons();
+
+const config = getDefaultConfig(__dirname);
+
+const upstreamResolveRequest = config.resolver.resolveRequest;
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (moduleName === "phosphor-react-native") {
+    return { type: "sourceFile", filePath: path.resolve(__dirname, "src/theme/icons.ts") };
+  }
+  return (upstreamResolveRequest || context.resolveRequest)(context, moduleName, platform);
+};
+
+// Expo leaves inlineRequires off; enabling it defers module evaluation (screens, socket.io, WebView, camera) until first use.
+const baseGetTransformOptions = config.transformer.getTransformOptions;
+config.transformer.getTransformOptions = async (...args) => {
+  const options = baseGetTransformOptions ? await baseGetTransformOptions(...args) : {};
+  return { ...options, transform: { ...options.transform, inlineRequires: true } };
+};
 
 module.exports = config;

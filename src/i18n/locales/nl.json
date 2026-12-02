@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Annuleren",
-    "confirm": "Bevestigen",
-    "ok": "OK",
-    "save": "Opslaan",
-    "delete": "Verwijderen",
-    "edit": "Bewerken",
-    "close": "Sluiten",
     "loading": "Laden...",
     "error": "Fout",
-    "retry": "Opnieuw proberen",
     "share": "Delen",
     "disconnect": "Verbinding verbreken",
     "connect": "Verbinden",
@@ -32,8 +25,6 @@
     "disconnected": "Niet verbonden"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Bedien je presentaties",
     "manualConnection": "Handmatige verbinding",
     "connectionDetails": "Verbindingsdetails",
     "serverAddress": "Serveradres",
@@ -122,29 +113,8 @@
     "none": "Geen",
     "noneDescription": "Blijf op verbindingsscherm"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Niet verbonden met FreeShow",
-    "goToConnect": "Ga naar verbinden",
-    "apiNotAvailable": "API-interface niet beschikbaar",
-    "apiNotAvailableDescription": "De API-interface is uitgeschakeld in je huidige verbinding. Om API-functies te gebruiken, schakel de API-poort in FreeShow in en maak opnieuw verbinding.",
-    "reconnectWithApi": "Opnieuw verbinden met API",
-    "favorites": "Favorieten",
-    "noFavorites": "Nog geen favorieten. Tik op de ster bij een commando om het toe te voegen.",
-    "categories": "Categorieën",
-    "customCommand": "Aangepast commando",
-    "connectionFailed": "Verbinding mislukt",
-    "setupFailed": "Installatie mislukt",
-    "commandFailed": "Commando mislukt",
-    "fullscreenHint": "Dubbeltik op een hoek om volledig scherm te verlaten"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Verbinding verbreken",
-      "message": "Weet je zeker dat je de verbinding met FreeShow wilt verbreken?"
-    },
     "enableInterface": {
-      "title": "Interface inschakelen",
       "invalidPort": "Ongeldige poort",
       "invalidPortMessage": "Voer een geldig poortnummer in tussen 1 en 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Kan interface niet uitschakelen",
       "cannotDisableMessage": "Minimaal één interface moet ingeschakeld blijven. Schakel eerst een andere interface in voordat je deze uitschakelt."
     },
-    "runCommand": {
-      "title": "Commando uitvoeren",
-      "message": "Weet je zeker dat je dit commando wilt uitvoeren?"
-    },
     "clearHistory": {
       "title": "Geschiedenis wissen",
       "message": "Weet je zeker dat je alle verbindingsgeschiedenis wilt wissen?"
-    },
-    "removeConnection": {
-      "title": "Verbinding verwijderen",
-      "message": "Weet je zeker dat je deze verbinding uit de geschiedenis wilt verwijderen?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Kan URL niet openen in browser",
     "failedToOpenUrl": "URL openen in browser mislukt",
     "failedToEnableInterface": "Interface inschakelen mislukt. Probeer het opnieuw.",
-    "failedToDisableInterface": "Interface uitschakelen mislukt. Probeer het opnieuw.",
-    "notConnectedToFreeShow": "Niet verbonden met FreeShow",
-    "connectionFailed": "Verbinding mislukt",
-    "invalidConfiguration": "Ongeldige configuratie"
-  },
-  "validation": {
-    "invalidHost": "Voer een geldig hostadres in",
-    "invalidPortConfig": "Ongeldige poortconfiguratie"
+    "failedToDisableInterface": "Interface uitschakelen mislukt. Probeer het opnieuw."
   },
   "ports": {
     "remote": "Remote",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Verbindingsgeschiedenis",
-    "subtitle": "Bekijk en beheer je eerdere verbindingen",
-    "noHistory": "Nog geen verbindingsgeschiedenis",
-    "noHistoryDescription": "Je eerdere verbindingen verschijnen hier",
-    "lastUsed": "Laatst gebruikt",
-    "remove": "Verwijderen",
-    "clear": "Wissen",
-    "clearAll": "Alles wissen"
+    "clear": "Wissen"
   },
   "compactPopup": {
-    "copyUrl": "URL kopiëren",
-    "openInBrowser": "Openen in browser",
-    "openInterface": "Interface openen",
     "enableInterface": "Interface inschakelen",
     "disableInterface": "Interface uitschakelen",
     "interfaceDisabled": "Interface uitgeschakeld",
     "port": "Poort"
-  },
-  "editNickname": {
-    "title": "Verbindingsnaam bewerken",
-    "label": "Verbindingsnaam",
-    "placeholder": "Voer een naam in voor deze verbinding"
   }
 }

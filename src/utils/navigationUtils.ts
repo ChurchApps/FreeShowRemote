@@ -19,7 +19,15 @@ export const getDeviceType = (): DeviceType => {
   };
 };
 
-export const getBottomPadding = (): number => {
-  const isTV = getDeviceType().isTV;
-  return isTV ? 40 : 120;
+export const isPhoneLayout = (): boolean => {
+  const { width, height } = Dimensions.get('window');
+  return !Platform.isTV && Math.min(width, height) < 768;
 };
+
+export const getWideLayout = () => {
+  const tv = Platform.isTV;
+  return tv
+    ? { scale: 1.05, tv, padH: 20, padTop: 24, padBottom: 24 }
+    : { scale: 1.15, tv, padH: 32, padTop: 24, padBottom: 120 };
+};
+

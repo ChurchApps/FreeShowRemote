@@ -1,15 +1,12 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Modal,
-  TouchableWithoutFeedback,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { FreeShowTheme } from '../theme/FreeShowTheme';
-import TVFocusable from './TVFocusable';
+import { Modal, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import type { Icon } from 'phosphor-react-native';
+import { tokens } from '../theme/tokens';
+import PillButton from './PillButton';
+
+export const DialogCard: React.FC<{ children: React.ReactNode; style?: StyleProp<ViewStyle> }> = ({ children, style }) => (
+  <View style={[styles.dialog, style]}>{children}</View>
+);
 
 interface ConfirmationModalProps {
   visible: boolean;
@@ -20,7 +17,7 @@ interface ConfirmationModalProps {
   confirmStyle?: 'default' | 'destructive';
   onConfirm: () => void;
   onCancel: () => void;
-  icon?: keyof typeof Ionicons.glyphMap;
+  icon?: Icon;
 }
 
 const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
@@ -32,170 +29,71 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   confirmStyle = 'default',
   onConfirm,
   onCancel,
-  icon,
+  icon: IconComponent,
 }) => {
+  const destructive = confirmStyle === 'destructive';
+
   return (
-    <Modal
-      visible={visible}
-      transparent={true}
-      animationType="none"
-      onRequestClose={onCancel}
-    >
-      <>
-        <View style={styles.modalOverlay}>
-          {/* <TouchableWithoutFeedback onPress={() => {}}> */}
-            <View style={styles.modalContent}>
-              <View style={styles.modalHeader}>
-                {icon && (
-                  <View style={[
-                    styles.iconContainer,
-                    confirmStyle === 'destructive' && styles.iconContainerDestructive
-                  ]}>
-                    <Ionicons
-                      name={icon}
-                      size={24}
-                      color={confirmStyle === 'destructive' ? FreeShowTheme.colors.disconnected : FreeShowTheme.colors.secondary}
-                    />
-                  </View>
-                )}
-                <Text style={styles.modalTitle}>{title}</Text>
-                <TVFocusable onPress={onCancel}>
-                  <TouchableOpacity
-                  style={styles.closeButton}
-                  onPress={onCancel}
-                >
-                  <Ionicons name="close" size={24} color={FreeShowTheme.colors.textSecondary} />
-                </TouchableOpacity>
-                </TVFocusable>
-              </View>
-              
-              <View style={styles.modalBody}>
-                <Text style={styles.modalMessage}>{message}</Text>
-              </View>
-              
-              <View style={styles.modalButtons}>
-                
-                <TVFocusable onPress={onCancel}>
-                  <TouchableOpacity
-                  style={[styles.modalButton, styles.cancelButton]}
-                  onPress={onCancel}
-                >
-                  <Text style={styles.cancelButtonText}>{cancelText}</Text>
-                </TouchableOpacity>
-                </TVFocusable>
-                
-                <TVFocusable onPress={onConfirm}>
-                  <TouchableOpacity
-                  style={[
-                    styles.modalButton,
-                    confirmStyle === 'destructive' ? styles.destructiveButton : styles.confirmButton
-                  ]}
-                  onPress={onConfirm}
-                >
-                  <Text style={[
-                    styles.confirmButtonText,
-                    confirmStyle === 'destructive' && styles.destructiveButtonText
-                  ]}>
-                    {confirmText}
-                  </Text>
-                </TouchableOpacity>
-                </TVFocusable>
-              </View>
-            </View>
-          {/* </TouchableWithoutFeedback> */}
-        </View>
-      </>
-  </Modal>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+      <View style={styles.overlay}>
+        <DialogCard>
+          <View style={styles.header}>
+            {IconComponent && (
+              <IconComponent
+                size={26}
+                weight="bold"
+                color={destructive ? tokens.color.danger : tokens.color.accent}
+                style={{ marginRight: 12 }}
+              />
+            )}
+            <Text style={styles.title} accessibilityRole="header">{title}</Text>
+          </View>
+          <Text style={styles.message}>{message}</Text>
+          <View style={styles.buttons}>
+            <PillButton row label={cancelText} onPress={onCancel} />
+            <PillButton row label={confirmText} onPress={onConfirm} kind={destructive ? 'danger' : 'primary'} />
+          </View>
+        </DialogCard>
+      </View>
+    </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
+  overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  modalContent: {
-    backgroundColor: FreeShowTheme.colors.primaryDarker,
-    borderRadius: FreeShowTheme.borderRadius.lg,
-    padding: FreeShowTheme.spacing.lg,
-    margin: FreeShowTheme.spacing.lg,
-    minWidth: 300,
-    maxWidth: 400,
-    width: '85%',
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
+  dialog: {
+    backgroundColor: tokens.color.surface2,
+    borderRadius: tokens.radius.panel,
+    padding: 24,
+    margin: 16,
+    maxWidth: 420,
+    width: '90%',
   },
-  modalHeader: {
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: FreeShowTheme.spacing.lg,
+    marginBottom: 12,
   },
-  iconContainer: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: FreeShowTheme.colors.secondary + '20',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: FreeShowTheme.spacing.md,
-  },
-  iconContainerDestructive: {
-    backgroundColor: FreeShowTheme.colors.disconnected + '20',
-  },
-  modalTitle: {
+  title: {
     flex: 1,
-    fontSize: FreeShowTheme.fontSize.lg,
-    fontWeight: '600',
-    color: FreeShowTheme.colors.text,
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: tokens.color.ink,
   },
-  closeButton: {
-    padding: FreeShowTheme.spacing.xs,
-  },
-  modalBody: {
-    marginBottom: FreeShowTheme.spacing.xl,
-  },
-  modalMessage: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.textSecondary,
+  message: {
+    fontSize: 16,
     lineHeight: 22,
+    color: tokens.color.inkDim,
+    marginBottom: 24,
   },
-  modalButtons: {
+  buttons: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
-    gap: FreeShowTheme.spacing.sm,
-  },
-  modalButton: {
-    paddingHorizontal: FreeShowTheme.spacing.lg,
-    paddingVertical: FreeShowTheme.spacing.md,
-    borderRadius: FreeShowTheme.borderRadius.md,
-    minWidth: 80,
-    alignItems: 'center',
-  },
-  cancelButton: {
-    backgroundColor: FreeShowTheme.colors.primary,
-    borderWidth: 1,
-    borderColor: FreeShowTheme.colors.primaryLighter,
-  },
-  confirmButton: {
-    backgroundColor: FreeShowTheme.colors.secondary,
-  },
-  destructiveButton: {
-    backgroundColor: FreeShowTheme.colors.disconnected,
-  },
-  cancelButtonText: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.textSecondary,
-    fontWeight: '500',
-  },
-  confirmButtonText: {
-    fontSize: FreeShowTheme.fontSize.md,
-    color: FreeShowTheme.colors.text,
-    fontWeight: '600',
-  },
-  destructiveButtonText: {
-    color: 'white',
+    gap: 12,
   },
 });
 

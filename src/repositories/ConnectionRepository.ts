@@ -7,11 +7,10 @@ export interface DiscoveryResult {
   port: number;
   name: string;
   type: string;
-  discoveredAt: string; // ISO date string
+  discoveredAt: string;
   metadata?: Record<string, any>;
 }
 
-/** Manages discovery cache persistence. */
 export class ConnectionRepository {
   private readonly logContext = 'ConnectionRepository';
   private storage: IStorageRepository;

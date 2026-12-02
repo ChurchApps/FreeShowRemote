@@ -1,10 +1,16 @@
 import React, { useMemo, useState } from 'react'
-import { Modal, SafeAreaView, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Modal, ScrollView, Text, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import * as Clipboard from 'expo-clipboard'
-import { Ionicons } from '@expo/vector-icons'
-import { FreeShowTheme } from '../../theme/FreeShowTheme'
+import { X } from 'phosphor-react-native'
+import { tokens } from '../../theme/tokens'
 import CommandForm from './CommandForm'
+import PillButton from '../PillButton'
+import KeyboardInset from '../KeyboardInset'
+import PressScale from '../PressScale'
+import RunButton from './RunButton'
 import { ApiCommandDef } from '../../services/api/apiSchema'
+import { describeCommand } from '../../services/api/apiPresentation'
 import { useFreeShowApi } from '../../hooks/useFreeShowApi'
 import { useApiFavorites } from '../../hooks/useApiFavorites'
 
@@ -16,102 +22,104 @@ interface Props {
 }
 
 const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }) => {
-  const { send, isSending, lastResponse, connected } = useFreeShowApi()
+  const { send, lastResponse, connected } = useFreeShowApi()
   const { addFavorite } = useApiFavorites()
   const [values, setValues] = useState<Record<string, any>>({})
   const [copied, setCopied] = useState(false)
+  const [runError, setRunError] = useState<string | null>(null)
+  const [invalidKeys, setInvalidKeys] = useState<string[]>([])
+
+  const handleRun = async (): Promise<boolean> => {
+    const params = command.params || {}
+    const missing = Object.entries(params)
+      .filter(([key, schema]) => schema.required && (values[key] === undefined || values[key] === ''))
+      .map(([key]) => key)
+    if (missing.length) {
+      setInvalidKeys(missing)
+      setRunError('Fill in the highlighted fields first.')
+      return false
+    }
+    if (!connected) {
+      setRunError('Not connected to FreeShow. Reconnect and try again.')
+      return false
+    }
+    setInvalidKeys([])
+    setRunError(null)
+    if (await send(command.id, values)) return true
+    setRunError("Couldn't run this command. Try again.")
+    return false
+  }
 
   const canRun = useMemo(() => {
     const params = command.params || {}
     return Object.entries(params).every(([key, schema]) => !schema.required || (values[key] !== undefined && values[key] !== ''))
   }, [command, values])
 
+  const responseText = lastResponse ? (typeof lastResponse === 'string' ? lastResponse : JSON.stringify(lastResponse, null, 2)) : ''
+
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose} presentationStyle="pageSheet">
-      <SafeAreaView style={{ flex: 1, backgroundColor: FreeShowTheme.colors.primary }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: FreeShowTheme.spacing.lg, borderBottomWidth: 1, borderBottomColor: FreeShowTheme.colors.primaryLighter }}>
-          <Text style={{ color: FreeShowTheme.colors.text, fontSize: FreeShowTheme.fontSize.lg, fontWeight: '700' }}>{command.label}</Text>
-          <TouchableOpacity onPress={onClose}>
-            <Ionicons name="close" size={22} color={FreeShowTheme.colors.text} />
-          </TouchableOpacity>
+      <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.ground }}>
+        <KeyboardInset>
+        <View style={{ flexDirection: 'row', alignItems: 'center', padding: 16 }}>
+          <Text style={{ flex: 1, color: tokens.color.ink, fontSize: 22, fontWeight: 'bold', paddingRight: 12 }}>{describeCommand(command).label}</Text>
+          <PressScale onPress={onClose} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tokens.color.surface2, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="button" accessibilityLabel="Close">
+            <X size={22} color={tokens.color.ink} weight="bold" />
+          </PressScale>
         </View>
 
-        <ScrollView style={{ flex: 1, padding: FreeShowTheme.spacing.lg }}>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16 }}>
           {!!command.params && (
             <CommandForm
               command={command}
               values={values}
-              onChange={(key, value) => setValues(prev => ({ ...prev, [key]: value }))}
+              onChange={(key, value) => {
+                setValues(prev => ({ ...prev, [key]: value }))
+                setInvalidKeys(prev => prev.filter(k => k !== key))
+              }}
+              invalidKeys={invalidKeys}
             />
           )}
-          <View style={{ height: 12 }} />
-          <View style={{ borderWidth: 1, borderColor: FreeShowTheme.colors.primaryLighter, borderRadius: FreeShowTheme.borderRadius.md, backgroundColor: FreeShowTheme.colors.primaryDarker }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: FreeShowTheme.spacing.md, paddingTop: FreeShowTheme.spacing.sm }}>
-              <Text style={{ color: FreeShowTheme.colors.textSecondary }}>Last Response</Text>
-              <TouchableOpacity
+          <View style={{ borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, padding: 16 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ flex: 1, color: tokens.color.inkDim, fontSize: 15, fontWeight: 'bold' }}>Last response</Text>
+              <PressScale
                 onPress={async () => {
-                  const text = lastResponse ? (typeof lastResponse === 'string' ? lastResponse : JSON.stringify(lastResponse, null, 2)) : ''
-                  if (!text) return
-                  await Clipboard.setStringAsync(text)
+                  if (!responseText) return
+                  await Clipboard.setStringAsync(responseText)
                   setCopied(true)
                   setTimeout(() => setCopied(false), 900)
                 }}
                 disabled={!lastResponse}
-                style={{ opacity: lastResponse ? 1 : 0.5, paddingVertical: 6, paddingHorizontal: 8 }}
+                style={{ opacity: lastResponse ? 1 : 0.4, paddingVertical: 6, paddingHorizontal: 8 }}
               >
-                <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '600' }}>Copy</Text>
-              </TouchableOpacity>
+                <Text style={{ color: tokens.color.ink, fontWeight: 'bold' }}>Copy</Text>
+              </PressScale>
             </View>
-            <View style={{ padding: FreeShowTheme.spacing.md }}>
-              <Text style={{ color: FreeShowTheme.colors.text, fontFamily: 'monospace', fontSize: FreeShowTheme.fontSize.xs }}>
-                {lastResponse ? (typeof lastResponse === 'string' ? lastResponse : JSON.stringify(lastResponse, null, 2)) : 'No response yet'}
-              </Text>
-            </View>
+            <Text style={{ color: tokens.color.ink, fontSize: 13, lineHeight: 18, marginTop: 8 }}>{responseText || 'No response yet'}</Text>
           </View>
         </ScrollView>
 
-        <View style={{ padding: FreeShowTheme.spacing.lg, borderTopWidth: 1, borderTopColor: FreeShowTheme.colors.primaryLighter }}>
-          <View style={{ flexDirection: 'row', gap: FreeShowTheme.spacing.md }}>
-            <TouchableOpacity
-              onPress={async () => {
-                await addFavorite({ type: 'action', actionId: command.id, data: values })
-                onSaved && onSaved()
-                onClose()
-              }}
-              disabled={!canRun}
-              style={{
-                flex: 1,
-                backgroundColor: !canRun ? '#6c757d' : FreeShowTheme.colors.primaryDarker,
-                borderWidth: 1,
-                borderColor: FreeShowTheme.colors.primaryLighter,
-                borderRadius: FreeShowTheme.borderRadius.lg,
-                paddingVertical: FreeShowTheme.spacing.lg,
-                alignItems: 'center',
-              }}
-            >
-              <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '700' }}>Save to Favorites</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => send(command.id, values)}
-              disabled={!connected || isSending || !canRun}
-              style={{
-                flex: 1,
-                backgroundColor: !connected || !canRun ? '#6c757d' : FreeShowTheme.colors.secondary,
-                borderRadius: FreeShowTheme.borderRadius.lg,
-                paddingVertical: FreeShowTheme.spacing.lg,
-                alignItems: 'center',
-              }}
-            >
-              <Text style={{ color: 'white', fontWeight: '700' }}>{isSending ? 'Sending...' : 'Run'}</Text>
-            </TouchableOpacity>
-          </View>
+        {!!runError && <Text style={{ color: tokens.color.danger, fontSize: 14, paddingHorizontal: 16 }}>{runError}</Text>}
+        <View style={{ flexDirection: 'row', gap: 12, padding: 16 }}>
+          <PillButton
+            row
+            label="Save to favorites"
+            disabled={!canRun}
+            onPress={async () => {
+              await addFavorite({ type: 'action', actionId: command.id, data: values })
+              onSaved && onSaved()
+              onClose()
+            }}
+          />
+          <RunButton label="Run" onRun={handleRun} />
         </View>
-        
+        </KeyboardInset>
       </SafeAreaView>
       {copied && (
         <View style={{ position: 'absolute', top: 80, left: 0, right: 0, alignItems: 'center' }}>
-          <View style={{ backgroundColor: FreeShowTheme.colors.primaryDarker, borderWidth: 1, borderColor: FreeShowTheme.colors.primaryLighter, borderRadius: FreeShowTheme.borderRadius.md, paddingVertical: 6, paddingHorizontal: 12 }}>
-            <Text style={{ color: FreeShowTheme.colors.text }}>Copied to clipboard</Text>
+          <View style={{ backgroundColor: tokens.color.surface2, borderRadius: tokens.radius.pill, paddingVertical: 8, paddingHorizontal: 16 }}>
+            <Text style={{ color: tokens.color.ink, fontWeight: 'bold' }}>Copied to clipboard</Text>
           </View>
         </View>
       )}
@@ -120,5 +128,3 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
 }
 
 export default APICommandModal
-
-

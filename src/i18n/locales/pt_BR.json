@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Cancelar",
-    "confirm": "Confirmar",
-    "ok": "OK",
-    "save": "Salvar",
-    "delete": "Excluir",
-    "edit": "Editar",
-    "close": "Fechar",
     "loading": "Carregando...",
     "error": "Erro",
-    "retry": "Tentar novamente",
     "share": "Compartilhar",
     "disconnect": "Desconectar",
     "connect": "Conectar",
@@ -32,8 +25,6 @@
     "disconnected": "Desconectado"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Controle suas apresentações",
     "manualConnection": "Conexão Manual",
     "connectionDetails": "Detalhes da Conexão",
     "serverAddress": "Endereço do Servidor",
@@ -122,29 +113,8 @@
     "none": "Nenhum",
     "noneDescription": "Permanecer na tela de Conexão"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Não conectado ao FreeShow",
-    "goToConnect": "Ir para Conectar",
-    "apiNotAvailable": "Interface de API Não Disponível",
-    "apiNotAvailableDescription": "A interface de API está desabilitada na sua conexão atual. Para usar os recursos de API, habilite a porta de API no FreeShow e reconecte.",
-    "reconnectWithApi": "Reconectar com API",
-    "favorites": "Favoritos",
-    "noFavorites": "Nenhum favorito ainda. Toque na estrela em qualquer comando para adicioná-lo.",
-    "categories": "Categorias",
-    "customCommand": "Comando Personalizado",
-    "connectionFailed": "Falha na Conexão",
-    "setupFailed": "Falha na Configuração",
-    "commandFailed": "Falha no Comando",
-    "fullscreenHint": "Toque duas vezes em qualquer canto para sair da tela cheia"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Desconectar",
-      "message": "Tem certeza de que deseja desconectar do FreeShow?"
-    },
     "enableInterface": {
-      "title": "Habilitar Interface",
       "invalidPort": "Porta Inválida",
       "invalidPortMessage": "Por favor, insira um número de porta válido entre 1 e 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Não é Possível Desabilitar a Interface",
       "cannotDisableMessage": "Pelo menos uma interface deve permanecer habilitada. Por favor, habilite outra interface antes de desabilitar esta."
     },
-    "runCommand": {
-      "title": "Executar Comando",
-      "message": "Tem certeza de que deseja executar este comando?"
-    },
     "clearHistory": {
       "title": "Limpar Histórico",
       "message": "Tem certeza de que deseja limpar todo o histórico de conexões?"
-    },
-    "removeConnection": {
-      "title": "Remover Conexão",
-      "message": "Tem certeza de que deseja remover esta conexão do histórico?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Não é possível abrir URL no navegador",
     "failedToOpenUrl": "Falha ao abrir URL no navegador",
     "failedToEnableInterface": "Falha ao habilitar interface. Por favor, tente novamente.",
-    "failedToDisableInterface": "Falha ao desabilitar interface. Por favor, tente novamente.",
-    "notConnectedToFreeShow": "Não conectado ao FreeShow",
-    "connectionFailed": "Falha na conexão",
-    "invalidConfiguration": "Configuração inválida"
-  },
-  "validation": {
-    "invalidHost": "Por favor, insira um endereço de host válido",
-    "invalidPortConfig": "Configuração de porta inválida"
+    "failedToDisableInterface": "Falha ao desabilitar interface. Por favor, tente novamente."
   },
   "ports": {
     "remote": "Remote",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Histórico de Conexões",
-    "subtitle": "Veja e gerencie suas conexões anteriores",
-    "noHistory": "Nenhum histórico de conexões ainda",
-    "noHistoryDescription": "Suas conexões anteriores aparecerão aqui",
-    "lastUsed": "Usado pela última vez",
-    "remove": "Remover",
-    "clear": "Limpar",
-    "clearAll": "Limpar Tudo"
+    "clear": "Limpar"
   },
   "compactPopup": {
-    "copyUrl": "Copiar URL",
-    "openInBrowser": "Abrir no Navegador",
-    "openInterface": "Abrir Interface",
     "enableInterface": "Habilitar Interface",
     "disableInterface": "Desabilitar Interface",
     "interfaceDisabled": "Interface Desabilitada",
     "port": "Porta"
-  },
-  "editNickname": {
-    "title": "Editar Nome da Conexão",
-    "label": "Nome da Conexão",
-    "placeholder": "Digite um nome para esta conexão"
   }
 }

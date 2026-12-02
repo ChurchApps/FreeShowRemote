@@ -4,30 +4,37 @@
     "slug": "freeshow-remote",
     "version": "1.1.0",
     "orientation": "default",
-    "icon": "./assets/icon-bg.png",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": false,
+    "newArchEnabled": true,
     "scheme": "freeshowremote",
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "splash": {
-      "image": "./assets/app-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#191923"
+      "backgroundColor": "#05020d"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "requireFullScreen": false,
       "splash": {
-        "image": "./assets/app-icon.png",
+        "image": "./assets/splash.png",
         "resizeMode": "contain",
-        "backgroundColor": "#191923"
+        "backgroundColor": "#05020d"
       },
       "infoPlist": {
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": true
         },
-        "NSBonjourServices": ["_freeshow._udp"],
+        "NSBonjourServices": [
+          "_freeshow._udp"
+        ],
         "NSLocalNetworkUsageDescription": "Allow FreeShow Remote to discover devices on the local network.",
         "CFBundleDisplayName": "FreeShow Remote",
         "CFBundleShortVersionString": "1.1.0",
@@ -57,13 +64,12 @@
       }
     },
     "android": {
-      "icon": "./assets/icon-bg.png",
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": true,
+      "icon": "./assets/icon.png",
+      "predictiveBackGestureEnabled": false,
       "splash": {
-        "image": "./assets/app-icon.png",
+        "image": "./assets/splash.png",
         "resizeMode": "contain",
-        "backgroundColor": "#191923"
+        "backgroundColor": "#05020d"
       },
       "permissions": [
         "android.permission.CAMERA",
@@ -76,10 +82,11 @@
       ],
       "package": "app.freeshow.remote",
       "allowBackup": false,
-      "softwareKeyboardLayoutMode": "pan",
+      "softwareKeyboardLayoutMode": "resize",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/app-icon.png",
-        "backgroundColor": "#191923"
+        "foregroundImage": "./assets/adaptive-foreground.png",
+        "backgroundImage": "./assets/adaptive-background.png",
+        "monochromeImage": "./assets/adaptive-monochrome.png"
       }
     },
     "plugins": [
@@ -94,9 +101,9 @@
       [
         "@react-native-tvos/config-tv",
         {
-          "androidTVBanner": "./assets/app-icon.png",
+          "androidTVBanner": "./assets/tv-banner.png",
           "removeFlipperOnAndroid": true,
-          "androidTVIcon": "./assets/app-icon.png"
+          "androidTVIcon": "./assets/icon.png"
         }
       ],
       [
@@ -104,6 +111,8 @@
         {
           "android": {
             "minSdkVersion": 24,
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
             "usesCleartextTraffic": true,
             "networkSecurityConfig": "./android/network_security_config.xml",
             "manifestQueries": {
@@ -158,9 +167,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#191923",
-          "image": "./assets/app-icon.png",
-          "imageWidth": 250,
+          "backgroundColor": "#05020d",
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
           "resizeMode": "contain"
         }
       ],
@@ -169,20 +178,13 @@
         {
           "androidIcons": {
             "wifi_shortcut": {
-              "foregroundImage": "./assets/icon-bg.png",
-              "backgroundColor": "#191923"
+              "foregroundImage": "./assets/adaptive-foreground.png",
+              "backgroundColor": "#05020d"
             }
           }
         }
       ],
-      [
-        "@sentry/react-native/expo",
-        {
-          "url": "https://sentry.io/",
-          "project": "freeshow-remote",
-          "organization": "churchapps"
-        }
-      ]
+      "expo-secure-store"
     ],
     "extra": {
       "eas": {

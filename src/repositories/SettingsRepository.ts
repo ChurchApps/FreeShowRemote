@@ -3,44 +3,66 @@ import { ErrorLogger } from '../services/ErrorLogger'
 import { storageRepository } from './AsyncStorageRepository'
 import { IStorageRepository, StorageKeys } from './IStorageRepository'
 
-// Types for settings domain
 export interface AppSettings {
   theme: 'light' | 'dark' | 'auto';
   notifications: boolean;
   autoReconnect: boolean;
   autoLaunchInterface: 'none' | 'remote' | 'stage' | 'control' | 'output' | 'api';
   autoLaunchFullscreen: boolean;
-  connectionTimeout: number; // in seconds
+  connectionTimeout: number;
   keepAwake: boolean;
 }
 
 export interface ConnectionHistory {
-  id: string; // Now just the IP address
-  host: string; // IP address
-  nickname?: string; // User-friendly nickname/display name
-  lastUsed: string; // ISO date string
+  id: string;
+  host: string;
+  nickname?: string;
+  name?: string;
+  lastUsed: string;
   successfulConnections: number;
-  showPorts?: { // Interface port configs stored per IP
+  showPorts?: {
     remote: number;
     stage: number;
     control: number;
     output: number;
-    api: number; // Include API port as well
+    api: number;
   };
 }
 
-/** Repository for managing application settings and user preferences */
 export class SettingsRepository {
   private readonly logContext = 'SettingsRepository';
   private storage: IStorageRepository;
+
+  private cache = new Map<string, Promise<string | undefined>>();
 
   constructor(storage: IStorageRepository = storageRepository) {
     this.storage = storage;
   }
 
+  private async cachedObject<T>(key: string): Promise<T | null> {
+    let entry = this.cache.get(key);
+    if (!entry) {
+      entry = this.storage.getObject<T>(key).then(value => (value == null ? undefined : JSON.stringify(value)));
+      this.cache.set(key, entry);
+      entry.catch(() => this.cache.delete(key));
+    }
+    const raw = await entry;
+    return raw === undefined ? null : (JSON.parse(raw) as T);
+  }
+
+  private async writeObject<T>(key: string, value: T): Promise<void> {
+    this.cache.set(key, Promise.resolve(JSON.stringify(value)));
+    try {
+      await this.storage.setObject(key, value);
+    } catch (error) {
+      this.cache.delete(key);
+      throw error;
+    }
+  }
+
   async getAppSettings(): Promise<AppSettings> {
     try {
-      const settings = await this.storage.getObject<AppSettings>(StorageKeys.APP_SETTINGS);
+      const settings = await this.cachedObject<AppSettings>(StorageKeys.APP_SETTINGS);
       if (!settings) {
         const defaultSettings: AppSettings = {
           theme: 'dark',
@@ -63,7 +85,7 @@ export class SettingsRepository {
 
   async setAppSettings(settings: AppSettings): Promise<void> {
     try {
-      await this.storage.setObject(StorageKeys.APP_SETTINGS, settings);
+      await this.writeObject(StorageKeys.APP_SETTINGS, settings);
       ErrorLogger.debug('App settings updated', this.logContext, { settings });
     } catch (error) {
       ErrorLogger.error('Failed to set app settings', this.logContext, error instanceof Error ? error : new Error(String(error)));
@@ -85,7 +107,7 @@ export class SettingsRepository {
 
   async getConnectionHistory(): Promise<ConnectionHistory[]> {
     try {
-      const history = await this.storage.getObject<ConnectionHistory[]>(StorageKeys.CONNECTION_HISTORY);
+      const history = await this.cachedObject<ConnectionHistory[]>(StorageKeys.CONNECTION_HISTORY);
       return history || [];
     } catch (error) {
       ErrorLogger.error('Failed to get connection history', this.logContext, error instanceof Error ? error : new Error(String(error)));
@@ -95,7 +117,7 @@ export class SettingsRepository {
 
   async setConnectionHistory(history: ConnectionHistory[]): Promise<void> {
     try {
-      await this.storage.setObject(StorageKeys.CONNECTION_HISTORY, history);
+      await this.writeObject(StorageKeys.CONNECTION_HISTORY, history);
       ErrorLogger.debug(`Updated connection history with ${history.length} entries`, this.logContext);
     } catch (error) {
       ErrorLogger.error('Failed to set connection history', this.logContext, error instanceof Error ? error : new Error(String(error)));
@@ -112,8 +134,8 @@ export class SettingsRepository {
     try {
       const history = await this.getConnectionHistory();
       const existingIndex = history.findIndex(item => item.host === host);
+      const learnedName = nickname && nickname !== host ? nickname : undefined;
 
-      // Preserve existing ports if connection already in history; use defaults for new
       const defaultPorts = configService.getDefaultShowPorts();
       let portsToStore;
 
@@ -136,14 +158,14 @@ export class SettingsRepository {
           ...history[existingIndex],
           lastUsed: new Date().toISOString(),
           successfulConnections: history[existingIndex].successfulConnections + 1,
-          nickname: nickname || history[existingIndex].nickname || host,
+          name: learnedName || history[existingIndex].name,
           showPorts: portsToStore,
         };
       } else {
         const newEntry: ConnectionHistory = {
           id: host,
           host,
-          nickname: nickname || host, // Default nickname to hostname/IP
+          name: learnedName,
           lastUsed: new Date().toISOString(),
           successfulConnections: 1,
           showPorts: portsToStore,
@@ -177,13 +199,13 @@ export class SettingsRepository {
       if (existingIndex >= 0) {
         history[existingIndex] = {
           ...history[existingIndex],
-          nickname: nickname.trim() || history[existingIndex].host,
+          nickname: nickname.trim() && nickname.trim() !== history[existingIndex].host ? nickname.trim() : undefined,
         };
 
         await this.setConnectionHistory(history);
         ErrorLogger.info('Updated connection nickname', this.logContext, {
           hostId,
-          nickname: nickname.trim() || history[existingIndex].host
+          nickname: history[existingIndex].nickname
         });
       } else {
         throw new Error(`Connection with ID ${hostId} not found in history`);
@@ -262,6 +284,7 @@ export class SettingsRepository {
 
   async clearAllData(): Promise<void> {
     try {
+      this.cache.clear();
       await this.storage.removeItem(StorageKeys.APP_SETTINGS);
       await this.storage.removeItem(StorageKeys.CONNECTION_HISTORY);
       await this.storage.removeItem(StorageKeys.USER_PREFERENCES);
@@ -273,5 +296,4 @@ export class SettingsRepository {
   }
 }
 
-// Export singleton instance
 export const settingsRepository = new SettingsRepository();

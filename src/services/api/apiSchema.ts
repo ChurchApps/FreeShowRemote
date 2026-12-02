@@ -21,11 +21,8 @@ export interface ApiCategoryDef {
   commands: ApiCommandDef[]
 }
 
-// Directly use the generated actions map from the package
 
-// Auto-generated schema from freeshow-api package
 
-// Helper: convert snake_case to Title Case
 function snakeToTitleCase(str: string): string {
   return str
     .split('_')
@@ -33,7 +30,6 @@ function snakeToTitleCase(str: string): string {
     .join(' ')
 }
 
-// Helper: convert freeshow-api generated param schema to our CommandParam map
 function convertParamsFromGeneratedSchema(actionId: string): Record<string, CommandParam> | undefined {
   const incoming = (generatedActions as any)?.[actionId] as Record<string, string> | null | undefined
   if (!incoming) return undefined
@@ -44,8 +40,7 @@ function convertParamsFromGeneratedSchema(actionId: string): Record<string, Comm
     const isOptional = rawKey.endsWith('?')
     const key = isOptional ? rawKey.slice(0, -1) : rawKey
 
-    // Basic type mapping
-    let type: ParamType = 'any'
+    let type: ParamType
     let enumVals: string[] | undefined
 
     const normalized = String(typeStr)
@@ -53,8 +48,6 @@ function convertParamsFromGeneratedSchema(actionId: string): Record<string, Comm
     else if (normalized === 'number') type = 'number'
     else if (normalized === 'boolean') type = 'boolean'
   else if (/^".+"\s*\|/.test(normalized)) {
-      // Union of string literals -> enum
-      // Example: "text" | "media"
       const matches = normalized.match(/"([^"]+)"/g) || []
       enumVals = matches.map(m => m.replace(/"/g, ''))
       type = enumVals.length > 0 ? 'enum' : 'any'
@@ -73,7 +66,6 @@ function convertParamsFromGeneratedSchema(actionId: string): Record<string, Comm
 }
 
 
-// Helper: get icon for category
 function getCategoryIcon(categoryId: string): string {
   const icons: Record<string, string> = {
     'PROJECT': 'albums-outline',
@@ -95,7 +87,6 @@ function getCategoryIcon(categoryId: string): string {
   return icons[categoryId] || 'ellipsis-horizontal-outline'
 }
 
-// Auto-generate categories from actions
 function generateCategories(): ApiCategoryDef[] {
   const sections: { [key: string]: string } = {
     id_select_project: 'PROJECT',
@@ -121,7 +112,6 @@ function generateCategories(): ApiCategoryDef[] {
   let currentCategory: ApiCategoryDef | null = null
 
   for (const actionId of actionsInOrder) {
-    // Start a new category when we encounter a marker
     if (sections[actionId]) {
       currentCategory = {
         id: sections[actionId],
@@ -132,10 +122,8 @@ function generateCategories(): ApiCategoryDef[] {
       categories.push(currentCategory)
     }
 
-    // If we don't have any category yet, skip until first marker 
     if (!currentCategory) continue
 
-    // Add command to the current category
     currentCategory.commands.push({
       id: actionId,
       label: snakeToTitleCase(actionId),

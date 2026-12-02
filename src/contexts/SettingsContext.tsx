@@ -1,6 +1,5 @@
-// Settings Context - Handles app settings and connection history
 
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import {
   settingsRepository,
   AppSettings,
@@ -46,7 +45,7 @@ const SettingsContext = createContext<SettingsContextType | undefined>(
 
 interface SettingsProviderProps {
   children: ReactNode;
-  autoLoad?: boolean; // Whether to load settings automatically on mount
+  autoLoad?: boolean;
 }
 
 export const SettingsProvider: React.FC<SettingsProviderProps> = ({ 
@@ -69,7 +68,6 @@ export const SettingsProvider: React.FC<SettingsProviderProps> = ({
       setHistory(connectionHistory);
       setError(null);
       
-      // Update quick actions with recent connections
       await quickActionsService.updateRecentConnections(connectionHistory);
       
       ErrorLogger.debug('Settings and history loaded', 'SettingsProvider', {
@@ -118,7 +116,6 @@ export const SettingsProvider: React.FC<SettingsProviderProps> = ({
       const connectionHistory = await settingsRepository.getConnectionHistory();
       setHistory(connectionHistory);
       
-      // Update quick actions with recent connections
       await quickActionsService.updateRecentConnections(connectionHistory);
     } catch (e) {
       const err = e instanceof Error ? e : new Error(String(e));
@@ -153,21 +150,23 @@ export const SettingsProvider: React.FC<SettingsProviderProps> = ({
     setError(null);
   }, []);
 
-
-  const contextValue: SettingsContextType = {
-    settings,
-    history,
-    isLoading,
-    error,
-    actions: {
-      updateSettings,
-      reloadSettings,
-      refreshHistory,
-      removeFromHistory,
-      clearHistory,
-      clearError,
-    },
-  };
+  const contextValue = useMemo<SettingsContextType>(
+    () => ({
+      settings,
+      history,
+      isLoading,
+      error,
+      actions: {
+        updateSettings,
+        reloadSettings,
+        refreshHistory,
+        removeFromHistory,
+        clearHistory,
+        clearError,
+      },
+    }),
+    [settings, history, isLoading, error, updateSettings, reloadSettings, refreshHistory, removeFromHistory, clearHistory, clearError]
+  );
 
   return (
     <SettingsContext.Provider value={contextValue}>

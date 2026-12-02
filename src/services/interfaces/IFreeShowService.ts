@@ -1,6 +1,3 @@
-/**
- * Configuration interface for FreeShow service
- */
 export interface IFreeShowServiceConfig {
   enableHeartbeat: boolean;
   enableAutoReconnect: boolean;
@@ -10,13 +7,10 @@ export interface IFreeShowServiceConfig {
   requestQueueSize: number;
 }
 
-/**
- * Interface for FreeShow service itself
- */
 export interface IFreeShowService {
   connect(host: string, port?: number, nickname?: string): Promise<void>;
   disconnect(): Promise<void>;
-  reconnect(): Promise<void>;
+  reconnect(manual?: boolean): Promise<void>;
 
   isConnected(): boolean;
   getConnectionInfo(): any;

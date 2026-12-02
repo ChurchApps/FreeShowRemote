@@ -43,7 +43,7 @@ module.exports = [
       '@typescript-eslint/no-explicit-any': 'off',
       'no-console': 'off',
       'prefer-const': 'error',
-      'no-undef': 'off', // TypeScript handles this
+      'no-undef': 'off',
       'no-prototype-builtins': 'error',
       'no-dupe-class-members': 'error',
       'react-hooks/exhaustive-deps': 'off',
@@ -59,8 +59,8 @@ module.exports = [
   {
     files: ['**/*.d.ts'],
     rules: {
-      'no-dupe-class-members': 'off', // Allow method overloads in type definitions
-      '@typescript-eslint/no-explicit-any': 'off', // Type definitions often need any
+      'no-dupe-class-members': 'off',
+      '@typescript-eslint/no-explicit-any': 'off',
     },
   },
   {

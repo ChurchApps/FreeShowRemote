@@ -55,3 +55,11 @@ QWEN.md
 
 Notes.md
 .env
+
+# Yarn Plug'n'Play artifacts (installs use node_modules)
+.pnp.*
+.yarn/
+
+# Native module build output
+modules/*/android/build/
+modules/*/android/.gradle/

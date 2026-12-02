@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Avbryt",
-    "confirm": "Bekräfta",
-    "ok": "OK",
-    "save": "Spara",
-    "delete": "Ta bort",
-    "edit": "Redigera",
-    "close": "Stäng",
     "loading": "Laddar...",
     "error": "Fel",
-    "retry": "Försök igen",
     "share": "Dela",
     "disconnect": "Koppla från",
     "connect": "Anslut",
@@ -32,8 +25,6 @@
     "disconnected": "Frånkopplad"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Styr dina presentationer",
     "manualConnection": "Manuell anslutning",
     "connectionDetails": "Anslutningsdetaljer",
     "serverAddress": "Serveradress",
@@ -122,29 +113,8 @@
     "none": "Ingen",
     "noneDescription": "Stanna på anslutningsskärmen"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Inte ansluten till FreeShow",
-    "goToConnect": "Gå till Anslut",
-    "apiNotAvailable": "API-gränssnitt inte tillgängligt",
-    "apiNotAvailableDescription": "API-gränssnittet är inaktiverat i din nuvarande anslutning. För att använda API-funktioner, aktivera API-porten i FreeShow och återanslut.",
-    "reconnectWithApi": "Återanslut med API",
-    "favorites": "Favoriter",
-    "noFavorites": "Inga favoriter än. Tryck på stjärnan på vilket kommando som helst för att lägga till det.",
-    "categories": "Kategorier",
-    "customCommand": "Anpassat kommando",
-    "connectionFailed": "Anslutning misslyckades",
-    "setupFailed": "Installation misslyckades",
-    "commandFailed": "Kommando misslyckades",
-    "fullscreenHint": "Dubbelknacka i vilket hörn som helst för att avsluta helskärm"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Koppla från",
-      "message": "Är du säker på att du vill koppla från FreeShow?"
-    },
     "enableInterface": {
-      "title": "Aktivera gränssnitt",
       "invalidPort": "Ogiltig port",
       "invalidPortMessage": "Ange ett giltigt portnummer mellan 1 och 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Kan inte inaktivera gränssnitt",
       "cannotDisableMessage": "Minst ett gränssnitt måste vara aktiverat. Aktivera ett annat gränssnitt innan du inaktiverar detta."
     },
-    "runCommand": {
-      "title": "Kör kommando",
-      "message": "Är du säker på att du vill köra detta kommando?"
-    },
     "clearHistory": {
       "title": "Rensa historik",
       "message": "Är du säker på att du vill rensa all anslutningshistorik?"
-    },
-    "removeConnection": {
-      "title": "Ta bort anslutning",
-      "message": "Är du säker på att du vill ta bort denna anslutning från historiken?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Kan inte öppna URL i webbläsare",
     "failedToOpenUrl": "Kunde inte öppna URL i webbläsare",
     "failedToEnableInterface": "Kunde inte aktivera gränssnitt. Försök igen.",
-    "failedToDisableInterface": "Kunde inte inaktivera gränssnitt. Försök igen.",
-    "notConnectedToFreeShow": "Inte ansluten till FreeShow",
-    "connectionFailed": "Anslutning misslyckades",
-    "invalidConfiguration": "Ogiltig konfiguration"
-  },
-  "validation": {
-    "invalidHost": "Ange en giltig värdadress",
-    "invalidPortConfig": "Ogiltig portkonfiguration"
+    "failedToDisableInterface": "Kunde inte inaktivera gränssnitt. Försök igen."
   },
   "ports": {
     "remote": "Fjärr",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Anslutningshistorik",
-    "subtitle": "Visa och hantera dina tidigare anslutningar",
-    "noHistory": "Ingen anslutningshistorik än",
-    "noHistoryDescription": "Dina tidigare anslutningar kommer att visas här",
-    "lastUsed": "Senast använd",
-    "remove": "Ta bort",
-    "clear": "Rensa",
-    "clearAll": "Rensa alla"
+    "clear": "Rensa"
   },
   "compactPopup": {
-    "copyUrl": "Kopiera URL",
-    "openInBrowser": "Öppna i webbläsare",
-    "openInterface": "Öppna gränssnitt",
     "enableInterface": "Aktivera gränssnitt",
     "disableInterface": "Inaktivera gränssnitt",
     "interfaceDisabled": "Gränssnitt inaktiverat",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Redigera anslutningsnamn",
-    "label": "Anslutningsnamn",
-    "placeholder": "Ange ett namn för denna anslutning"
   }
 }

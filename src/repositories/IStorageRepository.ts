@@ -22,5 +22,3 @@ export const StorageKeys = {
   CONNECTION_SESSIONS: 'connection_sessions',
   DISCOVERY_CACHE: 'discovery_cache',
 } as const;
-
-export type StorageKey = typeof StorageKeys[keyof typeof StorageKeys];

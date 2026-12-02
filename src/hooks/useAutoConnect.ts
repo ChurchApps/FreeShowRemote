@@ -2,20 +2,21 @@ import { useState, useEffect } from 'react';
 import { settingsRepository } from '../repositories';
 import { ErrorLogger } from '../services/ErrorLogger';
 
-/** Checks if auto-connect should be attempted. */
 export const useAutoConnectExpected = () => {
   const [autoConnectExpected, setAutoConnectExpected] = useState<boolean | null>(null);
 
   useEffect(() => {
     const checkAutoConnectConditions = async () => {
       try {
-        const appSettings = await settingsRepository.getAppSettings();
+        const [appSettings, lastConnection] = await Promise.all([
+          settingsRepository.getAppSettings(),
+          settingsRepository.getLastConnection(),
+        ]);
         if (!appSettings.autoReconnect) {
           setAutoConnectExpected(false);
           return;
         }
 
-        const lastConnection = await settingsRepository.getLastConnection();
         const shouldAutoConnect = !!(lastConnection && lastConnection.host);
         setAutoConnectExpected(shouldAutoConnect);
 
@@ -34,4 +35,17 @@ export const useAutoConnectExpected = () => {
   }, []);
 
   return autoConnectExpected;
+};
+
+export const useIsFirstLaunch = () => {
+  const [firstLaunch, setFirstLaunch] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    settingsRepository
+      .getLastConnection()
+      .then(last => setFirstLaunch(!last?.host))
+      .catch(() => setFirstLaunch(false));
+  }, []);
+
+  return firstLaunch;
 };

@@ -1,10 +1,9 @@
-// Discovery Context - Handles auto-discovery of FreeShow instances
 
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { AppState, AppStateStatus } from 'react-native';
 import { autoDiscoveryService, DiscoveredFreeShowInstance } from '../services/AutoDiscoveryService';
 import { ErrorLogger } from '../services/ErrorLogger';
-import { connectionRepository, settingsRepository } from '../repositories';
+import { connectionRepository } from '../repositories';
 
 export interface DiscoveryState {
   discoveredServices: DiscoveredFreeShowInstance[];
@@ -31,7 +30,7 @@ const DiscoveryContext = createContext<DiscoveryContextType | undefined>(undefin
 
 interface DiscoveryProviderProps {
   children: ReactNode;
-  autoStartDiscovery?: boolean; // Whether to start discovery automatically
+  autoStartDiscovery?: boolean;
 }
 
 export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({ 
@@ -48,7 +47,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
 
   const logContext = 'DiscoveryProvider';
 
-  // Set up discovery event listeners
   useEffect(() => {
     const handleServicesUpdated = (services: DiscoveredFreeShowInstance[]) => {
       setState(prev => ({
@@ -58,7 +56,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
         discoveryError: null,
       }));
 
-      // Cache discovery results
       services.forEach(service => {
         connectionRepository.addDiscoveryResult({
           host: service.host,
@@ -85,10 +82,9 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
         discoveryError: error,
         isDiscovering: false,
       }));
-      ErrorLogger.error('Discovery error', logContext, new Error(error));
+      ErrorLogger.info(`Discovery finished: ${error}`, logContext);
     };
 
-    // Register event listeners using the correct methods
     autoDiscoveryService.onServicesUpdated(handleServicesUpdated);
     autoDiscoveryService.onError(handleDiscoveryError);
 
@@ -98,7 +94,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     };
   }, [logContext]);
 
-  // Load cached discovery results on mount and run auto-discovery if storage is blank and no connection history
   useEffect(() => {
     const loadCachedResults = async () => {
       try {
@@ -108,7 +103,8 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
             host: result.host,
             port: result.port,
             name: result.name,
-            ip: result.metadata?.ip || result.host, // Use IP from metadata or fallback to host
+            ip: result.metadata?.ip || result.host,
+            ips: result.metadata?.ips || [result.metadata?.ip || result.host],
             ports: result.metadata?.ports,
             capabilities: result.metadata?.capabilities,
             apiEnabled: result.metadata?.apiEnabled,
@@ -121,60 +117,25 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
           }));
 
           ErrorLogger.debug(`Loaded ${cachedResults.length} cached discovery results`, logContext);
-        } else {
-          // Discovery cache is blank, check connection history before running auto-discovery
-          const connectionHistory = await settingsRepository.getConnectionHistory();
-          
-          if (connectionHistory.length === 0) {
-            // Both discovery cache and connection history are empty, run auto-discovery scan if available
-            if (autoDiscoveryService.isAvailable() && !autoDiscoveryService.isActive()) {
-              ErrorLogger.info('No cached discovery results and no connection history found, starting auto-discovery scan', logContext);
-              try {
-                autoDiscoveryService.startDiscovery();
-              } catch (error) {
-                ErrorLogger.error('Failed to start discovery on blank storage', logContext, error instanceof Error ? error : new Error(String(error)));
-              }
-            }
-          } else {
-            ErrorLogger.debug(`Skipping auto-discovery: found ${connectionHistory.length} connection history entries`, logContext);
-          }
         }
       } catch (error) {
         ErrorLogger.warn('Failed to load cached discovery results', logContext, error instanceof Error ? error : new Error(String(error)));
-        // If error loading cache, check connection history before trying auto-discovery
-        try {
-          const connectionHistory = await settingsRepository.getConnectionHistory();
-          if (connectionHistory.length === 0 && autoDiscoveryService.isAvailable() && !autoDiscoveryService.isActive()) {
-            ErrorLogger.info('Error loading cached results but no connection history, starting auto-discovery scan', logContext);
-            try {
-              autoDiscoveryService.startDiscovery();
-            } catch (error) {
-              ErrorLogger.error('Failed to start discovery after cache error', logContext, error instanceof Error ? error : new Error(String(error)));
-            }
-          }
-        } catch (historyError) {
-          ErrorLogger.warn('Failed to check connection history after cache error', logContext, historyError instanceof Error ? historyError : new Error(String(historyError)));
-        }
       }
     };
 
     loadCachedResults();
   }, [logContext]);
 
-  // Auto-start discovery if enabled
   useEffect(() => {
     if (autoStartDiscovery && state.isDiscoveryAvailable && !state.isDiscovering) {
       startDiscovery();
     }
   }, [autoStartDiscovery, state.isDiscoveryAvailable, state.isDiscovering]);
 
-  // App state listener to clear discovery results when app goes to background
   useEffect(() => {
     const handleAppStateChange = async (nextAppState: AppStateStatus) => {
-      // Clear discovery results when app goes to background or inactive
       if (nextAppState === 'background' || nextAppState === 'inactive') {
         try {
-          // Clear in-memory discovery results
           setState(prev => ({
             ...prev,
             discoveredServices: [],
@@ -182,10 +143,8 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
             discoveryError: null,
           }));
 
-          // Clear cached discovery results
           await connectionRepository.clearDiscoveryCache();
           
-          // Stop any ongoing discovery
           if (state.isDiscovering) {
             autoDiscoveryService.stopDiscovery();
           }
@@ -216,7 +175,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     }
 
     try {
-      // Mark discovering immediately for snappier UI feedback
       setState(prev => ({ ...prev, isDiscovering: true }));
       autoDiscoveryService.startDiscovery();
     } catch (error) {
@@ -232,7 +190,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     }
 
     try {
-      // Mark not discovering immediately for snappier UI feedback
       setState(prev => ({ ...prev, isDiscovering: false }));
       autoDiscoveryService.stopDiscovery();
     } catch (error) {
@@ -241,7 +198,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
   }, [state.isDiscovering, logContext]);
 
   const refreshDiscovery = useCallback(() => {
-    // Always clear current results first
     setState(prev => ({
       ...prev,
       discoveredServices: [],
@@ -249,11 +205,9 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     }));
 
     try {
-      // Use the service's restart method for more reliable refresh
       autoDiscoveryService.restartDiscovery();
     } catch (error) {
       ErrorLogger.error('Failed to restart discovery', logContext, error instanceof Error ? error : new Error(String(error)));
-      // Fallback to manual restart
       if (state.isDiscovering) {
         stopDiscovery();
         setTimeout(() => {
@@ -274,7 +228,6 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
       discoveryError: null,
     }));
 
-    // Clear cache
     connectionRepository.clearDiscoveryCache().catch(error => {
       ErrorLogger.warn('Failed to clear discovery cache', logContext, error);
     });
@@ -292,18 +245,13 @@ export const DiscoveryProvider: React.FC<DiscoveryProviderProps> = ({
     ErrorLogger.debug('Removed discovered service', logContext, { id });
   }, [logContext]);
 
-  const actions: DiscoveryActions = {
-    startDiscovery,
-    stopDiscovery,
-    refreshDiscovery,
-    clearDiscoveredServices,
-    removeDiscoveredService,
-  };
-
-  const contextValue: DiscoveryContextType = {
-    state,
-    actions,
-  };
+  const contextValue = useMemo<DiscoveryContextType>(
+    () => ({
+      state,
+      actions: { startDiscovery, stopDiscovery, refreshDiscovery, clearDiscoveredServices, removeDiscoveredService },
+    }),
+    [state, startDiscovery, stopDiscovery, refreshDiscovery, clearDiscoveredServices, removeDiscoveredService]
+  );
 
   return (
     <DiscoveryContext.Provider value={contextValue}>
@@ -318,11 +266,6 @@ export const useDiscovery = (): DiscoveryContextType => {
     throw new Error('useDiscovery must be used within a DiscoveryProvider');
   }
   return context;
-};
-
-// Convenience hooks for specific parts of the context
-export const useDiscoveryState = (): DiscoveryState => {
-  return useDiscovery().state;
 };
 
 export const useDiscoveryActions = (): DiscoveryActions => {

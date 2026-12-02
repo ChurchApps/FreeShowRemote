@@ -1,7 +1,12 @@
 import React, { useState } from 'react'
-import { Modal, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { Ionicons } from '@expo/vector-icons'
-import { FreeShowTheme } from '../../theme/FreeShowTheme'
+import { Modal, ScrollView, Text, TextInput, View } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { X } from 'phosphor-react-native'
+import { tokens } from '../../theme/tokens'
+import PillButton from '../PillButton'
+import KeyboardInset from '../KeyboardInset'
+import PressScale from '../PressScale'
+import RunButton from './RunButton'
 import { useFreeShowApi } from '../../hooks/useFreeShowApi'
 import { useApiFavorites } from '../../hooks/useApiFavorites'
 
@@ -11,113 +16,97 @@ interface Props {
   onSaved?: () => void
 }
 
+
 const CustomCommandModal: React.FC<Props> = ({ visible, onClose, onSaved }) => {
-  const { send, isSending, lastResponse, connected } = useFreeShowApi()
+  const { send, lastResponse, connected } = useFreeShowApi()
   const { addFavorite } = useApiFavorites()
   const [text, setText] = useState('')
 
-  const handleRun = () => {
+  const [runError, setRunError] = useState<string | null>(null)
+
+  const fail = (message: string) => {
+    setRunError(message)
+    return false
+  }
+
+  const handleRun = async (): Promise<boolean> => {
     const raw = text.trim()
-    if (!raw) return
-    try {
-      const parsed = JSON.parse(raw)
-      if (parsed && typeof parsed === 'object' && parsed.action) {
-        const { action, ...rest } = parsed
-        send(action, rest)
-      } else {
-        // Not a recognized object; treat as action string
-        send(raw)
-      }
-    } catch {
-      // Not JSON; treat as plain action id
-      send(raw)
+    if (!raw) return fail('Enter an action id or a JSON payload first.')
+    if (!connected) {
+      setRunError('Not connected to FreeShow. Reconnect and try again.')
+      return false
     }
+    let action = raw
+    let rest: Record<string, any> = {}
+    if (raw.startsWith('{')) {
+      try {
+        const parsed = JSON.parse(raw)
+        if (!parsed || typeof parsed !== 'object' || !parsed.action) return fail('The JSON needs an "action" value.')
+        const { action: a, ...others } = parsed
+        action = a
+        rest = others
+      } catch {
+        return fail("That JSON isn't valid. Check the brackets and quotes.")
+      }
+    }
+    setRunError(null)
+    if (await send(action, rest)) return true
+    return fail("Couldn't run this command. Try again.")
   }
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose} presentationStyle="pageSheet">
-      <SafeAreaView style={{ flex: 1, backgroundColor: FreeShowTheme.colors.primary }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: FreeShowTheme.spacing.lg, borderBottomWidth: 1, borderBottomColor: FreeShowTheme.colors.primaryLighter }}>
-          <Text style={{ color: FreeShowTheme.colors.text, fontSize: FreeShowTheme.fontSize.lg, fontWeight: '700' }}>Custom API Command</Text>
-          <TouchableOpacity onPress={onClose}>
-            <Ionicons name="close" size={22} color={FreeShowTheme.colors.text} />
-          </TouchableOpacity>
+      <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.ground }}>
+        <KeyboardInset>
+        <View style={{ flexDirection: 'row', alignItems: 'center', padding: 16 }}>
+          <Text style={{ flex: 1, color: tokens.color.ink, fontSize: 22, fontWeight: 'bold', paddingRight: 12 }}>Custom command</Text>
+          <PressScale onPress={onClose} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tokens.color.surface2, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="button" accessibilityLabel="Close">
+            <X size={22} color={tokens.color.ink} weight="bold" />
+          </PressScale>
         </View>
 
-        <ScrollView style={{ flex: 1, padding: FreeShowTheme.spacing.lg }}>
-          <Text style={{ color: FreeShowTheme.colors.textSecondary, marginBottom: 8 }}>Enter an action id or full JSON payload</Text>
+        <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16 }}>
+          <Text style={{ color: tokens.color.inkDim, fontSize: 15, marginBottom: 8 }}>Enter an action id or a full JSON payload.</Text>
           <TextInput
             value={text}
-            onChangeText={setText}
-            placeholder='e.g. next_slide or {"action":"get_shows"}'
-            placeholderTextColor={FreeShowTheme.colors.textSecondary}
-            multiline
-            style={{
-              minHeight: 120,
-              borderWidth: 1,
-              borderColor: FreeShowTheme.colors.primaryLighter,
-              backgroundColor: FreeShowTheme.colors.primary,
-              borderRadius: FreeShowTheme.borderRadius.md,
-              padding: FreeShowTheme.spacing.md,
-              color: FreeShowTheme.colors.text,
-              fontFamily: 'monospace',
-              fontSize: FreeShowTheme.fontSize.sm,
+            onChangeText={value => {
+              setText(value)
+              if (runError) setRunError(null)
             }}
+            placeholder='e.g. next_slide or {"action":"get_shows"}'
+            placeholderTextColor={tokens.color.inkFaint}
+            multiline
+            style={[{ minHeight: 120, backgroundColor: tokens.color.surface, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 12, color: tokens.color.ink, fontSize: 15, textAlignVertical: 'top', borderWidth: 1, borderColor: runError ? tokens.color.danger : 'transparent'}] as any}
           />
+          {!!runError && <Text style={{ color: tokens.color.danger, fontSize: 14, marginTop: 8 }}>{runError}</Text>}
 
-          <View style={{ height: 12 }} />
-          <View style={{ borderWidth: 1, borderColor: FreeShowTheme.colors.primaryLighter, borderRadius: FreeShowTheme.borderRadius.md, padding: FreeShowTheme.spacing.md, backgroundColor: FreeShowTheme.colors.primaryDarker }}>
-            <Text style={{ color: FreeShowTheme.colors.textSecondary, marginBottom: 8 }}>Last Response</Text>
-            <Text style={{ color: FreeShowTheme.colors.text, fontFamily: 'monospace', fontSize: FreeShowTheme.fontSize.xs }}>
+          <View style={{ marginTop: 16, borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, padding: 16 }}>
+            <Text style={{ color: tokens.color.inkDim, fontSize: 15, fontWeight: 'bold', marginBottom: 8 }}>Last response</Text>
+            <Text style={{ color: tokens.color.ink, fontSize: 13, lineHeight: 18 }}>
               {lastResponse ? (typeof lastResponse === 'string' ? lastResponse : JSON.stringify(lastResponse, null, 2)) : 'No response yet'}
             </Text>
           </View>
         </ScrollView>
 
-        <View style={{ padding: FreeShowTheme.spacing.lg, borderTopWidth: 1, borderTopColor: FreeShowTheme.colors.primaryLighter }}>
-          <View style={{ flexDirection: 'row', gap: FreeShowTheme.spacing.md }}>
-            <TouchableOpacity
-              onPress={async () => {
-                if (text.trim()) {
-                  await addFavorite({ type: 'custom', payload: text.trim() })
-                  onSaved && onSaved()
-                  onClose()
-                }
-              }}
-              disabled={!text.trim()}
-              style={{
-                flex: 1,
-                backgroundColor: !text.trim() ? '#6c757d' : FreeShowTheme.colors.primaryDarker,
-                borderWidth: 1,
-                borderColor: FreeShowTheme.colors.primaryLighter,
-                borderRadius: FreeShowTheme.borderRadius.lg,
-                paddingVertical: FreeShowTheme.spacing.lg,
-                alignItems: 'center',
-              }}
-            >
-              <Text style={{ color: FreeShowTheme.colors.text, fontWeight: '700' }}>Save to Favorites</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={handleRun}
-              disabled={!connected || isSending || !text.trim()}
-              style={{
-                flex: 1,
-                backgroundColor: !connected || !text.trim() ? '#6c757d' : FreeShowTheme.colors.secondary,
-                borderRadius: FreeShowTheme.borderRadius.lg,
-                paddingVertical: FreeShowTheme.spacing.lg,
-                alignItems: 'center',
-              }}
-            >
-              <Text style={{ color: 'white', fontWeight: '700' }}>{isSending ? 'Sending...' : 'Run'}</Text>
-            </TouchableOpacity>
-          </View>
+        <View style={{ flexDirection: 'row', gap: 12, padding: 16 }}>
+          <PillButton
+            row
+            label="Save to favorites"
+            disabled={!text.trim()}
+            onPress={async () => {
+              if (text.trim()) {
+                await addFavorite({ type: 'custom', payload: text.trim() })
+                onSaved && onSaved()
+                onClose()
+              }
+            }}
+          />
+          <RunButton label="Run" onRun={handleRun} />
         </View>
-        
+        </KeyboardInset>
       </SafeAreaView>
     </Modal>
   )
 }
 
 export default CustomCommandModal
-
-

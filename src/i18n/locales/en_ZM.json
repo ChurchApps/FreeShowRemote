@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Cancel",
-    "confirm": "Confirm",
-    "ok": "OK",
-    "save": "Save",
-    "delete": "Delete",
-    "edit": "Edit",
-    "close": "Close",
     "loading": "Loading...",
     "error": "Error",
-    "retry": "Retry",
     "share": "Share",
     "disconnect": "Disconnect",
     "connect": "Connect",
@@ -32,8 +25,6 @@
     "disconnected": "Disconnected"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Control your presentations",
     "manualConnection": "Manual Connection",
     "connectionDetails": "Connection Details",
     "serverAddress": "Server Address",
@@ -122,29 +113,8 @@
     "none": "None",
     "noneDescription": "Stay on Connect screen"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Not connected to FreeShow",
-    "goToConnect": "Go to Connect",
-    "apiNotAvailable": "API Interface Not Available",
-    "apiNotAvailableDescription": "The API interface is disabled in your current connection. To use API features, enable the API port in FreeShow and reconnect.",
-    "reconnectWithApi": "Reconnect with API",
-    "favorites": "Favourites",
-    "noFavorites": "No favourites yet. Tap the star on any command to add it.",
-    "categories": "Categories",
-    "customCommand": "Custom Command",
-    "connectionFailed": "Connection Failed",
-    "setupFailed": "Setup Failed",
-    "commandFailed": "Command Failed",
-    "fullscreenHint": "Double-tap any corner to exit fullscreen"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Disconnect",
-      "message": "Are you sure you want to disconnect from FreeShow?"
-    },
     "enableInterface": {
-      "title": "Enable Interface",
       "invalidPort": "Invalid Port",
       "invalidPortMessage": "Please enter a valid port number between 1 and 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Cannot Disable Interface",
       "cannotDisableMessage": "At least one interface must remain enabled. Please enable another interface before disabling this one."
     },
-    "runCommand": {
-      "title": "Run Command",
-      "message": "Are you sure you want to run this command?"
-    },
     "clearHistory": {
       "title": "Clear History",
       "message": "Are you sure you want to clear all connection history?"
-    },
-    "removeConnection": {
-      "title": "Remove Connection",
-      "message": "Are you sure you want to remove this connection from history?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Cannot open URL in browser",
     "failedToOpenUrl": "Failed to open URL in browser",
     "failedToEnableInterface": "Failed to enable interface. Please try again.",
-    "failedToDisableInterface": "Failed to disable interface. Please try again.",
-    "notConnectedToFreeShow": "Not connected to FreeShow",
-    "connectionFailed": "Connection failed",
-    "invalidConfiguration": "Invalid configuration"
-  },
-  "validation": {
-    "invalidHost": "Please enter a valid host address",
-    "invalidPortConfig": "Invalid port configuration"
+    "failedToDisableInterface": "Failed to disable interface. Please try again."
   },
   "ports": {
     "remote": "Remote",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "Connection History",
-    "subtitle": "View and manage your past connections",
-    "noHistory": "No connection history yet",
-    "noHistoryDescription": "Your past connections will appear here",
-    "lastUsed": "Last used",
-    "remove": "Remove",
-    "clear": "Clear",
-    "clearAll": "Clear All"
+    "clear": "Clear"
   },
   "compactPopup": {
-    "copyUrl": "Copy URL",
-    "openInBrowser": "Open in Browser",
-    "openInterface": "Open Interface",
     "enableInterface": "Enable Interface",
     "disableInterface": "Disable Interface",
     "interfaceDisabled": "Interface Disabled",
     "port": "Port"
-  },
-  "editNickname": {
-    "title": "Edit Connection Name",
-    "label": "Connection Name",
-    "placeholder": "Enter a name for this connection"
   }
 }

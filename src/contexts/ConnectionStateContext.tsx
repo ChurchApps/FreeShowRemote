@@ -1,4 +1,3 @@
-// Connection State Context - Manages connection state and auto-reconnect logic
 
 import React, {
   createContext,
@@ -6,6 +5,7 @@ import React, {
   useState,
   useEffect,
   useCallback,
+  useMemo,
   ReactNode,
   useRef,
 } from 'react';
@@ -16,6 +16,38 @@ import { ErrorLogger } from '../services/ErrorLogger';
 import { settingsRepository } from '../repositories';
 import { configService } from '../config/AppConfig';
 import { InterfacePingService } from '../services/InterfacePingService';
+import { autoDiscoveryService } from '../services/AutoDiscoveryService';
+
+const resolveConnectionName = async (hosts: string[], name?: string): Promise<string> => {
+  const isHost = (v?: string) => !!v && hosts.includes(v);
+  try {
+    const history = await settingsRepository.getConnectionHistory();
+    const entry = history.find(h => hosts.includes(h.host));
+    if (entry?.nickname && !isHost(entry.nickname)) return entry.nickname;
+    if (name && !isHost(name)) return name;
+    if (entry?.name) return entry.name;
+  } catch {
+    if (name && !isHost(name)) return name;
+  }
+  const found = autoDiscoveryService
+    .getDiscoveredServices()
+    .find(d => d.name && (hosts.includes(d.ip) || d.ips.some(i => hosts.includes(i))));
+  return found?.name || '';
+};
+
+const raceCancel = <T,>(promise: Promise<T>, cancelRef: { current: boolean }): Promise<T> =>
+  new Promise<T>((resolve, reject) => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const poll = () => {
+      if (cancelRef.current) reject(new Error('Connection cancelled by user'));
+      else timer = setTimeout(poll, 100);
+    };
+    poll();
+    promise.then(
+      v => { if (timer) clearTimeout(timer); resolve(v); },
+      e => { if (timer) clearTimeout(timer); reject(e); }
+    );
+  });
 
 export interface ConnectionState {
   isConnected: boolean;
@@ -35,7 +67,7 @@ export interface ConnectionState {
   } | null;
   capabilities: string[] | null;
   autoConnectAttempted: boolean;
-  autoLaunchTriggered: boolean; // Track if auto-launch has been triggered this session
+  autoLaunchTriggered: boolean;
 }
 
 export interface ConnectionActions {
@@ -92,7 +124,6 @@ interface ConnectionProviderProps {
   quickActionRef?: React.MutableRefObject<any>;
 }
 
-// Global auto-reconnect flag - prevents multiple simultaneous attempts
 let globalAutoReconnectAttempted = false;
 const resetAutoReconnectFlag = () => {
   globalAutoReconnectAttempted = false;
@@ -121,12 +152,13 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
   });
 
   const navigationRef = useRef<any>(null);
-  const service = injectedService || new FreeShowService();
+  const serviceRef = useRef<IFreeShowService | null>(null);
+  if (!serviceRef.current) serviceRef.current = injectedService || new FreeShowService();
+  const service = serviceRef.current;
   const logContext = 'ConnectionProvider';
   const cancelConnectionRef = useRef(false);
-  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Update navigation ref when navigation prop changes
   useEffect(() => {
     navigationRef.current = navigation;
     ErrorLogger.debug('[ConnectionProvider] Navigation ref updated', 'ConnectionStateContext', {
@@ -134,7 +166,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     });
   }, [navigation]);
 
-  // Update state when service connection changes
   useEffect(() => {
     const handleConnect = (data: any) => {
       setState(prev => ({
@@ -156,8 +187,8 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         isConnected: false,
         connectionStatus: 'disconnected',
         lastActivity: new Date(),
-        autoLaunchTriggered: false, // Reset for next auto-connect session
-        autoConnectAttempted: true, // Mark auto-connect as attempted after disconnect
+        autoLaunchTriggered: false,
+        autoConnectAttempted: true,
       }));
       ErrorLogger.info('Connection lost', logContext, data);
     };
@@ -176,12 +207,10 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       );
     };
 
-    // Listen to service events
     service.on('connect', handleConnect);
     service.on('disconnect', handleDisconnect);
     service.on('error', handleError);
 
-    // Cleanup listeners on unmount
     return () => {
       service.off('connect', handleConnect);
       service.off('disconnect', handleDisconnect);
@@ -189,7 +218,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     };
   }, [service, logContext]);
 
-  // Update activity on any message
   useEffect(() => {
     const updateActivity = () => {
       setState(prev => ({
@@ -198,7 +226,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       }));
     };
 
-    // Listen to any service event to update activity
     const events = ['shows', 'slides', 'outputs', 'ping'];
     events.forEach(event => {
       service.on(event, updateActivity);
@@ -211,12 +238,10 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     };
   }, [service]);
 
-  // Auto-reconnect logic - runs once per app session
   useEffect(() => {
     let isMounted = true;
 
     const attemptAutoReconnect = async () => {
-      // Early exit conditions
       if (globalAutoReconnectAttempted || !isMounted) return;
       globalAutoReconnectAttempted = true;
 
@@ -265,7 +290,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       let validation: any;
       let apiPort: number = configService.getNetworkConfig().defaultPort;
 
-      // Try saved ports first, then fallback to default port discovery
       if (hasSavedPorts) {
         validation = await pingService.validateInterfacePorts(
           lastConnection.host,
@@ -280,11 +304,10 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
           apiPort =
             validation.api > 0 ? validation.api : configService.getNetworkConfig().defaultPort;
         } else {
-          validation = null; // Force fallback to default port discovery
+          validation = null;
         }
       }
 
-      // Fallback: try default port discovery
       if (!hasSavedPorts || !validation) {
         const hostPing = await pingService.pingHost(lastConnection.host);
         if (!hostPing.isReachable) {
@@ -303,11 +326,10 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         validation = { remote: 0, stage: 0, control: 0, output: 0, api: apiPort };
       }
 
-      // Attempt connection with timeout
       const success = await connectWithTimeout(
         lastConnection.host,
         apiPort,
-        lastConnection.nickname,
+        lastConnection.nickname || lastConnection.name,
         isMounted
       );
 
@@ -331,10 +353,9 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       isMounted: boolean
     ): Promise<boolean> => {
       const timeoutMs = configService.getNetworkConfig().autoConnectTimeout;
-      let timeoutHandle: NodeJS.Timeout | null = null;
       let didTimeout = false;
 
-      timeoutHandle = setTimeout(() => {
+      const timeoutHandle = setTimeout(() => {
         didTimeout = true;
         service.disconnect();
         if (isMounted)
@@ -347,10 +368,10 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
 
       try {
         await service.connect(host, port, nickname);
-        if (timeoutHandle) clearTimeout(timeoutHandle);
+        clearTimeout(timeoutHandle);
         return !didTimeout;
       } catch {
-        if (timeoutHandle) clearTimeout(timeoutHandle);
+        clearTimeout(timeoutHandle);
         return false;
       }
     };
@@ -361,11 +382,12 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       validation: any,
       isMounted: boolean
     ) => {
+      const connectionName = await resolveConnectionName([lastConnection.host], lastConnection.nickname || lastConnection.name);
       setState(prev => ({
         ...prev,
         isConnected: true,
         connectionHost: lastConnection.host,
-        connectionName: lastConnection.nickname || lastConnection.host,
+        connectionName,
         connectionStatus: 'connected',
         connectionPort: apiPort,
         currentShowPorts: validation,
@@ -377,7 +399,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         validatedPorts: validation,
       });
 
-      // Update connection ports and ensure it's in history
       await settingsRepository.updateConnectionPorts(lastConnection.host, validation);
       try {
         await settingsRepository.addToConnectionHistory(
@@ -394,7 +415,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         );
       }
 
-      // Trigger auto-launch after connection is established
       setTimeout(() => {
         if (isMounted) {
           triggerAutoLaunch(lastConnection.host, apiPort, undefined, validation);
@@ -402,7 +422,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       }, 500);
     };
 
-    // Start auto-reconnect after a brief delay
     const timeoutId = setTimeout(attemptAutoReconnect, 100);
 
     return () => {
@@ -411,12 +430,9 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     };
   }, []);
 
-  // Auto-launch functionality
-  // Auto-launch functionality
   const triggerAutoLaunch = useCallback(
     async (connectionHost: string, connectionPort: number, nav?: any, showPorts?: any) => {
       try {
-        // Simple logic: only auto-launch if not triggered yet this session
         if (state.autoLaunchTriggered) {
           return;
         }
@@ -428,15 +444,11 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
 
         const appSettings = await settingsRepository.getAppSettings();
 
-        // Auto-launch interface only if conditions are met
         if (appSettings.autoReconnect && appSettings.autoLaunchInterface !== 'none') {
-          // Mark auto-launch as triggered for this session
           setState(prev => ({ ...prev, autoLaunchTriggered: true }));
 
-          // Use provided showPorts or fall back to state
           const currentShowPorts = showPorts || state.currentShowPorts;
 
-          // Check if the selected interface is enabled (port > 0)
           const selectedInterfacePort =
             currentShowPorts?.[appSettings.autoLaunchInterface as keyof typeof currentShowPorts];
           if (!selectedInterfacePort || selectedInterfacePort <= 0) {
@@ -447,26 +459,15 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
             return;
           }
 
-          const defaultPorts = configService.getDefaultShowPorts();
-          const showOptions = [
-            { id: 'remote', port: defaultPorts.remote },
-            { id: 'stage', port: defaultPorts.stage },
-            { id: 'control', port: defaultPorts.control },
-            { id: 'output', port: defaultPorts.output },
-            { id: 'api', port: defaultPorts.api },
-          ];
-
-          const selectedShow = showOptions.find(
-            show => show.id === appSettings.autoLaunchInterface
-          );
-          if (selectedShow) {
+          const showIds = ['remote', 'stage', 'control', 'output', 'api'];
+          if (showIds.includes(appSettings.autoLaunchInterface)) {
             ErrorLogger.info(
               `[AutoLaunch] Launching ${appSettings.autoLaunchInterface} interface`,
               'ConnectionStateContext'
             );
 
             if (appSettings.autoLaunchInterface === 'api') {
-              navToUse.navigate('WebView', {
+              navToUse.navigate('ShowHost', {
                 url: undefined,
                 title: 'API',
                 showId: 'api',
@@ -479,7 +480,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
                 appSettings.autoLaunchInterface.slice(1) +
                 'Show';
 
-              navToUse.navigate('WebView', {
+              navToUse.navigate('ShowHost', {
                 url,
                 title,
                 showId: appSettings.autoLaunchInterface,
@@ -499,13 +500,11 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     [state.autoLaunchTriggered, state.currentShowPorts]
   );
 
-  // App state listener for foreground reconnection
   useEffect(() => {
     let previousAppState = AppState.currentState;
 
     const handleAppStateChange = async (nextAppState: AppStateStatus) => {
-      // If app is coming to foreground, attempt reconnection
-      if (previousAppState.match(/inactive|background/) && nextAppState === 'active') {
+      if (previousAppState?.match(/inactive|background/) && nextAppState === 'active') {
         try {
           const appSettings = await settingsRepository.getAppSettings();
           if (!appSettings.autoReconnect) {
@@ -532,7 +531,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
               await service.connect(
                 state.connectionHost,
                 state.connectionPort || configService.getNetworkConfig().defaultPort,
-                state.connectionName || state.connectionHost
+                state.connectionName || undefined
               );
 
               if (service.isConnected()) {
@@ -546,7 +545,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
                 }));
 
                 setTimeout(() => {
-                  // Don't auto-launch on app foreground reconnect - this is not an initial auto-connect
                   ErrorLogger.debug(
                     '[AppState] Foreground reconnection successful - skipping auto-launch',
                     'ConnectionStateContext'
@@ -595,30 +593,19 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         ...prev,
         connectionStatus: 'connecting',
         lastError: null,
-        autoConnectAttempted: false, // Reset for manual connection
+        autoConnectAttempted: false,
       }));
       cancelConnectionRef.current = false;
       try {
-        const connectPromise = service.connect(host, port, name);
-        await Promise.race([
-          connectPromise,
-          new Promise((_, reject) => {
-            const checkCancel = () => {
-              if (cancelConnectionRef.current) {
-                reject(new Error('Connection cancelled by user'));
-              } else {
-                setTimeout(checkCancel, 100);
-              }
-            };
-            checkCancel();
-          }),
-        ]);
+        const displayName = await resolveConnectionName([host], name);
+        const connectPromise = service.connect(host, port, displayName);
+        await raceCancel(connectPromise, cancelConnectionRef);
         if (service.isConnected()) {
           setState(prev => ({
             ...prev,
             isConnected: true,
             connectionHost: host,
-            connectionName: name || host,
+            connectionName: displayName,
             connectionPort: port || null,
             connectionStatus: 'connected',
             lastError: null,
@@ -672,11 +659,11 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       cancelConnectionRef.current = false;
 
       let lastError: string | null = null;
+      const displayName = await resolveConnectionName(ips, name);
 
       for (let i = 0; i < ips.length; i++) {
         const ip = ips[i];
 
-        // Check if connection was cancelled
         if (cancelConnectionRef.current) {
           setState(prev => ({
             ...prev,
@@ -692,20 +679,8 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         );
 
         try {
-          const connectPromise = service.connect(ip, port, name);
-          await Promise.race([
-            connectPromise,
-            new Promise((_, reject) => {
-              const checkCancel = () => {
-                if (cancelConnectionRef.current) {
-                  reject(new Error('Connection cancelled by user'));
-                } else {
-                  setTimeout(checkCancel, 100);
-                }
-              };
-              checkCancel();
-            }),
-          ]);
+          const connectPromise = service.connect(ip, port, displayName);
+          await raceCancel(connectPromise, cancelConnectionRef);
 
           if (service.isConnected()) {
             ErrorLogger.info(
@@ -716,7 +691,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
               ...prev,
               isConnected: true,
               connectionHost: ip,
-              connectionName: name || ip,
+              connectionName: displayName,
               connectionPort: port || null,
               connectionStatus: 'connected',
               lastError: null,
@@ -740,14 +715,12 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
             'ConnectionStateContext'
           );
 
-          // Continue to next IP unless this is the last one
           if (i < ips.length - 1) {
             continue;
           }
         }
       }
 
-      // All IPs failed
       const finalError = `Failed to connect to any IP address. Last error: ${lastError}`;
       ErrorLogger.error(finalError, 'ConnectionStateContext');
       setState(prev => ({ ...prev, connectionStatus: 'error', lastError: finalError }));
@@ -756,7 +729,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     [service]
   );
 
-  // New method: Connect with validation - validates interfaces before connecting
   const connectWithValidation = useCallback(
     async (
       host: string,
@@ -782,11 +754,9 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
           }
         );
 
-        // Validate interface ports first
         const pingService = new InterfacePingService();
         const validation = await pingService.validateInterfacePorts(host, desiredPorts);
 
-        // Check if any interfaces are reachable
         const reachableInterfaces = Object.values(validation).filter(port => port > 0);
         if (reachableInterfaces.length === 0) {
           const errorMsg = 'No interfaces are reachable. Please check your connection settings.';
@@ -794,7 +764,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
           return { success: false, error: errorMsg };
         }
 
-        // Connect using API port or default
         const apiPort =
           validation.api > 0 ? validation.api : configService.getNetworkConfig().defaultPort;
         const success = await connect(host, apiPort, name);
@@ -802,7 +771,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         if (success) {
           setState(prev => ({ ...prev, currentShowPorts: validation }));
 
-          // Save successful connection to history
           try {
             await settingsRepository.addToConnectionHistory(host, apiPort, name, validation);
             ErrorLogger.info(
@@ -857,7 +825,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     try {
       await service.disconnect();
 
-      // Service will emit 'disconnect' event which will update state
     } catch (error) {
       ErrorLogger.error(
         'Failed to disconnect',
@@ -875,7 +842,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         lastError: null,
       }));
 
-      await service.reconnect();
+      await service.reconnect(true);
       return true;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Reconnection failed';
@@ -913,7 +880,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       output: number;
       api: number;
     }): Promise<void> => {
-      // Validate that at least one interface is enabled
       const enabledInterfaces = Object.values(ports).filter(port => port > 0);
       if (enabledInterfaces.length === 0) {
         ErrorLogger.warn(
@@ -928,19 +894,15 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
         currentShowPorts: ports,
       }));
 
-      // Auto-save connection history when ports change (only if connected)
       if (state.isConnected && state.connectionHost) {
-        // Clear any existing timeout
         if (saveTimeoutRef.current) {
           clearTimeout(saveTimeoutRef.current);
         }
 
-        // Set a new timeout to save after 200ms of inactivity (reduced for better UX)
         saveTimeoutRef.current = setTimeout(async () => {
           try {
             await settingsRepository.updateConnectionPorts(state.connectionHost!, ports);
 
-            // Immediately refresh connection history in the UI
             if (onConnectionHistoryUpdate) {
               await onConnectionHistoryUpdate();
             }
@@ -951,7 +913,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
               error instanceof Error ? error : new Error(String(error))
             );
           }
-        }, 200); // Reduced from 500ms to 200ms for more responsive feel
+        }, 200);
       }
     },
     [state.isConnected, state.connectionHost, logContext, onConnectionHistoryUpdate]
@@ -999,7 +961,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     }));
   }, []);
 
-  // Handle quick action auto-connect
   const quickActionProcessedRef = useRef(false);
 
   useEffect(() => {
@@ -1012,7 +973,6 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       ErrorLogger.info(`[QuickActions] Processing auto-connect to: ${params.host}`, logContext);
 
       try {
-        // Find the connection in history to get ports
         const history = await settingsRepository.getConnectionHistory();
         const connectionData = history.find((item: any) => item.id === params.connectionId);
 
@@ -1027,10 +987,8 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
           return;
         }
 
-        // Get the desired ports from connection history
         const desiredPorts = connectionData.showPorts || configService.getDefaultShowPorts();
 
-        // Use connectWithValidation to ensure the device is reachable and validate ports
         ErrorLogger.info('[QuickActions] Validating connection before connecting', logContext, {
           host: params.host,
           desiredPorts,
@@ -1069,14 +1027,12 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
           autoConnectAttempted: true,
         }));
       } finally {
-        // Clear the quick action reference
         if (quickActionRef) {
           quickActionRef.current = null;
         }
       }
     };
 
-    // Wait a bit for the app to fully initialize before auto-connecting
     const timeout = setTimeout(() => {
       handleQuickActionConnect();
     }, 800);
@@ -1084,30 +1040,44 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
     return () => clearTimeout(timeout);
   }, [quickActionRef, connectWithValidation, logContext]);
 
-  const actions: ConnectionActions = {
-    connect,
-    connectWithMultipleIPs,
-    connectWithValidation,
-    disconnect,
-    reconnect,
-    checkConnection,
-    clearError,
-    updateShowPorts,
-    updateCapabilities,
-    updateConnectionName,
-    cancelConnection,
-    setAutoConnectAttempted,
-    triggerAutoLaunch,
-  };
+  const actions = useMemo<ConnectionActions>(
+    () => ({
+      connect,
+      connectWithMultipleIPs,
+      connectWithValidation,
+      disconnect,
+      reconnect,
+      checkConnection,
+      clearError,
+      updateShowPorts,
+      updateCapabilities,
+      updateConnectionName,
+      cancelConnection,
+      setAutoConnectAttempted,
+      triggerAutoLaunch,
+    }),
+    [
+      connect,
+      connectWithMultipleIPs,
+      connectWithValidation,
+      disconnect,
+      reconnect,
+      checkConnection,
+      clearError,
+      updateShowPorts,
+      updateCapabilities,
+      updateConnectionName,
+      cancelConnection,
+      setAutoConnectAttempted,
+      triggerAutoLaunch,
+    ]
+  );
 
-  const contextValue: ConnectionContextType = {
-    state,
-    actions,
-    service,
-    navigation: navigationRef.current,
-  };
+  const contextValue = useMemo<ConnectionContextType>(
+    () => ({ state, actions, service, navigation: navigationRef.current }),
+    [state, actions, service]
+  );
 
-  // Cleanup timeout on unmount
   useEffect(() => {
     return () => {
       if (saveTimeoutRef.current) {
@@ -1125,17 +1095,4 @@ export const useConnection = (): ConnectionContextType => {
     throw new Error('useConnection must be used within a ConnectionProvider');
   }
   return context;
-};
-
-// Convenience hooks for specific parts of the context
-export const useConnectionState = (): ConnectionState => {
-  return useConnection().state;
-};
-
-export const useConnectionActions = (): ConnectionActions => {
-  return useConnection().actions;
-};
-
-export const useFreeShowService = (): IFreeShowService => {
-  return useConnection().service;
 };

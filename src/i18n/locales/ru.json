@@ -1,15 +1,8 @@
 {
   "common": {
     "cancel": "Отмена",
-    "confirm": "Подтвердить",
-    "ok": "ОК",
-    "save": "Сохранить",
-    "delete": "Удалить",
-    "edit": "Редактировать",
-    "close": "Закрыть",
     "loading": "Загрузка...",
     "error": "Ошибка",
-    "retry": "Повторить",
     "share": "Поделиться",
     "disconnect": "Отключиться",
     "connect": "Подключиться",
@@ -32,8 +25,6 @@
     "disconnected": "Отключено"
   },
   "connectScreen": {
-    "title": "FreeShow Remote",
-    "subtitle": "Управляйте своими презентациями",
     "manualConnection": "Ручное подключение",
     "connectionDetails": "Детали подключения",
     "serverAddress": "Адрес сервера",
@@ -122,29 +113,8 @@
     "none": "Нет",
     "noneDescription": "Оставаться на экране подключения"
   },
-  "apiScreen": {
-    "title": "FreeShow Remote",
-    "notConnected": "Не подключено к FreeShow",
-    "goToConnect": "Перейти к подключению",
-    "apiNotAvailable": "Интерфейс API недоступен",
-    "apiNotAvailableDescription": "Интерфейс API отключён в вашем текущем подключении. Чтобы использовать функции API, включите порт API в FreeShow и переподключитесь.",
-    "reconnectWithApi": "Переподключиться с API",
-    "favorites": "Избранное",
-    "noFavorites": "Пока нет избранного. Нажмите на звёздочку у любой команды, чтобы добавить её.",
-    "categories": "Категории",
-    "customCommand": "Пользовательская команда",
-    "connectionFailed": "Ошибка подключения",
-    "setupFailed": "Ошибка настройки",
-    "commandFailed": "Ошибка выполнения команды",
-    "fullscreenHint": "Дважды коснитесь любого угла для выхода из полноэкранного режима"
-  },
   "modals": {
-    "disconnect": {
-      "title": "Отключиться",
-      "message": "Вы уверены, что хотите отключиться от FreeShow?"
-    },
     "enableInterface": {
-      "title": "Включить интерфейс",
       "invalidPort": "Недопустимый порт",
       "invalidPortMessage": "Пожалуйста, введите допустимый номер порта от 1 до 65535"
     },
@@ -152,17 +122,9 @@
       "cannotDisable": "Невозможно отключить интерфейс",
       "cannotDisableMessage": "Хотя бы один интерфейс должен оставаться включённым. Пожалуйста, включите другой интерфейс перед отключением этого."
     },
-    "runCommand": {
-      "title": "Выполнить команду",
-      "message": "Вы уверены, что хотите выполнить эту команду?"
-    },
     "clearHistory": {
       "title": "Очистить историю",
       "message": "Вы уверены, что хотите очистить всю историю подключений?"
-    },
-    "removeConnection": {
-      "title": "Удалить подключение",
-      "message": "Вы уверены, что хотите удалить это подключение из истории?"
     }
   },
   "errors": {
@@ -171,14 +133,7 @@
     "cannotOpenUrl": "Невозможно открыть URL в браузере",
     "failedToOpenUrl": "Не удалось открыть URL в браузере",
     "failedToEnableInterface": "Не удалось включить интерфейс. Пожалуйста, попробуйте снова.",
-    "failedToDisableInterface": "Не удалось отключить интерфейс. Пожалуйста, попробуйте снова.",
-    "notConnectedToFreeShow": "Не подключено к FreeShow",
-    "connectionFailed": "Ошибка подключения",
-    "invalidConfiguration": "Недопустимая конфигурация"
-  },
-  "validation": {
-    "invalidHost": "Пожалуйста, введите допустимый адрес хоста",
-    "invalidPortConfig": "Недопустимая конфигурация порта"
+    "failedToDisableInterface": "Не удалось отключить интерфейс. Пожалуйста, попробуйте снова."
   },
   "ports": {
     "remote": "Удалённый",
@@ -188,27 +143,12 @@
     "api": "API"
   },
   "connectionHistory": {
-    "title": "История подключений",
-    "subtitle": "Просмотр и управление прошлыми подключениями",
-    "noHistory": "История подключений пока пуста",
-    "noHistoryDescription": "Ваши прошлые подключения появятся здесь",
-    "lastUsed": "Последнее использование",
-    "remove": "Удалить",
-    "clear": "Очистить",
-    "clearAll": "Очистить все"
+    "clear": "Очистить"
   },
   "compactPopup": {
-    "copyUrl": "Скопировать URL",
-    "openInBrowser": "Открыть в браузере",
-    "openInterface": "Открыть интерфейс",
     "enableInterface": "Включить интерфейс",
     "disableInterface": "Отключить интерфейс",
     "interfaceDisabled": "Интерфейс отключён",
     "port": "Порт"
-  },
-  "editNickname": {
-    "title": "Изменить название подключения",
-    "label": "Название подключения",
-    "placeholder": "Введите название для этого подключения"
   }
 }
