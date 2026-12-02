@@ -10,6 +10,7 @@ import { useConnection } from '../contexts';
 import { useFreeShowApiSettings } from '../hooks/useFreeShowApi';
 import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
+import { useKeyboardInset } from './KeyboardInset';
 import PillButton from './PillButton';
 import PressScale from './PressScale';
 import SheetModal from './SheetModal';
@@ -33,6 +34,7 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
   const show = requested ?? lastShow.current;
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const keyboard = useKeyboardInset();
   const { state, actions } = useConnection();
   const { hasSavedPassword, forgetPassword, savePassword } = useFreeShowApiSettings();
   const [passwordDraft, setPasswordDraft] = useState('');
@@ -47,7 +49,6 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
   const defaultPort = String(defaults[id] ?? '');
   const [draft, setDraft] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [keyboard, setKeyboard] = useState(0);
 
   useEffect(() => {
     if (show) {
@@ -58,15 +59,6 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
     }
     // Reset only when a different interface is opened.
   }, [show?.id]);
-
-  useEffect(() => {
-    const showSub = Keyboard.addListener('keyboardDidShow', e => setKeyboard(e.endCoordinates.height));
-    const hideSub = Keyboard.addListener('keyboardDidHide', () => setKeyboard(0));
-    return () => {
-      showSub.remove();
-      hideSub.remove();
-    };
-  }, []);
 
   if (!show) return null;
   const open = !!requested;

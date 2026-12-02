@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, StyleSheet, Modal } from 'react-native';
 import { tokens } from '../theme/tokens';
 import { DialogCard } from './ConfirmationModal';
+import KeyboardInset from './KeyboardInset';
 import PillButton from './PillButton';
 import { ConnectionHistory, settingsRepository } from '../repositories';
 import { ErrorLogger } from '../services/ErrorLogger';
@@ -60,7 +61,7 @@ const EditNicknameModal: React.FC<EditNicknameModalProps> = ({
       animationType="fade"
       onRequestClose={handleCancel}
     >
-      <View style={styles.overlay}>
+      <KeyboardInset style={styles.overlay}>
         <DialogCard>
           <Text style={styles.title} accessibilityRole="header">Edit Connection Name</Text>
           <Text style={styles.label}>Connection: {connection?.host}</Text>
@@ -79,7 +80,7 @@ const EditNicknameModal: React.FC<EditNicknameModalProps> = ({
             <PillButton row label={isSaving ? 'Saving' : 'Save'} onPress={handleSave} kind="primary" disabled={isSaving} />
           </View>
         </DialogCard>
-      </View>
+      </KeyboardInset>
     </Modal>
   );
 };

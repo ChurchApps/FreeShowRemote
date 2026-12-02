@@ -34,6 +34,7 @@ import { getDeviceType, isPhoneLayout } from "./src/utils/navigationUtils"
 const Tab = createBottomTabNavigator();
 import * as Sentry from '@sentry/react-native';
 import { motion } from './src/theme/motion';
+import KeyboardInset from './src/components/KeyboardInset';
 
 Sentry.init({
   dsn: 'https://7013ba6a75324fd1201daf8817b11394@o4510432524107776.ingest.us.sentry.io/4510446363607040',
@@ -459,6 +460,7 @@ export default Sentry.wrap(function App() {
     >
       <SafeAreaProvider>
         <AppContextProvider navigation={navigationRef} quickActionRef={quickActionRef}>
+          <KeyboardInset>
           <NavigationContainer ref={navigationRef} theme={FreeShowNavigationTheme}>
             <Stack.Navigator
               detachInactiveScreens={false}
@@ -505,6 +507,7 @@ export default Sentry.wrap(function App() {
             </Stack.Navigator>
             <StatusBar style="light" />
           </NavigationContainer>
+          </KeyboardInset>
         </AppContextProvider>
       </SafeAreaProvider>
     </ErrorBoundary>

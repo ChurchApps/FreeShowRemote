@@ -95,10 +95,12 @@ const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt
   return (
     <View style={styles.fill}>
       {visited.map(pageUrl => (
+        // The WebView sits in its own absolute-fill holder: sizing the WebView itself with absolute offsets
+        // makes it come out at half the height on Android.
+        <View key={`${pageUrl}-${pageUrl === url ? attempt : 0}`} style={[styles.holder, pageUrl !== url && styles.webViewHidden]}>
         <WebView
-          key={`${pageUrl}-${pageUrl === url ? attempt : 0}`}
           source={{ uri: pageUrl }}
-          style={[styles.webView, pageUrl !== url && styles.webViewHidden]}
+          style={styles.webView}
           onLoadProgress={e => {
             if (pageUrl === url) progressRef.current = e.nativeEvent.progress
             if (e.nativeEvent.progress >= 0.9) handleReady(pageUrl)
@@ -130,6 +132,7 @@ const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt
           mixedContentMode="always"
           allowsFullscreenVideo={true}
         />
+        </View>
       ))}
 
       {coverMounted && status !== 'error' && (
@@ -158,7 +161,8 @@ const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt
 
 const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: tokens.color.ground },
-  webView: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: tokens.color.ground },
+  holder: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  webView: { flex: 1, backgroundColor: tokens.color.ground },
   webViewHidden: { opacity: 0, zIndex: -1 },
   cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', padding: 32, backgroundColor: tokens.color.ground, zIndex: 1 },
   logo: { width: 72, height: 72, marginBottom: 16 },

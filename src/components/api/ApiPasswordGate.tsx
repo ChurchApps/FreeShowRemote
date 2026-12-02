@@ -1,6 +1,6 @@
 import { Eye, EyeSlash, LockKey } from 'phosphor-react-native';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { tokens } from '../../theme/tokens';
 import PillButton from '../PillButton';
 
@@ -20,7 +20,7 @@ const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerNam
   const submit = () => ready && onSubmit(value, true);
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 24 }}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 16 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
       <View style={{ alignItems: 'center', gap: 12 }}>
         <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: tokens.color.surface2, alignItems: 'center', justifyContent: 'center' }}>
           <LockKey size={32} color={tokens.color.inkDim} weight="duotone" />
@@ -74,7 +74,7 @@ const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerNam
           <PillButton label="Unlock" onPress={submit} kind="primary" disabled={!ready} />
         </View>
       </View>
-    </KeyboardAvoidingView>
+    </ScrollView>
   );
 };
 

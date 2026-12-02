@@ -6,6 +6,7 @@ import { X } from 'phosphor-react-native'
 import { tokens } from '../../theme/tokens'
 import CommandForm from './CommandForm'
 import PillButton from '../PillButton'
+import KeyboardInset from '../KeyboardInset'
 import PressScale from '../PressScale'
 import RunButton from './RunButton'
 import { ApiCommandDef } from '../../services/api/apiSchema'
@@ -59,6 +60,7 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose} presentationStyle="pageSheet">
       <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.ground }}>
+        <KeyboardInset>
         <View style={{ flexDirection: 'row', alignItems: 'center', padding: 16 }}>
           <Text style={{ flex: 1, color: tokens.color.ink, fontSize: 22, fontWeight: 'bold', paddingRight: 12 }}>{describeCommand(command).label}</Text>
           <PressScale onPress={onClose} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tokens.color.surface2, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="button" accessibilityLabel="Close">
@@ -112,6 +114,7 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
           />
           <RunButton label="Run" onRun={handleRun} />
         </View>
+        </KeyboardInset>
       </SafeAreaView>
       {copied && (
         <View style={{ position: 'absolute', top: 80, left: 0, right: 0, alignItems: 'center' }}>
