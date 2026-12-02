@@ -5,6 +5,7 @@ import { ConnectionProvider } from './ConnectionStateContext';
 import { DiscoveryProvider } from './DiscoveryContext';
 import { SettingsProvider, useSettings } from './SettingsContext';
 import { ApiFavoritesProvider } from './ApiFavoritesContext';
+import { FreeShowApiProvider } from './FreeShowApiContext';
 
 
 // Inner component that has access to the settings context
@@ -22,7 +23,7 @@ const ConnectionProviderWithSettings: React.FC<{
       quickActionRef={quickActionRef}
     >
       <DiscoveryProvider autoStartDiscovery={false}>
-        {children}
+        <FreeShowApiProvider>{children}</FreeShowApiProvider>
       </DiscoveryProvider>
     </ConnectionProvider>
   );
@@ -48,4 +49,5 @@ export const AppContextProvider: React.FC<{
 export * from './ConnectionStateContext';
 export * from './DiscoveryContext';
 export * from './SettingsContext';
+export * from './FreeShowApiContext';
 

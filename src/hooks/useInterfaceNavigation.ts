@@ -57,7 +57,7 @@ export const useInterfaceNavigation = (
   const navigateToApi = (show: ShowOption): NavigationResult => {
     try {
       if (validateNavigation()) {
-        navigation.navigate('WebView', {
+        navigation.navigate('ShowHost', {
           url: undefined,
           title: show.title || 'API',
           showId: 'api',
@@ -82,7 +82,7 @@ export const useInterfaceNavigation = (
       const url = `http://${connectionHost}:${show.port}`;
 
       if (validateNavigation()) {
-        navigation.navigate('WebView', {
+        navigation.navigate('ShowHost', {
           url,
           title: show.title,
           showId: show.id,

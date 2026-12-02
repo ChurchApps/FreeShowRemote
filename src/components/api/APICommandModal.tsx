@@ -9,6 +9,7 @@ import PillButton from '../PillButton'
 import PressScale from '../PressScale'
 import RunButton from './RunButton'
 import { ApiCommandDef } from '../../services/api/apiSchema'
+import { describeCommand } from '../../services/api/apiPresentation'
 import { useFreeShowApi } from '../../hooks/useFreeShowApi'
 import { useApiFavorites } from '../../hooks/useApiFavorites'
 
@@ -20,7 +21,7 @@ interface Props {
 }
 
 const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }) => {
-  const { send, isSending, lastResponse, connected } = useFreeShowApi()
+  const { send, lastResponse, connected } = useFreeShowApi()
   const { addFavorite } = useApiFavorites()
   const [values, setValues] = useState<Record<string, any>>({})
   const [copied, setCopied] = useState(false)
@@ -41,15 +42,11 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
       setRunError('Not connected to FreeShow. Reconnect and try again.')
       return false
     }
-    try {
-      setInvalidKeys([])
-      setRunError(null)
-      await send(command.id, values)
-      return true
-    } catch {
-      setRunError("Couldn't run this command. Try again.")
-      return false
-    }
+    setInvalidKeys([])
+    setRunError(null)
+    if (await send(command.id, values)) return true
+    setRunError("Couldn't run this command. Try again.")
+    return false
   }
 
   const canRun = useMemo(() => {
@@ -63,7 +60,7 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
     <Modal visible={visible} animationType="slide" onRequestClose={onClose} presentationStyle="pageSheet">
       <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.ground }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', padding: 16 }}>
-          <Text style={{ flex: 1, color: tokens.color.ink, fontSize: 22, fontWeight: 'bold', paddingRight: 12 }}>{command.label}</Text>
+          <Text style={{ flex: 1, color: tokens.color.ink, fontSize: 22, fontWeight: 'bold', paddingRight: 12 }}>{describeCommand(command).label}</Text>
           <PressScale onPress={onClose} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tokens.color.surface2, alignItems: 'center', justifyContent: 'center' }} accessibilityRole="button" accessibilityLabel="Close">
             <X size={22} color={tokens.color.ink} weight="bold" />
           </PressScale>
@@ -113,7 +110,7 @@ const APICommandModal: React.FC<Props> = ({ visible, onClose, command, onSaved }
               onClose()
             }}
           />
-          <RunButton label="Run" onRun={handleRun} disabled={isSending} />
+          <RunButton label="Run" onRun={handleRun} />
         </View>
       </SafeAreaView>
       {copied && (

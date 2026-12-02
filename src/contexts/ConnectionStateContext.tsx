@@ -493,7 +493,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
             );
 
             if (appSettings.autoLaunchInterface === 'api') {
-              navToUse.navigate('WebView', {
+              navToUse.navigate('ShowHost', {
                 url: undefined,
                 title: 'API',
                 showId: 'api',
@@ -506,7 +506,7 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
                 appSettings.autoLaunchInterface.slice(1) +
                 'Show';
 
-              navToUse.navigate('WebView', {
+              navToUse.navigate('ShowHost', {
                 url,
                 title,
                 showId: appSettings.autoLaunchInterface,

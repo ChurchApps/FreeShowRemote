@@ -17,7 +17,7 @@ interface Props {
 
 
 const CustomCommandModal: React.FC<Props> = ({ visible, onClose, onSaved }) => {
-  const { send, isSending, lastResponse, connected } = useFreeShowApi()
+  const { send, lastResponse, connected } = useFreeShowApi()
   const { addFavorite } = useApiFavorites()
   const [text, setText] = useState('')
 
@@ -48,14 +48,9 @@ const CustomCommandModal: React.FC<Props> = ({ visible, onClose, onSaved }) => {
         return fail("That JSON isn't valid. Check the brackets and quotes.")
       }
     }
-    try {
-      setRunError(null)
-      await send(action, rest)
-      return true
-    } catch {
-      setRunError("Couldn't run this command. Try again.")
-      return false
-    }
+    setRunError(null)
+    if (await send(action, rest)) return true
+    return fail("Couldn't run this command. Try again.")
   }
 
   return (
@@ -104,7 +99,7 @@ const CustomCommandModal: React.FC<Props> = ({ visible, onClose, onSaved }) => {
               }
             }}
           />
-          <RunButton label="Run" onRun={handleRun} disabled={isSending} />
+          <RunButton label="Run" onRun={handleRun} />
         </View>
       </SafeAreaView>
     </Modal>

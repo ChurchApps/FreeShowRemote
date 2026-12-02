@@ -8,15 +8,14 @@ import { StatusBar } from 'expo-status-bar'
 import * as SplashScreen from 'expo-splash-screen'
 import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Easing, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
-import APIScreen from './src/screens/APIScreen'
 import APICategoryScreen from './src/screens/APICategoryScreen'
 import ConnectScreen from './src/screens/ConnectScreen'
 import InterfaceScreen from './src/screens/InterfaceScreen'
-import WebViewScreen from './src/screens/WebViewScreen'
+import InterfaceHostScreen from './src/screens/InterfaceHostScreen'
 
 import * as QuickActions from 'expo-quick-actions'
 import { ErrorBoundary } from './src/components/ErrorBoundary'
@@ -160,7 +159,7 @@ const TabPanes = ({ currentRoute, navigation }: { currentRoute: string; navigati
 };
 
 const SIDEBAR_ROUTES = ['Interface', 'Connect', 'Settings'];
-const EXTERNAL_ROUTES = ['WebView', 'APIScreen', 'ConnectionHistory', 'Main'];
+const EXTERNAL_ROUTES = ['ShowHost', 'ConnectionHistory', 'Main'];
 
 function WideLayout() {
   const autoConnectExpected = useAutoConnectExpected();
@@ -471,22 +470,12 @@ export default Sentry.wrap(function App() {
             >
               <Stack.Screen name="Main" component={MainLayout} />
               <Stack.Screen
-                name="WebView"
+                name="ShowHost"
                 options={slideFromBottom}
               >
                 {(props) => (
-                  <ErrorBoundary onError={(error, errorInfo) => ErrorLogger.error('WebViewScreen Error', 'App', error, { errorInfo })}>
-                    <WebViewScreen {...props} />
-                  </ErrorBoundary>
-                )}
-              </Stack.Screen>
-              <Stack.Screen
-                name="APIScreen"
-                options={slideFromBottom}
-              >
-                {(props) => (
-                  <ErrorBoundary onError={(error, errorInfo) => ErrorLogger.error('APIScreen Error', 'App', error, { errorInfo })}>
-                    <APIScreen {...props} />
+                  <ErrorBoundary onError={(error, errorInfo) => ErrorLogger.error('InterfaceHostScreen Error', 'App', error, { errorInfo })}>
+                    <InterfaceHostScreen {...props} />
                   </ErrorBoundary>
                 )}
               </Stack.Screen>

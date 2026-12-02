@@ -3,6 +3,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { CaretLeft } from 'phosphor-react-native'
 import { tokens } from '../theme/tokens'
+import ErrorModal from '../components/ErrorModal'
 import PressScale from '../components/PressScale'
 import ScreenTitle from '../components/ScreenTitle'
 import TVFocusable from '../components/TVFocusable'
@@ -26,11 +27,23 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
   const { scale, tv, padH, padTop } = isPhoneLayout() ? { scale: 1, tv: false, padH: 16, padTop: topInset + 12 } : getWideLayout()
   const { favorites, toggleActionId } = useApiFavorites()
   const { send } = useFreeShowApi()
+  const [notice, setNotice] = useState<string | null>(null)
   const [activeCommandId, setActiveCommandId] = useState<string | null>(null)
   const [confirmCommandId, setConfirmCommandId] = useState<string | null>(null)
   const [doneId, setDoneId] = useState<string | null>(null)
   const doneTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   React.useEffect(() => () => { if (doneTimer.current) clearTimeout(doneTimer.current) }, [])
+
+  /** Sends the command and shows a check on its row; says so when the API isn't ready. */
+  const runNow = async (id: string) => {
+    if (await send(id)) {
+      setDoneId(id)
+      if (doneTimer.current) clearTimeout(doneTimer.current)
+      doneTimer.current = setTimeout(() => setDoneId(null), 900)
+    } else {
+      setNotice('Not connected to the FreeShow API.')
+    }
+  }
 
   const category: ApiCategoryDef | undefined = useMemo(() => {
     const id = categoryId || apiCategories[0]?.id
@@ -110,10 +123,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
                       setConfirmCommandId(id)
                     } else {
                       // Everyday commands just run; a check confirms the tap landed.
-                      send(id)
-                      setDoneId(id)
-                      if (doneTimer.current) clearTimeout(doneTimer.current)
-                      doneTimer.current = setTimeout(() => setDoneId(null), 900)
+                      runNow(id)
                     }
                   }}
                 />
@@ -146,14 +156,12 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
         onConfirm={async () => {
           if (confirmCommandId) {
             const id = confirmCommandId
-            await send(id)
+            await runNow(id)
             setConfirmCommandId(null)
-            setDoneId(id)
-            if (doneTimer.current) clearTimeout(doneTimer.current)
-            doneTimer.current = setTimeout(() => setDoneId(null), 900)
           }
         }}
       />
+      <ErrorModal visible={!!notice} title="Can't run that" message={notice ?? ''} onClose={() => setNotice(null)} />
     </SafeAreaView>
   )
 }
