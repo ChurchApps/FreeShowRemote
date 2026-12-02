@@ -30,16 +30,9 @@ import { tokens } from './src/theme/tokens'
 import { TabVisibleProvider } from './src/utils/tabVisibility'
 import { getDeviceType, isPhoneLayout } from "./src/utils/navigationUtils"
 
-import * as Sentry from '@sentry/react-native';
 import { motion } from './src/theme/motion';
 import KeyboardInset from './src/components/KeyboardInset';
 
-Sentry.init({
-  dsn: 'https://7013ba6a75324fd1201daf8817b11394@o4510432524107776.ingest.us.sentry.io/4510446363607040',
-  sendDefaultPii: true,
-  enableLogs: true,
-
-});
 const Stack = createStackNavigator();
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined)
@@ -370,7 +363,7 @@ const FreeShowNavigationTheme = {
   },
 };
 
-export default Sentry.wrap(function App() {
+export default function App() {
 
   useEffect(() => {
     const checkForUpdates = async () => {
@@ -484,4 +477,4 @@ export default Sentry.wrap(function App() {
       </SafeAreaProvider>
     </ErrorBoundary>
   );
-});
+}

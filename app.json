@@ -184,14 +184,6 @@
           }
         }
       ],
-      [
-        "@sentry/react-native/expo",
-        {
-          "url": "https://sentry.io/",
-          "project": "freeshow-remote",
-          "organization": "churchapps"
-        }
-      ],
       "expo-secure-store"
     ],
     "extra": {
