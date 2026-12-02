@@ -297,12 +297,12 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
   return (
     <SafeAreaView style={styles.container} edges={['left', 'right']}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: padH, paddingTop: padTop, paddingBottom: padBottom, flexGrow: 1 }} showsVerticalScrollIndicator={false}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: tv ? 12 : px(18) }}>
           <IconButton onPress={() => navigation.goBack()} label="Back" tv={tv} scale={scale}>
             <CaretLeft size={px(22)} color={tokens.color.ink} weight="bold" />
           </IconButton>
           <View style={{ flex: 1 }}>
-            <ScreenTitle title="Saved computers" scale={scale} tv={tv} />
+            <ScreenTitle title="Saved computers" scale={scale} tv={tv} inline />
           </View>
         </View>
 

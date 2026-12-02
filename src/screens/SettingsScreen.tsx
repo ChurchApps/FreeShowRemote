@@ -3,10 +3,11 @@ import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { CaretRight, Check } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Platform, ScrollView, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import ConfirmationModal from '../components/ConfirmationModal';
 import PillButton from '../components/PillButton';
+import SheetModal from '../components/SheetModal';
 import PressScale from '../components/PressScale';
 import TVFocusable from '../components/TVFocusable';
 import { configService } from '../config/AppConfig';
@@ -388,16 +389,17 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
         ? renderContent({ scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 28, padBottom: 120 })
         : renderContent(getWideLayout())}
 
-      <Modal visible={showLaunchPicker} transparent={true} animationType="fade" onRequestClose={() => setShowLaunchPicker(false)}>
-        <View style={[styles.modalOverlay, isPhone ? styles.modalOverlayPhone : styles.modalOverlayCentered]}>
-          <View
-            style={[
-              styles.modalContent,
-              isPhone
-                ? { borderTopLeftRadius: tokens.radius.panel, borderTopRightRadius: tokens.radius.panel }
-                : { borderRadius: tokens.radius.panel, maxWidth: isTV ? 820 : 560 },
-            ]}
-          >
+      <SheetModal
+        visible={showLaunchPicker}
+        onClose={() => setShowLaunchPicker(false)}
+        placement={isPhone ? 'bottom' : 'center'}
+        style={[
+          styles.modalContent,
+          isPhone
+            ? { borderTopLeftRadius: tokens.radius.panel, borderTopRightRadius: tokens.radius.panel }
+            : { borderRadius: tokens.radius.panel, maxWidth: isTV ? 820 : 560 },
+        ]}
+      >
             <Text style={[styles.modalTitle, isTV && { fontSize: 30 }]}>{t('settingsScreen.autoLaunchInterface')}</Text>
 
             <ScrollView style={styles.modalList} showsVerticalScrollIndicator={false}>
@@ -444,9 +446,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
             <View style={styles.modalClose}>
               <PillButton label={t('common.cancel')} onPress={() => setShowLaunchPicker(false)} />
             </View>
-          </View>
-        </View>
-      </Modal>
+      </SheetModal>
 
       <ConfirmationModal
         visible={showClearHistoryConfirm}

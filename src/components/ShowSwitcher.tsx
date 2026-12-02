@@ -134,11 +134,11 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
                 const rowContent = (
                   <>
                     <InterfaceTile id={show.id} size={36} />
-                    <View style={styles.rowText}>
-                      <Text style={styles.rowTitle}>{show.title}</Text>
-                      {!!show.description && <Text style={styles.rowDesc}>{show.description}</Text>}
-                    </View>
-                    {active && <Check size={20} weight="bold" color={tokens.color.ink} />}
+                    <Text style={styles.rowTitle} numberOfLines={1}>
+                      {show.title}
+                    </Text>
+                    {/* The tick has a reserved slot, so the active row is exactly as tall and as wide as the rest. */}
+                    <View style={styles.rowCheck}>{active && <Check size={20} weight="bold" color={tokens.color.ink} />}</View>
                   </>
                 );
                 return isTV ? (
@@ -208,15 +208,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    minHeight: 60,
-    paddingVertical: 10,
+    height: 56,
     paddingHorizontal: 16,
     borderRadius: tokens.radius.card - 6,
   },
   rowActive: { backgroundColor: tokens.color.surface },
-  rowText: { flex: 1 },
-  rowTitle: { fontSize: 16, fontWeight: '800', color: tokens.color.ink },
-  rowDesc: { fontSize: 13, color: tokens.color.inkDim, marginTop: 2 },
+  rowTitle: { flex: 1, fontSize: 16, fontWeight: '800', color: tokens.color.ink },
+  rowCheck: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
 });
 
 export default ShowSwitcher;

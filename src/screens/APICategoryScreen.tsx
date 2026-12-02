@@ -69,7 +69,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: tokens.color.ground }} edges={['left', 'right']}>
       <ScrollView ref={scrollRef} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: padH, paddingTop: padTop, paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: tv ? 12 : Math.round(18 * scale) }}>
           {tv ? (
             <TVFocusable onPress={() => navigation.goBack()} focusRadius={22} style={backStyle}>
               <CaretLeft size={22} color={tokens.color.ink} weight="bold" />
@@ -80,7 +80,7 @@ const APICategoryScreen: React.FC<Props> = ({ route, navigation }) => {
             </PressScale>
           )}
           <View style={{ flex: 1 }}>
-            <ScreenTitle title={category?.label || 'API'} scale={scale} tv={tv} />
+            <ScreenTitle title={category?.label || 'API'} scale={scale} tv={tv} inline />
           </View>
         </View>
 
