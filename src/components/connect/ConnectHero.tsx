@@ -4,6 +4,7 @@ import { LayoutAnimation, StyleSheet, Text, View } from 'react-native';
 import { getDeviceType } from '../../utils/navigationUtils';
 import { tokens } from '../../theme/tokens';
 import { DeviceMeta, deviceKind } from '../../utils/deviceKind';
+import { motion } from '../../theme/motion';
 import CrossfadeText from '../CrossfadeText';
 import PillButton from '../PillButton';
 import ListPlaceholder from './ListPlaceholder';
@@ -42,7 +43,7 @@ interface ConnectHeroProps {
 }
 
 /** Rows grow the list smoothly instead of jumping. */
-const GROW = LayoutAnimation.create(260, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity);
+const GROW = LayoutAnimation.create(motion.duration.enter, LayoutAnimation.Types.easeOut, LayoutAnimation.Properties.opacity);
 
 /**
  * Phone, tablet and TV Connect hero. The geometry is identical in every state (radar, text block,
@@ -100,7 +101,7 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
   const splitRow = hasTarget && !!onConnect;
   const previousSplit = useRef(splitRow);
   if (previousSplit.current !== splitRow) {
-    LayoutAnimation.configureNext(LayoutAnimation.create(220, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity));
+    LayoutAnimation.configureNext(LayoutAnimation.create(motion.duration.base, LayoutAnimation.Types.easeOut, LayoutAnimation.Properties.opacity));
     previousSplit.current = splitRow;
   }
 

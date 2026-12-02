@@ -10,6 +10,7 @@ import { getDeviceType } from '../../utils/navigationUtils';
 import DeviceIcon from '../DeviceIcon';
 import PressScale from '../PressScale';
 import TVFocusable from '../TVFocusable';
+import { motion } from '../../theme/motion';
 
 interface ServerHeaderProps {
   isConnected: boolean;
@@ -44,8 +45,8 @@ const usePulse = (active: boolean) => {
     }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(value, { toValue: 0.5, duration: 900, useNativeDriver: true }),
-        Animated.timing(value, { toValue: 1, duration: 900, useNativeDriver: true }),
+        Animated.timing(value, { toValue: 0.5, duration: motion.duration.ambient, easing: motion.loop, useNativeDriver: true }),
+        Animated.timing(value, { toValue: 1, duration: motion.duration.ambient, easing: motion.loop, useNativeDriver: true }),
       ])
     );
     loop.start();

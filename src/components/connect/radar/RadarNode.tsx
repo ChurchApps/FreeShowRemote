@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { tokens } from '../../../theme/tokens';
 import { DeviceKind } from '../../../utils/deviceKind';
 import DeviceIcon from '../../DeviceIcon';
 import { RadarGeometry } from './layout';
+import { motion } from '../../../theme/motion';
 
 interface RadarNodeProps {
   kind: DeviceKind;
@@ -24,8 +25,8 @@ const RadarNode: React.FC<RadarNodeProps> = ({ kind, x, y, animate, selected = f
   useEffect(() => {
     if (!animate) return;
     const entrance = Animated.parallel([
-      Animated.spring(bloom, { toValue: 1, friction: 6, tension: 110, useNativeDriver: true }),
-      Animated.timing(ping, { toValue: 1, duration: 900, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+      Animated.spring(bloom, { toValue: 1, ...motion.spring, useNativeDriver: true }),
+      Animated.timing(ping, { toValue: 1, duration: motion.duration.ambient, easing: motion.ease.out, useNativeDriver: true }),
     ]);
     entrance.start();
     return () => entrance.stop();

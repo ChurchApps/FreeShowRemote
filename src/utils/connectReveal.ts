@@ -35,7 +35,7 @@ export const useConnectReveal = () => {
 
   useEffect(() => {
     if (announced === 0) return;
-    const animation = Animated.timing(progress, { toValue: 1, duration: 420, delay: 60, easing: motion.ease.out, useNativeDriver: true });
+    const animation = Animated.timing(progress, { toValue: 1, duration: motion.duration.reveal, delay: 60, easing: motion.ease.out, useNativeDriver: true });
     animation.start();
     return () => animation.stop();
   }, [announced, progress]);

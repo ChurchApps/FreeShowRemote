@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet } from 'react-native';
+import { Animated, StyleSheet } from 'react-native';
 import { RadarGeometry } from './layout';
+import { motion } from '../../../theme/motion';
 
 const PULSE_COUNT = 3;
 const PULSE_MS = 3000;
@@ -13,7 +14,7 @@ const SearchPulses: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ 
 
   useEffect(() => {
     // Pulses fade away when the search ends rather than vanishing mid-ring.
-    const fade = Animated.timing(visible, { toValue: active ? 1 : 0, duration: active ? 200 : 450, useNativeDriver: true });
+    const fade = Animated.timing(visible, { toValue: active ? 1 : 0, duration: active ? motion.duration.base : motion.duration.enter, easing: motion.ease.out, useNativeDriver: true });
     fade.start();
     return () => fade.stop();
   }, [active, visible]);
@@ -27,7 +28,7 @@ const SearchPulses: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ 
     pulses.forEach((pulse, index) => {
       pulse.setValue(0);
       const loop = Animated.loop(
-        Animated.timing(pulse, { toValue: 1, duration: PULSE_MS, easing: Easing.out(Easing.quad), useNativeDriver: true })
+        Animated.timing(pulse, { toValue: 1, duration: PULSE_MS, easing: motion.ease.out, useNativeDriver: true })
       );
       loops.push(loop);
       timers.push(setTimeout(() => loop.start(), (index * PULSE_MS) / PULSE_COUNT));

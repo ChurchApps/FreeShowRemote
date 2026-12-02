@@ -26,7 +26,7 @@ const RevealRow: React.FC<RevealRowProps> = ({ animate, children }) => {
     }
     const run = Animated.parallel([
       Animated.timing(enter, { toValue: 1, duration: motion.duration.enter, easing: motion.ease.out, useNativeDriver: true }),
-      Animated.timing(wash, { toValue: 0, duration: 1000, easing: motion.ease.out, useNativeDriver: true }),
+      Animated.timing(wash, { toValue: 0, duration: motion.duration.settle, easing: motion.ease.out, useNativeDriver: true }),
     ]);
     run.start();
     return () => run.stop();

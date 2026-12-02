@@ -5,6 +5,7 @@ import { WebView } from 'react-native-webview'
 import { useConnection } from '../../contexts'
 import { tokens } from '../../theme/tokens'
 import StateView from '../StateView'
+import { motion } from '../../theme/motion';
 
 type LoadStatus = 'loading' | 'ready' | 'error'
 
@@ -65,7 +66,7 @@ const WebInterfaceBody: React.FC<WebInterfaceBodyProps> = ({ url, title, attempt
       setCoverMounted(true)
       return
     }
-    Animated.timing(cover, { toValue: 0, duration: 120, useNativeDriver: true }).start(({ finished }) => {
+    Animated.timing(cover, { toValue: 0, duration: motion.duration.fast, easing: motion.ease.out, useNativeDriver: true }).start(({ finished }) => {
       if (finished) setCoverMounted(false)
     })
   }, [status, cover])

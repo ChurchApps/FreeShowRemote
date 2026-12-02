@@ -25,7 +25,17 @@ export const motion = {
     sheetClose: 200,
     /** Page pushes. */
     page: 220,
+    /** The connect-to-Screens reveal. */
+    reveal: 420,
+    /** A highlight washing out after something arrives. */
+    settle: 1000,
+    /** Ambient loops (pulses, shimmer). Only while visible. */
+    ambient: 900,
   },
+  /** Symmetric sine for looping motion only. */
+  loop: Easing.inOut(Easing.sin),
+  /** Gentle spring for arrivals: a hint of overshoot, never a bounce. */
+  spring: { friction: 10, tension: 130 },
   stagger: 40,
   /** Press feedback: noticeable but never a bounce. In is quick, release is a touch slower. */
   pressScale: 0.975,

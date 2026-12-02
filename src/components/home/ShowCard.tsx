@@ -9,6 +9,7 @@ import PressScale from '../PressScale';
 import Reveal from '../Reveal';
 import TVFocusable from '../TVFocusable';
 import ShowCardArt from './ShowCardArt';
+import { motion } from '../../theme/motion';
 
 interface ShowCardProps {
   show: ShowOption;
@@ -68,7 +69,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
   // Greyed <-> active switch fades briefly instead of flashing.
   const tone = useRef(new Animated.Value(inactive ? 0 : 1)).current;
   useEffect(() => {
-    Animated.timing(tone, { toValue: inactive ? 0 : 1, duration: 180, useNativeDriver: true }).start();
+    Animated.timing(tone, { toValue: inactive ? 0 : 1, duration: motion.duration.fast, easing: motion.ease.out, useNativeDriver: true }).start();
   }, [inactive, tone]);
 
   const cardHeight = height ?? px(228);

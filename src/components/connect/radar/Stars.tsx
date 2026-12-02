@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { RadarGeometry } from './layout';
+import { motion } from '../../../theme/motion';
 
 const CYCLE_MS = 2800;
 
@@ -12,7 +13,7 @@ const Stars: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ active,
   useEffect(() => {
     if (!active) {
       const fades = groups.map(group =>
-        Animated.timing(group, { toValue: 0, duration: 300, useNativeDriver: true })
+        Animated.timing(group, { toValue: 0, duration: motion.duration.enter, easing: motion.ease.out, useNativeDriver: true })
       );
       Animated.parallel(fades).start();
       return () => fades.forEach(fade => fade.stop());
@@ -24,8 +25,8 @@ const Stars: React.FC<{ active: boolean; geometry: RadarGeometry }> = ({ active,
     groups.forEach((group, index) => {
       const loop = Animated.loop(
         Animated.sequence([
-          Animated.timing(group, { toValue: 0.7, duration: CYCLE_MS / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-          Animated.timing(group, { toValue: 0, duration: CYCLE_MS / 2, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+          Animated.timing(group, { toValue: 0.7, duration: CYCLE_MS / 2, easing: motion.loop, useNativeDriver: true }),
+          Animated.timing(group, { toValue: 0, duration: CYCLE_MS / 2, easing: motion.loop, useNativeDriver: true }),
         ])
       );
       loops.push(loop);

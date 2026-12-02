@@ -1,6 +1,6 @@
 import { useTabVisible } from '../../utils/tabVisibility';
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import { tokens } from '../../theme/tokens';
 import { motion } from '../../theme/motion';
 
@@ -34,8 +34,8 @@ const ListPlaceholder: React.FC<ListPlaceholderProps> = ({ visible, scanning, mi
     }
     const loop = Animated.loop(
       Animated.sequence([
-        Animated.timing(pulse, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 0, duration: 900, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 1, duration: motion.duration.ambient, easing: motion.loop, useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 0, duration: motion.duration.ambient, easing: motion.loop, useNativeDriver: true }),
       ])
     );
     loop.start();
