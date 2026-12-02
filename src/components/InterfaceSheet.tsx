@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
-import { Check, Copy, GlobeSimple, LockKey, MinusCircle } from 'phosphor-react-native';
+import { Check, Copy, Eye, EyeSlash, GlobeSimple, MinusCircle, X } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, Linking, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -34,7 +34,9 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { state, actions } = useConnection();
-  const { hasSavedPassword, forgetPassword } = useFreeShowApiSettings();
+  const { hasSavedPassword, forgetPassword, savePassword } = useFreeShowApiSettings();
+  const [passwordDraft, setPasswordDraft] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const { connectionHost, currentShowPorts } = state;
   const ports = (currentShowPorts ?? {}) as unknown as Record<string, number>;
   const defaults = configService.getDefaultShowPorts() as unknown as Record<string, number>;
@@ -51,6 +53,8 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
     if (show) {
       setDraft(String(ports[show.id] || defaults[show.id] || ''));
       setError(null);
+      setPasswordDraft('');
+      setShowPassword(false);
     }
     // Reset only when a different interface is opened.
   }, [show?.id]);
@@ -78,6 +82,13 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
       onError?.(t(enabled ? 'errors.failedToDisableInterface' : 'errors.failedToEnableInterface'));
       return false;
     }
+  };
+
+  const commitPassword = () => {
+    if (!passwordDraft.trim()) return;
+    savePassword(passwordDraft);
+    setPasswordDraft('');
+    Keyboard.dismiss();
   };
 
   const save = async () => {
@@ -141,38 +152,73 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show: requested, onClos
         )}
       </View>
 
-      <View style={styles.portRow}>
-        <Text style={styles.portLabel}>{t('compactPopup.port')}</Text>
-        <TextInput
-          style={styles.input}
-          value={draft}
-          onChangeText={text => {
-            setDraft(text.replace(/[^0-9]/g, ''));
-            setError(null);
-          }}
-          placeholder={defaultPort}
-          placeholderTextColor={tokens.color.inkFaint}
-          keyboardType="number-pad"
-          maxLength={5}
-          returnKeyType="done"
-          onSubmitEditing={save}
-          selectTextOnFocus
-          accessibilityLabel={t('compactPopup.port')}
-        />
-        {enabled && (
-          <PressScale style={[styles.saveButton, { opacity: dirty ? 1 : 0.35 }]} onPress={save} disabled={!dirty} accessibilityRole="button" accessibilityLabel="Save port">
-            <Check size={20} color="#ffffff" weight="bold" />
-          </PressScale>
+      <View style={styles.group}>
+        <View style={styles.row}>
+          <Text style={styles.portLabel}>{t('compactPopup.port')}</Text>
+          <TextInput
+            style={styles.input}
+            value={draft}
+            onChangeText={text => {
+              setDraft(text.replace(/[^0-9]/g, ''));
+              setError(null);
+            }}
+            placeholder={defaultPort}
+            placeholderTextColor={tokens.color.inkFaint}
+            keyboardType="number-pad"
+            maxLength={5}
+            returnKeyType="done"
+            onSubmitEditing={save}
+            selectTextOnFocus
+            accessibilityLabel={t('compactPopup.port')}
+          />
+          <View style={styles.slot}>
+            {(dirty || !enabled) && enabled && (
+              <PressScale style={styles.saveButton} onPress={save} accessibilityRole="button" accessibilityLabel="Save port">
+                <Check size={20} color="#ffffff" weight="bold" />
+              </PressScale>
+            )}
+          </View>
+        </View>
+
+        {id === 'api' && enabled && (
+          <>
+            <View style={styles.divider} />
+            <View style={styles.row}>
+              <Text style={styles.portLabel}>Password</Text>
+              <TextInput
+                style={styles.input}
+                value={passwordDraft}
+                onChangeText={setPasswordDraft}
+                placeholder={hasSavedPassword ? 'Saved' : 'None'}
+                placeholderTextColor={tokens.color.inkFaint}
+                secureTextEntry={!showPassword}
+                autoCapitalize="none"
+                autoCorrect={false}
+                returnKeyType="done"
+                onSubmitEditing={commitPassword}
+                accessibilityLabel="API password"
+              />
+              <View style={styles.slot}>
+                {passwordDraft.trim() ? (
+                  <PressScale style={styles.saveButton} onPress={commitPassword} accessibilityRole="button" accessibilityLabel="Save password">
+                    <Check size={20} color="#ffffff" weight="bold" />
+                  </PressScale>
+                ) : hasSavedPassword ? (
+                  <PressScale style={styles.eyeButton} onPress={forgetPassword} accessibilityRole="button" accessibilityLabel="Forget saved password">
+                    <X size={20} color={tokens.color.inkDim} weight="bold" />
+                  </PressScale>
+                ) : (
+                  <PressScale style={styles.eyeButton} onPress={() => setShowPassword(v => !v)} accessibilityRole="button" accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}>
+                    {showPassword ? <EyeSlash size={20} color={tokens.color.inkDim} weight="bold" /> : <Eye size={20} color={tokens.color.inkDim} weight="bold" />}
+                  </PressScale>
+                )}
+              </View>
+            </View>
+          </>
         )}
       </View>
-      <Text style={[styles.hint, !!error && { color: tokens.color.danger }]}>{error ?? (enabled ? t('compactPopup.portHint', { port: defaultPort }) : t('compactPopup.enableHint', { port: defaultPort }))}</Text>
-
-      {id === 'api' && hasSavedPassword && (
-        <PressScale style={[styles.actionRow, { marginBottom: 10 }]} onPress={forgetPassword} accessibilityRole="button">
-          <LockKey size={24} color={tokens.color.ink} weight="bold" />
-          <Text style={styles.actionLabel}>Forget saved password</Text>
-        </PressScale>
-      )}
+      {!!error && <Text style={styles.error}>{error}</Text>}
+      <View style={{ height: 16 }} />
 
       {enabled ? (
         <PressScale style={styles.actionRow} onPress={disable} accessibilityRole="button">
@@ -200,9 +246,15 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 16, fontWeight: '600', color: tokens.color.inkDim, marginTop: 2 },
   headerActions: { flexDirection: 'row', gap: 8 },
   iconButton: { width: 44, height: 44, borderRadius: tokens.radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.surface },
+  group: { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingLeft: 20, paddingRight: 6 },
+  slot: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  divider: { height: 1, marginHorizontal: 20, backgroundColor: 'rgba(255,255,255,0.07)' },
+  error: { fontSize: 13, color: tokens.color.danger, marginTop: 8, marginHorizontal: 8 },
   portRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingLeft: 20, paddingRight: 6, borderRadius: tokens.radius.pill, backgroundColor: tokens.color.surface },
   portLabel: { fontSize: 16, fontWeight: '700', color: tokens.color.inkDim },
   input: { flex: 1, height: 52, fontSize: 18, fontWeight: '700', color: tokens.color.ink, textAlign: 'right', paddingHorizontal: 8 },
+  eyeButton: { width: 40, height: 44, alignItems: 'center', justifyContent: 'center' },
   saveButton: { width: 44, height: 44, borderRadius: tokens.radius.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: tokens.color.accent },
   hint: { fontSize: 13, color: tokens.color.inkFaint, marginTop: 8, marginBottom: 16, marginHorizontal: 8, minHeight: 18 },
   actionRow: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56, paddingHorizontal: 20, borderRadius: tokens.radius.pill, backgroundColor: tokens.color.surface },

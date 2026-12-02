@@ -30,6 +30,8 @@ interface FreeShowApi {
   /** Whether a password is saved for the current computer. */
   hasSavedPassword: boolean
   forgetPassword: () => void
+  /** Store a password for this computer (from the interface sheet) and reconnect with it. */
+  savePassword: (password: string) => void
   /** Internal: keeps the socket open while a screen needs it. Returns the release function. */
   acquire: () => () => void
 }
@@ -41,6 +43,9 @@ const FAIL_AFTER_MS = 3000
 
 /** How long to wait for an "Unauthorized" reply to the first message before treating the API as open. */
 const PROBE_MS = 400
+
+/** Longest the UI may show "connecting" before calling the API unreachable. */
+const OVERALL_MS = 8000
 
 /**
  * The one API socket for the whole app. Screens never open their own: they call `useFreeShowApi()`,
@@ -63,7 +68,8 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
   /** A typed password is only saved once the server has accepted it. */
   const rememberRef = useRef(false)
 
-  const wanted = users > 0
+  // The socket stays open whenever the API is on, so opening API Controls is instant instead of waiting on a handshake.
+  const wanted = users > 0 || (isConnected && apiPort > 0)
   const reachable = isConnected && !!connectionHost && apiPort > 0 && passwordLoaded
 
   // Load this computer's saved password before the first socket opens.
@@ -126,6 +132,11 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
         }
       }, PROBE_MS)
     })
+    socket.on('error', (message: unknown) => {
+      if (/unauthori[sz]ed|\b401\b/i.test(String(message))) lock()
+    })
+    // Never sit on "connecting" forever: if nothing has answered by now, say so and offer a retry.
+    const overallTimer = setTimeout(() => setSocketStatus(current => (current === 'connecting' ? 'failed' : current)), OVERALL_MS)
     socket.on('disconnect', reason => {
       ErrorLogger.info('FreeShow API disconnected', 'FreeShowApi', { reason })
       setSocketStatus('connecting')
@@ -156,6 +167,7 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
     return () => {
       if (failTimer) clearTimeout(failTimer)
       if (probeTimer) clearTimeout(probeTimer)
+      clearTimeout(overallTimer)
       socket.disconnect()
       if (socketRef.current === socket) socketRef.current = null
     }
@@ -187,6 +199,20 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
     [connectionHost]
   )
 
+  const savePassword = useCallback(
+    (next: string) => {
+      if (!connectionHost) return
+      const value = next.trim()
+      if (!value) return
+      apiPasswordStore.set(connectionHost, value)
+      setHasSavedPassword(true)
+      setPasswordRejected(false)
+      setPassword(value)
+      setAttempt(count => count + 1)
+    },
+    [connectionHost]
+  )
+
   const forgetPassword = useCallback(() => {
     if (!connectionHost) return
     apiPasswordStore.clear(connectionHost)
@@ -200,8 +226,8 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, [])
 
   const value = useMemo<FreeShowApi>(
-    () => ({ status, connected: status === 'connected', lastResponse, send, retry, passwordRejected, unlock, hasSavedPassword, forgetPassword, acquire }),
-    [status, lastResponse, send, retry, passwordRejected, unlock, hasSavedPassword, forgetPassword, acquire]
+    () => ({ status, connected: status === 'connected', lastResponse, send, retry, passwordRejected, unlock, hasSavedPassword, forgetPassword, savePassword, acquire }),
+    [status, lastResponse, send, retry, passwordRejected, unlock, hasSavedPassword, forgetPassword, savePassword, acquire]
   )
 
   return <FreeShowApiContext.Provider value={value}>{children}</FreeShowApiContext.Provider>
@@ -217,7 +243,7 @@ export function useFreeShowApi(): Omit<FreeShowApi, 'acquire'> {
 }
 
 /** Reads the API state without opening the socket; for screens that only need to show or change settings. */
-export function useFreeShowApiSettings(): Pick<FreeShowApi, 'hasSavedPassword' | 'forgetPassword'> {
+export function useFreeShowApiSettings(): Pick<FreeShowApi, 'hasSavedPassword' | 'forgetPassword' | 'savePassword'> {
   const api = useContext(FreeShowApiContext)
   if (!api) throw new Error('useFreeShowApiSettings must be used within a FreeShowApiProvider')
   return api

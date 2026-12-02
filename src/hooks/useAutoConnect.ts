@@ -37,3 +37,17 @@ export const useAutoConnectExpected = () => {
 
   return autoConnectExpected;
 };
+
+/** True only on the very first launch: no computer has ever been connected. null until known. */
+export const useIsFirstLaunch = () => {
+  const [firstLaunch, setFirstLaunch] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    settingsRepository
+      .getLastConnection()
+      .then(last => setFirstLaunch(!last?.host))
+      .catch(() => setFirstLaunch(false));
+  }, []);
+
+  return firstLaunch;
+};

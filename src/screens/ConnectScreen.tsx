@@ -34,7 +34,7 @@ import ServerHeader from '../components/home/ServerHeader';
 import { configService } from '../config/AppConfig';
 import { useConnection, useDiscovery, useDiscoveryActions, useSettings } from '../contexts';
 import { useAppLaunch } from '../hooks/useAppLaunch';
-import { useAutoConnectExpected } from '../hooks/useAutoConnect';
+import { useIsFirstLaunch } from '../hooks/useAutoConnect';
 import { ConnectionHistory, settingsRepository } from '../repositories';
 import { DiscoveredFreeShowInstance } from '../services/AutoDiscoveryService';
 import { ErrorLogger } from '../services/ErrorLogger';
@@ -194,7 +194,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const manualDisconnectRef = useRef(false);
   const scanStoppedByUserRef = useRef(false);
   const autoStartedRef = useRef(false);
-  const autoConnectExpected = useAutoConnectExpected();
+  const firstLaunch = useIsFirstLaunch();
 
   const connection = useConnection();
   const { state, actions } = connection;
@@ -1151,22 +1151,15 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             ? 'empty'
             : 'idle';
 
-  // Scan automatically once when the app opens without a connection.
+  // Search by itself only on the very first launch. After that the app just reconnects to the last computer
+  // (Settings > Auto reconnect) and waits for you to press Search.
   useEffect(() => {
-    if (autoStartedRef.current || autoConnectExpected === null || isConnected || isExpoGo) return;
-    // When a saved connection is about to reconnect, wait for that attempt to finish (4s at most).
-    const waitForReconnect = autoConnectExpected && !state.autoConnectAttempted;
-    const timer = setTimeout(
-      () => {
-        autoStartedRef.current = true;
-        if (!isConnectedRef.current && !isConnectingRef.current && !scanningRef.current) {
-          handlePhoneScanRef.current();
-        }
-      },
-      waitForReconnect ? 4000 : 0
-    );
-    return () => clearTimeout(timer);
-  }, [autoConnectExpected, state.autoConnectAttempted]);
+    if (autoStartedRef.current || firstLaunch !== true || isConnected || isExpoGo) return;
+    autoStartedRef.current = true;
+    if (!isConnectedRef.current && !isConnectingRef.current && !scanningRef.current) {
+      handlePhoneScanRef.current();
+    }
+  }, [firstLaunch]);
 
   // When a scan ends with exactly one computer, connect to it (once per session).
   useEffect(() => {

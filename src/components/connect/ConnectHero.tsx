@@ -97,14 +97,6 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
 
   const hasTarget = !!selected && !offline;
 
-  // The button row glides between "Stop searching" and "Search again | Connect" instead of snapping.
-  const splitRow = hasTarget && !!onConnect;
-  const previousSplit = useRef(splitRow);
-  if (previousSplit.current !== splitRow) {
-    LayoutAnimation.configureNext(LayoutAnimation.create(motion.duration.base, LayoutAnimation.Types.easeOut, LayoutAnimation.Properties.opacity));
-    previousSplit.current = splitRow;
-  }
-
   const title = offline
     ? t('scanCard.offlineTitle')
     : empty
@@ -192,12 +184,6 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
       </View>
 
       <View style={styles.buttonWrap}>
-        {hasTarget && !!onConnect && (
-          // The slot stays reserved once there is a target, so the Connect button never changes width between states.
-          <View style={[styles.secondary, { opacity: showSearchAgain ? 1 : 0 }]} pointerEvents={showSearchAgain ? 'auto' : 'none'}>
-            <PillButton label={t('scanCard.searchAgain')} onPress={onPress} kind="quiet" />
-          </View>
-        )}
         <View style={{ flex: 1 }}>
           <PillButton
             label={buttonLabel}
@@ -207,6 +193,17 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
             hasTVPreferredFocus={hasTVPreferredFocus}
           />
         </View>
+      </View>
+
+      {/* A fixed row so "Search again" appearing never moves the button or anything below it. */}
+      <View style={styles.searchAgainRow} pointerEvents={showSearchAgain && hasTarget ? 'auto' : 'none'}>
+        <Text
+          onPress={onPress}
+          accessibilityRole="button"
+          style={[styles.link, styles.searchAgain, { opacity: showSearchAgain && hasTarget ? 1 : 0 }]}
+        >
+          {t('scanCard.searchAgain')}
+        </Text>
       </View>
 
       {!!actions && <View style={styles.actions}>{actions}</View>}
@@ -240,9 +237,10 @@ const createStyles = (scale: number) => {
     subtitle: { fontSize: px(15), lineHeight: px(21), color: tokens.color.inkDim, textAlign: 'center' },
     link: { fontWeight: '700', color: tokens.color.ink },
     // Wide enough for "Connect to <name>" so the button never changes size between states.
-    buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(320), flexDirection: 'row', gap: px(10) },
-    secondary: { width: px(130) },
-    actions: { marginTop: px(16) },
+    buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(320) },
+    searchAgain: { fontSize: px(15), color: tokens.color.inkDim },
+    searchAgainRow: { height: px(32), alignItems: 'center', justifyContent: 'center', marginTop: px(4) },
+    actions: { marginTop: px(8) },
     panel: {
       marginTop: px(16),
       minHeight: px(72) + 2,

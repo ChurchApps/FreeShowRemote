@@ -1,24 +1,23 @@
-import { Eye, EyeSlash, LockKey } from 'phosphor-react-native'
-import React, { useState } from 'react'
-import { KeyboardAvoidingView, Platform, Pressable, Switch, Text, TextInput, View } from 'react-native'
-import { tokens } from '../../theme/tokens'
-import PillButton from '../PillButton'
+import { Eye, EyeSlash, LockKey } from 'phosphor-react-native';
+import React, { useState } from 'react';
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { tokens } from '../../theme/tokens';
+import PillButton from '../PillButton';
 
 interface ApiPasswordGateProps {
   /** A password was already tried and refused. */
-  rejected: boolean
-  computerName?: string | null
-  onSubmit: (password: string, remember: boolean) => void
-  onBack: () => void
+  rejected: boolean;
+  computerName?: string | null;
+  onSubmit: (password: string, remember: boolean) => void;
+  onBack: () => void;
 }
 
 /** Asked for when FreeShow's API is protected: one field, one button, remembered on this device by default. */
 const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerName, onSubmit, onBack }) => {
-  const [value, setValue] = useState('')
-  const [visible, setVisible] = useState(false)
-  const [remember, setRemember] = useState(true)
-  const ready = value.length > 0
-  const submit = () => ready && onSubmit(value, remember)
+  const [value, setValue] = useState('');
+  const [visible, setVisible] = useState(false);
+  const ready = value.length > 0;
+  const submit = () => ready && onSubmit(value, true);
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 24 }}>
@@ -27,9 +26,7 @@ const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerNam
           <LockKey size={32} color={tokens.color.inkDim} weight="duotone" />
         </View>
         <Text style={{ fontSize: 20, fontWeight: '700', color: tokens.color.ink, textAlign: 'center' }}>API password needed</Text>
-        <Text style={{ fontSize: 15, color: tokens.color.inkDim, textAlign: 'center' }}>
-          {computerName ? `${computerName} protects its API.` : 'This computer protects its API.'} Enter the password set in FreeShow.
-        </Text>
+        <Text style={{ fontSize: 15, color: tokens.color.inkDim, textAlign: 'center' }}>{computerName ? `${computerName} protects its API.` : 'This computer protects its API.'} Enter the password set in FreeShow.</Text>
       </View>
 
       <View
@@ -60,30 +57,14 @@ const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerNam
           onSubmitEditing={submit}
           accessibilityLabel="API password"
         />
-        <Pressable
-          onPress={() => setVisible(v => !v)}
-          hitSlop={8}
-          accessibilityRole="button"
-          accessibilityLabel={visible ? 'Hide password' : 'Show password'}
-          style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
-        >
+        <Pressable onPress={() => setVisible(v => !v)} hitSlop={8} accessibilityRole="button" accessibilityLabel={visible ? 'Hide password' : 'Show password'} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
           {visible ? <EyeSlash size={22} color={tokens.color.inkDim} weight="bold" /> : <Eye size={22} color={tokens.color.inkDim} weight="bold" />}
         </Pressable>
       </View>
       {/* Always occupies a line so the error appearing never moves anything. */}
-      <Text style={{ minHeight: 20, marginTop: 8, marginHorizontal: 12, fontSize: 14, color: tokens.color.danger }}>
-        {rejected ? "That password didn't work. Check it and try again." : ' '}
-      </Text>
+      <Text style={{ minHeight: 20, marginTop: 8, marginHorizontal: 12, fontSize: 14, color: tokens.color.danger }}>{rejected ? "That password didn't work. Check it and try again." : ' '}</Text>
 
-      <Pressable
-        onPress={() => setRemember(r => !r)}
-        accessibilityRole="switch"
-        accessibilityState={{ checked: remember }}
-        style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, marginBottom: 20, paddingHorizontal: 12 }}
-      >
-        <Text style={{ fontSize: 15, fontWeight: '600', color: tokens.color.ink }}>Remember on this device</Text>
-        <Switch value={remember} onValueChange={setRemember} trackColor={{ false: tokens.color.surface2, true: tokens.color.accent }} thumbColor="#ffffff" />
-      </Pressable>
+      <View style={{ height: 12 }} />
 
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <View style={{ flex: 1 }}>
@@ -94,7 +75,7 @@ const ApiPasswordGate: React.FC<ApiPasswordGateProps> = ({ rejected, computerNam
         </View>
       </View>
     </KeyboardAvoidingView>
-  )
-}
+  );
+};
 
-export default ApiPasswordGate
+export default ApiPasswordGate;
