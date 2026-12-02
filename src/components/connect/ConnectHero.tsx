@@ -1,6 +1,7 @@
 import React, { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LayoutAnimation, StyleSheet, Text, View } from 'react-native';
+import { getDeviceType } from '../../utils/navigationUtils';
 import { tokens } from '../../theme/tokens';
 import { DeviceMeta, deviceKind } from '../../utils/deviceKind';
 import CrossfadeText from '../CrossfadeText';
@@ -63,6 +64,7 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
   hasTVPreferredFocus = false,
 }) => {
   const { t } = useTranslation();
+  const isTV = getDeviceType().isTV;
   const styles = useMemo(() => createStyles(scale), [scale]);
   const scanning = state === 'scanning';
   const offline = state === 'unavailable';
@@ -144,7 +146,13 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
 
   return (
     <View>
-      <ConnectRadar scanning={scanning} devices={devices} scale={scale} />
+      <ConnectRadar
+        scanning={scanning}
+        devices={devices}
+        scale={scale}
+        onDiscPress={scanning || connecting || isTV ? undefined : onPress}
+        discLabel={t('scanCard.searchAgain')}
+      />
 
       {/* Fixed-height text block: title and subtitle (or error) swap in place without moving the button. */}
       <View style={styles.textBlock}>
@@ -170,24 +178,25 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
                 {t('scanCard.tryAgain')}
               </Text>
             )}
-            {showSearchAgain && (
-              <Text onPress={onPress} style={styles.link}>
-                {'  '}
-                {t('scanCard.searchAgain')}
-              </Text>
-            )}
           </CrossfadeText>
         </View>
       </View>
 
       <View style={styles.buttonWrap}>
-        <PillButton
-          label={buttonLabel}
-          onPress={buttonAction}
-          kind={buttonKind}
-          disabled={connecting}
-          hasTVPreferredFocus={hasTVPreferredFocus}
-        />
+        {showSearchAgain && hasTarget && onConnect && (
+          <View style={styles.secondary}>
+            <PillButton label={t('scanCard.searchAgain')} onPress={onPress} kind="quiet" />
+          </View>
+        )}
+        <View style={{ flex: 1 }}>
+          <PillButton
+            label={buttonLabel}
+            onPress={buttonAction}
+            kind={buttonKind}
+            disabled={connecting}
+            hasTVPreferredFocus={hasTVPreferredFocus}
+          />
+        </View>
       </View>
 
       {!!actions && <View style={styles.actions}>{actions}</View>}
@@ -221,7 +230,8 @@ const createStyles = (scale: number) => {
     subtitle: { fontSize: px(15), lineHeight: px(21), color: tokens.color.inkDim, textAlign: 'center' },
     link: { fontWeight: '700', color: tokens.color.ink },
     // Wide enough for "Connect to <name>" so the button never changes size between states.
-    buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(280) },
+    buttonWrap: { alignSelf: 'center', marginTop: px(10), width: px(320), flexDirection: 'row', gap: px(10) },
+    secondary: { width: px(130) },
     actions: { marginTop: px(22) },
     panel: {
       marginTop: px(24),

@@ -66,7 +66,6 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
 
   const body = (
     <>
-      {selected && flat && <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: px(16), bottom: px(16), width: 3, borderTopRightRadius: 3, borderBottomRightRadius: 3, backgroundColor: tokens.color.accent }} />}
       <View style={{ width: px(56), alignItems: 'flex-start', justifyContent: 'center' }}>
         <DeviceIcon kind={deviceKind(name, meta)} size={px(44)} />
       </View>
@@ -136,7 +135,7 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
     minHeight: px(72),
     paddingVertical: px(8),
     borderRadius: radius,
-    backgroundColor: selected && flat ? 'rgba(240,0,140,0.07)' : flat ? 'transparent' : tokens.color.surface,
+    backgroundColor: selected && flat ? 'rgba(255,255,255,0.06)' : flat ? 'transparent' : tokens.color.surface,
     paddingHorizontal: px(flat ? 20 : 16),
     flexDirection: 'row' as const,
     alignItems: 'center' as const,

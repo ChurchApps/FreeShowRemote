@@ -14,7 +14,7 @@ import {
   View,
   Switch,
 } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import EditNicknameModal from '../components/EditNicknameModal';
 import ErrorModal from '../components/ErrorModal';
 import InterfaceTile from '../components/InterfaceTile';
@@ -96,18 +96,17 @@ const InfoRow: React.FC<{
       {right}
       {action && (
         <View
+          accessibilityLabel={action.label}
           style={{
-            flexDirection: 'row',
             alignItems: 'center',
-            gap: px(6),
-            height: px(34),
-            paddingHorizontal: px(12),
-            borderRadius: tokens.radius.pill,
+            justifyContent: 'center',
+            width: px(36),
+            height: px(36),
+            borderRadius: px(18),
             backgroundColor: tokens.color.surface2,
           }}
         >
           {action.icon}
-          <Text style={{ fontSize: px(14), fontWeight: 'bold', color: tokens.color.ink }}>{action.label}</Text>
         </View>
       )}
     </>
@@ -137,7 +136,6 @@ const InfoRow: React.FC<{
 };
 
 const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
-  const phoneTopInset = useSafeAreaInsets().top;
   const appLaunch = useAppLaunch();
   const defaultPorts = configService.getDefaultShowPorts();
 
@@ -227,6 +225,20 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     clearDiscoveredServices();
     setScanComplete(false);
   }, []);
+
+  // Right after connecting, keep the search view up while the Screens tab slides over it, so the
+  // connected view never flashes in between.
+  const [settling, setSettling] = useState(false);
+  const [prevConnected, setPrevConnected] = useState(isConnected);
+  if (isConnected !== prevConnected) {
+    setPrevConnected(isConnected);
+    setSettling(isConnected);
+  }
+  useEffect(() => {
+    if (!settling) return;
+    const timer = setTimeout(() => setSettling(false), 600);
+    return () => clearTimeout(timer);
+  }, [settling]);
 
   useEffect(() => {
     if (isConnected) setIsPingingInterfaces(false);
@@ -986,7 +998,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           contentContainerStyle={{ paddingHorizontal: padH, paddingTop: padTop, paddingBottom: padBottom }}
           showsVerticalScrollIndicator={false}
         >
-          <ScreenTitle title={t('navigation.connect')} scale={scale} tv={tv} />
+          {!isPhone && <ScreenTitle title={t('navigation.connect')} scale={scale} tv={tv} />}
 
           <ServerHeader
             isConnected
@@ -1079,8 +1091,9 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     );
   };
 
-  const phoneLayout = { scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 28, padBottom: 120 };
-  const connectedContent = isConnected ? renderConnectedContent(isPhone ? phoneLayout : getWideLayout()) : null;
+  const phoneLayout = { scale: 1, tv: false, padH: 16, padTop: 24, padBottom: 120 };
+  const showConnectedView = isConnected && !settling;
+  const connectedContent = showConnectedView ? renderConnectedContent(isPhone ? phoneLayout : getWideLayout()) : null;
 
   const connectionForm = (
     <ConnectionForm
@@ -1294,7 +1307,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
               }))}
               selected={selectedService ? { key: `${selectedService.ip}-${selectedService.name}`, name: selectedService.name || selectedService.host || selectedService.ip } : null}
               onConnect={selectedService ? () => handleDiscoveredConnect(selectedService) : undefined}
-              connecting={!!connectingKey}
+              connecting={!!connectingKey || settling}
               actions={quickActions}
               scale={scale}
               hasTVPreferredFocus={tv}
@@ -1373,7 +1386,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     );
   };
 
-  const disconnectedContent = !isConnected
+  const disconnectedContent = !showConnectedView
     ? isPhone
       ? renderConnectContent(phoneLayout)
       : renderConnectContent(getWideLayout())

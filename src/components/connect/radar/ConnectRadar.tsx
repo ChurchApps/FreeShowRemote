@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { tokens } from '../../../theme/tokens';
 import { DeviceKind } from '../../../utils/deviceKind';
 import WifiGlyph from '../../WifiGlyph';
@@ -21,13 +21,16 @@ interface ConnectRadarProps {
   scanning: boolean;
   devices: RadarDevice[];
   scale?: number;
+  /** Tapping the centre searches again. */
+  onDiscPress?: () => void;
+  discLabel?: string;
 }
 
 /**
  * The Connect hero. Neutral while idle and searching; pink appears only when something is found.
  * Fixed size, so no state change can move anything around it.
  */
-const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 1 }) => {
+const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 1, onDiscPress, discLabel }) => {
   const geometry = useMemo(() => radarGeometry(scale), [scale]);
   const slots = useRef(new Map<string, number>());
   slots.current = assignSlots(slots.current, devices.map(device => device.key));
@@ -38,9 +41,14 @@ const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 
       <Stars active={scanning} geometry={geometry} />
       <SearchPulses active={scanning} geometry={geometry} />
 
-      <View
-        style={[
+      <Pressable
+        disabled={!onDiscPress}
+        onPress={onDiscPress}
+        accessibilityRole="button"
+        accessibilityLabel={discLabel}
+        style={({ pressed }) => [
           styles.disc,
+          pressed && { opacity: 0.7 },
           {
             left: (geometry.stage - geometry.disc) / 2,
             top: (geometry.stage - geometry.disc) / 2,
@@ -51,7 +59,7 @@ const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 
         ]}
       >
         <WifiGlyph size={Math.round(36 * scale)} color={tokens.color.ink} strokeWidth={1.75} />
-      </View>
+      </Pressable>
 
       {devices.map(device => {
         const slot = slots.current.get(device.key);

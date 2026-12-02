@@ -4,7 +4,7 @@ import { CaretRight, Check } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, StyleSheet, Switch, Text, View, ViewStyle } from 'react-native';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import ConfirmationModal from '../components/ConfirmationModal';
 import PillButton from '../components/PillButton';
 import SheetModal from '../components/SheetModal';
@@ -143,7 +143,6 @@ const Group: React.FC<{ label: string; children?: React.ReactNode; scale?: numbe
 };
 
 const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
-  const phoneTopInset = useSafeAreaInsets().top;
   const { t } = useTranslation();
   const { settings, history, actions } = useSettings();
   const [autoReconnect, setAutoReconnect] = useState(settings?.autoReconnect || false);
@@ -288,7 +287,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
           }}
           showsVerticalScrollIndicator={false}
         >
-          <ScreenTitle title={t('settingsScreen.title')} scale={scale} tv={tv} />
+          {tv || scale !== 1 ? <ScreenTitle title={t('settingsScreen.title')} scale={scale} tv={tv} /> : null}
           <Text style={{ fontSize: px(14), color: tokens.color.inkDim, marginHorizontal: px(4), marginTop: px(4), marginBottom: px(6) }}>
             {t('settingsScreen.subtitle')}
           </Text>
@@ -386,7 +385,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
   return (
     <>
       {isPhone
-        ? renderContent({ scale: 1, tv: false, padH: 16, padTop: phoneTopInset + 28, padBottom: 120 })
+        ? renderContent({ scale: 1, tv: false, padH: 16, padTop: 24, padBottom: 120 })
         : renderContent(getWideLayout())}
 
       <SheetModal

@@ -20,6 +20,7 @@ import WebViewScreen from './src/screens/WebViewScreen'
 import * as QuickActions from 'expo-quick-actions'
 import { ErrorBoundary } from './src/components/ErrorBoundary'
 import FloatingTabBar from './src/components/FloatingTabBar'
+import GlobalHeader, { PANEL_RADIUS } from './src/components/GlobalHeader'
 import TvRail from './src/components/TvRail'
 import { AppContextProvider } from './src/contexts'
 import { useAutoConnectExpected } from './src/hooks/useAutoConnect'
@@ -117,15 +118,42 @@ function SplashGate({ ready, children }: { ready: boolean; children: React.React
   );
 }
 
-/** One screen of the tab set: stays mounted, switches instantly. */
+/** One screen of the tab set: stays mounted. The incoming pane glides up over the outgoing one, which is hidden once covered. */
 function TabPane({ active, children }: { active: boolean; children: React.ReactNode }) {
+  const progress = useRef(new Animated.Value(active ? 1 : 0)).current;
+  const [shown, setShown] = useState(active);
+  const first = useRef(true);
+
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (active) {
+      setShown(true);
+      progress.setValue(0);
+      Animated.timing(progress, { toValue: 1, duration: 240, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    } else {
+      const timer = setTimeout(() => setShown(false), 260);
+      return () => clearTimeout(timer);
+    }
+  }, [active, progress]);
+
   return (
-    <View
+    <Animated.View
       pointerEvents={active ? 'auto' : 'none'}
-      style={[StyleSheet.absoluteFill, { zIndex: active ? 1 : 0, display: active ? 'flex' : 'none' }]}
+      style={[
+        StyleSheet.absoluteFill,
+        {
+          zIndex: active ? 1 : 0,
+          display: shown || active ? 'flex' : 'none',
+          opacity: active ? progress : 1,
+          transform: [{ translateY: active ? progress.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) : 0 }],
+        },
+      ]}
     >
       {children}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -275,9 +303,24 @@ function PhoneLayout() {
         style={{ position: 'absolute', top: -150, right: -130, width: 380, height: 380, borderRadius: 190 }}
       />
 
-      <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['left', 'right']}>
-        <TabPanes currentRoute={currentRoute} navigation={phoneNavigation} />
-      </SafeAreaView>
+      <GlobalHeader route={currentRoute} onStatusPress={() => handleNavigate('Connect')} />
+
+      {/* Curved panel: the header stays put while screens scroll inside it. */}
+      <View
+        style={{
+          flex: 1,
+          borderTopLeftRadius: PANEL_RADIUS,
+          borderTopRightRadius: PANEL_RADIUS,
+          overflow: 'hidden',
+          backgroundColor: 'rgba(255,255,255,0.045)',
+          borderTopWidth: 1,
+          borderColor: 'rgba(255,255,255,0.16)',
+        }}
+      >
+        <SafeAreaView style={{ flex: 1, backgroundColor: 'transparent' }} edges={['left', 'right']}>
+          <TabPanes currentRoute={currentRoute} navigation={phoneNavigation} />
+        </SafeAreaView>
+      </View>
 
       <FloatingTabBar currentRoute={currentRoute} onNavigate={handleNavigate} />
     </View>
