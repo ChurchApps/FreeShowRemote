@@ -46,7 +46,6 @@ import { getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
 import ScreenTitle from '../components/ScreenTitle';
 import ConnectionForm from './ConnectScreen/ConnectionForm';
 
-const autoConnectedThisSession = new Set<string>();
 
 interface ConnectScreenProps {
   navigation: any;
@@ -190,6 +189,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
   const scanStoppedByUserRef = useRef(false);
   const autoStartedRef = useRef(false);
   const firstLaunch = useIsFirstLaunch();
+  const connectToSoleResultRef = useRef(false);
 
   const connection = useConnection();
   const { state, actions } = connection;
@@ -847,7 +847,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
 
     scanStoppedByUserRef.current = false;
     manualDisconnectRef.current = false;
-    autoConnectedThisSession.clear();
+    connectToSoleResultRef.current = false;
 
     setHasSearched(true);
     setFailedService(null);
@@ -1110,18 +1110,17 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     autoStartedRef.current = true;
     if (!isConnectedRef.current && !isConnectingRef.current && !scanningRef.current) {
       handlePhoneScanRef.current();
+      connectToSoleResultRef.current = true;
     }
   }, [firstLaunch]);
 
   useEffect(() => {
     if (phoneScanning || !hasSearched || scanStoppedByUserRef.current) return;
     if (isConnected || isConnecting || manualDisconnectRef.current || isExpoGo) return;
-    if (phoneServices.length !== 1) return;
+    if (!connectToSoleResultRef.current || phoneServices.length !== 1) return;
     const service = phoneServices[0];
     if (!service.capabilities || service.capabilities.length === 0) return;
-    const key = `${service.name}|${service.ip || service.host}`;
-    if (autoConnectedThisSession.has(key)) return;
-    autoConnectedThisSession.add(key);
+    connectToSoleResultRef.current = false;
     proceedWithConnection(service);
   }, [phoneScanning, phoneServices.length, isConnected, isConnecting]);
 
