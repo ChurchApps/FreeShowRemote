@@ -18,6 +18,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import EditNicknameModal from '../components/EditNicknameModal';
 import ErrorModal from '../components/ErrorModal';
 import InterfaceTile from '../components/InterfaceTile';
+import { ShowOption } from '../types';
+import InterfaceSheet from '../components/InterfaceSheet';
 import PillButton from '../components/PillButton';
 import TVFocusable from '../components/TVFocusable';
 import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
@@ -82,9 +84,10 @@ const InfoRow: React.FC<{
   /** Small pill on the right that says what pressing the row does. */
   action?: { label: string; icon: React.ReactNode };
   onPress?: () => void;
+  onLongPress?: () => void;
   scale: number;
   tv: boolean;
-}> = ({ title, detail, value, valueColor = tokens.color.inkDim, left, right, action, onPress, scale, tv }) => {
+}> = ({ title, detail, value, valueColor = tokens.color.inkDim, left, right, action, onPress, onLongPress, scale, tv }) => {
   const px = (n: number) => Math.round(n * scale);
   const content = (
     <>
@@ -124,13 +127,13 @@ const InfoRow: React.FC<{
   if (!onPress) return <View style={style}>{content}</View>;
   if (tv) {
     return (
-      <TVFocusable onPress={onPress} focusRadius={px(tokens.radius.card)} style={style}>
+      <TVFocusable onPress={onPress} onLongPress={onLongPress} focusRadius={px(tokens.radius.card)} style={style}>
         {content}
       </TVFocusable>
     );
   }
   return (
-    <PressScale style={style} onPress={onPress} accessibilityRole="button" accessibilityLabel={title}>
+    <PressScale style={style} onPress={onPress} onLongPress={onLongPress} accessibilityRole="button" accessibilityLabel={title}>
       {content}
     </PressScale>
   );
@@ -514,14 +517,12 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
         stage: service.ports?.stage || 0,
         control: service.ports?.control || 0,
         output: service.ports?.output || 0,
-        api: 0, // API not broadcasted, we'll test it separately
+        // FreeShow doesn't advertise its API, so it is simply on at the default port. The API screen reports if it can't be reached.
+        api: configService.getNetworkConfig().defaultPort,
       };
 
       const defaultApiPort = configService.getNetworkConfig().defaultPort;
       const nameToUse = history.find(h => ips.includes(h.host))?.nickname || service.name;
-
-      // Test API port in parallel (don't block connection)
-      const apiValidationPromise = interfacePingService.pingPort(host, defaultApiPort);
 
       let connected: boolean;
       if (ips.length > 1) {
@@ -535,17 +536,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       }
 
       if (connected) {
-        const apiResult = await apiValidationPromise;
-        if (apiResult.isReachable) {
-          discoveredPorts.api = defaultApiPort;
-          ErrorLogger.info(`API interface available on port ${defaultApiPort}`, 'ConnectScreen');
-        } else {
-          ErrorLogger.info(
-            `API interface not available on port ${defaultApiPort}`,
-            'ConnectScreen'
-          );
-        }
-
         try {
           await updateShowPorts(discoveredPorts);
         } catch (error) {
@@ -957,6 +947,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
     }
   };
 
+  const [sheetShow, setSheetShow] = useState<ShowOption | null>(null);
   const isConnecting = connectionStatus === 'connecting';
   const { isTV } = getDeviceType();
   const isPhone = isPhoneLayout();
@@ -1047,7 +1038,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
                       />
                     )
                   }
-                  onPress={tv ? () => toggleInterface(show.id, on) : on ? () => navigationHandlers.handleShowSelect(show) : undefined}
+                  onPress={tv ? () => toggleInterface(show.id, on) : on ? () => navigationHandlers.handleShowSelect(show) : () => setSheetShow(show)}
+                  onLongPress={() => setSheetShow(show)}
                 />
               );
             })}
@@ -1087,6 +1079,7 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             <PillButton kind="danger" label={t('common.disconnect')} onPress={handleDisconnect} />
           </View>
         </ScrollView>
+        <InterfaceSheet show={sheetShow} onClose={() => setSheetShow(null)} onError={message => showError(t('common.error'), message)} />
         <ErrorModal
           visible={navigationHandlers.errorModal.visible}
           title={navigationHandlers.errorModal.title}

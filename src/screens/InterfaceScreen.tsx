@@ -1,7 +1,6 @@
-import * as Clipboard from 'expo-clipboard';
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Linking, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Animated, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useConnectReveal } from '../utils/connectReveal';
 
@@ -9,17 +8,14 @@ import { configService } from '../config/AppConfig';
 import { useConnection, useSettings } from '../contexts';
 import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
 import { useModalState } from '../hooks/useModalState';
-import { ErrorLogger } from '../services/ErrorLogger';
 import { ShowOption } from '../types';
 import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
 import ScreenTitle from '../components/ScreenTitle';
 
-import CompactPopup from '../components/CompactPopup';
 import ConfirmationModal from '../components/ConfirmationModal';
-import DisabledInterfaceModal from '../components/DisabledInterfaceModal';
 import EditNicknameModal from '../components/EditNicknameModal';
-import EnableInterfaceModal from '../components/EnableInterfaceModal';
 import ErrorModal from '../components/ErrorModal';
+import InterfaceSheet from '../components/InterfaceSheet';
 import { GLOBAL_HEADER_BODY } from '../components/GlobalHeader';
 import ServerHeader, { SERVER_HEADER_HEIGHT } from '../components/home/ServerHeader';
 import Reveal from '../components/Reveal';
@@ -92,7 +88,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     }
     // Check if interface is disabled
     if (!show.port || show.port === 0) {
-      modalState.showDisabledInterfaceModal(show);
+      enableOnDefaultPort(show);
       return;
     }
     navigationHandlers.handleShowSelect(show);
@@ -110,45 +106,8 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     navigationHandlers.navigateToConnect();
   };
 
-  const getInterfaceUrl = (show: ShowOption): string | null => {
-    if (!connectionHost) {
-      modalState.showErrorModal(t('common.error'), t('errors.noConnectionHost'));
-      return null;
-    }
-    return `http://${connectionHost}:${show.port}`;
-  };
-
   const openCompactPopup = (show: ShowOption) => {
     modalState.showCompactPopup(show);
-  };
-
-  const copyToClipboard = async (show: ShowOption) => {
-    const url = getInterfaceUrl(show);
-    if (!url) return;
-
-    try {
-      await Clipboard.setStringAsync(url);
-      modalState.hideCompactPopup();
-    } catch {
-      modalState.showErrorModal(t('common.error'), t('errors.failedToCopyUrl'));
-    }
-  };
-
-  const openInBrowser = async (show: ShowOption) => {
-    const url = getInterfaceUrl(show);
-    if (!url) return;
-
-    try {
-      const supported = await Linking.canOpenURL(url);
-      if (supported) {
-        await Linking.openURL(url);
-        modalState.hideCompactPopup();
-      } else {
-        modalState.showErrorModal(t('common.error'), t('errors.cannotOpenUrl'));
-      }
-    } catch {
-      modalState.showErrorModal(t('common.error'), t('errors.failedToOpenUrl'));
-    }
   };
 
   const getDefaultPortForInterface = (interfaceId: string): string => {
@@ -163,13 +122,14 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     return String(portMap[interfaceId] ?? defaultPorts.api);
   };
 
-  const handleDisabledInterfaceClick = (show: ShowOption) => {
-    modalState.showDisabledInterfaceModal(show);
-  };
-
-  const handleEnableInterfaceFromPopup = (show: ShowOption) => {
-    const defaultPort = getDefaultPortForInterface(show.id);
-    modalState.showEnableInterfaceModal(show, defaultPort);
+  /** A tap on an interface that is off turns it on at its default port; the long-press sheet changes the port. */
+  const enableOnDefaultPort = async (show: ShowOption) => {
+    if (!currentShowPorts) return;
+    try {
+      await updateShowPorts({ ...currentShowPorts, [show.id]: Number(getDefaultPortForInterface(show.id)) });
+    } catch {
+      modalState.showErrorModal(t('common.error'), t('errors.failedToEnableInterface'));
+    }
   };
 
   const handleEditConnectionName = useCallback(() => {
@@ -197,72 +157,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
     setShowEditNickname(false);
     setEditingConnection(null);
   }, []);
-
-  const handleEnableDisabledInterface = () => {
-    const show = modalState.disabledInterfaceModal.show;
-    if (!show) return;
-
-    const defaultPort = getDefaultPortForInterface(show.id);
-
-    modalState.hideDisabledInterfaceModal();
-    modalState.showEnableInterfaceModal(show, defaultPort);
-  };
-
-  const handleEnableInterfaceSave = async (port: string) => {
-    const show = modalState.enableInterfaceModal.show;
-    if (!show || !port || !currentShowPorts) return;
-
-    const portNumber = parseInt(port, 10);
-    if (isNaN(portNumber) || portNumber < 1 || portNumber > 65535) {
-      modalState.showErrorModal(
-        t('modals.enableInterface.invalidPort'),
-        t('modals.enableInterface.invalidPortMessage')
-      );
-      return;
-    }
-
-    try {
-      const updatedPorts = { ...currentShowPorts };
-      updatedPorts[show.id as keyof typeof updatedPorts] = portNumber;
-      await updateShowPorts(updatedPorts);
-      modalState.hideEnableInterfaceModal();
-    } catch (error) {
-      ErrorLogger.error(
-        'Failed to enable interface',
-        'InterfaceScreen',
-        error instanceof Error ? error : new Error(String(error))
-      );
-      modalState.showErrorModal(t('common.error'), t('errors.failedToEnableInterface'));
-    }
-  };
-
-  const handleDisableInterface = async (show: ShowOption) => {
-    if (!currentShowPorts) return;
-
-    const updatedPorts = { ...currentShowPorts };
-    updatedPorts[show.id as keyof typeof updatedPorts] = 0;
-
-    const enabledInterfaces = Object.values(updatedPorts).filter(port => port > 0);
-    if (enabledInterfaces.length === 0) {
-      modalState.showErrorModal(
-        t('modals.disableInterface.cannotDisable'),
-        t('modals.disableInterface.cannotDisableMessage')
-      );
-      return;
-    }
-
-    try {
-      await updateShowPorts(updatedPorts);
-      modalState.hideCompactPopup();
-    } catch (error) {
-      ErrorLogger.error(
-        'Failed to disable interface',
-        'InterfaceScreen',
-        error instanceof Error ? error : new Error(String(error))
-      );
-      modalState.showErrorModal(t('common.error'), t('errors.failedToDisableInterface'));
-    }
-  };
 
   // Tablet and TV show the same redesigned home: title, computer card, interface cards.
   const wide = getWideLayout();
@@ -296,16 +190,10 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
 
   const modals = (
     <>
-      <CompactPopup
-        visible={modalState.compactPopup.visible}
-        show={modalState.compactPopup.show}
-        connectionHost={connectionHost}
+      <InterfaceSheet
+        show={modalState.compactPopup.visible ? modalState.compactPopup.show : null}
         onClose={modalState.hideCompactPopup}
-        onCopyToClipboard={copyToClipboard}
-        onOpenInBrowser={openInBrowser}
-        onOpenShow={handleShowSelect}
-        onEnableInterface={handleEnableInterfaceFromPopup}
-        onDisableInterface={handleDisableInterface}
+        onError={message => modalState.showErrorModal(t('common.error'), message)}
       />
 
       <ConfirmationModal
@@ -318,21 +206,6 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
         icon="log-out-outline"
         onConfirm={confirmDisconnect}
         onCancel={modalState.hideDisconnectConfirmModal}
-      />
-
-      <DisabledInterfaceModal
-        visible={modalState.disabledInterfaceModal.visible}
-        show={modalState.disabledInterfaceModal.show}
-        onEnable={handleEnableDisabledInterface}
-        onCancel={modalState.hideDisabledInterfaceModal}
-      />
-
-      <EnableInterfaceModal
-        visible={modalState.enableInterfaceModal.visible}
-        show={modalState.enableInterfaceModal.show}
-        onClose={modalState.hideEnableInterfaceModal}
-        onSave={handleEnableInterfaceSave}
-        onCancel={modalState.hideEnableInterfaceModal}
       />
 
       <ErrorModal

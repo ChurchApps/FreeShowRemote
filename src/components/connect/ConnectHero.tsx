@@ -96,6 +96,14 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
 
   const hasTarget = !!selected && !offline;
 
+  // The button row glides between "Stop searching" and "Search again | Connect" instead of snapping.
+  const splitRow = hasTarget && !!onConnect;
+  const previousSplit = useRef(splitRow);
+  if (previousSplit.current !== splitRow) {
+    LayoutAnimation.configureNext(LayoutAnimation.create(220, LayoutAnimation.Types.easeInEaseOut, LayoutAnimation.Properties.opacity));
+    previousSplit.current = splitRow;
+  }
+
   const title = offline
     ? t('scanCard.offlineTitle')
     : empty
@@ -183,8 +191,9 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
       </View>
 
       <View style={styles.buttonWrap}>
-        {showSearchAgain && hasTarget && onConnect && (
-          <View style={styles.secondary}>
+        {hasTarget && !!onConnect && (
+          // The slot stays reserved once there is a target, so the Connect button never changes width between states.
+          <View style={[styles.secondary, { opacity: showSearchAgain ? 1 : 0 }]} pointerEvents={showSearchAgain ? 'auto' : 'none'}>
             <PillButton label={t('scanCard.searchAgain')} onPress={onPress} kind="quiet" />
           </View>
         )}

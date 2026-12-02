@@ -89,10 +89,11 @@ export class InterfacePingService {
     const finalPorts = { ...ports };
 
     // Test all non-zero ports in parallel for speed
-    const portsToTest = Object.entries(ports).filter(([_, port]) => port > 0);
+    // The API isn't an HTTP page and FreeShow doesn't advertise it, so it is never switched off by a probe.
+    const portsToTest = Object.entries(ports).filter(([name, port]) => port > 0 && name !== 'api');
     
     if (portsToTest.length === 0) {
-      return { ...finalPorts, validatedPorts: [], hasEnabledInterfaces: false };
+      return { ...finalPorts, validatedPorts: [], hasEnabledInterfaces: Object.values(finalPorts).some(port => port > 0) };
     }
     
     const pingPromises = portsToTest.map(([interfaceName, port]) =>

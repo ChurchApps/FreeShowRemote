@@ -183,7 +183,9 @@
     "enableInterface": "Enable Interface",
     "disableInterface": "Disable Interface",
     "interfaceDisabled": "Interface Disabled",
-    "port": "Port"
+    "port": "Port",
+    "portHint": "Default is {{port}}. Tap the check to apply.",
+    "enableHint": "Turns on at the default port, {{port}}. Change it first if FreeShow uses another."
   },
   "home": {
     "notConnected": "Not connected",
