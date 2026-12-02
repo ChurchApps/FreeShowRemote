@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
-import { Check, Copy, GlobeSimple, MinusCircle } from 'phosphor-react-native';
+import { Check, Copy, GlobeSimple, LockKey, MinusCircle } from 'phosphor-react-native';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, Linking, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { configService } from '../config/AppConfig';
 import { useConnection } from '../contexts';
+import { useFreeShowApiSettings } from '../hooks/useFreeShowApi';
 import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
 import PillButton from './PillButton';
@@ -28,6 +29,7 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show, onClose, onError 
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { state, actions } = useConnection();
+  const { hasSavedPassword, forgetPassword } = useFreeShowApiSettings();
   const { connectionHost, currentShowPorts } = state;
   const ports = (currentShowPorts ?? {}) as unknown as Record<string, number>;
   const defaults = configService.getDefaultShowPorts() as unknown as Record<string, number>;
@@ -169,6 +171,13 @@ const InterfaceSheet: React.FC<InterfaceSheetProps> = ({ show, onClose, onError 
           <Text style={[styles.hint, !!error && { color: tokens.color.danger }]}>
             {error ?? (enabled ? t('compactPopup.portHint', { port: defaultPort }) : t('compactPopup.enableHint', { port: defaultPort }))}
           </Text>
+
+          {id === 'api' && hasSavedPassword && (
+            <PressScale style={[styles.actionRow, { marginBottom: 10 }]} onPress={forgetPassword} accessibilityRole="button">
+              <LockKey size={24} color={tokens.color.ink} weight="bold" />
+              <Text style={styles.actionLabel}>Forget saved password</Text>
+            </PressScale>
+          )}
 
           {enabled ? (
             <PressScale style={styles.actionRow} onPress={disable} accessibilityRole="button">

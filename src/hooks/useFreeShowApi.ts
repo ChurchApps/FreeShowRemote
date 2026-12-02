@@ -1,2 +1,2 @@
-export { useFreeShowApi } from '../contexts/FreeShowApiContext'
+export { useFreeShowApi, useFreeShowApiSettings } from '../contexts/FreeShowApiContext'
 export type { ApiStatus } from '../contexts/FreeShowApiContext'

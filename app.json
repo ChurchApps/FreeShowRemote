@@ -8,13 +8,18 @@
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "scheme": "freeshowremote",
-    "platforms": ["ios", "android"],
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#05020d"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "requireFullScreen": false,
@@ -27,7 +32,9 @@
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": true
         },
-        "NSBonjourServices": ["_freeshow._udp"],
+        "NSBonjourServices": [
+          "_freeshow._udp"
+        ],
         "NSLocalNetworkUsageDescription": "Allow FreeShow Remote to discover devices on the local network.",
         "CFBundleDisplayName": "FreeShow Remote",
         "CFBundleShortVersionString": "1.1.0",
@@ -182,7 +189,8 @@
           "project": "freeshow-remote",
           "organization": "churchapps"
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "extra": {
       "eas": {

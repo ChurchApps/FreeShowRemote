@@ -7,9 +7,11 @@ import CommandCard from './CommandCard'
 import CustomCommandModal from './CustomCommandModal'
 import { CategoryCard, FavoriteTile, SearchField, SectionLabel } from './ApiTiles'
 import { categoryIcon } from './categoryIcons'
+import ApiPasswordGate from './ApiPasswordGate'
 import ErrorModal from '../ErrorModal'
 import StateView from '../StateView'
 import { useApiFavorites } from '../../hooks/useApiFavorites'
+import { useConnection } from '../../contexts'
 import { useFreeShowApi } from '../../hooks/useFreeShowApi'
 import { categoryName, describeCommand, hasInput, isLookup, needsConfirmation } from '../../services/api/apiPresentation'
 import { ApiCommandDef, apiCategories, findCommandById } from '../../services/api/apiSchema'
@@ -36,7 +38,8 @@ interface ApiConsoleProps {
  */
 const ApiConsole: React.FC<ApiConsoleProps> = ({ navigation, onExit }) => {
   const isTV = getDeviceType().isTV
-  const { status, connected, send, retry } = useFreeShowApi()
+  const { status, connected, send, retry, passwordRejected, unlock } = useFreeShowApi()
+  const { connectionName, connectionHost } = useConnection().state
   const { favorites, removeFavorite, toggleActionId } = useApiFavorites()
 
   const [query, setQuery] = useState('')
@@ -101,6 +104,10 @@ const ApiConsole: React.FC<ApiConsoleProps> = ({ navigation, onExit }) => {
   }
   if (status === 'unavailable') {
     return centered(<StateView icon={Gear} title="The API is switched off" body="Turn on the API in FreeShow, then reconnect." actionLabel="Back" onAction={onExit} />)
+  }
+  if (status === 'locked') {
+    // Fresh key per attempt so a refused password clears the field.
+    return <ApiPasswordGate key={passwordRejected ? 'again' : 'first'} rejected={passwordRejected} computerName={connectionName || connectionHost} onSubmit={unlock} onBack={onExit} />
   }
   if (status === 'failed') {
     return centered(
