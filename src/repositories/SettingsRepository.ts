@@ -35,13 +35,38 @@ export class SettingsRepository {
   private readonly logContext = 'SettingsRepository';
   private storage: IStorageRepository;
 
+  /** Read-through cache: startup asks for the same settings and history from several places. */
+  private cache = new Map<string, Promise<string | undefined>>();
+
   constructor(storage: IStorageRepository = storageRepository) {
     this.storage = storage;
   }
 
+  private async cachedObject<T>(key: string): Promise<T | null> {
+    let entry = this.cache.get(key);
+    if (!entry) {
+      entry = this.storage.getObject<T>(key).then(value => (value == null ? undefined : JSON.stringify(value)));
+      this.cache.set(key, entry);
+      entry.catch(() => this.cache.delete(key));
+    }
+    const raw = await entry;
+    // A fresh copy each time, so callers can sort or edit what they get without touching the cache.
+    return raw === undefined ? null : (JSON.parse(raw) as T);
+  }
+
+  private async writeObject<T>(key: string, value: T): Promise<void> {
+    this.cache.set(key, Promise.resolve(JSON.stringify(value)));
+    try {
+      await this.storage.setObject(key, value);
+    } catch (error) {
+      this.cache.delete(key);
+      throw error;
+    }
+  }
+
   async getAppSettings(): Promise<AppSettings> {
     try {
-      const settings = await this.storage.getObject<AppSettings>(StorageKeys.APP_SETTINGS);
+      const settings = await this.cachedObject<AppSettings>(StorageKeys.APP_SETTINGS);
       if (!settings) {
         const defaultSettings: AppSettings = {
           theme: 'dark',
@@ -64,7 +89,7 @@ export class SettingsRepository {
 
   async setAppSettings(settings: AppSettings): Promise<void> {
     try {
-      await this.storage.setObject(StorageKeys.APP_SETTINGS, settings);
+      await this.writeObject(StorageKeys.APP_SETTINGS, settings);
       ErrorLogger.debug('App settings updated', this.logContext, { settings });
     } catch (error) {
       ErrorLogger.error('Failed to set app settings', this.logContext, error instanceof Error ? error : new Error(String(error)));
@@ -86,7 +111,7 @@ export class SettingsRepository {
 
   async getConnectionHistory(): Promise<ConnectionHistory[]> {
     try {
-      const history = await this.storage.getObject<ConnectionHistory[]>(StorageKeys.CONNECTION_HISTORY);
+      const history = await this.cachedObject<ConnectionHistory[]>(StorageKeys.CONNECTION_HISTORY);
       return history || [];
     } catch (error) {
       ErrorLogger.error('Failed to get connection history', this.logContext, error instanceof Error ? error : new Error(String(error)));
@@ -96,7 +121,7 @@ export class SettingsRepository {
 
   async setConnectionHistory(history: ConnectionHistory[]): Promise<void> {
     try {
-      await this.storage.setObject(StorageKeys.CONNECTION_HISTORY, history);
+      await this.writeObject(StorageKeys.CONNECTION_HISTORY, history);
       ErrorLogger.debug(`Updated connection history with ${history.length} entries`, this.logContext);
     } catch (error) {
       ErrorLogger.error('Failed to set connection history', this.logContext, error instanceof Error ? error : new Error(String(error)));
@@ -264,6 +289,7 @@ export class SettingsRepository {
 
   async clearAllData(): Promise<void> {
     try {
+      this.cache.clear();
       await this.storage.removeItem(StorageKeys.APP_SETTINGS);
       await this.storage.removeItem(StorageKeys.CONNECTION_HISTORY);
       await this.storage.removeItem(StorageKeys.USER_PREFERENCES);

@@ -29,6 +29,7 @@ import ConnectionHistoryScreen from './src/screens/ConnectionHistoryScreen'
 import SettingsScreen from './src/screens/SettingsScreen'
 import { ErrorLogger } from './src/services/ErrorLogger'
 import { tokens } from './src/theme/tokens'
+import { TabVisibleProvider } from './src/utils/tabVisibility'
 import { getDeviceType, isPhoneLayout } from "./src/utils/navigationUtils"
 
 const Tab = createBottomTabNavigator();
@@ -103,30 +104,60 @@ function SplashGate({ ready, children }: { ready: boolean; children: React.React
 }
 
 /** One screen of the tab set: stays mounted and switches instantly, with no transition. */
-function TabPane({ active, children }: { active: boolean; children: React.ReactNode }) {
+function TabPane({ active, mounted, children }: { active: boolean; mounted: boolean; children: React.ReactNode }) {
   return (
     <View
       pointerEvents={active ? 'auto' : 'none'}
       style={[StyleSheet.absoluteFill, { zIndex: active ? 1 : 0, display: active ? 'flex' : 'none' }]}
     >
-      {children}
+      {(active || mounted) && <TabVisibleProvider visible={active}>{children}</TabVisibleProvider>}
     </View>
   );
 }
 
-const TabPanes = ({ currentRoute, navigation }: { currentRoute: string; navigation: any }) => (
-  <View style={{ flex: 1 }}>
-    <TabPane active={currentRoute === 'Interface'}>
-      <InterfaceScreenComponent navigation={navigation} />
-    </TabPane>
-    <TabPane active={currentRoute === 'Connect'}>
-      <ConnectScreenWrapped navigation={navigation} />
-    </TabPane>
-    <TabPane active={currentRoute === 'Settings'}>
-      <SettingsScreenWrapped navigation={navigation} />
-    </TabPane>
-  </View>
-);
+/**
+ * Only the visible screen is built for the first frame. The others are built one at a time shortly
+ * after, while the user is still looking at the first, so tab switches are instant by the time anyone
+ * taps and the first paint isn't waiting on three screens.
+ */
+const BUILD_AFTER_MS = [350, 800];
+const ROUTES_IN_ORDER = ['Interface', 'Connect', 'Settings'];
+const TabPanes = ({ currentRoute, navigation }: { currentRoute: string; navigation: any }) => {
+  const [built, setBuilt] = useState<string[]>([currentRoute]);
+
+  // A screen that is shown is always built, and stays built.
+  const buildNext = React.useCallback(() => {
+    setBuilt(previous => {
+      const next = ROUTES_IN_ORDER.find(route => !previous.includes(route));
+      return next ? [...previous, next] : previous;
+    });
+  }, []);
+
+  useEffect(() => {
+    setBuilt(previous => (previous.includes(currentRoute) ? previous : [...previous, currentRoute]));
+  }, [currentRoute]);
+
+  useEffect(() => {
+    const timers = BUILD_AFTER_MS.map(delay => setTimeout(buildNext, delay));
+    return () => timers.forEach(clearTimeout);
+  }, [buildNext]);
+
+  const mounted = (route: string) => built.includes(route);
+
+  return (
+    <View style={{ flex: 1 }}>
+      <TabPane active={currentRoute === 'Interface'} mounted={mounted('Interface')}>
+        <InterfaceScreenComponent navigation={navigation} />
+      </TabPane>
+      <TabPane active={currentRoute === 'Connect'} mounted={mounted('Connect')}>
+        <ConnectScreenWrapped navigation={navigation} />
+      </TabPane>
+      <TabPane active={currentRoute === 'Settings'} mounted={mounted('Settings')}>
+        <SettingsScreenWrapped navigation={navigation} />
+      </TabPane>
+    </View>
+  );
+};
 
 const SIDEBAR_ROUTES = ['Interface', 'Connect', 'Settings'];
 const EXTERNAL_ROUTES = ['WebView', 'APIScreen', 'ConnectionHistory', 'Main'];
@@ -378,8 +409,8 @@ export default Sentry.wrap(function App() {
         if (update.isAvailable) {
           ErrorLogger.info('Update available, downloading...', 'App');
           await Updates.fetchUpdateAsync();
-          ErrorLogger.info('Update downloaded, reloading app...', 'App');
-          await Updates.reloadAsync();
+          // Applied on the next launch; restarting mid-use would drop the user's connection and screen.
+          ErrorLogger.info('Update downloaded, it applies on the next launch', 'App');
         } else {
           ErrorLogger.info('App is up to date', 'App');
         }
@@ -389,7 +420,7 @@ export default Sentry.wrap(function App() {
     };
 
     // Off the startup path: the update check is network work nobody is waiting on.
-    const timer = setTimeout(checkForUpdates, 0);
+    const timer = setTimeout(checkForUpdates, 5000);
     return () => clearTimeout(timer);
   }, []);
 

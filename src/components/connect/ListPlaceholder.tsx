@@ -1,3 +1,4 @@
+import { useTabVisible } from '../../utils/tabVisibility';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { tokens } from '../../theme/tokens';
@@ -17,6 +18,7 @@ interface ListPlaceholderProps {
 const ListPlaceholder: React.FC<ListPlaceholderProps> = ({ visible, scanning, minHeight, label }) => {
   const shown = useRef(new Animated.Value(visible ? 1 : 0)).current;
   const pulse = useRef(new Animated.Value(0)).current;
+  const tabVisible = useTabVisible();
 
   useEffect(() => {
     const fade = Animated.timing(shown, { toValue: visible ? 1 : 0, duration: 300, easing: Easing.out(Easing.quad), useNativeDriver: true });
@@ -25,7 +27,7 @@ const ListPlaceholder: React.FC<ListPlaceholderProps> = ({ visible, scanning, mi
   }, [visible, shown]);
 
   useEffect(() => {
-    if (!scanning || !visible) {
+    if (!scanning || !visible || !tabVisible) {
       pulse.setValue(0);
       return;
     }
@@ -37,7 +39,7 @@ const ListPlaceholder: React.FC<ListPlaceholderProps> = ({ visible, scanning, mi
     );
     loop.start();
     return () => loop.stop();
-  }, [scanning, visible, pulse]);
+  }, [scanning, visible, tabVisible, pulse]);
 
   const bar = (width: number | string, height: number) => (
     <View style={{ width: width as number, height, borderRadius: height / 2, backgroundColor: 'rgba(255,255,255,0.09)' }} />

@@ -7,6 +7,7 @@ import RadarBackdrop from './RadarBackdrop';
 import RadarNode from './RadarNode';
 import SearchPulses from './SearchPulses';
 import Stars from './Stars';
+import { useTabVisible } from '../../../utils/tabVisibility';
 import { assignSlots, radarGeometry } from './layout';
 
 export interface RadarDevice {
@@ -31,6 +32,8 @@ interface ConnectRadarProps {
  * Fixed size, so no state change can move anything around it.
  */
 const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 1, onDiscPress, discLabel }) => {
+  const visible = useTabVisible();
+  const animating = scanning && visible;
   const geometry = useMemo(() => radarGeometry(scale), [scale]);
   const slots = useRef(new Map<string, number>());
   slots.current = assignSlots(slots.current, devices.map(device => device.key));
@@ -38,8 +41,8 @@ const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 
   return (
     <View style={{ width: geometry.stage, height: geometry.stage, alignSelf: 'center' }}>
       <RadarBackdrop geometry={geometry} />
-      <Stars active={scanning} geometry={geometry} />
-      <SearchPulses active={scanning} geometry={geometry} />
+      <Stars active={animating} geometry={geometry} />
+      <SearchPulses active={animating} geometry={geometry} />
 
       <Pressable
         disabled={!onDiscPress}

@@ -1,4 +1,5 @@
 import { ArrowClockwise, CaretRight, Plugs, WarningCircle } from 'phosphor-react-native';
+import { useTabVisible } from '../../utils/tabVisibility';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Text, View } from 'react-native';
@@ -35,8 +36,9 @@ export const SERVER_HEADER_HEIGHT = 84;
 
 const usePulse = (active: boolean) => {
   const value = useRef(new Animated.Value(1)).current;
+  const tabVisible = useTabVisible();
   useEffect(() => {
-    if (!active) {
+    if (!active || !tabVisible) {
       value.setValue(1);
       return;
     }
@@ -48,7 +50,7 @@ const usePulse = (active: boolean) => {
     );
     loop.start();
     return () => loop.stop();
-  }, [active, value]);
+  }, [active, tabVisible, value]);
   return value;
 };
 
