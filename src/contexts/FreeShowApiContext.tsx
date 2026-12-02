@@ -39,6 +39,9 @@ const FreeShowApiContext = createContext<FreeShowApi | null>(null)
 /** How long a failing socket is allowed to keep retrying before the UI calls it unreachable. */
 const FAIL_AFTER_MS = 3000
 
+/** How long to wait for an "Unauthorized" reply to the first message before treating the API as open. */
+const PROBE_MS = 400
+
 /**
  * The one API socket for the whole app. Screens never open their own: they call `useFreeShowApi()`,
  * which keeps this socket open for as long as at least one of them is on screen.
@@ -98,29 +101,36 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
     })
     let failTimer: ReturnType<typeof setTimeout> | null = null
 
+    let probeTimer: ReturnType<typeof setTimeout> | null = null
+    const lock = () => {
+      if (probeTimer) clearTimeout(probeTimer)
+      probeTimer = null
+      if (failTimer) clearTimeout(failTimer)
+      failTimer = null
+      setPasswordRejected(!!password)
+      setSocketStatus('locked')
+    }
+
+    // FreeShow accepts the connection either way and checks the password on every message, so send a harmless
+    // one first. A 401 reply means a password is needed; silence for a moment means we're in.
     socket.on('connect', () => {
       if (failTimer) clearTimeout(failTimer)
       failTimer = null
-      setSocketStatus('connected')
-      if (rememberRef.current && password && connectionHost) {
-        rememberRef.current = false
-        apiPasswordStore.set(connectionHost, password).then(() => setHasSavedPassword(true))
-      }
+      socket.emit('data', JSON.stringify({ action: '__auth_check' }))
+      probeTimer = setTimeout(() => {
+        probeTimer = null
+        setSocketStatus('connected')
+        if (rememberRef.current && password && connectionHost) {
+          rememberRef.current = false
+          apiPasswordStore.set(connectionHost, password).then(() => setHasSavedPassword(true))
+        }
+      }, PROBE_MS)
     })
     socket.on('disconnect', reason => {
       ErrorLogger.info('FreeShow API disconnected', 'FreeShowApi', { reason })
       setSocketStatus('connecting')
     })
     socket.on('connect_error', error => {
-      // A server that wants a password refuses the handshake with a message about it. Stop retrying and ask.
-      if (/unauthori[sz]ed|password|auth|forbidden|denied/i.test(error.message || '')) {
-        if (failTimer) clearTimeout(failTimer)
-        failTimer = null
-        socket.disconnect()
-        setPasswordRejected(!!password)
-        setSocketStatus('locked')
-        return
-      }
       ErrorLogger.error('FreeShow API connection error', 'FreeShowApi', error)
       if (!failTimer) {
         failTimer = setTimeout(() => {
@@ -129,16 +139,23 @@ export const FreeShowApiProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }
     })
     socket.on('data', (reply: unknown) => {
+      let parsed: unknown = reply
       try {
-        setLastResponse(typeof reply === 'string' ? JSON.parse(reply) : reply)
+        parsed = typeof reply === 'string' ? JSON.parse(reply) : reply
       } catch {
-        setLastResponse(reply)
+        // Not JSON: keep the raw reply.
       }
+      if ((parsed as { status?: number } | null)?.status === 401) {
+        lock()
+        return
+      }
+      setLastResponse(parsed)
     })
 
     socketRef.current = socket
     return () => {
       if (failTimer) clearTimeout(failTimer)
+      if (probeTimer) clearTimeout(probeTimer)
       socket.disconnect()
       if (socketRef.current === socket) socketRef.current = null
     }
