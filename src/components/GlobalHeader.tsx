@@ -10,8 +10,8 @@ export const GLOBAL_HEADER_BODY = 64;
 /** Radius of the content panel's curved top edge. */
 export const PANEL_RADIUS = 32;
 
-const TITLES: Record<string, 'app.name' | 'navigation.connect' | 'navigation.settings'> = {
-  Interface: 'app.name',
+const TITLES: Record<string, 'navigation.home' | 'navigation.connect' | 'navigation.settings'> = {
+  Interface: 'navigation.home',
   Connect: 'navigation.connect',
   Settings: 'navigation.settings',
 };
@@ -23,11 +23,11 @@ const TITLES: Record<string, 'app.name' | 'navigation.connect' | 'navigation.set
 export const GlobalHeader: React.FC<{ route: string }> = ({ route }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const title = t(TITLES[route] ?? 'app.name');
+  const title = t(TITLES[route] ?? 'navigation.home');
 
   return (
     <View style={[styles.header, { paddingTop: insets.top, height: insets.top + GLOBAL_HEADER_BODY }]}>
-      <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />
+      {route === 'Interface' && <Image source={require('../../assets/logo.png')} style={styles.logo} resizeMode="contain" />}
       <View style={styles.titleSlot}>
         <Text numberOfLines={1} accessibilityRole="header" style={styles.title}>
           {title}

@@ -19,7 +19,8 @@
     "interface": "Interface",
     "connect": "Connect",
     "settings": "Settings",
-    "screens": "Screens"
+    "screens": "Screens",
+    "home": "Home"
   },
   "sidebar": {
     "connected": "Connected",
