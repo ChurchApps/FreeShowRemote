@@ -111,6 +111,8 @@
         {
           "android": {
             "minSdkVersion": 24,
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
             "usesCleartextTraffic": true,
             "networkSecurityConfig": "./android/network_security_config.xml",
             "manifestQueries": {
