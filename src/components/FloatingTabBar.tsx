@@ -5,6 +5,7 @@ import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { tokens } from '../theme/tokens';
+import { useKeyboardInset } from './KeyboardInset';
 import PressScale from './PressScale';
 import WifiGlyph from './WifiGlyph';
 
@@ -44,6 +45,7 @@ const FloatingTabBar: React.FC<FloatingTabBarProps> = ({ currentRoute, onNavigat
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { width: windowWidth } = useWindowDimensions();
+  const keyboardInset = useKeyboardInset();
 
   const barWidth = wide ? windowWidth - 64 : Math.min(300, windowWidth - 90);
   const barHeight = wide ? 76 : 68;
@@ -51,6 +53,9 @@ const FloatingTabBar: React.FC<FloatingTabBarProps> = ({ currentRoute, onNavigat
   const pad = wide ? 8 : 6;
 
   const activeIndex = Math.max(0, ROUTES.findIndex(item => item.route === currentRoute));
+  // The bar floats over the page; with the keyboard up it would sit on top of the field being typed in.
+  if (keyboardInset > 0) return null;
+
   return (
     <View
       style={[
