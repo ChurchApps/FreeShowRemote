@@ -231,7 +231,7 @@ const ApiConsole: React.FC<ApiConsoleProps> = ({ navigation, onExit }) => {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  centered: { flex: 1, justifyContent: 'center' },
+  centered: { flex: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
   content: { flex: 1, paddingHorizontal: 16, paddingTop: 8 },
   tileRow: { flexDirection: 'row', gap: 10, marginBottom: 10 },
   groupCard: { borderRadius: tokens.radius.card, backgroundColor: tokens.color.surface, overflow: 'hidden' },
