@@ -135,12 +135,11 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
     minHeight: px(72),
     paddingVertical: px(8),
     borderRadius: radius,
-    backgroundColor: selected && flat ? 'rgba(255,255,255,0.06)' : flat ? 'transparent' : tokens.color.surface,
+    // A connected row is marked by its check icon and a slightly lighter surface, never an outline.
+    backgroundColor: selected && flat ? 'rgba(255,255,255,0.06)' : flat ? 'transparent' : connected ? tokens.color.surface2 : tokens.color.surface,
     paddingHorizontal: px(flat ? 20 : 16),
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
-    borderWidth: connected && !flat ? 2 : 0,
-    borderColor: connected ? tokens.color.accent : 'transparent',
     opacity: disabled ? 0.45 : 1,
   };
 
