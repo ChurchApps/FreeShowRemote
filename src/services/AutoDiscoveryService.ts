@@ -94,12 +94,32 @@ class AutoDiscoveryService {
     onError: [],
   };
 
+  private loadError: string | null = null;
+
   constructor() {
+    this.loadBrowse();
+  }
+
+  /** Loads the native mDNS module. Retried on demand, so one early failure doesn't disable search for the whole session. */
+  private loadBrowse() {
+    if (this.browse) return this.browse;
     try {
       this.browse = require('../../modules/mdns').browse;
-    } catch {
-      ErrorLogger.info('AutoDiscovery: mDNS module unavailable (needs a development build)', 'AutoDiscoveryService');
+      this.loadError = null;
+    } catch (error) {
+      this.loadError = error instanceof Error ? error.message : String(error);
+      ErrorLogger.error(
+        'AutoDiscovery: native mDNS module failed to load',
+        'AutoDiscoveryService',
+        error instanceof Error ? error : new Error(this.loadError)
+      );
     }
+    return this.browse;
+  }
+
+  /** Why search is unavailable, when it is. A build problem, not a network one. */
+  getUnavailableReason(): string | null {
+    return this.browse ? null : this.loadError;
   }
 
   private aggregateServicesForIP(ip: string): void {
@@ -203,7 +223,7 @@ class AutoDiscoveryService {
   }
 
   startDiscovery(): void {
-    if (!this.browse) {
+    if (!this.loadBrowse()) {
       this.notifyError('Autodiscovery requires a development build. Please use manual connection.');
       return;
     }
@@ -243,7 +263,7 @@ class AutoDiscoveryService {
   }
 
   isAvailable(): boolean {
-    return this.browse !== null;
+    return this.loadBrowse() !== null;
   }
 
   onServicesUpdated(callback: DiscoveryEventCallback): void {

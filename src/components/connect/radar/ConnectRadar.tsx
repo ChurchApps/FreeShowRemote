@@ -1,0 +1,76 @@
+import React, { useMemo, useRef } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { tokens } from '../../../theme/tokens';
+import { DeviceKind } from '../../../utils/deviceKind';
+import WifiGlyph from '../../WifiGlyph';
+import RadarBackdrop from './RadarBackdrop';
+import RadarNode from './RadarNode';
+import SearchPulses from './SearchPulses';
+import Stars from './Stars';
+import { assignSlots, radarGeometry } from './layout';
+
+export interface RadarDevice {
+  key: string;
+  kind: DeviceKind;
+  /** False when the computer was already listed on first render. */
+  animate: boolean;
+}
+
+interface ConnectRadarProps {
+  scanning: boolean;
+  devices: RadarDevice[];
+  scale?: number;
+}
+
+/**
+ * The Connect hero. Neutral while idle and searching; pink appears only when something is found.
+ * Fixed size, so no state change can move anything around it.
+ */
+const ConnectRadar: React.FC<ConnectRadarProps> = ({ scanning, devices, scale = 1 }) => {
+  const geometry = useMemo(() => radarGeometry(scale), [scale]);
+  const slots = useRef(new Map<string, number>());
+  slots.current = assignSlots(slots.current, devices.map(device => device.key));
+
+  return (
+    <View style={{ width: geometry.stage, height: geometry.stage, alignSelf: 'center' }}>
+      <RadarBackdrop geometry={geometry} />
+      <Stars active={scanning} geometry={geometry} />
+      <SearchPulses active={scanning} geometry={geometry} />
+
+      <View
+        style={[
+          styles.disc,
+          {
+            left: (geometry.stage - geometry.disc) / 2,
+            top: (geometry.stage - geometry.disc) / 2,
+            width: geometry.disc,
+            height: geometry.disc,
+            borderRadius: geometry.disc / 2,
+          },
+        ]}
+      >
+        <WifiGlyph size={Math.round(36 * scale)} color={tokens.color.ink} strokeWidth={1.75} />
+      </View>
+
+      {devices.map(device => {
+        const slot = slots.current.get(device.key);
+        if (slot === undefined) return null;
+        const { x, y } = geometry.slots[slot];
+        return <RadarNode key={device.key} kind={device.kind} x={x} y={y} animate={device.animate} geometry={geometry} />;
+      })}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  disc: {
+    position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(255,255,255,0.07)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.18)',
+  },
+});
+
+export default React.memo(ConnectRadar);

@@ -203,7 +203,7 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
     } catch (error) {
       setIsPingingHost(null);
       ErrorLogger.error('History connection failed', 'ConnectionHistoryScreen', error instanceof Error ? error : new Error(String(error)));
-      setRowError({ id: item.id, message: "Couldn't connect. Try again in a moment." });
+      setRowError({ id: item.id, message: "Couldn't connect" });
     }
   };
 
@@ -218,13 +218,15 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
           <DeviceIcon kind={deviceKind(name)} size={px(44)} />
         </View>
         <View style={{ flex: 1, marginRight: 8 }}>
-          <Text style={{ fontSize: px(17), fontWeight: 'bold', color: tokens.color.ink }}>{name}</Text>
+          <Text numberOfLines={1} style={{ fontSize: px(17), fontWeight: 'bold', color: tokens.color.ink }}>{name}</Text>
           {!!item.nickname && item.nickname !== item.host && <Text style={{ fontSize: px(13), color: tokens.color.inkDim, marginTop: 2 }}>{item.host}</Text>}
-          <Text style={{ fontSize: px(13), color: tokens.color.inkDim, marginTop: 2 }}>
-            {lastUsed.toLocaleDateString()} {lastUsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+          <Text
+            numberOfLines={1}
+            style={{ fontSize: px(13), color: error ? tokens.color.danger : tokens.color.inkDim, marginTop: 2 }}
+          >
+            {error ?? `${lastUsed.toLocaleDateString()} ${lastUsed.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}
           </Text>
           {!!item.showPorts && <Text style={{ fontSize: px(12), color: tokens.color.inkFaint, marginTop: 2 }}>{portsLine(item.showPorts)}</Text>}
-          {!!error && <Text style={{ fontSize: px(13), color: tokens.color.danger, marginTop: 4 }}>{error}</Text>}
         </View>
       </>
     );
@@ -265,7 +267,7 @@ const ConnectionHistoryScreen: React.FC<ConnectionHistoryScreenProps> = React.me
             {main}
           </PressScale>
         )}
-        {actions}
+        <View style={{ width: px(116), alignItems: 'flex-end', justifyContent: 'center' }}>{actions}</View>
       </View>
     );
   };

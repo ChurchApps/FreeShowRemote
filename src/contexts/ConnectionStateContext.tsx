@@ -369,10 +369,9 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
       isMounted: boolean
     ): Promise<boolean> => {
       const timeoutMs = configService.getNetworkConfig().autoConnectTimeout;
-      let timeoutHandle: ReturnType<typeof setTimeout> | null = null;
       let didTimeout = false;
 
-      timeoutHandle = setTimeout(() => {
+      const timeoutHandle = setTimeout(() => {
         didTimeout = true;
         service.disconnect();
         if (isMounted)
@@ -385,10 +384,10 @@ export const ConnectionProvider: React.FC<ConnectionProviderProps> = ({
 
       try {
         await service.connect(host, port, nickname);
-        if (timeoutHandle) clearTimeout(timeoutHandle);
+        clearTimeout(timeoutHandle);
         return !didTimeout;
       } catch {
-        if (timeoutHandle) clearTimeout(timeoutHandle);
+        clearTimeout(timeoutHandle);
         return false;
       }
     };

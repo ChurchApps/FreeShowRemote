@@ -16,7 +16,8 @@ const PillButton: React.FC<{
   disabled?: boolean;
   /** Share the row equally with sibling buttons. */
   row?: boolean;
-}> = ({ label, onPress, kind = 'quiet', disabled = false, row = false }) => {
+  hasTVPreferredFocus?: boolean;
+}> = ({ label, onPress, kind = 'quiet', disabled = false, row = false, hasTVPreferredFocus = false }) => {
   const background = kind === 'primary' ? tokens.color.accent : kind === 'danger' ? tokens.color.danger : tokens.color.surface2;
   const style = [styles.button, { backgroundColor: background }, disabled && { opacity: 0.5 }];
   const grow = row ? { flex: 1 } : undefined;
@@ -36,6 +37,7 @@ const PillButton: React.FC<{
       <TVFocusable
         onPress={onPress}
         disabled={disabled}
+        hasTVPreferredFocus={hasTVPreferredFocus}
         focusRadius={tokens.radius.pill}
         containerStyle={grow}
         style={StyleSheet.flatten(style)}

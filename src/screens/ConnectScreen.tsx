@@ -24,10 +24,10 @@ import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
 import PressScale from '../components/PressScale';
 import QRScannerModal from '../components/QRScannerModal';
 import ShareQRModal from '../components/ShareQRModal';
-import ActionTile from '../components/connect/ActionTile';
+import ActionBar from '../components/connect/ActionBar';
 import ComputerRow from '../components/connect/ComputerRow';
+import ConnectHero, { ScanCardState } from '../components/connect/ConnectHero';
 import ServerHeader from '../components/home/ServerHeader';
-import ScanCard, { ScanCardState } from '../components/connect/ScanCard';
 import { configService } from '../config/AppConfig';
 import { useConnection, useDiscovery, useDiscoveryActions, useSettings } from '../contexts';
 import { useAppLaunch } from '../hooks/useAppLaunch';
@@ -1201,6 +1201,61 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
       justifyContent: 'center' as const,
     };
 
+    const renderServiceRow = (service: DiscoveredFreeShowInstance) => {
+      const hasServices = !!service.capabilities && service.capabilities.length > 0;
+      const isCurrent =
+        isConnected &&
+        !!connectionHost &&
+        (service.ip === connectionHost ||
+          service.host === connectionHost ||
+          (service.ips || []).includes(connectionHost));
+
+      return (
+        <ComputerRow
+          key={`${service.ip}-${service.name}`}
+          flat
+          name={service.name || service.host || service.ip}
+          subtitle={service.ip}
+          meta={service.meta}
+          capabilities={service.capabilities}
+          connected={isCurrent}
+          connecting={connectingKey === serviceKey(service)}
+          disabled={!hasServices || isExpoGo}
+          onPress={() => handleDiscoveredConnect(service)}
+          accessibilityLabel={`Connect to ${service.name || service.ip}`}
+          accessibilityHint={
+            hasServices
+              ? 'Tap to connect to this FreeShow computer'
+              : 'This computer has no interfaces enabled'
+          }
+          scale={scale}
+        />
+      );
+    };
+
+    const actionBar = (
+      <ActionBar
+        scale={scale}
+        items={[
+          {
+            key: 'qr',
+            label: t('connectScreen.scanQrCode'),
+            icon: <QrCode size={20} color={tokens.color.accent} weight="bold" />,
+            onPress: () => setShowQRScanner(true),
+            hint: 'Open the camera to scan a connection QR code',
+          },
+          {
+            key: 'manual',
+            label: t('connectScreen.enterAddress'),
+            icon: <Keyboard size={20} color={tokens.color.accent} weight="bold" />,
+            onPress: () => setShowManualForm(open => !open),
+            active: showManualForm,
+            hint: 'Enter a server address and interface ports manually',
+          },
+        ]}
+      />
+    );
+
     const body = (
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -1216,49 +1271,24 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <ScreenTitle title={t('navigation.connect')} scale={scale} tv={tv} />
-
-          <ScanCard
-            state={phoneScanState}
-            count={phoneServices.length}
-            onPress={handlePhoneScanPress}
-            errorText={failedService ? t('scanCard.connectFailed', { name: failedService.name || failedService.ip }) : null}
-            onRetry={failedService ? () => proceedWithConnection(failedService) : undefined}
-            scale={scale}
-            hasTVPreferredFocus={tv}
-          >
-            {phoneServices.map(service => {
-              const hasServices = !!service.capabilities && service.capabilities.length > 0;
-              const isCurrent =
-                isConnected &&
-                !!connectionHost &&
-                (service.ip === connectionHost ||
-                  service.host === connectionHost ||
-                  (service.ips || []).includes(connectionHost));
-
-              return (
-                <ComputerRow
-                  key={`${service.ip}-${service.name}`}
-                  flat
-                  name={service.name || service.host || service.ip}
-                  subtitle={service.ip}
-                  meta={service.meta}
-                  capabilities={service.capabilities}
-                  connected={isCurrent}
-                  connecting={connectingKey === serviceKey(service)}
-                  disabled={!hasServices || isExpoGo}
-                  onPress={() => handleDiscoveredConnect(service)}
-                  accessibilityLabel={`Connect to ${service.name || service.ip}`}
-                  accessibilityHint={
-                    hasServices
-                      ? 'Tap to connect to this FreeShow computer'
-                      : 'This computer has no interfaces enabled'
-                  }
-                  scale={scale}
-                />
-              );
-            })}
-          </ScanCard>
+          <View style={{ width: '100%', maxWidth: px(560), alignSelf: 'center' }}>
+            <ConnectHero
+              state={phoneScanState}
+              count={phoneServices.length}
+              onPress={handlePhoneScanPress}
+              errorText={failedService ? t('scanCard.connectFailed', { name: failedService.name || failedService.ip }) : null}
+              onRetry={failedService ? () => proceedWithConnection(failedService) : undefined}
+              items={phoneServices.map(service => ({
+                key: `${service.ip}-${service.name}`,
+                name: service.name || service.host || service.ip,
+                meta: service.meta,
+                row: renderServiceRow(service),
+              }))}
+              actions={actionBar}
+              scale={scale}
+              hasTVPreferredFocus={tv}
+            />
+          </View>
 
           {isExpoGo && phoneMockNotice && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(6), marginTop: px(10), marginHorizontal: px(4) }}>
@@ -1269,24 +1299,6 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
             </View>
           )}
 
-          <View style={{ flexDirection: 'row', gap: px(12), marginTop: px(20) }}>
-            <ActionTile
-              label={t('connectScreen.scanQrCode')}
-              icon={<QrCode size={px(24)} color={tokens.color.accent} weight="regular" />}
-              onPress={() => setShowQRScanner(true)}
-              accessibilityHint="Open the camera to scan a connection QR code"
-              scale={scale}
-              hasTVPreferredFocus={false}
-            />
-            <ActionTile
-              label={t('connectScreen.enterAddress')}
-              icon={<Keyboard size={px(24)} color={tokens.color.accent} weight="regular" />}
-              onPress={() => setShowManualForm(open => !open)}
-              active={showManualForm}
-              accessibilityHint="Enter a server address and interface ports manually"
-              scale={scale}
-            />
-          </View>
 
           {showManualForm && <View style={{ marginTop: px(16) }}>{connectionForm}</View>}
 

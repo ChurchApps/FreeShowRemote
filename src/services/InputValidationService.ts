@@ -350,6 +350,7 @@ export class InputValidationService {
           }
         }
       } catch {
+        // Not a host:port pair; fall through to URL parsing below.
       }
 
       try {

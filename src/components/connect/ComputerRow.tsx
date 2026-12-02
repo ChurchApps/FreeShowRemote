@@ -68,43 +68,54 @@ const ComputerRow: React.FC<ComputerRowProps> = ({
       <View style={{ flex: 1, marginRight: 8, flexShrink: 1 }}>
         <Text
           style={{ fontSize: px(17), fontWeight: 'bold', color: tokens.color.ink }}
+          numberOfLines={1}
         >
           {name}
         </Text>
         {!!subtitle && (
           <Text
             style={{ fontSize: px(13), color: tokens.color.inkDim, marginTop: 2 }}
+            numberOfLines={1}
           >
             {subtitle}
           </Text>
         )}
       </View>
 
-      {connecting && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(6) }}>
-          <PlugsConnected size={px(18)} color={tokens.color.accent} weight="bold" />
-          <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('scanCard.connecting')}</Text>
-        </View>
-      )}
+      {/* One fixed-width status slot so Connecting / check / glyphs swap without reflowing the name. */}
+      <View
+        style={
+          hasCapabilities
+            ? { width: px(104), alignItems: 'flex-end', justifyContent: 'center' }
+            : { alignItems: 'flex-end', justifyContent: 'center' }
+        }
+      >
+        {connecting && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(6) }}>
+            <PlugsConnected size={px(18)} color={tokens.color.accent} weight="bold" />
+            <Text style={{ fontSize: px(14), color: tokens.color.inkDim }}>{t('scanCard.connecting')}</Text>
+          </View>
+        )}
 
-      {connected && !connecting && <Check size={px(22)} color={tokens.color.accent} weight="bold" />}
+        {connected && !connecting && <Check size={px(22)} color={tokens.color.accent} weight="bold" />}
 
-      {!connected && !connecting && hasCapabilities && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(7) }}>
-          {CAPABILITY_GLYPHS.map(({ key, Icon, color }) => {
-            const available = (capabilities as string[]).includes(key);
-            return (
-              <Icon
-                key={key}
-                size={px(17)}
-                color={color}
-                weight="regular"
-                style={available ? undefined : { opacity: 0.22 }}
-              />
-            );
-          })}
-        </View>
-      )}
+        {!connected && !connecting && hasCapabilities && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: px(7) }}>
+            {CAPABILITY_GLYPHS.map(({ key, Icon, color }) => {
+              const available = (capabilities as string[]).includes(key);
+              return (
+                <Icon
+                  key={key}
+                  size={px(17)}
+                  color={color}
+                  weight="regular"
+                  style={available ? undefined : { opacity: 0.22 }}
+                />
+              );
+            })}
+          </View>
+        )}
+      </View>
 
       {!connected && !connecting && !hasCapabilities && showChevron && !trailing && (
         <CaretRight size={px(18)} color={tokens.color.inkFaint} weight="bold" />

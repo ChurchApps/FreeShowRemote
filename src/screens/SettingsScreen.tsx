@@ -315,7 +315,7 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
             </Row>
           </Group>
 
-          {autoReconnect && (
+          <View style={{ opacity: autoReconnect ? 1 : 0.4 }} pointerEvents={autoReconnect ? 'auto' : 'none'}>
             <Group tv={tv} label={t('settingsScreen.groupWhenYouConnect')} scale={scale}>
               <Row
                 title={t('settingsScreen.openScreenAutomatically')}
@@ -333,7 +333,10 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
                 </View>
               </Row>
 
-              {autoLaunchInterface !== 'none' && autoLaunchInterface !== 'api' && (
+              <View
+                style={{ opacity: autoLaunchInterface === 'none' || autoLaunchInterface === 'api' ? 0.4 : 1 }}
+                pointerEvents={autoLaunchInterface === 'none' || autoLaunchInterface === 'api' ? 'none' : 'auto'}
+              >
                 <Row
                   title={t('settingsScreen.startInFullscreen')}
                   description={t('settingsScreen.autoLaunchFullscreenDescription')}
@@ -343,9 +346,9 @@ const SettingsScreen: React.FC<SettingsScreenProps> = ({ navigation }) => {
                 >
                   {switchControl(autoLaunchFullscreen, handleAutoLaunchFullscreenToggle)}
                 </Row>
-              )}
+              </View>
             </Group>
-          )}
+          </View>
 
           <Group tv={tv} label={t('settingsScreen.groupComputers')} scale={scale}>
             <Row

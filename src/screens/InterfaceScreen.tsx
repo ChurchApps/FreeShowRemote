@@ -1,16 +1,14 @@
 import * as Clipboard from 'expo-clipboard';
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, StatusBar, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Linking, ScrollView, StatusBar, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { configService } from '../config/AppConfig';
 import { useConnection, useSettings } from '../contexts';
 import { useInterfaceNavigation } from '../hooks/useInterfaceNavigation';
 import { useModalState } from '../hooks/useModalState';
-import { settingsRepository } from '../repositories';
 import { ErrorLogger } from '../services/ErrorLogger';
-import { tokens } from '../theme/tokens';
 import { ShowOption } from '../types';
 import { getDeviceType, getWideLayout, isPhoneLayout } from '../utils/navigationUtils';
 import ScreenTitle from '../components/ScreenTitle';

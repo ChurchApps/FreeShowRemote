@@ -45,7 +45,7 @@ function convertParamsFromGeneratedSchema(actionId: string): Record<string, Comm
     const key = isOptional ? rawKey.slice(0, -1) : rawKey
 
     // Basic type mapping
-    let type: ParamType = 'any'
+    let type: ParamType
     let enumVals: string[] | undefined
 
     const normalized = String(typeStr)
