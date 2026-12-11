@@ -32,6 +32,7 @@ interface ConnectHeroProps {
   connecting?: boolean;
   actions?: React.ReactNode;
   scale?: number;
+  radarScale?: number;
   hasTVPreferredFocus?: boolean;
 }
 
@@ -49,6 +50,7 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
   connecting = false,
   actions,
   scale = 1,
+  radarScale = scale,
   hasTVPreferredFocus = false,
 }) => {
   const { t } = useTranslation();
@@ -134,7 +136,7 @@ const ConnectHero: React.FC<ConnectHeroProps> = ({
       <ConnectRadar
         scanning={scanning}
         devices={devices}
-        scale={scale}
+        scale={radarScale}
         onDiscPress={scanning || connecting || isTV ? undefined : onPress}
         discLabel={t('scanCard.searchAgain')}
       />
