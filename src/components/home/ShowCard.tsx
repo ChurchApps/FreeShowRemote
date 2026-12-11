@@ -15,6 +15,7 @@ interface ShowCardProps {
   show: ShowOption;
   width: number;
   height?: number;
+  maxArtWidth?: number;
   wide?: boolean;
   inactive?: boolean;
   onPress: () => void;
@@ -48,6 +49,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
   show,
   width,
   height,
+  maxArtWidth = Infinity,
   wide = false,
   inactive = false,
   onPress,
@@ -69,7 +71,7 @@ const ShowCard: React.FC<ShowCardProps> = ({
   const labelSpace = px(34 + 28);
   const artWidth = wide
     ? Math.round((cardHeight - px(14)) * 1.2)
-    : Math.round(Math.min((width - px(24)) * 0.88, (cardHeight - labelSpace) * 1.2));
+    : Math.round(Math.min(maxArtWidth, (width - px(24)) * 0.88, (cardHeight - labelSpace) * 1.2));
   const radius = Math.round(tokens.radius.card * scale);
 
   const body = (
