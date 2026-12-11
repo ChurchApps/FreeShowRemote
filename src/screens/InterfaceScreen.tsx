@@ -57,12 +57,14 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
 
   const showOptions = React.useMemo(() => {
     const defaultPorts = configService.getDefaultShowPorts();
-    const currentPorts = currentShowPorts || defaultPorts;
+    const currentPorts = currentShowPorts || (isConnected
+      ? { remote: 0, stage: 0, control: 0, output: 0, api: 0 }
+      : defaultPorts);
     const options = configService.createShowOptions(
       currentPorts as unknown as Record<string, number>
     );
     return configService.separateInterfaceOptions(options).allOptions;
-  }, [currentShowPorts]);
+  }, [currentShowPorts, isConnected]);
 
   const phoneShows = React.useMemo(() => {
     const order = ['remote', 'stage', 'control', 'output'];
@@ -154,12 +156,18 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
   }, []);
 
   const wide = getWideLayout();
-  const gridScale = wide.scale;
+  const gridScale = isTV ? wide.scale : 1;
   const tvCardWidth = Math.floor((windowWidth - TV_RAIL_WIDTH - 96 - 2 * wide.padH - 60) / 4);
-  const tabletCardWidth = (windowWidth - 64 - 14) / 2;
+  const tabletContentWidth = windowWidth - 64;
+  const tabletCardWidth = (tabletContentWidth - 16) / 2;
   const homeCardWidth = isTV ? tvCardWidth : tabletCardWidth;
   const homeShows = phoneShows;
   const px = (value: number) => Math.round(value * gridScale);
+  // Cap tablet cards so a large screen adds breathing room instead of oversized art.
+  const tabletCardHeight = Math.min(260, Math.max(200, Math.floor((
+    windowHeight - insets.top - insets.bottom - wide.padTop - wide.padBottom
+    - px(64 + SERVER_HEADER_HEIGHT + 22 + 16) - 16
+  ) / 3)));
 
   const handleHomeDisconnect = () => {
     modalState.showDisconnectConfirmModal();
@@ -170,12 +178,13 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
       <View style={{ marginTop: Math.round((isPhone ? 12 : 16) * scale) }}>
         <ShowCard
           show={apiOption}
-          wide
+          wide={isPhone || isTV}
           index={3}
           width={width}
           height={height}
+          maxArtWidth={!isPhone && !isTV ? 200 : undefined}
           scale={scale}
-          inactive={!isConnected}
+          inactive={!isConnected || !apiOption.port}
           onPress={() => handleShowSelect(apiOption)}
           onLongPress={() => isConnected && openCompactPopup(apiOption)}
         />
@@ -301,7 +310,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
           style={{
             flexDirection: 'row',
             flexWrap: isTV ? 'nowrap' : 'wrap',
-            gap: isTV ? 20 : 14,
+            gap: isTV ? 20 : 16,
             marginTop: px(22),
           }}
         >
@@ -311,6 +320,8 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
               index={1 + homeShows.indexOf(show)}
               show={show}
               width={homeCardWidth}
+              height={isTV ? undefined : tabletCardHeight}
+              maxArtWidth={isTV ? undefined : 200}
               scale={gridScale}
               inactive={!isConnected || !show.port}
               onPress={() => handleShowSelect(show)}
@@ -319,7 +330,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
           ))}
         </View>
 
-        {renderApiCard(isTV ? tvCardWidth * 4 + 60 : windowWidth - 64, px(64), gridScale)}
+        {renderApiCard(isTV ? tvCardWidth * 4 + 60 : tabletContentWidth, isTV ? px(64) : tabletCardHeight, gridScale)}
       </ScrollView>
 
       {modals}

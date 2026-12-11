@@ -12,6 +12,7 @@ import {
   Text,
   View,
   Switch,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import EditNicknameModal from '../components/EditNicknameModal';
@@ -135,6 +136,7 @@ const InfoRow: React.FC<{
 };
 
 const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
+  const { width: windowWidth, height: windowHeight } = useWindowDimensions();
   const appLaunch = useAppLaunch();
   const defaultPorts = configService.getDefaultShowPorts();
 
@@ -1254,6 +1256,8 @@ const ConnectScreen: React.FC<ConnectScreenProps> = ({ navigation }) => {
               connecting={!!connectingKey || settling}
               actions={quickActions}
               scale={scale}
+              // Enlarge the tablet graphic independently of text and controls.
+              radarScale={!isPhone && !tv ? Math.min(px(560), windowWidth - padH * 2, windowHeight * 0.36) / 200 : scale}
               hasTVPreferredFocus={tv}
             />
           </View>

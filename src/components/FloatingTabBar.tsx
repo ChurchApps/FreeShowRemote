@@ -85,6 +85,8 @@ const FloatingTabBar: React.FC<FloatingTabBarProps> = ({ currentRoute, onNavigat
 const styles = StyleSheet.create({
   shell: {
     position: 'absolute',
+    // Keep tab touches above the active TabPane (zIndex: 1).
+    zIndex: 2,
     borderRadius: tokens.radius.pill,
     borderWidth: 1,
     borderColor: tokens.color.line,

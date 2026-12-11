@@ -8,7 +8,7 @@ import * as SplashScreen from 'expo-splash-screen'
 import * as SystemUI from 'expo-system-ui'
 import * as Updates from 'expo-updates'
 import React, { useEffect, useState } from 'react'
-import { StyleSheet, View } from 'react-native'
+import { Platform, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
 import APICategoryScreen from './src/screens/APICategoryScreen'
@@ -339,15 +339,12 @@ function FloatingNavLayout() {
 function MainLayout() {
   const isTV = getDeviceType().isTV;
 
-  if (isTV) {
-    return <WideLayout />
-  }
-
-  if (isPhoneLayout()) {
-    return <PhoneLayout />
-  }
-
-  return <FloatingNavLayout />
+  // Android pans the activity to the focused input; adding padding would move it twice.
+  return (
+    <KeyboardInset enabled={Platform.OS !== 'android'}>
+      {isTV ? <WideLayout /> : isPhoneLayout() ? <PhoneLayout /> : <FloatingNavLayout />}
+    </KeyboardInset>
+  );
 }
 
 const FreeShowNavigationTheme = {
@@ -425,7 +422,6 @@ export default function App() {
     >
       <SafeAreaProvider>
         <AppContextProvider navigation={navigationRef} quickActionRef={quickActionRef}>
-          <KeyboardInset>
           <NavigationContainer ref={navigationRef} theme={FreeShowNavigationTheme}>
             <Stack.Navigator
               detachInactiveScreens={false}
@@ -472,7 +468,6 @@ export default function App() {
             </Stack.Navigator>
             <StatusBar style="light" />
           </NavigationContainer>
-          </KeyboardInset>
         </AppContextProvider>
       </SafeAreaProvider>
     </ErrorBoundary>
