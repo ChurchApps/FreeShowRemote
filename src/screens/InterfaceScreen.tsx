@@ -57,12 +57,14 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
 
   const showOptions = React.useMemo(() => {
     const defaultPorts = configService.getDefaultShowPorts();
-    const currentPorts = currentShowPorts || defaultPorts;
+    const currentPorts = currentShowPorts || (isConnected
+      ? { remote: 0, stage: 0, control: 0, output: 0, api: 0 }
+      : defaultPorts);
     const options = configService.createShowOptions(
       currentPorts as unknown as Record<string, number>
     );
     return configService.separateInterfaceOptions(options).allOptions;
-  }, [currentShowPorts]);
+  }, [currentShowPorts, isConnected]);
 
   const phoneShows = React.useMemo(() => {
     const order = ['remote', 'stage', 'control', 'output'];
@@ -182,7 +184,7 @@ const InterfaceScreen: React.FC<InterfaceScreenProps> = ({ navigation }) => {
           height={height}
           maxArtWidth={!isPhone && !isTV ? 200 : undefined}
           scale={scale}
-          inactive={!isConnected}
+          inactive={!isConnected || !apiOption.port}
           onPress={() => handleShowSelect(apiOption)}
           onLongPress={() => isConnected && openCompactPopup(apiOption)}
         />

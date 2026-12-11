@@ -45,14 +45,14 @@ const ShowSwitcher: React.FC<ShowSwitcherProps> = ({ currentTitle, currentShowId
   }, []);
 
   const showOptions = useMemo((): ShowOption[] => {
-    const ports = showPorts || configService.getConfig().defaultShowPorts;
+    if (!showPorts) return [];
     return configService
       .getInterfaceConfigs()
       .map(config => ({
         id: config.id,
         title: config.title,
         description: config.description,
-        port: ports[config.id as keyof typeof ports] || 0,
+        port: showPorts[config.id as keyof typeof showPorts] ?? 0,
         icon: config.icon,
         color: config.color,
       }))
