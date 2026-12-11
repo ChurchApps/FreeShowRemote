@@ -2,11 +2,12 @@ import * as Clipboard from 'expo-clipboard'
 import * as ScreenOrientation from 'expo-screen-orientation'
 import { ArrowClockwise, ArrowSquareOut, DeviceMobile } from 'phosphor-react-native'
 import React, { useEffect, useState } from 'react'
-import { Linking } from 'react-native'
+import { Linking, Platform } from 'react-native'
 import ApiConsole from '../components/api/ApiConsole'
 import ErrorModal from '../components/ErrorModal'
 import InterfaceFrame, { FrameButton } from '../components/interface/InterfaceFrame'
 import WebInterfaceBody from '../components/interface/WebInterfaceBody'
+import KeyboardInset from '../components/KeyboardInset'
 import { useConnection } from '../contexts'
 import { ErrorLogger } from '../services/ErrorLogger'
 import { tokens } from '../theme/tokens'
@@ -111,8 +112,11 @@ const InterfaceHostScreen: React.FC<InterfaceHostScreenProps> = ({ navigation, r
     <>
       <InterfaceFrame title={title} showId={showId} onClose={handleClose} onSelectShow={handleSelectShow} actions={actions} initialFullscreen={initialFullscreen}>
         {isApi ? (
-          <ApiConsole navigation={navigation} onExit={handleClose} />
+          <KeyboardInset enabled={Platform.OS !== 'android'}>
+            <ApiConsole navigation={navigation} onExit={handleClose} />
+          </KeyboardInset>
         ) : url ? (
+          // Keep the WebView viewport stable: StageShow remounts its inputs on resize.
           <WebInterfaceBody url={url} title={title} attempt={attempt} onRetry={() => setAttempt(a => a + 1)} onClose={handleClose} />
         ) : null}
       </InterfaceFrame>

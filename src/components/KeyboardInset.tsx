@@ -20,9 +20,9 @@ export const useKeyboardInset = (): number => {
   return inset;
 };
 
-const KeyboardInset: React.FC<{ children: React.ReactNode; style?: StyleProp<ViewStyle> }> = ({ children, style }) => {
+const KeyboardInset: React.FC<{ children: React.ReactNode; style?: StyleProp<ViewStyle>; enabled?: boolean }> = ({ children, style, enabled = true }) => {
   const inset = useKeyboardInset();
-  return <View style={[{ flex: 1, paddingBottom: inset }, style]}>{children}</View>;
+  return <View style={[{ flex: 1, paddingBottom: enabled ? inset : 0 }, style]}>{children}</View>;
 };
 
 export default KeyboardInset;
